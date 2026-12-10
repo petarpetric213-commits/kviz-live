@@ -1,0 +1,365 @@
+{
+ "kategorija": "Istorija",
+ "pitanja": [
+  {
+   "p": "Koje godine je Kolumbo stigao do Amerike?",
+   "o": [
+    "1492.",
+    "1592.",
+    "1392."
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koje godine je počeo Prvi svetski rat?",
+   "o": [
+    "1914.",
+    "1918.",
+    "1939."
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koje godine je počeo Drugi svetski rat?",
+   "o": [
+    "1939.",
+    "1914.",
+    "1945."
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koje godine je završen Drugi svetski rat?",
+   "o": [
+    "1945.",
+    "1941.",
+    "1950."
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koje godine je pao Berlinski zid?",
+   "o": [
+    "1989.",
+    "1991.",
+    "1975."
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koje godine je čovek prvi put sleteo na Mesec?",
+   "o": [
+    "1969.",
+    "1959.",
+    "1979."
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koje godine se odigrala Kosovska bitka?",
+   "o": [
+    "1389.",
+    "1459.",
+    "1804."
+   ],
+   "t": 0
+  },
+  {
+   "p": "Ko je bio prvi srpski arhiepiskop?",
+   "o": [
+    "Sveti Sava",
+    "Stefan Nemanja",
+    "Car Dušan"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zvao otac Svetog Save?",
+   "o": [
+    "Stefan Nemanja",
+    "Car Dušan",
+    "Knez Lazar"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji srpski vladar je doneo poznati Zakonik 1349. godine?",
+   "o": [
+    "Car Dušan",
+    "Knez Lazar",
+    "Stefan Nemanja"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji srpski vladar je predvodio vojsku u Kosovskoj bici?",
+   "o": [
+    "Knez Lazar",
+    "Car Dušan",
+    "Karađorđe"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji despot je izgradio Smederevsku tvrđavu?",
+   "o": [
+    "Đurađ Branković",
+    "Stefan Lazarević",
+    "Vuk Branković"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji grad je despot Stefan Lazarević obnovio i učinio prestonicom 1403?",
+   "o": [
+    "Beograd",
+    "Smederevo",
+    "Niš"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Ko je bio prvi predsednik SAD?",
+   "o": [
+    "Džordž Vašington",
+    "Abraham Linkoln",
+    "Tomas Džeferson"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji grad je bio prestonica Rimskog carstva?",
+   "o": [
+    "Rim",
+    "Atina",
+    "Kartagina"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji grad je ranije nosio ime Konstantinopolj?",
+   "o": [
+    "Istanbul",
+    "Atina",
+    "Solun"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji francuski car je izgubio bitku kod Vaterloa?",
+   "o": [
+    "Napoleon",
+    "Luj XIV",
+    "Karlo Veliki"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji drevni narod je gradio piramide u Gizi?",
+   "o": [
+    "Egipćani",
+    "Rimljani",
+    "Grci"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kojim pismom su pisali stari Egipćani?",
+   "o": [
+    "Hijeroglifima",
+    "Latinicom",
+    "Glagoljicom"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja civilizacija je izgradila Maču Pikču?",
+   "o": [
+    "Inke",
+    "Asteci",
+    "Maje"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Ko je naslikao Mona Lizu?",
+   "o": [
+    "Leonardo da Vinči",
+    "Mikelanđelo",
+    "Rafael"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Ko je oslikao tavanicu Sikstinske kapele?",
+   "o": [
+    "Mikelanđelo",
+    "Leonardo da Vinči",
+    "Botičeli"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Ko je izmislio štampariju sa pokretnim slovima u Evropi?",
+   "o": [
+    "Johan Gutenberg",
+    "Galileo Galilej",
+    "Martin Luter"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Na kom brodu je potonuo veliki broj putnika 1912. godine?",
+   "o": [
+    "Titanik",
+    "Britanik",
+    "Kvin Meri"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koje godine je potonuo Titanik?",
+   "o": [
+    "1912.",
+    "1905.",
+    "1922."
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zvala prva štamparija kod Srba?",
+   "o": [
+    "Crnojevića štamparija",
+    "Gutenbergova",
+    "Karlovačka"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja je najstarija sačuvana srpska ćirilička knjiga?",
+   "o": [
+    "Miroslavljevo jevanđelje",
+    "Dušanov zakonik",
+    "Gorski vijenac"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Ko je bio glavni grčki bog na Olimpu?",
+   "o": [
+    "Zevs",
+    "Posejdon",
+    "Had"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Ko je u grčkoj mitologiji bog mora?",
+   "o": [
+    "Posejdon",
+    "Zevs",
+    "Apolon"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove drveni konj kojim su Grci osvojili grad?",
+   "o": [
+    "Trojanski konj",
+    "Spartanski konj",
+    "Atinski konj"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji junak iz grčkih mitova je bio ranjiv samo na peti?",
+   "o": [
+    "Ahil",
+    "Herkul",
+    "Odisej"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji narod je imao vikinge?",
+   "o": [
+    "Skandinavci",
+    "Rimljani",
+    "Egipćani"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji grad je bio podeljen zidom tokom Hladnog rata?",
+   "o": [
+    "Berlin",
+    "Beč",
+    "Prag"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Ko je prvi u Srbiji dobio čin vojvode, 1912. godine?",
+   "o": [
+    "Radomir Putnik",
+    "Živojin Mišić",
+    "Stepa Stepanović"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji srpski vojvoda je komandovao u Kolubarskoj bici?",
+   "o": [
+    "Živojin Mišić",
+    "Radomir Putnik",
+    "Petar Bojović"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Na kom ostrvu se oporavljala srpska vojska posle povlačenja preko Albanije?",
+   "o": [
+    "Krf",
+    "Krit",
+    "Rodos"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji kralj je poznat kao „Oslobodilac“?",
+   "o": [
+    "Petar I Karađorđević",
+    "Aleksandar Obrenović",
+    "Milan Obrenović"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Ko je bio prvi kralj moderne Srbije (proglašen 1882)?",
+   "o": [
+    "Milan Obrenović",
+    "Petar I Karađorđević",
+    "Miloš Obrenović"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove čuvena kula od lobanja u Nišu?",
+   "o": [
+    "Ćele kula",
+    "Nebojša kula",
+    "Sahat kula"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako su se zvali borci u rimskim arenama?",
+   "o": [
+    "Gladijatori",
+    "Vitezovi",
+    "Samuraji"
+   ],
+   "t": 0
+  }
+ ]
+}

@@ -1,0 +1,254 @@
+// Glavni program: web server za ekran i kontrolnu tablu, veza sa TikTok-om, glas i igra.
+import http from 'node:http';
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { WebSocketServer } from 'ws';
+import { config, KOREN } from './config.js';
+import { BankaPitanja } from './pitanja.js';
+import { Igra } from './igra.js';
+import { Glas, trajanjeMp3 } from './glas.js';
+import { TikTok } from './tiktok.js';
+import { TestBot } from './testbot.js';
+import * as R from './recenice.js';
+
+const JAVNO = path.join(KOREN, 'public');
+const TIPOVI = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.json': 'application/json; charset=utf-8',
+};
+
+// ------------------------------------------------------------------ delovi
+
+const banka = new BankaPitanja({
+  folder: path.join(KOREN, 'pitanja'),
+  fajlIskoriscenih: path.join(KOREN, 'podaci', 'iskorisceno.json'),
+});
+if (banka.greske.length) {
+  console.warn(`[PITANJA] ${banka.greske.length} neispravnih pitanja je preskočeno:`);
+  banka.greske.slice(0, 10).forEach((g) => console.warn('   ', g));
+}
+
+const igra = new Igra({ config, banka });
+const glas = new Glas(config);
+const tiktok = new TikTok(config.tiktokKorisnik);
+const bot = new TestBot(igra);
+let gledaoci = 0;
+
+// ------------------------------------------------------------------ web server
+
+const server = http.createServer((req, res) => {
+  let putanja = decodeURIComponent((req.url || '/').split('?')[0]);
+  if (putanja === '/') putanja = '/kontrola.html';
+  const fajl = path.normalize(path.join(JAVNO, putanja));
+  if (!fajl.startsWith(JAVNO)) { res.writeHead(403); return res.end(); }
+  fs.readFile(fajl, (err, sadrzaj) => {
+    if (err) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('Nije pronađeno'); }
+    res.writeHead(200, { 'Content-Type': TIPOVI[path.extname(fajl)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+    res.end(sadrzaj);
+  });
+});
+
+const wss = new WebSocketServer({ server, path: '/ws' });
+
+function posalji(ws, poruka) {
+  if (ws.readyState === 1) ws.send(JSON.stringify(poruka));
+}
+function svima(poruka) {
+  const tekst = JSON.stringify(poruka);
+  for (const ws of wss.clients) if (ws.readyState === 1) ws.send(tekst);
+}
+
+function paketStanja() {
+  return {
+    tip: 'stanje',
+    stanje: igra.stanje(),
+    server: {
+      tiktok: tiktok.status,
+      tiktokKorisnik: config.tiktokKorisnik,
+      glas: glas.nacin,
+      glasGreska: glas.poslednjaGreska,
+      gledaoci,
+      testBot: bot.radi,
+      podesavanja: config.izvorPodesavanja,
+      greskePitanja: banka.greske.length,
+    },
+    // tačan odgovor za kontrolnu tablu (ekran ga ne prikazuje dok se ne otkrije)
+    kontrola: { tacan: igra.trenutno && igra.faza !== 'cekanje' ? igra.trenutno.tacan : null },
+  };
+}
+
+// stanje se šalje najviše ~7 puta u sekundi
+let zakazanoStanje = null;
+function javiStanje() {
+  if (zakazanoStanje) return;
+  zakazanoStanje = setTimeout(() => { zakazanoStanje = null; svima(paketStanja()); }, 140);
+}
+
+wss.on('connection', (ws) => {
+  posalji(ws, paketStanja());
+  ws.on('message', (sirovo) => {
+    let p;
+    try { p = JSON.parse(String(sirovo)); } catch { return; }
+    obradiKomandu(p);
+  });
+});
+
+// ------------------------------------------------------------------ govor (red čekanja)
+
+const red = [];
+let radi = false;
+let govoriDo = 0;
+let brojacGovora = 0;
+
+function dodajGovor(tekst, prioritet = 'visok') {
+  if (!tekst) return;
+  if (prioritet === 'nizak') {
+    const zauzeto = govoriDo - Date.now() > 3000 || red.some((g) => g.prioritet === 'visok');
+    if (zauzeto) return; // nevažne rečenice se preskaču kad je Sova zauzeta
+  } else {
+    // važna rečenica izbacuje nevažne koje još čekaju
+    for (let i = red.length - 1; i >= 0; i--) if (red[i].prioritet === 'nizak') red.splice(i, 1);
+  }
+  red.push({ tekst, prioritet });
+  obradiRed();
+}
+
+async function obradiRed() {
+  if (radi) return;
+  radi = true;
+  try {
+    while (red.length) {
+      const g = red.shift();
+      const audio = await glas.izgovori(g.tekst);
+      const trajanje = audio ? trajanjeMp3(audio) : Math.min(12, 1.2 + g.tekst.length * 0.065);
+      govoriDo = Math.max(govoriDo, Date.now()) + trajanje * 1000;
+      svima({
+        tip: 'govor',
+        id: ++brojacGovora,
+        tekst: g.tekst,
+        prioritet: g.prioritet,
+        audio: audio ? audio.toString('base64') : null,
+        trajanje,
+      });
+    }
+  } finally {
+    radi = false;
+  }
+}
+
+// zahvalnice na poklonima se skupljaju par sekundi pa se izgovore zajedno
+let pokloniZaZahvalnicu = [];
+let zahvalnicaTajmer = null;
+function zakaziZahvalnicu(ime, poklon, poeni) {
+  if (!config.zahvaljujNaPoklonima) return;
+  pokloniZaZahvalnicu.push({ ime, poklon, poeni });
+  if (zahvalnicaTajmer) return;
+  zahvalnicaTajmer = setTimeout(() => {
+    zahvalnicaTajmer = null;
+    const lista = pokloniZaZahvalnicu;
+    pokloniZaZahvalnicu = [];
+    const imena = [...new Set(lista.map((p) => p.ime))];
+    const tekst = imena.length === 1
+      ? R.hvalaNaPoklonu(imena[0], lista[lista.length - 1].poklon, lista.filter((p) => p.ime === imena[0]).reduce((s, p) => s + p.poeni, 0))
+      : R.hvalaNaPoklonimaVise(imena);
+    dodajGovor(tekst, 'nizak');
+  }, 3500);
+}
+
+// ------------------------------------------------------------------ povezivanje delova
+
+igra.on('stanje', javiStanje);
+igra.on('govor', ({ tekst, prioritet }) => dodajGovor(tekst, prioritet));
+igra.on('obavestenje', (o) => svima({ tip: 'obavestenje', obavestenje: o }));
+igra.on('poklon', ({ ime, poklon, poeni }) => zakaziZahvalnicu(ime, poklon, poeni));
+igra.on('krajRunde', ({ runda, tabela }) => {
+  try {
+    const dan = new Date().toISOString().slice(0, 10);
+    const fajl = path.join(KOREN, 'podaci', `rezultati-${dan}.json`);
+    let sve = [];
+    if (fs.existsSync(fajl)) sve = JSON.parse(fs.readFileSync(fajl, 'utf8'));
+    sve.push({ vreme: new Date().toISOString(), runda, tabela });
+    fs.writeFileSync(fajl, JSON.stringify(sve, null, 2));
+  } catch (e) {
+    console.error('[REZULTATI] Ne mogu da sačuvam rezultate:', e.message);
+  }
+});
+
+tiktok.on('status', (s) => { console.log(`[TIKTOK] ${s}`); javiStanje(); });
+tiktok.on('komentar', (k, tekst) => igra.komentar(k, tekst));
+tiktok.on('tapkanje', (k, n) => igra.tapkanje(k, n));
+tiktok.on('poklon', (k, ime, coins) => igra.poklon(k, ime, coins));
+tiktok.on('gledaoci', (n) => { gledaoci = n; javiStanje(); });
+
+function obradiKomandu(p) {
+  switch (p.komanda) {
+    case 'start': return igra.start();
+    case 'pauza': return igra.pauziraj();
+    case 'nastavi': return igra.nastavi();
+    case 'dalje': return igra.dalje();
+    case 'preskoci': return igra.preskociPitanje();
+    case 'resetPoena': return igra.resetujPoene();
+    case 'resetSve': bot.zaustavi(); return igra.resetujSve();
+    case 'resetPitanja': banka.resetuj(); return javiStanje();
+    case 'reci': return dodajGovor(String(p.tekst || '').slice(0, 400), 'visok');
+    case 'testBotStart': bot.pokreni(); return javiStanje();
+    case 'testBotStop': bot.zaustavi(); return javiStanje();
+    case 'testKomentar': return igra.komentar(bot.nasumicanIgrac(p.ime), String(p.tekst || ''));
+    case 'testTapkanje': return igra.tapkanje(bot.nasumicanIgrac(p.ime), Number(p.broj) || 10);
+    case 'testPoklon': return igra.poklon(bot.nasumicanIgrac(p.ime), p.poklon || 'Ruža', Number(p.coins) || 1);
+    default: return undefined;
+  }
+}
+
+// ------------------------------------------------------------------ start
+
+server.on('error', (e) => {
+  if (e.code === 'EADDRINUSE') {
+    console.error(`\n[GREŠKA] Port ${config.port} je zauzet. Program je verovatno već pokrenut u drugom prozoru.`);
+    console.error('Zatvori drugi crni prozor programa (ili promeni PORT u podesavanja.env) pa pokušaj ponovo.\n');
+  } else {
+    console.error('[GREŠKA] Server:', e.message);
+  }
+  process.exit(1);
+});
+
+server.listen(config.port, '127.0.0.1', () => {
+  const adresa = `http://localhost:${config.port}`;
+  console.log('');
+  console.log('==============================================================');
+  console.log(`  ${config.nazivKviza} – program radi!`);
+  console.log('==============================================================');
+  console.log(`  Kontrolna tabla:  ${adresa}/kontrola.html`);
+  console.log(`  Ekran za OBS:     ${adresa}/ekran.html`);
+  console.log(`  Pitanja:          ${banka.ukupno} (još neiskorišćenih: ${banka.preostalo})`);
+  console.log(`  Glas:             ${glas.nacin}${glas.nacin === 'edge' ? ' (besplatan Edge glas)' : ''}`);
+  console.log(`  TikTok:           ${config.tiktokKorisnik ? '@' + config.tiktokKorisnik : 'nije upisan – radi samo probni režim'}`);
+  console.log('  Za gašenje programa zatvori ovaj prozor (ili Ctrl+C).');
+  console.log('==============================================================');
+  console.log('');
+  tiktok.pokreni();
+  if (process.env.OTVORI_KONTROLU === 'da') otvoriUBrowseru(`${adresa}/kontrola.html`);
+});
+
+function otvoriUBrowseru(url) {
+  try {
+    const [cmd, args] = process.platform === 'win32' ? ['cmd', ['/c', 'start', '', url]]
+      : process.platform === 'darwin' ? ['open', [url]] : ['xdg-open', [url]];
+    spawn(cmd, args, { detached: true, stdio: 'ignore', windowsHide: true }).on('error', () => {}).unref();
+  } catch { /* nije bitno – adresa je ispisana gore */ }
+}
+
+function ugasi() {
+  console.log('\nGasim program…');
+  bot.zaustavi();
+  tiktok.zaustavi().finally(() => process.exit(0));
+  setTimeout(() => process.exit(0), 2000).unref();
+}
+process.on('SIGINT', ugasi);
+process.on('SIGTERM', ugasi);
+process.on('unhandledRejection', (e) => console.error('[GREŠKA]', e?.message || e));

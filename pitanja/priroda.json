@@ -1,0 +1,500 @@
+{
+ "kategorija": "Priroda i životinje",
+ "pitanja": [
+  {
+   "p": "Koja je najveća životinja na svetu?",
+   "o": [
+    "Plavi kit",
+    "Slon",
+    "Žirafa"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja je najbrža kopnena životinja?",
+   "o": [
+    "Gepard",
+    "Lav",
+    "Konj"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja životinja ima najduži vrat?",
+   "o": [
+    "Žirafa",
+    "Kamila",
+    "Noj"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja je najveća kopnena životinja?",
+   "o": [
+    "Afrički slon",
+    "Nosorog",
+    "Nilski konj"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja ptica je najveća na svetu?",
+   "o": [
+    "Noj",
+    "Orao",
+    "Labud"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja životinja menja boju kože da se uklopi u okolinu?",
+   "o": [
+    "Kameleon",
+    "Žaba",
+    "Gušter zelembać"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove mladunče krave?",
+   "o": [
+    "Tele",
+    "Jagnje",
+    "Ždrebe"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove mladunče konja?",
+   "o": [
+    "Ždrebe",
+    "Tele",
+    "Kozlić"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove mladunče ovce?",
+   "o": [
+    "Jagnje",
+    "Prase",
+    "Tele"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove mladunče psa?",
+   "o": [
+    "Štene",
+    "Mače",
+    "Pile"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove mladunče svinje?",
+   "o": [
+    "Prase",
+    "Jare",
+    "Lane"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove mladunče jelena ili srne?",
+   "o": [
+    "Lane",
+    "Ždrebe",
+    "Jare"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Šta jede panda najviše?",
+   "o": [
+    "Bambus",
+    "Ribu",
+    "Banane"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja životinja nosi mladunče u torbi na stomaku?",
+   "o": [
+    "Kengur",
+    "Majmun",
+    "Medved"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja životinja spava naglavačke?",
+   "o": [
+    "Slepi miš",
+    "Sova",
+    "Veverica"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove zimski san nekih životinja?",
+   "o": [
+    "Hibernacija",
+    "Migracija",
+    "Mutacija"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja životinja ima dugačku surlu?",
+   "o": [
+    "Slon",
+    "Nosorog",
+    "Žirafa"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko srca ima hobotnica?",
+   "o": [
+    "3",
+    "1",
+    "2"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko krakova ima hobotnica?",
+   "o": [
+    "8",
+    "6",
+    "10"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko tereta mrav može da nosi u odnosu na sebe?",
+   "o": [
+    "Mnogo više od svoje težine",
+    "Samo svoju težinu",
+    "Pola svoje težine"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja životinja je poznata po tome što je vrlo spora i živi na drveću?",
+   "o": [
+    "Lenjivac",
+    "Koala",
+    "Lemur"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Čime dišu ribe?",
+   "o": [
+    "Škrgama",
+    "Plućima",
+    "Kožom"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Da li je kit riba ili sisar?",
+   "o": [
+    "Sisar",
+    "Riba",
+    "Gmizavac"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Da li je delfin riba ili sisar?",
+   "o": [
+    "Sisar",
+    "Riba",
+    "Vodozemac"
+   ],
+   "t": 0
+  },
+  {
+   "p": "U koju grupu životinja spada žaba?",
+   "o": [
+    "Vodozemci",
+    "Gmizavci",
+    "Ribe"
+   ],
+   "t": 0
+  },
+  {
+   "p": "U koju grupu životinja spada zmija?",
+   "o": [
+    "Gmizavci",
+    "Vodozemci",
+    "Sisari"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Šta gusenica postaje kada odraste?",
+   "o": [
+    "Leptir",
+    "Pčela",
+    "Buba mara"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Šta punoglavac postaje kada odraste?",
+   "o": [
+    "Žaba",
+    "Riba",
+    "Gušter"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja životinja je simbol Australije i skače?",
+   "o": [
+    "Kengur",
+    "Koala",
+    "Emu"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja životinja ima pruge crne i bele boje?",
+   "o": [
+    "Zebra",
+    "Tigar",
+    "Panda"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja mačka ima crne pruge na narandžastom krznu?",
+   "o": [
+    "Tigar",
+    "Leopard",
+    "Ris"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja ptica može da leti unazad?",
+   "o": [
+    "Kolibri",
+    "Vrabac",
+    "Golub"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja ptica je simbol mudrosti?",
+   "o": [
+    "Sova",
+    "Orao",
+    "Papagaj"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja ptica može da ponavlja ljudske reči?",
+   "o": [
+    "Papagaj",
+    "Golub",
+    "Roda"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja ptica, po narodnom verovanju, donosi bebe?",
+   "o": [
+    "Roda",
+    "Lasta",
+    "Čaplja"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Šta biljke upijaju iz vazduha da bi napravile hranu?",
+   "o": [
+    "Ugljen-dioksid",
+    "Kiseonik",
+    "Azot"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove proces kojim biljke prave hranu pomoću Sunca?",
+   "o": [
+    "Fotosinteza",
+    "Isparavanje",
+    "Oprašivanje"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Šta daje listovima zelenu boju?",
+   "o": [
+    "Hlorofil",
+    "Kalcijum",
+    "Gvožđe"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji deo biljke upija vodu iz zemlje?",
+   "o": [
+    "Koren",
+    "List",
+    "Cvet"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Iz kog drveta dobijamo žir?",
+   "o": [
+    "Hrast",
+    "Bor",
+    "Bukva"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koje drvo ostaje zeleno i zimi?",
+   "o": [
+    "Bor",
+    "Hrast",
+    "Lipa"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji cvet ima bele latice i žutu sredinu, a od njega se pravi čaj?",
+   "o": [
+    "Kamilica",
+    "Ruža",
+    "Lala"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji cvet se okreće prema Suncu?",
+   "o": [
+    "Suncokret",
+    "Ruža",
+    "Tulipan"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja od ovih životinja je najsporija?",
+   "o": [
+    "Puž",
+    "Zec",
+    "Konj"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja životinja ima najjači ugriz među ovim?",
+   "o": [
+    "Krokodil",
+    "Vuk",
+    "Mačka"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji sisar može da leti?",
+   "o": [
+    "Slepi miš",
+    "Krtica",
+    "Jež"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove kuća pčela?",
+   "o": [
+    "Košnica",
+    "Jazbina",
+    "Gnezdo"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove dom lisice ili jazavca u zemlji?",
+   "o": [
+    "Jazbina",
+    "Košnica",
+    "Štala"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja životinja gradi brane na rekama?",
+   "o": [
+    "Dabar",
+    "Vidra",
+    "Nutrija"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja životinja je najbliži rođak čoveka?",
+   "o": [
+    "Šimpanza",
+    "Gorila",
+    "Orangutan"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koje boje je krv kod ljudi?",
+   "o": [
+    "Crvene",
+    "Plave",
+    "Zelene"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Šta krava daje?",
+   "o": [
+    "Mleko",
+    "Jaja",
+    "Vunu"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Od koje životinje dobijamo vunu?",
+   "o": [
+    "Ovca",
+    "Krava",
+    "Svinja"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja životinja ima grbu na leđima?",
+   "o": [
+    "Kamila",
+    "Konj",
+    "Bik"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko grba ima dromedar?",
+   "o": [
+    "Jednu",
+    "Dve",
+    "Tri"
+   ],
+   "t": 0
+  }
+ ]
+}

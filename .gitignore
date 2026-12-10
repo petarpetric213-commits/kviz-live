@@ -1,0 +1,5 @@
+node_modules/
+podesavanja.env
+podaci/*.json
+!podaci/.gitkeep
+*.log

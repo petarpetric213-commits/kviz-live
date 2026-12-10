@@ -1,0 +1,21 @@
+{
+  "name": "kviz-live",
+  "version": "1.0.0",
+  "description": "Kviz veče: TikTok LIVE kviz sa Profesorom Sovom (ekran za OBS, glas, bodovanje, tabela)",
+  "type": "module",
+  "main": "src/server.js",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "msedge-tts": "^2.1.1",
+    "tiktok-live-connector": "^2.5.0",
+    "ws": "^8.23.2"
+  }
+}

@@ -1,0 +1,365 @@
+{
+ "kategorija": "Hrana i piće",
+ "pitanja": [
+  {
+   "p": "Iz koje zemlje potiče pica?",
+   "o": [
+    "Italija",
+    "Grčka",
+    "Francuska"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Iz koje zemlje potiče suši?",
+   "o": [
+    "Japan",
+    "Kina",
+    "Tajland"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Iz koje zemlje potiču tako i načos?",
+   "o": [
+    "Meksiko",
+    "Španija",
+    "Argentina"
+   ],
+   "t": 0
+  },
+  {
+   "p": "U kojoj zemlji je kroasan najpoznatiji doručak?",
+   "o": [
+    "Francuska",
+    "Italija",
+    "Engleska"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Od čega se pravi guakamole?",
+   "o": [
+    "Avokado",
+    "Paradajz",
+    "Krastavac"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Od čega se pravi čips?",
+   "o": [
+    "Krompir",
+    "Kukuruz",
+    "Pirinač"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Od čega se prave kokice?",
+   "o": [
+    "Kukuruz",
+    "Pšenica",
+    "Pirinač"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Od čega se pravi čokolada?",
+   "o": [
+    "Kakao",
+    "Kafa",
+    "Lešnik"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Od kog povrća se pravi ajvar?",
+   "o": [
+    "Paprika",
+    "Paradajz",
+    "Krastavac"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Od čega se pravi pomfrit?",
+   "o": [
+    "Krompir",
+    "Šargarepa",
+    "Tikvica"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Od čega se pravi kečap?",
+   "o": [
+    "Paradajz",
+    "Paprika",
+    "Cvekla"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Od čega se pravi sir?",
+   "o": [
+    "Mleko",
+    "Jaja",
+    "Brašno"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Od čega se pravi hleb?",
+   "o": [
+    "Brašno",
+    "Šećer",
+    "Pirinač"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Od čega se pravi kajmak?",
+   "o": [
+    "Mleko",
+    "Brašno",
+    "Jaja"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koje voće je žuto i majmuni ga vole?",
+   "o": [
+    "Banana",
+    "Limun",
+    "Ananas"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koje voće ima krunu na vrhu?",
+   "o": [
+    "Ananas",
+    "Kokos",
+    "Mango"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koje voće je kiselo i žuto?",
+   "o": [
+    "Limun",
+    "Banana",
+    "Kruška"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koje voće je veliko, zeleno spolja i crveno iznutra?",
+   "o": [
+    "Lubenica",
+    "Dinja",
+    "Kivi"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Od kog voća se pravi šljivovica?",
+   "o": [
+    "Šljiva",
+    "Kajsija",
+    "Dunja"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koje voće raste na palmi i ima tvrdu dlakavu ljusku?",
+   "o": [
+    "Kokos",
+    "Mango",
+    "Avokado"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koje povrće oboji ruke u tamnocrveno dok se ljušti?",
+   "o": [
+    "Cvekla",
+    "Rotkvica",
+    "Šargarepa"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koje povrće izaziva suze dok se seče?",
+   "o": [
+    "Crni luk",
+    "Krastavac",
+    "Kupus"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koje povrće zečevi navodno najviše vole?",
+   "o": [
+    "Šargarepa",
+    "Krompir",
+    "Paprika"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Šta je glavni sastojak sarme, pored mesa?",
+   "o": [
+    "Kiseli kupus",
+    "Tikvica",
+    "Patlidžan"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zovu valjčići od mlevenog mesa sa roštilja?",
+   "o": [
+    "Ćevapi",
+    "Sarma",
+    "Musaka"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove salata od paradajza, krastavca, luka i rendanog sira?",
+   "o": [
+    "Šopska",
+    "Ruska",
+    "Cezar"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Šta je proja?",
+   "o": [
+    "Kukuruzni hleb",
+    "Supa",
+    "Kolač od oraha"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koje jelo se peče na ražnju i često se sprema za slavlja?",
+   "o": [
+    "Prase",
+    "Sarma",
+    "Proja"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji kolač je napravljen od kora, oraha i šerbeta?",
+   "o": [
+    "Baklava",
+    "Krempita",
+    "Tiramisu"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Iz koje zemlje potiče tiramisu?",
+   "o": [
+    "Italija",
+    "Austrija",
+    "Francuska"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja čuvena bečka torta je od čokolade i džema od kajsija?",
+   "o": [
+    "Saher torta",
+    "Krempita",
+    "Baklava"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koje piće se pravi od zrna koja se prže i melju?",
+   "o": [
+    "Kafa",
+    "Čaj",
+    "Kakao"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koje piće se pravi od listića biljke, a najviše ga piju u Engleskoj?",
+   "o": [
+    "Čaj",
+    "Kafa",
+    "Limunada"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koje se piće pravi od limuna, vode i šećera?",
+   "o": [
+    "Limunada",
+    "Kompot",
+    "Boza"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Šta je med?",
+   "o": [
+    "Proizvod pčela",
+    "Sok od cveća",
+    "Sirup od šećera"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koje je najzdravije piće za žeđ?",
+   "o": [
+    "Voda",
+    "Gazirani sok",
+    "Energetsko piće"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Od čega se pravi pire?",
+   "o": [
+    "Krompir",
+    "Pasulj",
+    "Grašak"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Šta je glavni sastojak prebranca?",
+   "o": [
+    "Pasulj",
+    "Krompir",
+    "Sočivo"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Od čega se pravi omlet?",
+   "o": [
+    "Jaja",
+    "Brašno",
+    "Mleko u prahu"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji začin je ljut i crven, a dodaje se u gulaš?",
+   "o": [
+    "Ljuta paprika",
+    "Cimet",
+    "Vanila"
+   ],
+   "t": 0
+  }
+ ]
+}

@@ -1,0 +1,410 @@
+{
+ "kategorija": "Sport",
+ "pitanja": [
+  {
+   "p": "Koliko igrača jedne ekipe je na terenu u fudbalu?",
+   "o": [
+    "11",
+    "10",
+    "9"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko igrača jedne ekipe je na terenu u košarci?",
+   "o": [
+    "5",
+    "6",
+    "7"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko igrača jedne ekipe je na terenu u odbojci?",
+   "o": [
+    "6",
+    "5",
+    "7"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko igrača jedne ekipe je na terenu u rukometu (sa golmanom)?",
+   "o": [
+    "7",
+    "6",
+    "11"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko igrača jedne ekipe je u vodi u vaterpolu (sa golmanom)?",
+   "o": [
+    "7",
+    "6",
+    "5"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko traje jedno poluvreme u fudbalu?",
+   "o": [
+    "45 minuta",
+    "40 minuta",
+    "30 minuta"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko poena vredi koš iza linije za tri poena?",
+   "o": [
+    "3",
+    "2",
+    "4"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko poena vredi slobodno bacanje u košarci?",
+   "o": [
+    "1",
+    "2",
+    "3"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko puta igrač može da dodirne loptu zaredom u odbojci (bez bloka)?",
+   "o": [
+    "Jednom",
+    "Dva puta",
+    "Tri puta"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Na kojoj podlozi se igra turnir u Vimbldonu?",
+   "o": [
+    "Trava",
+    "Šljaka",
+    "Beton"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Na kojoj podlozi se igra Rolan Garos?",
+   "o": [
+    "Šljaka",
+    "Trava",
+    "Beton"
+   ],
+   "t": 0
+  },
+  {
+   "p": "U kom gradu se igra Rolan Garos?",
+   "o": [
+    "Pariz",
+    "London",
+    "Madrid"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Šta je „as“ u tenisu?",
+   "o": [
+    "Servis bez odgovora",
+    "Dupla greška",
+    "Izgubljen gem"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko setova treba za pobedu na grend slemu kod muškaraca?",
+   "o": [
+    "3",
+    "2",
+    "4"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji sport igra Novak Đoković?",
+   "o": [
+    "Tenis",
+    "Košarka",
+    "Stoni tenis"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji sport igra Nikola Jokić?",
+   "o": [
+    "Košarka",
+    "Fudbal",
+    "Vaterpolo"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Za koji NBA tim igra Nikola Jokić od početka karijere?",
+   "o": [
+    "Denver Nagetsi",
+    "Los Anđeles Lejkersi",
+    "Boston Seltiksi"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove fudbalski stadion Crvene zvezde?",
+   "o": [
+    "Rajko Mitić",
+    "Karađorđe",
+    "Čair"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koje boje su dresovi Partizana?",
+   "o": [
+    "Crno-beli",
+    "Crveno-beli",
+    "Plavo-beli"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koje boje su dresovi Crvene zvezde?",
+   "o": [
+    "Crveno-beli",
+    "Crno-beli",
+    "Plavo-beli"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koje godine je Crvena zvezda osvojila Kup šampiona Evrope?",
+   "o": [
+    "1991.",
+    "1985.",
+    "2001."
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko često se održavaju Letnje olimpijske igre?",
+   "o": [
+    "Svake 4 godine",
+    "Svake 2 godine",
+    "Svake godine"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko krugova ima na olimpijskoj zastavi?",
+   "o": [
+    "5",
+    "4",
+    "6"
+   ],
+   "t": 0
+  },
+  {
+   "p": "U kojoj zemlji su nastale olimpijske igre?",
+   "o": [
+    "Grčka",
+    "Italija",
+    "Egipat"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko je dug maraton?",
+   "o": [
+    "Oko 42 km",
+    "Oko 21 km",
+    "Oko 50 km"
+   ],
+   "t": 0
+  },
+  {
+   "p": "U kom sportu se koristi palica i pak?",
+   "o": [
+    "Hokej na ledu",
+    "Golf",
+    "Bejzbol"
+   ],
+   "t": 0
+  },
+  {
+   "p": "U kom sportu se postiže „strajk“ kada se obore svi čunjevi?",
+   "o": [
+    "Kuglanje",
+    "Golf",
+    "Bilijar"
+   ],
+   "t": 0
+  },
+  {
+   "p": "U kom sportu se koristi reket i loptica sa perjem?",
+   "o": [
+    "Badminton",
+    "Tenis",
+    "Skvoš"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko rupa ima standardni teren za golf?",
+   "o": [
+    "18",
+    "9",
+    "12"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji sport se igra na stolu sa mrežicom i malom lopticom?",
+   "o": [
+    "Stoni tenis",
+    "Bilijar",
+    "Pikado"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko je visok koš u košarci?",
+   "o": [
+    "3,05 m",
+    "2,50 m",
+    "3,50 m"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove fudbalska utakmica između Zvezde i Partizana?",
+   "o": [
+    "Večiti derbi",
+    "El Klasiko",
+    "Balkanski derbi"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove derbi Reala i Barselone?",
+   "o": [
+    "El Klasiko",
+    "Večiti derbi",
+    "Derbi Madrida"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Iz koje zemlje je fudbalski klub Juventus?",
+   "o": [
+    "Italija",
+    "Španija",
+    "Nemačka"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Iz koje zemlje je fudbalski klub Bajern?",
+   "o": [
+    "Nemačka",
+    "Austrija",
+    "Italija"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Iz koje zemlje je fudbalski klub Mančester junajted?",
+   "o": [
+    "Engleska",
+    "Škotska",
+    "Irska"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji sport se zove „kraljica sportova“?",
+   "o": [
+    "Atletika",
+    "Fudbal",
+    "Plivanje"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja boja kartona isključuje igrača iz fudbalske utakmice?",
+   "o": [
+    "Crvena",
+    "Žuta",
+    "Zelena"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko žutih kartona na istoj utakmici znači isključenje?",
+   "o": [
+    "2",
+    "3",
+    "1"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko traje jedna četvrtina u FIBA košarci?",
+   "o": [
+    "10 minuta",
+    "12 minuta",
+    "15 minuta"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko traje jedna četvrtina u NBA ligi?",
+   "o": [
+    "12 minuta",
+    "10 minuta",
+    "15 minuta"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Šta je „hat-trik“ u fudbalu?",
+   "o": [
+    "Tri gola jednog igrača",
+    "Tri asistencije",
+    "Tri kartona"
+   ],
+   "t": 0
+  },
+  {
+   "p": "U kom sportu se takmiče na gredi, razboju i parteru?",
+   "o": [
+    "Gimnastika",
+    "Atletika",
+    "Džudo"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji stil plivanja liči na žabu?",
+   "o": [
+    "Prsno",
+    "Kraul",
+    "Leđno"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji borilački sport potiče iz Japana i ima pojaseve u boji?",
+   "o": [
+    "Karate",
+    "Boks",
+    "Rvanje"
+   ],
+   "t": 0
+  }
+ ]
+}

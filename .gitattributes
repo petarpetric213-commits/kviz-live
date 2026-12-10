@@ -1,0 +1,3 @@
+* text=auto
+# .bat fajlovi se čuvaju tačno sa Windows završecima redova (CRLF)
+*.bat -text

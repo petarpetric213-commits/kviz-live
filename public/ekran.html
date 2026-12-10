@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kviz – ekran</title>
+<link rel="stylesheet" href="ekran.css">
+</head>
+<body>
+<div id="scena">
+
+  <!-- ZAGLAVLJE -->
+  <div class="konopac" style="left:340px"></div>
+  <div class="konopac" style="left:734px"></div>
+  <div id="natpis"><b id="nazivKviza">KVIZ VEČE</b></div>
+
+  <div id="brPitanja">
+    <small id="rundaTekst">Runda 1</small>
+    <b id="pitanjeTekst">–</b>
+  </div>
+
+  <div id="sat">
+    <svg viewBox="0 0 100 100" class="satKrug">
+      <circle cx="50" cy="50" r="44" class="satPozadina"/>
+      <circle cx="50" cy="50" r="44" class="satNapredak" id="satNapredak"/>
+    </svg>
+    <div class="satTekst"><b id="satBroj">–</b><small id="satOpis">sekundi</small></div>
+  </div>
+
+  <!-- ŠKOLSKA TABLA -->
+  <div id="tabla">
+    <div id="tablaPitanje" class="sloj">
+      <div id="kategorija"></div>
+      <h1 id="pitanje">…</h1>
+      <div id="opcije"></div>
+      <p id="uputstvo"></p>
+    </div>
+
+    <div id="tablaUvod" class="sloj">
+      <h1 class="velikiNaslov">Kviz počinje uskoro!</h1>
+      <div class="pravila">
+        <div>✏️ Odgovor napiši u komentarima: <b>A</b>, <b>B</b> ili <b>C</b></div>
+        <div>⚡ Prvi tačan dobija <b id="pravPrvi">100</b>, drugi <b id="pravDrugi">90</b>…</div>
+        <div>👆 Tapkanje i 🎁 pokloni donose bonus poene</div>
+      </div>
+    </div>
+
+    <div id="tablaRunda" class="sloj">
+      <div class="rundaNaslov" id="rundaNaslov">Kraj runde!</div>
+      <div id="pobednik"></div>
+      <div id="podijum"></div>
+      <p class="rundaDalje">Nova runda počinje uskoro…</p>
+    </div>
+
+    <div id="tablaPauza" class="sloj">
+      <h1 class="velikiNaslov">☕ Kratka pauza</h1>
+      <p class="rundaDalje">Odmah se vraćamo!</p>
+    </div>
+
+    <div id="kreda"><i></i><i class="zuta"></i></div>
+  </div>
+
+  <!-- OGLASNA TABLA -->
+  <div id="pluta"></div>
+
+  <div id="ceduljice">
+    <div class="cedNaslov">Prvi tačni</div>
+    <div id="listaPrvih"></div>
+  </div>
+
+  <div id="papir">
+    <div class="pin" style="left:48%"></div>
+    <h2>Rang lista</h2>
+    <div id="rangLista"></div>
+  </div>
+
+  <!-- KATEDRA -->
+  <div id="sto"></div>
+  <svg id="jabuka" width="230" height="140" viewBox="0 0 230 140">
+    <rect x="0" y="100" width="150" height="34" rx="4" fill="#2f6fb5"/>
+    <rect x="10" y="68" width="130" height="32" rx="4" fill="#c62f2f"/>
+    <rect x="4" y="38" width="140" height="30" rx="4" fill="#e0a800"/>
+    <circle cx="190" cy="105" r="32" fill="#d32f2f"/>
+    <path d="M190 74 q4 -16 14 -20" stroke="#5a3a1e" stroke-width="5" fill="none"/>
+    <ellipse cx="206" cy="66" rx="12" ry="6" fill="#3c9a4a" transform="rotate(-25 206 66)"/>
+  </svg>
+
+  <!-- PROFESOR SOVA -->
+  <svg id="sova" viewBox="0 0 470 540" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="sovaTelo" cx="0.5" cy="0.4" r="0.6">
+        <stop offset="0" stop-color="#b07a4a"/><stop offset="1" stop-color="#7d5130"/>
+      </radialGradient>
+      <filter id="sovaSenka" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-opacity=".4"/></filter>
+    </defs>
+    <g filter="url(#sovaSenka)">
+      <ellipse cx="235" cy="340" rx="175" ry="190" fill="url(#sovaTelo)"/>
+      <ellipse cx="235" cy="430" rx="115" ry="95" fill="#f3dfc1"/>
+      <g fill="none" stroke="#d9bb92" stroke-width="6" stroke-linecap="round">
+        <path d="M195 400 q15 14 30 0"/><path d="M245 400 q15 14 30 0"/>
+        <path d="M170 445 q15 14 30 0"/><path d="M220 445 q15 14 30 0"/><path d="M270 445 q15 14 30 0"/>
+      </g>
+      <path d="M235 345 l-18 18 l18 70 l18 -70z" fill="#2a4d3a"/>
+      <path d="M220 340 h30 l-6 12 h-18z" fill="#1d3829"/>
+      <path d="M68 300 q-40 90 20 190 q30 -60 30 -160z" fill="#6a4226"/>
+      <g id="sovaKrilo">
+        <path d="M402 300 q60 -20 70 -120 q-60 10 -90 100z" fill="#6a4226"/>
+        <line x1="440" y1="200" x2="470" y2="20" stroke="#3e2410" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="470" cy="20" r="9" fill="#c62f2f"/>
+      </g>
+      <path d="M95 190 l-30 -110 l95 70z" fill="#7d5130"/>
+      <path d="M375 190 l30 -110 l-95 70z" fill="#7d5130"/>
+      <ellipse cx="160" cy="240" rx="78" ry="74" fill="#e9c79c"/>
+      <ellipse cx="310" cy="240" rx="78" ry="74" fill="#e9c79c"/>
+      <g id="sovaOci">
+        <circle cx="160" cy="240" r="54" fill="#fff"/>
+        <circle cx="310" cy="240" r="54" fill="#fff"/>
+        <g id="sovaZenice">
+          <circle cx="168" cy="246" r="27" fill="#ff9f1c"/><circle cx="168" cy="246" r="15" fill="#1d1208"/><circle cx="176" cy="236" r="7" fill="#fff"/>
+          <circle cx="302" cy="246" r="27" fill="#ff9f1c"/><circle cx="302" cy="246" r="15" fill="#1d1208"/><circle cx="310" cy="236" r="7" fill="#fff"/>
+        </g>
+      </g>
+      <g id="sovaKapci">
+        <ellipse cx="160" cy="240" rx="56" ry="0" fill="#c9965e"/>
+        <ellipse cx="310" cy="240" rx="56" ry="0" fill="#c9965e"/>
+      </g>
+      <path d="M100 262 h120 v8 q-5 40 -60 40 q-55 0 -60 -40z" fill="#9fdcff" fill-opacity=".25" stroke="#1d1208" stroke-width="7"/>
+      <path d="M250 262 h120 v8 q-5 40 -60 40 q-55 0 -60 -40z" fill="#9fdcff" fill-opacity=".25" stroke="#1d1208" stroke-width="7"/>
+      <path d="M220 266 h30" stroke="#1d1208" stroke-width="7"/>
+      <path id="obrvaL" d="M110 178 q50 -26 100 0" stroke="#4a2e18" stroke-width="12" stroke-linecap="round" fill="none"/>
+      <path id="obrvaD" d="M260 178 q50 -26 100 0" stroke="#4a2e18" stroke-width="12" stroke-linecap="round" fill="none"/>
+      <!-- kljun: gornji deo fiksan, donji se pomera dok Sova priča -->
+      <path id="kljunDonji" d="M218 304 q17 30 34 0z" fill="#8a4b12"/>
+      <path d="M212 296 q23 -12 46 0 l-23 30z" fill="#ffb02e"/>
+      <g fill="#ffb02e"><ellipse cx="185" cy="530" rx="40" ry="10"/><ellipse cx="285" cy="530" rx="40" ry="10"/></g>
+    </g>
+  </svg>
+  <div id="imeVoditelja">Profesor Sova</div>
+
+  <div id="balon"><span id="balonTekst">…</span></div>
+
+  <div id="obavestenja"></div>
+
+  <!-- BONUSI -->
+  <div id="bonus">
+    <div><i>👆</i><span><span id="bTap">10 tapkanja</span> = <b id="bTapPoeni">+1 poen</b></span></div>
+    <div><i>🎁</i><span>1 coin = <b id="bCoin">1 poen</b><small id="bMaks"></small></span></div>
+  </div>
+
+  <div id="zvukDugme">🔊 Klikni ovde da uključiš zvuk</div>
+  <div id="veza">⚠️ Nema veze sa programom…</div>
+</div>
+<script src="ekran.js"></script>
+</body>
+</html>

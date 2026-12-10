@@ -1,0 +1,321 @@
+// Logika kviza: faze, odbrojavanje, bodovanje, bonusi i tabela.
+//
+// Faze:  cekanje -> pitanje -> rezultat -> pitanje -> ... -> krajRunde -> pitanje ...
+// Svaka promena se javlja događajem "stanje"; govor događajem "govor"; kratke poruke "obavestenje".
+import { EventEmitter } from 'node:events';
+import { prepoznajOdgovor } from './tekst.js';
+import * as R from './recenice.js';
+
+const SLOVA = ['A', 'B', 'C', 'D'];
+const PRAVI_SAT = {
+  now: () => Date.now(),
+  setTimeout: (fn, ms) => setTimeout(fn, ms),
+  clearTimeout: (t) => clearTimeout(t),
+};
+
+export function poeniZaMesto(mesto, config) {
+  // mesto: 1 = prvi tačan
+  return Math.max(config.poeniMinimum, config.poeniZaPrvog - (mesto - 1) * config.poeniKorak);
+}
+
+export function poeniZaPoklon(coins, config) {
+  const p = Math.round(coins * config.poenaPoCoinu);
+  return config.maksPoenaPoPoklonu > 0 ? Math.min(p, config.maksPoenaPoPoklonu) : p;
+}
+
+export class Igra extends EventEmitter {
+  constructor({ config, banka, sat = PRAVI_SAT }) {
+    super();
+    this.config = config;
+    this.banka = banka;
+    this.sat = sat;
+    this.igraci = new Map();
+    this.resetujSve();
+  }
+
+  // ------------------------------------------------------------------ upravljanje
+
+  resetujSve() {
+    this._otkaziTajmer();
+    this.faza = 'cekanje';
+    this.pauzirano = false;
+    this.preostaloPrePauze = 0;
+    this.runda = 1;
+    this.pitanjeURundi = 0;
+    this.ukupnoPitanja = 0;
+    this.trenutno = null;
+    this.pobedniciRunde = [];
+    this.poslednjiPobednikRunde = null;
+    this.krajFaze = 0;
+    this.trajanjeFaze = 0;
+    this.igraci.clear();
+    this._javi();
+  }
+
+  /** Pokreće kviz (ili nastavlja ako je pauziran). */
+  start() {
+    if (this.pauzirano) return this.nastavi();
+    if (this.faza !== 'cekanje') return;
+    this.emit('govor', { tekst: R.dobrodoslica(this.config), prioritet: 'visok' });
+    // kratko čekanje da se dobrodošlica izgovori, pa prvo pitanje
+    this._postaviFazu('uvod', 12);
+  }
+
+  pauziraj() {
+    if (this.pauzirano || this.faza === 'cekanje') return;
+    this.pauzirano = true;
+    this.preostaloPrePauze = Math.max(0, this.krajFaze - this.sat.now());
+    this._otkaziTajmer();
+    this.emit('govor', { tekst: R.pauza(), prioritet: 'visok' });
+    this._javi();
+  }
+
+  nastavi() {
+    if (!this.pauzirano) return;
+    this.pauzirano = false;
+    this.krajFaze = this.sat.now() + this.preostaloPrePauze;
+    this._zakaziKrajFaze(this.preostaloPrePauze);
+    this._javi();
+  }
+
+  /** Odmah završava trenutnu fazu (npr. preskoči čekanje ili zatvori pitanje ranije). */
+  dalje() {
+    if (this.faza === 'cekanje') return this.start();
+    if (this.pauzirano) { this.pauzirano = false; }
+    this._otkaziTajmer();
+    this._zavrsiFazu();
+  }
+
+  /** Izbacuje trenutno pitanje bez bodovanja i postavlja novo. */
+  preskociPitanje() {
+    if (this.faza !== 'pitanje') return;
+    this.pauzirano = false;
+    this._otkaziTajmer();
+    this.pitanjeURundi = Math.max(0, this.pitanjeURundi - 1);
+    this.ukupnoPitanja = Math.max(0, this.ukupnoPitanja - 1);
+    this.emit('obavestenje', { tip: 'info', tekst: 'Pitanje preskočeno' });
+    this._novoPitanje();
+  }
+
+  resetujPoene() {
+    for (const ig of this.igraci.values()) { ig.ukupno = 0; ig.runda = 0; ig.tacnih = 0; }
+    this.igraci.clear();
+    this.pobedniciRunde = [];
+    this._javi();
+  }
+
+  // ------------------------------------------------------------------ događaji sa TikTok-a
+
+  /** korisnik: { kljuc, ime, avatar } */
+  komentar(korisnik, tekst) {
+    if (this.faza !== 'pitanje' || this.pauzirano || !this.trenutno || !korisnik?.kljuc) return;
+    const t = this.trenutno;
+    if (t.odgovorili.has(korisnik.kljuc)) return; // važi samo prvi odgovor
+    const izbor = prepoznajOdgovor(tekst, t.opcije);
+    if (izbor < 0) return;
+
+    t.odgovorili.add(korisnik.kljuc);
+    t.brojOdgovora[izbor]++;
+    const ig = this._igrac(korisnik);
+    if (izbor !== t.tacan) { this._javi(); return; }
+
+    const mesto = t.tacni.length + 1;
+    const poeni = poeniZaMesto(mesto, this.config);
+    ig.ukupno += poeni;
+    ig.runda += poeni;
+    ig.tacnih += 1;
+    t.tacni.push({
+      kljuc: ig.kljuc, ime: ig.ime, avatar: ig.avatar, poeni, mesto,
+      sekundi: Math.max(0, (this.sat.now() - t.pocetak) / 1000),
+    });
+    this._javi();
+  }
+
+  /** Tapkanje (lajkovi): broj = koliko novih tapkanja je stiglo. */
+  tapkanje(korisnik, broj) {
+    if (!korisnik?.kljuc || !(broj > 0)) return;
+    const ig = this._igrac(korisnik);
+    ig.tapkanja += broj;
+    const paketa = Math.floor(ig.tapkanja / this.config.tapkanjaZaPoen);
+    if (paketa > 0) {
+      ig.tapkanja -= paketa * this.config.tapkanjaZaPoen;
+      const poeni = paketa * this.config.poenaZaTapkanje;
+      if (poeni > 0) {
+        ig.ukupno += poeni;
+        ig.runda += poeni;
+        ig.bonusTapkanje += poeni;
+        this.emit('obavestenje', { tip: 'tapkanje', ime: ig.ime, avatar: ig.avatar, poeni });
+        this._javi();
+      }
+    }
+  }
+
+  /** Poklon: coins = ukupna vrednost (cena poklona × količina). */
+  poklon(korisnik, imePoklona, coins) {
+    if (!korisnik?.kljuc || !(coins > 0)) return 0;
+    const ig = this._igrac(korisnik);
+    const poeni = poeniZaPoklon(coins, this.config);
+    if (poeni <= 0) return 0;
+    ig.ukupno += poeni;
+    ig.runda += poeni;
+    ig.bonusPoklon += poeni;
+    this.emit('obavestenje', { tip: 'poklon', ime: ig.ime, avatar: ig.avatar, poeni, poklon: imePoklona, coins });
+    this.emit('poklon', { ime: ig.ime, poklon: imePoklona, poeni });
+    this._javi();
+    return poeni;
+  }
+
+  // ------------------------------------------------------------------ stanje za ekran
+
+  tabela(polje = 'ukupno', n = 10) {
+    return [...this.igraci.values()]
+      .filter((i) => i[polje] > 0)
+      .sort((a, b) => b[polje] - a[polje] || a.redosled - b.redosled)
+      .slice(0, n)
+      .map((i) => ({ ime: i.ime, avatar: i.avatar, poeni: i[polje], tacnih: i.tacnih }));
+  }
+
+  stanje() {
+    const t = this.trenutno;
+    const sada = this.sat.now();
+    const prikaziTacan = this.faza === 'rezultat' || this.faza === 'krajRunde';
+    return {
+      faza: this.faza,
+      pauzirano: this.pauzirano,
+      preostaloMs: this.pauzirano ? this.preostaloPrePauze : Math.max(0, this.krajFaze - sada),
+      trajanjeMs: this.trajanjeFaze * 1000,
+      runda: this.runda,
+      pitanjeURundi: this.pitanjeURundi,
+      pitanjaPoRundi: this.config.pitanjaPoRundi,
+      ukupnoPitanja: this.ukupnoPitanja,
+      pitanje: t && this.faza !== 'cekanje' && this.faza !== 'uvod'
+        ? {
+          tekst: t.tekst,
+          opcije: t.opcije,
+          kategorija: t.kategorija,
+          tacan: prikaziTacan ? t.tacan : null,
+          brojOdgovora: t.brojOdgovora,
+          ukupnoOdgovora: t.odgovorili.size,
+          tacni: t.tacni.slice(0, 5),
+          brojTacnih: t.tacni.length,
+        }
+        : null,
+      tabela: this.tabela('ukupno', 10),
+      tabelaRunde: this.tabela('runda', 3),
+      pobednikRunde: this.faza === 'krajRunde' ? this.poslednjiPobednikRunde : null,
+      brojIgraca: this.igraci.size,
+      podesavanja: {
+        nazivKviza: this.config.nazivKviza,
+        imeVoditelja: this.config.imeVoditelja,
+        poeniZaPrvog: this.config.poeniZaPrvog,
+        poeniKorak: this.config.poeniKorak,
+        tapkanjaZaPoen: this.config.tapkanjaZaPoen,
+        poenaZaTapkanje: this.config.poenaZaTapkanje,
+        poenaPoCoinu: this.config.poenaPoCoinu,
+        maksPoenaPoPoklonu: this.config.maksPoenaPoPoklonu,
+      },
+      preostaloPitanjaUBanci: this.banka.preostalo,
+      ukupnoPitanjaUBanci: this.banka.ukupno,
+    };
+  }
+
+  // ------------------------------------------------------------------ unutrašnje
+
+  _igrac(k) {
+    let ig = this.igraci.get(k.kljuc);
+    if (!ig) {
+      ig = {
+        kljuc: k.kljuc, ime: k.ime || k.kljuc, avatar: k.avatar || null,
+        ukupno: 0, runda: 0, tacnih: 0, tapkanja: 0, bonusTapkanje: 0, bonusPoklon: 0,
+        redosled: this.igraci.size,
+      };
+      this.igraci.set(k.kljuc, ig);
+    } else {
+      if (k.ime) ig.ime = k.ime;
+      if (k.avatar) ig.avatar = k.avatar;
+    }
+    return ig;
+  }
+
+  _postaviFazu(faza, sekundi) {
+    this.faza = faza;
+    this.trajanjeFaze = sekundi;
+    this.krajFaze = this.sat.now() + sekundi * 1000;
+    this._zakaziKrajFaze(sekundi * 1000);
+    this._javi();
+  }
+
+  _zakaziKrajFaze(ms) {
+    this._otkaziTajmer();
+    this.tajmer = this.sat.setTimeout(() => { this.tajmer = null; this._zavrsiFazu(); }, ms);
+  }
+
+  _otkaziTajmer() {
+    if (this.tajmer) { this.sat.clearTimeout(this.tajmer); this.tajmer = null; }
+  }
+
+  _zavrsiFazu() {
+    switch (this.faza) {
+      case 'uvod': return this._novoPitanje();
+      case 'pitanje': return this._otkrijOdgovor();
+      case 'rezultat':
+        if (this.pitanjeURundi >= this.config.pitanjaPoRundi) return this._krajRunde();
+        return this._novoPitanje();
+      case 'krajRunde':
+        this.runda += 1;
+        this.pitanjeURundi = 0;
+        for (const ig of this.igraci.values()) ig.runda = 0;
+        return this._novoPitanje();
+      default:
+        return undefined;
+    }
+  }
+
+  _novoPitanje() {
+    const p = this.banka.sledece();
+    this.pitanjeURundi += 1;
+    this.ukupnoPitanja += 1;
+    this.trenutno = {
+      ...p,
+      pocetak: this.sat.now(),
+      odgovorili: new Set(),
+      brojOdgovora: p.opcije.map(() => 0),
+      tacni: [],
+    };
+    const poslednje = this.pitanjeURundi === this.config.pitanjaPoRundi && this.config.pitanjaPoRundi > 1;
+    this.emit('govor', {
+      tekst: R.pitanje(this.pitanjeURundi, p.tekst, p.opcije, poslednje),
+      prioritet: 'visok',
+    });
+    this._postaviFazu('pitanje', this.config.vremeZaOdgovor);
+  }
+
+  _otkrijOdgovor() {
+    const t = this.trenutno;
+    const prvi = t.tacni[0] || null;
+    let tekst = R.rezultat(SLOVA[t.tacan], t.opcije[t.tacan], prvi, t.tacni.length, this.config.poeniZaPrvog);
+    // poziv na tapkanje ide u istu rečenicu (ne može da se izgubi u redu čekanja)
+    if (this.config.tapkanjaZaPoen > 0 && this.config.poenaZaTapkanje > 0 && Math.random() < 0.6) {
+      tekst += ` ${R.pozivNaBonus(this.config)}`;
+    }
+    this.emit('govor', { tekst, prioritet: 'visok' });
+    this._postaviFazu('rezultat', this.config.pauzaPosleOdgovora);
+  }
+
+  _krajRunde() {
+    const [pobednik] = [...this.igraci.values()]
+      .filter((i) => i.runda > 0)
+      .sort((a, b) => b.runda - a.runda || a.redosled - b.redosled);
+    this.poslednjiPobednikRunde = pobednik
+      ? { ime: pobednik.ime, avatar: pobednik.avatar, runda: pobednik.runda, ukupno: pobednik.ukupno }
+      : null;
+    if (pobednik) this.pobedniciRunde.push({ runda: this.runda, ime: pobednik.ime, poeni: pobednik.runda });
+    this.emit('govor', { tekst: R.krajRunde(this.runda, this.poslednjiPobednikRunde), prioritet: 'visok' });
+    this.emit('krajRunde', { runda: this.runda, tabela: this.tabela('ukupno', 50) });
+    this._postaviFazu('krajRunde', this.config.pauzaPosleRunde);
+  }
+
+  _javi() {
+    this.emit('stanje');
+  }
+}

@@ -1,0 +1,391 @@
+// Ekran kviza (ovo se ubacuje u OBS kao "Browser" izvor, 1080 x 1920).
+(() => {
+  const params = new URLSearchParams(location.search);
+  const ZVUK = params.get('zvuk') !== '0';
+  if (params.get('providno') === '1') document.body.classList.add('providno');
+
+  const $ = (id) => document.getElementById(id);
+  const scena = $('scena');
+  const SLOVA = ['A', 'B', 'C', 'D'];
+  const BOJE = ['#e8313a', '#2f7de1', '#e08a00', '#2fa36b', '#8b5cf6', '#d9467a', '#0f8fa3', '#b45309'];
+
+  // ---------------------------------------------------------------- skaliranje na prozor
+  function skaliraj() {
+    const s = Math.min(window.innerWidth / 1080, window.innerHeight / 1920);
+    scena.style.transform = `scale(${s})`;
+    scena.style.left = `${(window.innerWidth - 1080 * s) / 2}px`;
+    scena.style.top = `${(window.innerHeight - 1920 * s) / 2}px`;
+  }
+  window.addEventListener('resize', skaliraj);
+  skaliraj();
+
+  // ---------------------------------------------------------------- pomoćno
+  function esc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function bojaZa(ime) {
+    let h = 0;
+    for (const c of String(ime)) h = (h * 31 + c.codePointAt(0)) >>> 0;
+    return BOJE[h % BOJE.length];
+  }
+  function avatarHtml(ime, avatar, klasa = 'av') {
+    const slovo = esc([...String(ime || '?').trim()][0] || '?').toUpperCase();
+    const pozadina = bojaZa(ime);
+    if (avatar) {
+      return `<img class="${klasa}" src="${esc(avatar)}" referrerpolicy="no-referrer" alt=""
+        onerror="this.outerHTML='<div class=&quot;${klasa}&quot; style=&quot;background:${pozadina}&quot;>${slovo}</div>'">`;
+    }
+    return `<div class="${klasa}" style="background:${pozadina}">${slovo}</div>`;
+  }
+  function sekunde(s) { return s.toFixed(1).replace('.', ','); }
+
+  // ---------------------------------------------------------------- stanje i crtanje
+  let stanje = null;
+  let primljeno = 0;
+  let poslednjePitanje = null;
+  let prethodniPoeni = new Map();
+
+  function prikaziSloj(id) {
+    for (const s of document.querySelectorAll('.sloj')) s.classList.toggle('vidljiv', s.id === id);
+  }
+
+  function crtaj() {
+    const s = stanje;
+    if (!s) return;
+    const p = s.podesavanja;
+    document.body.dataset.faza = s.pauzirano ? 'pauza' : s.faza;
+
+    $('nazivKviza').textContent = p.nazivKviza;
+    $('imeVoditelja').textContent = p.imeVoditelja;
+    $('pravPrvi').textContent = p.poeniZaPrvog;
+    $('pravDrugi').textContent = Math.max(0, p.poeniZaPrvog - p.poeniKorak);
+
+    // bonus traka
+    const tp = p.poenaZaTapkanje === 1 ? '+1 poen' : `+${p.poenaZaTapkanje} poena`;
+    $('bTap').textContent = `${p.tapkanjaZaPoen} tapkanja`;
+    $('bTapPoeni').textContent = tp;
+    $('bCoin').textContent = p.poenaPoCoinu === 1 ? '1 poen' : `${p.poenaPoCoinu} poena`;
+    $('bMaks').textContent = p.maksPoenaPoPoklonu > 0 ? `najviše ${p.maksPoenaPoPoklonu} poena po poklonu` : '';
+    $('bonus').classList.toggle('sija', s.faza === 'rezultat' && !s.pauzirano);
+
+    // brojač pitanja
+    if (s.faza === 'pitanje' || s.faza === 'rezultat') {
+      $('rundaTekst').textContent = `Runda ${s.runda} · pitanje`;
+      $('pitanjeTekst').textContent = `${s.pitanjeURundi} / ${s.pitanjaPoRundi}`;
+    } else if (s.faza === 'krajRunde') {
+      $('rundaTekst').textContent = `Runda ${s.runda}`;
+      $('pitanjeTekst').textContent = 'kraj';
+    } else {
+      $('rundaTekst').textContent = 'Kviz';
+      $('pitanjeTekst').textContent = 'uskoro';
+    }
+
+    // tabla
+    if (s.pauzirano) prikaziSloj('tablaPauza');
+    else if (s.faza === 'pitanje' || s.faza === 'rezultat') prikaziSloj('tablaPitanje');
+    else if (s.faza === 'krajRunde') prikaziSloj('tablaRunda');
+    else prikaziSloj('tablaUvod');
+
+    if (s.pitanje) crtajPitanje(s, p);
+    if (s.faza === 'krajRunde') crtajKrajRunde(s);
+
+    crtajPrve(s);
+    crtajRang(s);
+  }
+
+  function crtajPitanje(s, p) {
+    const q = s.pitanje;
+    const tabla = $('tabla');
+    if (q.tekst !== poslednjePitanje) {
+      poslednjePitanje = q.tekst;
+      $('kategorija').textContent = q.kategorija ? `✎ ${q.kategorija}` : '';
+      $('pitanje').textContent = q.tekst;
+      $('pitanje').style.fontSize = q.tekst.length > 80 ? '42px' : q.tekst.length > 55 ? '46px' : '50px';
+      $('opcije').innerHTML = q.opcije.map((o, i) => `
+        <div class="opcija o${i}" data-i="${i}" style="font-size:${o.length > 16 ? 30 : o.length > 11 ? 34 : 38}px">
+          <span class="slovo">${SLOVA[i]})</span><span>${esc(o)}</span><span class="broj">0</span>
+        </div>`).join('');
+      const sloj = $('tablaPitanje');
+      sloj.classList.remove('vidljiv'); void sloj.offsetWidth; sloj.classList.add('vidljiv');
+    }
+    const otkriveno = q.tacan !== null && q.tacan !== undefined;
+    tabla.classList.toggle('otkriveno', otkriveno);
+    for (const el of document.querySelectorAll('.opcija')) {
+      const i = Number(el.dataset.i);
+      el.classList.toggle('tacna', otkriveno && i === q.tacan);
+      el.querySelector('.broj').textContent = `${q.brojOdgovora[i] || 0}`;
+    }
+    const u = $('uputstvo');
+    if (otkriveno) {
+      u.className = 'bonusPoruka';
+      u.textContent = '⏱️ Vreme za bonus! Tapkaj ekran i skupljaj poene!';
+    } else {
+      u.className = '';
+      const drugi = Math.max(0, p.poeniZaPrvog - p.poeniKorak);
+      u.innerHTML = `Napiši <b>A</b>, <b>B</b> ili <b>C</b> u komentarima · prvi tačan <b>${p.poeniZaPrvog}</b>, drugi <b>${drugi}</b>… · odgovora: <b>${q.ukupnoOdgovora}</b>`;
+    }
+  }
+
+  function crtajKrajRunde(s) {
+    $('rundaNaslov').textContent = `🏆 Kraj runde ${s.runda}!`;
+    const pb = s.pobednikRunde ? { ...s.pobednikRunde } : null;
+    // ako je pobednik u međuvremenu tapkao, prikaži iste poene kao na podijumu
+    if (pb && s.tabelaRunde?.[0]?.ime === pb.ime) pb.runda = s.tabelaRunde[0].poeni;
+    $('pobednik').innerHTML = pb
+      ? `${esc(pb.ime)}<small>pobednik runde sa ${pb.runda} poena</small>`
+      : `Nema pobednika<small>niko nije osvojio poene u ovoj rundi</small>`;
+    const t = s.tabelaRunde || [];
+    const red = [1, 0, 2].filter((i) => t[i]);
+    $('podijum').innerHTML = red.map((i) => `
+      <div class="stub m${i + 1}"><div class="ime">${i + 1}. ${esc(t[i].ime)}</div><div class="p">${t[i].poeni} p</div></div>`).join('');
+  }
+
+  function crtajPrve(s) {
+    const lista = $('listaPrvih');
+    const tacni = s.pitanje && (s.faza === 'pitanje' || s.faza === 'rezultat') ? s.pitanje.tacni.slice(0, 3) : [];
+    const kljuc = JSON.stringify(tacni.map((t) => [t.ime, t.poeni])) + s.faza;
+    if (lista.dataset.kljuc === kljuc) return;
+    lista.dataset.kljuc = kljuc;
+    if (!tacni.length) {
+      const poruka = s.faza === 'rezultat' ? 'Niko nije pogodio 😮' : s.faza === 'pitanje' ? 'Ko će biti prvi? ⚡' : 'Ovde se kače najbrži!';
+      lista.innerHTML = `<div class="ced prazna"><div class="pin"></div>${poruka}</div>`;
+      return;
+    }
+    lista.innerHTML = tacni.map((t) => `
+      <div class="ced"><div class="pin"></div>
+        <div class="r">${t.mesto}.</div>
+        ${avatarHtml(t.ime, t.avatar)}
+        <div class="ime"><div>${esc(t.ime)}</div><small>za ${sekunde(t.sekundi)} s</small></div>
+        <div class="p">+${t.poeni}</div>
+      </div>`).join('');
+  }
+
+  function crtajRang(s) {
+    const t = s.tabela || [];
+    const nove = new Map();
+    let html = '';
+    for (let i = 0; i < 10; i++) {
+      const r = t[i];
+      if (r) {
+        const promena = prethodniPoeni.has(r.ime) && prethodniPoeni.get(r.ime) !== r.poeni;
+        nove.set(r.ime, r.poeni);
+        html += `<div class="red${i < 3 ? ' z' : ''}${promena ? ' novo' : ''}"><span class="n">${i + 1}.</span><span class="i">${esc(r.ime)}</span><b>${r.poeni}</b></div>`;
+      } else {
+        html += `<div class="red"><span class="n">${i + 1}.</span><span class="i">…</span></div>`;
+      }
+    }
+    prethodniPoeni = nove;
+    const el = $('rangLista');
+    if (el.dataset.html !== html) {
+      el.dataset.html = html;
+      el.innerHTML = html;
+      setTimeout(() => el.querySelectorAll('.novo').forEach((x) => x.classList.remove('novo')), 1500);
+    }
+  }
+
+  // ---------------------------------------------------------------- sat (odbrojavanje)
+  const OBIM = 2 * Math.PI * 44;
+  function tikSata() {
+    requestAnimationFrame(tikSata);
+    const s = stanje;
+    if (!s) return;
+    const proteklo = s.pauzirano ? 0 : performance.now() - primljeno;
+    const ostalo = Math.max(0, s.preostaloMs - proteklo);
+    const sek = Math.ceil(ostalo / 1000);
+    const deo = s.trajanjeMs > 0 ? Math.min(1, ostalo / s.trajanjeMs) : 0;
+    const aktivan = ['pitanje', 'rezultat', 'krajRunde', 'uvod'].includes(s.faza);
+    $('satBroj').textContent = aktivan ? (s.pauzirano ? '⏸' : String(sek)) : '–';
+    $('satOpis').textContent = s.pauzirano ? 'pauza'
+      : s.faza === 'pitanje' ? 'sekundi'
+        : s.faza === 'rezultat' ? 'bonus'
+          : s.faza === 'krajRunde' ? 'odmor'
+            : s.faza === 'uvod' ? 'počinje' : 'čekamo';
+    $('satNapredak').style.strokeDashoffset = String(OBIM * (1 - (aktivan ? deo : 0)));
+    $('sat').classList.toggle('hitno', s.faza === 'pitanje' && !s.pauzirano && sek <= 5);
+  }
+  $('satNapredak').style.strokeDasharray = String(OBIM);
+  requestAnimationFrame(tikSata);
+
+  // ---------------------------------------------------------------- obaveštenja (bonusi)
+  const aktivnaObav = new Map();
+  function obavestenje(o) {
+    if (o.tip === 'info') return;
+    const kljuc = `${o.tip}:${o.ime}`;
+    const box = $('obavestenja');
+    let st = aktivnaObav.get(kljuc);
+    if (st) {
+      st.poeni += o.poeni;
+      clearTimeout(st.tajmer);
+      clearTimeout(st.tajmer2);
+      st.el.classList.remove('odlazi');
+    } else {
+      st = { poeni: o.poeni, el: document.createElement('div') };
+      st.el.className = 'obav';
+      box.appendChild(st.el);
+      aktivnaObav.set(kljuc, st);
+      while (box.children.length > 2) {
+        const prvi = box.firstElementChild;
+        for (const [k, v] of aktivnaObav) if (v.el === prvi) { clearTimeout(v.tajmer); clearTimeout(v.tajmer2); aktivnaObav.delete(k); }
+        prvi.remove();
+      }
+    }
+    const opis = o.tip === 'poklon' ? `🎁 ${esc(o.poklon || 'poklon')}` : '👆 tapkanje';
+    st.el.innerHTML = `${avatarHtml(o.ime, o.avatar)}<span>${esc(o.ime)} · ${opis}</span><b>+${st.poeni}</b>`;
+    st.tajmer = setTimeout(() => {
+      st.el.classList.add('odlazi');
+      st.tajmer2 = setTimeout(() => { st.el.remove(); aktivnaObav.delete(kljuc); }, 500);
+    }, o.tip === 'poklon' ? 5000 : 3000);
+  }
+
+  // ---------------------------------------------------------------- govor, balon i kljun
+  const red = [];
+  let trenutniGovor = null;
+  let audioCtx = null;
+  let analizator = null;
+  let nivo = 0;
+  let govoriDo = 0;
+  let sakrijBalon = null;
+
+  function prilagodiTekst() {
+    const el = $('balonTekst');
+    const kutija = $('balon');
+    let v = 36;
+    el.style.fontSize = `${v}px`;
+    while (v > 20 && el.scrollHeight > kutija.clientHeight - 40) { v -= 2; el.style.fontSize = `${v}px`; }
+  }
+
+  function prikaziBalon(tekst) {
+    clearTimeout(sakrijBalon);
+    $('balonTekst').textContent = tekst;
+    $('balon').classList.remove('skriven');
+    prilagodiTekst();
+  }
+
+  // brojači za proveru (window.__kvizDebug() u konzoli)
+  const debug = { primljeno: 0, odsvirano: 0 };
+  window.__kvizDebug = () => ({ ...debug, uRedu: red.length });
+
+  function dodajGovor(g) {
+    debug.primljeno++;
+    // nova važna rečenica (pitanje, rezultat…) izbacuje sve što još čeka u redu,
+    // da Sova nikad ne kasni za ekranom (npr. ne čita staro pitanje dok je već rezultat)
+    if (g.prioritet !== 'nizak') red.length = 0;
+    red.push(g);
+    if (!trenutniGovor) sledeciGovor();
+  }
+
+  function zavrsiGovor() {
+    trenutniGovor = null;
+    $('sova').classList.remove('prica');
+    sakrijBalon = setTimeout(() => $('balon').classList.add('skriven'), 7000);
+    setTimeout(sledeciGovor, 350);
+  }
+
+  function pripremiAudio() {
+    if (audioCtx) return;
+    try {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      analizator = audioCtx.createAnalyser();
+      analizator.fftSize = 512;
+      analizator.connect(audioCtx.destination);
+    } catch { audioCtx = null; }
+  }
+
+  function sledeciGovor() {
+    if (trenutniGovor || !red.length) return;
+    const g = red.shift();
+    trenutniGovor = g;
+    prikaziBalon(g.tekst);
+    $('sova').classList.add('prica');
+
+    if (!g.audio || !ZVUK) {
+      // bez zvuka: kljun se pomera onoliko koliko bi trajao govor
+      govoriDo = performance.now() + g.trajanje * 1000;
+      setTimeout(zavrsiGovor, g.trajanje * 1000);
+      return;
+    }
+    pripremiAudio();
+    const audio = new Audio(`data:audio/mpeg;base64,${g.audio}`);
+    let gotovo = false;
+    const kraj = () => { if (!gotovo) { gotovo = true; zavrsiGovor(); } };
+    audio.addEventListener('playing', () => { debug.odsvirano++; });
+    audio.addEventListener('ended', kraj);
+    audio.addEventListener('error', kraj);
+    setTimeout(kraj, (g.trajanje + 4) * 1000); // osigurač
+    if (audioCtx && analizator) {
+      try { audioCtx.createMediaElementSource(audio).connect(analizator); } catch { /* bez analize */ }
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    }
+    govoriDo = performance.now() + g.trajanje * 1000;
+    audio.play().catch(() => {
+      $('zvukDugme').style.display = 'block';
+      kraj();
+    });
+  }
+
+  $('zvukDugme').addEventListener('click', () => {
+    pripremiAudio();
+    audioCtx?.resume();
+    $('zvukDugme').style.display = 'none';
+  });
+
+  // animacija kljuna, treptanje
+  const buf = new Uint8Array(512);
+  function animiraj() {
+    requestAnimationFrame(animiraj);
+    let cilj = 0;
+    if (trenutniGovor) {
+      if (analizator && trenutniGovor.audio && ZVUK) {
+        analizator.getByteTimeDomainData(buf);
+        let suma = 0;
+        for (let i = 0; i < buf.length; i++) { const x = (buf[i] - 128) / 128; suma += x * x; }
+        cilj = Math.min(1, Math.sqrt(suma / buf.length) * 6);
+      } else if (performance.now() < govoriDo) {
+        const t = performance.now() / 1000;
+        cilj = 0.35 + 0.35 * Math.abs(Math.sin(t * 11)) * (0.6 + 0.4 * Math.sin(t * 3.1));
+      }
+    }
+    nivo += (cilj - nivo) * 0.35;
+    const k = $('kljunDonji');
+    k.setAttribute('transform', `translate(0 ${(nivo * 16).toFixed(1)}) translate(235 304) scale(1 ${(1 + nivo * 1.4).toFixed(2)}) translate(-235 -304)`);
+    const o = nivo * 6;
+    $('obrvaL').setAttribute('transform', `translate(0 ${(-o).toFixed(1)})`);
+    $('obrvaD').setAttribute('transform', `translate(0 ${(-o).toFixed(1)})`);
+  }
+  requestAnimationFrame(animiraj);
+
+  function trepni() {
+    const kapci = document.querySelectorAll('#sovaKapci ellipse');
+    kapci.forEach((e) => e.setAttribute('ry', '54'));
+    setTimeout(() => kapci.forEach((e) => e.setAttribute('ry', '0')), 130);
+    setTimeout(trepni, 2500 + Math.random() * 4000);
+  }
+  setTimeout(trepni, 2000);
+
+  // ---------------------------------------------------------------- veza sa programom
+  let ws = null;
+  let vezaTajmer = null;
+  function povezi() {
+    ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`);
+    ws.onopen = () => { clearTimeout(vezaTajmer); $('veza').style.display = 'none'; };
+    ws.onmessage = (e) => {
+      let m;
+      try { m = JSON.parse(e.data); } catch { return; }
+      if (m.tip === 'stanje') {
+        stanje = m.stanje;
+        primljeno = performance.now();
+        crtaj();
+      } else if (m.tip === 'govor') {
+        dodajGovor(m);
+      } else if (m.tip === 'obavestenje') {
+        obavestenje(m.obavestenje || {});
+      }
+    };
+    ws.onclose = () => {
+      clearTimeout(vezaTajmer);
+      vezaTajmer = setTimeout(() => { $('veza').style.display = 'block'; }, 3000);
+      setTimeout(povezi, 1500);
+    };
+  }
+  povezi();
+})();

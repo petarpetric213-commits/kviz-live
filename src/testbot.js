@@ -1,0 +1,76 @@
+// Probni igrači: glume gledaoce (odgovaraju, tapkaju, šalju poklone) da bi sve moglo da se isproba bez TikTok-a.
+const IMENA = [
+  'Sara', 'marko_bg', 'jelena_ns', 'Dragan', 'ana.kv', 'nikola_07', 'milica', 'stefan.p',
+  'Teodora', 'luka_ni', 'Ivana', 'pfk.bgd', 'mina.su', 'Vuk', 'kaća_99', 'Đorđe',
+];
+const POKLONI = [
+  { ime: 'Ruža', coins: 1 }, { ime: 'TikTok', coins: 1 }, { ime: 'Srce', coins: 5 },
+  { ime: 'Krafna', coins: 30 }, { ime: 'Šešir', coins: 99 },
+];
+
+export class TestBot {
+  constructor(igra) {
+    this.igra = igra;
+    this.tajmeri = new Set();
+    this.radi = false;
+    this.poslednjePitanje = null;
+    this.onStanje = () => this._naStanje();
+  }
+
+  nasumicanIgrac(ime) {
+    const i = ime && String(ime).trim() ? String(ime).trim().slice(0, 24) : IMENA[Math.floor(Math.random() * IMENA.length)];
+    return { kljuc: `test:${i}`, ime: i, avatar: null };
+  }
+
+  pokreni() {
+    if (this.radi) return;
+    this.radi = true;
+    this.igra.on('stanje', this.onStanje);
+    this._ponavljaj(() => {
+      const k = this.nasumicanIgrac();
+      this.igra.tapkanje(k, 3 + Math.floor(Math.random() * 15));
+    }, 1500);
+    this._ponavljaj(() => {
+      if (Math.random() < 0.5) {
+        const p = POKLONI[Math.floor(Math.random() * POKLONI.length)];
+        this.igra.poklon(this.nasumicanIgrac(), p.ime, p.coins);
+      }
+    }, 9000);
+    this._naStanje();
+  }
+
+  zaustavi() {
+    this.radi = false;
+    this.igra.off('stanje', this.onStanje);
+    for (const t of this.tajmeri) { clearTimeout(t); clearInterval(t); }
+    this.tajmeri.clear();
+  }
+
+  _ponavljaj(fn, ms) {
+    const t = setInterval(fn, ms);
+    this.tajmeri.add(t);
+  }
+
+  _naStanje() {
+    if (!this.radi) return;
+    const s = this.igra.stanje();
+    if (s.faza !== 'pitanje' || !s.pitanje) return;
+    const kljucPitanja = `${s.runda}-${s.pitanjeURundi}-${s.pitanje.tekst}`;
+    if (kljucPitanja === this.poslednjePitanje) return;
+    this.poslednjePitanje = kljucPitanja;
+    const tacan = this.igra.trenutno.tacan;
+    const slova = ['A', 'B', 'C'];
+    const igraci = [...IMENA].sort(() => Math.random() - 0.5).slice(0, 5 + Math.floor(Math.random() * 8));
+    for (const ime of igraci) {
+      const kasnjenje = 1500 + Math.random() * (s.preostaloMs - 2000);
+      const t = setTimeout(() => {
+        this.tajmeri.delete(t);
+        const pogodi = Math.random() < 0.65;
+        const izbor = pogodi ? tacan : (tacan + 1 + Math.floor(Math.random() * 2)) % 3;
+        const tekst = Math.random() < 0.8 ? slova[izbor] : this.igra.trenutno?.opcije[izbor] ?? slova[izbor];
+        this.igra.komentar(this.nasumicanIgrac(ime), tekst);
+      }, Math.max(300, kasnjenje));
+      this.tajmeri.add(t);
+    }
+  }
+}

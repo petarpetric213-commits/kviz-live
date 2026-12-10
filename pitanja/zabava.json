@@ -1,0 +1,455 @@
+{
+ "kategorija": "Film, muzika i zabava",
+ "pitanja": [
+  {
+   "p": "Kako se zove mladi čarobnjak sa ožiljkom u obliku munje?",
+   "o": [
+    "Hari Poter",
+    "Frodo",
+    "Persi Džekson"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove škola za čarobnjake u knjigama o Hariju Poteru?",
+   "o": [
+    "Hogvorts",
+    "Narnija",
+    "Olimp"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove Mikijeva devojka?",
+   "o": [
+    "Mini",
+    "Dejzi",
+    "Klarabela"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kakva životinja je Paja Patak?",
+   "o": [
+    "Patak",
+    "Miš",
+    "Pas"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kakva životinja je Pluton iz Diznijevih crtaća?",
+   "o": [
+    "Pas",
+    "Mačka",
+    "Miš"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove sunđer koji živi u ananasu pod morem?",
+   "o": [
+    "Sunđer Bob",
+    "Patrik",
+    "Gari"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove najbolji drug Sunđera Boba, morska zvezda?",
+   "o": [
+    "Patrik",
+    "Lignjoslav",
+    "Gari"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kakva životinja je Simba iz „Kralja lavova“?",
+   "o": [
+    "Lav",
+    "Tigar",
+    "Leopard"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove snežni čovek iz crtanog filma „Zaleđeno kraljevstvo“?",
+   "o": [
+    "Olaf",
+    "Sven",
+    "Kristof"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove kauboj iz „Priče o igračkama“?",
+   "o": [
+    "Vudi",
+    "Baz",
+    "Džesi"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove astronaut iz „Priče o igračkama“?",
+   "o": [
+    "Baz Svetlosni",
+    "Vudi",
+    "Rex"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koje boje su Štrumpfovi?",
+   "o": [
+    "Plave",
+    "Zelene",
+    "Žute"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kakav je po zanimanju Super Mario?",
+   "o": [
+    "Vodoinstalater",
+    "Pekar",
+    "Policajac"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove Marijev brat iz video igara?",
+   "o": [
+    "Luiđi",
+    "Vario",
+    "Joši"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kakvog je oblika Pekmen (Pac-Man)?",
+   "o": [
+    "Krug",
+    "Kvadrat",
+    "Trougao"
+   ],
+   "t": 0
+  },
+  {
+   "p": "U kojoj igri se slažu blokovi koji padaju odozgo?",
+   "o": [
+    "Tetris",
+    "Majnkraft",
+    "Pekmen"
+   ],
+   "t": 0
+  },
+  {
+   "p": "U kojoj igri je ceo svet napravljen od kockica?",
+   "o": [
+    "Majnkraft",
+    "Tetris",
+    "Fortnajt"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja serija prati porodicu žutih likova iz Springfilda?",
+   "o": [
+    "Simpsonovi",
+    "Porodične veze",
+    "Prijatelji"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove sin Homera Simpsona?",
+   "o": [
+    "Bart",
+    "Ned",
+    "Mo"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kakva je životinja Tom iz crtaća „Tom i Džeri“?",
+   "o": [
+    "Mačak",
+    "Pas",
+    "Miš"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji superheroj je poznat kao „Čovek pauk“?",
+   "o": [
+    "Spajdermen",
+    "Betmen",
+    "Supermen"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Iz kog grada je Betmen?",
+   "o": [
+    "Gotam",
+    "Metropolis",
+    "Njujork"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji superheroj dolazi sa planete Kripton?",
+   "o": [
+    "Supermen",
+    "Betmen",
+    "Akvamen"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove čekić superheroja Tora?",
+   "o": [
+    "Mjolnir",
+    "Ekskalibur",
+    "Stormbrejker"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove zeleni div iz Marvelovih filmova?",
+   "o": [
+    "Hulk",
+    "Šrek",
+    "Grut"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove zeleni zlovoljni ogar iz močvare?",
+   "o": [
+    "Šrek",
+    "Hulk",
+    "Grinč"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja životinja je Šrekov najbolji drug?",
+   "o": [
+    "Magarac",
+    "Mačak",
+    "Zmaj"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Čiji nos raste kada laže?",
+   "o": [
+    "Pinokio",
+    "Petar Pan",
+    "Aladin"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Šta je Pepeljuga izgubila na balu?",
+   "o": [
+    "Staklenu cipelicu",
+    "Krunu",
+    "Ogrlicu"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko patuljaka prati Snežanu?",
+   "o": [
+    "7",
+    "5",
+    "9"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja princeza je spavala dok je ne probudi poljubac?",
+   "o": [
+    "Trnoružica",
+    "Pepeljuga",
+    "Ariel"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove sirena iz Diznijevog crtaća?",
+   "o": [
+    "Ariel",
+    "Bel",
+    "Žasmin"
+   ],
+   "t": 0
+  },
+  {
+   "p": "U kom gradu se nalazi Holivud?",
+   "o": [
+    "Los Anđeles",
+    "Njujork",
+    "Las Vegas"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove najpoznatija filmska nagrada?",
+   "o": [
+    "Oskar",
+    "Gremi",
+    "Emi"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove najpoznatija muzička nagrada u SAD?",
+   "o": [
+    "Gremi",
+    "Oskar",
+    "Toni"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Iz kog grada su bili Bitlsi?",
+   "o": [
+    "Liverpul",
+    "London",
+    "Mančester"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Ko je poznat kao „kralj popa“?",
+   "o": [
+    "Majkl Džekson",
+    "Elvis Prisli",
+    "Fredi Merkjuri"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Ko je poznat kao „kralj rokenrola“?",
+   "o": [
+    "Elvis Prisli",
+    "Majkl Džekson",
+    "Mik Džeger"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Ko je bio pevač grupe Kvin?",
+   "o": [
+    "Fredi Merkjuri",
+    "Elton Džon",
+    "Bono"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja pesma je pobedila na Evroviziji 2007. godine?",
+   "o": [
+    "Molitva",
+    "Lane moje",
+    "Ljubav je svuda"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Ko je otpevao pesmu „Molitva“ na Evroviziji 2007?",
+   "o": [
+    "Marija Šerifović",
+    "Željko Joksimović",
+    "Jelena Tomašević"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko nota ima muzička lestvica (do, re, mi…)?",
+   "o": [
+    "7",
+    "5",
+    "8"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji kompozitor je komponovao „Za Elizu“?",
+   "o": [
+    "Betoven",
+    "Mocart",
+    "Bah"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji kompozitor je bio gluv dok je komponovao kasna dela?",
+   "o": [
+    "Betoven",
+    "Mocart",
+    "Vivaldi"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji kompozitor je napisao „Četiri godišnja doba“?",
+   "o": [
+    "Vivaldi",
+    "Mocart",
+    "Šopen"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Iz koje zemlje je bio kompozitor Mocart?",
+   "o": [
+    "Austrija",
+    "Nemačka",
+    "Italija"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji instrument svira bubnjar?",
+   "o": [
+    "Bubanj",
+    "Klavir",
+    "Saksofon"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji instrument je tipičan za srpsku narodnu muziku, sa mehom?",
+   "o": [
+    "Harmonika",
+    "Violina",
+    "Flauta"
+   ],
+   "t": 0
+  },
+  {
+   "p": "U kojoj igri treba sve figure da dovedeš u svoju kućicu?",
+   "o": [
+    "Ne ljuti se čoveče",
+    "Šah",
+    "Domine"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Sa koliko kockica se igra Monopol?",
+   "o": [
+    "Sa dve",
+    "Sa jednom",
+    "Sa tri"
+   ],
+   "t": 0
+  }
+ ]
+}

@@ -1,0 +1,204 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import os from 'node:os';
+import fs from 'node:fs';
+import { Igra, poeniZaMesto, poeniZaPoklon } from '../src/igra.js';
+import { prepoznajOdgovor, normalizuj, imeZaGovor } from '../src/tekst.js';
+import { BankaPitanja, ucitajSvaPitanja, proveriPitanje } from '../src/pitanja.js';
+import { KOREN } from '../src/config.js';
+
+const CFG = {
+  nazivKviza: 'KVIZ VEČE', imeVoditelja: 'Profesor Sova',
+  vremeZaOdgovor: 20, pauzaPosleOdgovora: 25, pitanjaPoRundi: 3, pauzaPosleRunde: 30,
+  poeniZaPrvog: 100, poeniKorak: 10, poeniMinimum: 10,
+  tapkanjaZaPoen: 10, poenaZaTapkanje: 1, poenaPoCoinu: 1, maksPoenaPoPoklonu: 100,
+};
+
+// Lažni sat: vreme teče samo kad mi kažemo.
+function lazniSat() {
+  let sada = 1_000_000; let sledeciId = 1; const tajmeri = new Map();
+  return {
+    now: () => sada,
+    setTimeout: (fn, ms) => { const id = sledeciId++; tajmeri.set(id, { fn, kada: sada + ms }); return id; },
+    clearTimeout: (id) => tajmeri.delete(id),
+    pomeri(ms) {
+      const cilj = sada + ms;
+      for (;;) {
+        const [id, t] = [...tajmeri.entries()].sort((a, b) => a[1].kada - b[1].kada)[0] || [];
+        if (!t || t.kada > cilj) break;
+        tajmeri.delete(id); sada = t.kada; t.fn();
+      }
+      sada = cilj;
+    },
+  };
+}
+
+function novaIgra(cfg = CFG) {
+  const banka = new BankaPitanja({ folder: path.join(KOREN, 'pitanja'), fajlIskoriscenih: null });
+  const sat = lazniSat();
+  const igra = new Igra({ config: cfg, banka, sat });
+  const govor = []; igra.on('govor', (g) => govor.push(g));
+  return { igra, sat, govor };
+}
+const k = (ime) => ({ kljuc: ime, ime });
+const SL = ['a', 'b', 'c'];
+
+test('poeni po redosledu: 100, 90, 80 … najmanje 10', () => {
+  assert.deepEqual([1, 2, 3, 9, 10, 11, 50].map((m) => poeniZaMesto(m, CFG)), [100, 90, 80, 20, 10, 10, 10]);
+});
+
+test('poklon: 1 coin = 1 poen, najviše 100', () => {
+  assert.equal(poeniZaPoklon(1, CFG), 1);
+  assert.equal(poeniZaPoklon(30, CFG), 30);
+  assert.equal(poeniZaPoklon(5000, CFG), 100);
+  assert.equal(poeniZaPoklon(5000, { ...CFG, maksPoenaPoPoklonu: 0 }), 5000);
+});
+
+test('prepoznavanje odgovora', () => {
+  const o = ['Beograd', 'Niš', 'Novi Sad'];
+  assert.equal(prepoznajOdgovor('a', o), 0);
+  assert.equal(prepoznajOdgovor('B', o), 1);
+  assert.equal(prepoznajOdgovor(' c) ', o), 2);
+  assert.equal(prepoznajOdgovor('(C)', o), 2);
+  assert.equal(prepoznajOdgovor('c!!', o), 2);
+  assert.equal(prepoznajOdgovor('d', o), -1);
+  assert.equal(prepoznajOdgovor('nis', o), 1);
+  assert.equal(prepoznajOdgovor('NOVI SAD!', o), 2);
+  assert.equal(prepoznajOdgovor('mislim da je a', o), -1);
+  assert.equal(prepoznajOdgovor('', o), -1);
+  assert.equal(prepoznajOdgovor('🔥', o), -1);
+  assert.equal(normalizuj('Đurđevdan Čačak'), 'djurdjevdan cacak');
+  assert.equal(imeZaGovor('___'), 'gledaoče');
+  assert.equal(imeZaGovor('marko_99'), 'marko 99');
+});
+
+test('banka pitanja: sva ispravna, bez duplikata, dovoljno za više sati', () => {
+  const { pitanja, greske } = ucitajSvaPitanja(path.join(KOREN, 'pitanja'));
+  assert.deepEqual(greske, []);
+  assert.ok(pitanja.length >= 500, `samo ${pitanja.length} pitanja`);
+  assert.equal(new Set(pitanja.map((p) => p.id)).size, pitanja.length, 'ima duplikata');
+  assert.ok(proveriPitanje({ p: 'x', o: ['a'], t: 5 }).length > 0);
+});
+
+test('banka: mešanje ne kvari tačan odgovor, nema ponavljanja, pamti iskorišćena', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kviz-'));
+  const fajl = path.join(dir, 'isk.json');
+  const b = new BankaPitanja({ folder: path.join(KOREN, 'pitanja'), fajlIskoriscenih: fajl });
+  const izvor = new Map(b.sva.map((p) => [p.id, p]));
+  const vidjeno = new Set(); let prethodnaKat = null; let istaKat = 0;
+  for (let i = 0; i < b.ukupno; i++) {
+    const p = b.sledece();
+    assert.ok(!vidjeno.has(p.id), 'ponovljeno pitanje'); vidjeno.add(p.id);
+    assert.equal(p.opcije[p.tacan], izvor.get(p.id).o[izvor.get(p.id).t]);
+    if (p.kategorija === prethodnaKat) istaKat++; prethodnaKat = p.kategorija;
+  }
+  assert.ok(istaKat < 10, `ista kategorija zaredom ${istaKat} puta`);
+  assert.equal(b.preostalo, 0);
+  b.sledece(); // posle svih kreće ispočetka bez greške
+  const b2 = new BankaPitanja({ folder: path.join(KOREN, 'pitanja'), fajlIskoriscenih: fajl });
+  assert.equal(b2.preostalo, b2.ukupno - 1);
+  fs.rmSync(dir, { recursive: true });
+});
+
+test('tok igre: uvod → pitanje → rezultat → … → kraj runde → nova runda', () => {
+  const { igra, sat, govor } = novaIgra();
+  assert.equal(igra.faza, 'cekanje');
+  igra.start();
+  assert.equal(igra.faza, 'uvod');
+  sat.pomeri(12_000);
+  assert.equal(igra.faza, 'pitanje');
+  assert.equal(igra.stanje().pitanje.tacan, null, 'tačan odgovor ne sme da se vidi tokom pitanja');
+  sat.pomeri(20_000);
+  assert.equal(igra.faza, 'rezultat');
+  assert.equal(typeof igra.stanje().pitanje.tacan, 'number');
+  sat.pomeri(25_000); assert.equal(igra.faza, 'pitanje'); assert.equal(igra.pitanjeURundi, 2);
+  sat.pomeri(45_000); assert.equal(igra.pitanjeURundi, 3);
+  sat.pomeri(45_000); assert.equal(igra.faza, 'krajRunde');
+  sat.pomeri(30_000); assert.equal(igra.faza, 'pitanje'); assert.equal(igra.runda, 2); assert.equal(igra.pitanjeURundi, 1);
+  assert.ok(govor.length >= 8);
+});
+
+test('bodovanje: redosled tačnih, samo prvi odgovor važi, netačan = 0', () => {
+  const { igra, sat } = novaIgra();
+  igra.start(); sat.pomeri(12_000);
+  const t = igra.trenutno.tacan; const pogresno = (t + 1) % 3;
+  igra.komentar(k('ana'), SL[t]);
+  sat.pomeri(1000);
+  igra.komentar(k('boris'), SL[pogresno]);
+  igra.komentar(k('boris'), SL[t]);         // drugi pokušaj ne važi
+  igra.komentar(k('ceca'), 'ćao svima');    // nije odgovor -> može kasnije
+  igra.komentar(k('ceca'), igra.trenutno.opcije[t].toUpperCase()); // tekst opcije
+  igra.komentar(k('ana'), SL[t]);           // ponovo -> ne važi
+  const s = igra.stanje();
+  assert.equal(s.pitanje.brojTacnih, 2);
+  assert.equal(s.pitanje.ukupnoOdgovora, 3);
+  const poeni = Object.fromEntries(s.tabela.map((r) => [r.ime, r.poeni]));
+  assert.deepEqual(poeni, { ana: 100, ceca: 90 });
+  // posle isteka vremena odgovori se ne računaju
+  sat.pomeri(20_000);
+  igra.komentar(k('dejan'), SL[t]);
+  assert.equal(igra.stanje().pitanje.brojTacnih, 2);
+});
+
+test('tapkanje: 10 tapkanja = 1 poen, ostatak se pamti', () => {
+  const { igra } = novaIgra();
+  const ob = []; igra.on('obavestenje', (o) => ob.push(o));
+  igra.tapkanje(k('mia'), 7);
+  assert.equal(igra.tabela().length, 0);
+  igra.tapkanje(k('mia'), 5);   // 12 -> 1 poen, ostaje 2
+  igra.tapkanje(k('mia'), 28);  // 30 -> 3 poena
+  assert.equal(igra.tabela()[0].poeni, 4);
+  assert.equal(ob.filter((o) => o.tip === 'tapkanje').length, 2);
+  igra.tapkanje(k('mia'), 0); igra.tapkanje(k('mia'), -5); igra.tapkanje(null, 10);
+  assert.equal(igra.tabela()[0].poeni, 4);
+});
+
+test('poklon dodaje poene i radi i između pitanja', () => {
+  const { igra } = novaIgra();
+  assert.equal(igra.poklon(k('luka'), 'Ruža', 1), 1);
+  assert.equal(igra.poklon(k('luka'), 'Lav', 29999), 100);
+  assert.equal(igra.tabela()[0].poeni, 101);
+});
+
+test('pauza čuva preostalo vreme; preskoči i reset rade', () => {
+  const { igra, sat } = novaIgra();
+  igra.start(); sat.pomeri(12_000); sat.pomeri(5_000);
+  igra.pauziraj();
+  assert.equal(igra.stanje().preostaloMs, 15_000);
+  sat.pomeri(100_000);
+  assert.equal(igra.faza, 'pitanje');
+  igra.komentar(k('x'), 'a'); // za vreme pauze se ne računa
+  assert.equal(igra.stanje().pitanje.ukupnoOdgovora, 0);
+  igra.nastavi();
+  sat.pomeri(14_999); assert.equal(igra.faza, 'pitanje');
+  sat.pomeri(1); assert.equal(igra.faza, 'rezultat');
+  sat.pomeri(25_000);
+  const staro = igra.trenutno.id; const br = igra.pitanjeURundi;
+  igra.preskociPitanje();
+  assert.notEqual(igra.trenutno.id, staro);
+  assert.equal(igra.pitanjeURundi, br);
+  igra.poklon(k('z'), 'Ruža', 5);
+  igra.resetujPoene();
+  assert.equal(igra.tabela().length, 0);
+  igra.dalje(); assert.equal(igra.faza, 'rezultat');
+  igra.resetujSve(); assert.equal(igra.faza, 'cekanje');
+});
+
+test('pobednik runde i rang runde', () => {
+  const { igra, sat } = novaIgra();
+  igra.start(); sat.pomeri(12_000);
+  for (let i = 0; i < 3; i++) {
+    const t = igra.trenutno.tacan;
+    igra.komentar(k('pera'), SL[t]);
+    igra.komentar(k('zika'), SL[t]);
+    sat.pomeri(45_000);
+  }
+  assert.equal(igra.faza, 'krajRunde');
+  const s = igra.stanje();
+  assert.equal(s.pobednikRunde.ime, 'pera');
+  assert.equal(s.pobednikRunde.runda, 300);
+  sat.pomeri(30_000);
+  assert.equal(igra.stanje().tabelaRunde.length, 0, 'poeni runde se nuluju');
+  assert.equal(igra.tabela()[0].poeni, 300, 'ukupni poeni ostaju');
+});

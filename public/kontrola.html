@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kviz – kontrolna tabla</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Segoe UI', 'Inter', Arial, sans-serif; background: #1f2a24; color: #eef3ee; }
+  header { display: flex; align-items: center; gap: 16px; padding: 14px 22px; background: #2a4d3a; border-bottom: 4px solid #8a5a2b; }
+  header h1 { margin: 0; font-size: 24px; }
+  header .vazno { margin-left: auto; font-size: 14px; opacity: .85; }
+  main { display: grid; grid-template-columns: minmax(420px, 1fr) 380px; gap: 20px; padding: 20px; }
+  section { background: #2b3a31; border-radius: 14px; padding: 16px 18px; margin-bottom: 18px; border: 1px solid #3c5446; }
+  h2 { margin: 0 0 12px; font-size: 18px; color: #ffe27a; }
+  .status { display: grid; grid-template-columns: 150px 1fr; gap: 8px 12px; font-size: 15px; }
+  .status b { font-weight: 700; }
+  .ok { color: #7dff9b; } .lose { color: #ff8a8a; } .zuto { color: #ffe27a; }
+  .dugmad { display: flex; flex-wrap: wrap; gap: 10px; }
+  button { font: inherit; font-size: 16px; font-weight: 700; padding: 12px 16px; border-radius: 10px; border: none; cursor: pointer; background: #3f6b52; color: #fff; }
+  button:hover { filter: brightness(1.15); }
+  button.velik { font-size: 20px; padding: 16px 22px; }
+  button.zeleno { background: #1c9a55; } button.crveno { background: #b8323a; } button.zuto { background: #c99a1a; color: #1f2a24; } button.sivo { background: #56635b; }
+  .pitanje { font-size: 18px; line-height: 1.4; }
+  .pitanje .tacan { color: #7dff9b; font-weight: 800; }
+  .red { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+  input, select { font: inherit; font-size: 15px; padding: 10px 12px; border-radius: 8px; border: 1px solid #56635b; background: #1f2a24; color: #fff; }
+  input.siroko { flex: 1; min-width: 180px; }
+  .pomoc { font-size: 13px; opacity: .75; margin-top: 8px; line-height: 1.4; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  td { padding: 5px 4px; border-bottom: 1px solid #3c5446; }
+  td:last-child { text-align: right; color: #ffe27a; font-weight: 700; }
+  .pregled { position: relative; width: 100%; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; border: 3px solid #8a5a2b; background: #000; }
+  .pregled iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  code { background: #1f2a24; padding: 2px 6px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🦉 Kviz – kontrolna tabla</h1>
+  <span class="vazno">Ova stranica je samo za tebe. Gledaoci vide samo <code>ekran.html</code>.</span>
+</header>
+<main>
+  <div>
+    <section>
+      <h2>Stanje</h2>
+      <div class="status">
+        <span>Veza sa programom</span><b id="sVeza" class="lose">nema</b>
+        <span>TikTok</span><b id="sTikTok">–</b>
+        <span>Gledalaca</span><b id="sGledaoci">–</b>
+        <span>Glas</span><b id="sGlas">–</b>
+        <span>Faza</span><b id="sFaza">–</b>
+        <span>Igrača</span><b id="sIgraci">0</b>
+        <span>Pitanja u banci</span><b id="sBanka">–</b>
+        <span>Probni igrači</span><b id="sBot">isključeni</b>
+      </div>
+    </section>
+
+    <section>
+      <h2>Upravljanje kvizom</h2>
+      <div class="dugmad">
+        <button class="velik zeleno" data-k="start">▶ Pokreni kviz</button>
+        <button class="velik zuto" id="dPauza">⏸ Pauza</button>
+        <button class="velik" data-k="dalje">⏭ Dalje odmah</button>
+        <button class="velik sivo" data-k="preskoci">🔄 Zameni pitanje</button>
+      </div>
+      <div class="pomoc">
+        <b>Dalje odmah</b> završava trenutni deo ranije (npr. zatvori pitanje ili preskoči pauzu).
+        <b>Zameni pitanje</b> izbacuje trenutno pitanje bez bodovanja i postavlja novo (ako je pitanje loše ili prelako).
+      </div>
+      <div class="dugmad" style="margin-top:14px">
+        <button class="crveno" data-k="resetPoena" data-potvrda="Obrisati sve poene i tabelu?">Obriši poene</button>
+        <button class="crveno" data-k="resetSve" data-potvrda="Vratiti kviz na početak (poeni, runde, sve)?">Novi kviz od početka</button>
+        <button class="sivo" data-k="resetPitanja" data-potvrda="Dozvoliti ponovo sva pitanja (i ona koja su već bila na prošlim live-ovima)?">Ponovo sva pitanja</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Trenutno pitanje (samo ti vidiš tačan odgovor)</h2>
+      <div class="pitanje" id="trenutno">–</div>
+    </section>
+
+    <section>
+      <h2>Sova da kaže nešto</h2>
+      <div class="red">
+        <input class="siroko" id="reci" placeholder="npr. Pozdrav za sve iz Niša!" maxlength="300">
+        <button id="dReci">🗣 Izgovori</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Proba bez TikTok-a</h2>
+      <div class="dugmad">
+        <button class="zeleno" data-k="testBotStart">🤖 Uključi probne igrače</button>
+        <button class="sivo" data-k="testBotStop">Isključi probne igrače</button>
+      </div>
+      <div class="pomoc">Probni igrači sami odgovaraju, tapkaju i šalju poklone, da vidiš kako sve izgleda. <b>Isključi ih pre pravog live-a</b>, pa klikni „Obriši poene“.</div>
+      <div class="red">
+        <input id="tIme" placeholder="ime (npr. Sara)" style="width:160px">
+        <input id="tTekst" placeholder="komentar (npr. B)" style="width:150px">
+        <button id="dKomentar">💬 Pošalji komentar</button>
+      </div>
+      <div class="red">
+        <button id="dTapkanje">👆 10 tapkanja</button>
+        <select id="tPoklon">
+          <option value="Ruža|1">🌹 Ruža (1 coin)</option>
+          <option value="Srce|5">💗 Srce (5 coina)</option>
+          <option value="Krafna|30">🍩 Krafna (30 coina)</option>
+          <option value="Šešir|99">🎩 Šešir (99 coina)</option>
+        </select>
+        <button id="dPoklon">🎁 Pošalji poklon</button>
+      </div>
+    </section>
+  </div>
+
+  <div>
+    <section>
+      <h2>Pregled ekrana (bez zvuka)</h2>
+      <div class="pregled"><iframe src="ekran.html?zvuk=0" title="pregled"></iframe></div>
+      <div class="pomoc">Za OBS koristi adresu <code id="adresa"></code> (veličina 1080 × 1920).</div>
+    </section>
+    <section>
+      <h2>Tabela (ukupno)</h2>
+      <table id="tabela"><tr><td>Još nema poena</td><td></td></tr></table>
+    </section>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const SLOVA = ['A', 'B', 'C'];
+  const FAZE = { cekanje: 'čeka start', uvod: 'uvod', pitanje: 'pitanje (ljudi odgovaraju)', rezultat: 'tačan odgovor + bonus vreme', krajRunde: 'kraj runde' };
+  $('adresa').textContent = `${location.origin}/ekran.html`;
+  let ws, stanje = null;
+
+  function esc(s) { return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+  function komanda(k, dodatno = {}) { if (ws?.readyState === 1) ws.send(JSON.stringify({ komanda: k, ...dodatno })); }
+
+  document.querySelectorAll('[data-k]').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.potvrda && !confirm(b.dataset.potvrda)) return;
+    komanda(b.dataset.k);
+  }));
+  $('dPauza').addEventListener('click', () => komanda(stanje?.stanje.pauzirano ? 'nastavi' : 'pauza'));
+  $('dReci').addEventListener('click', () => { const t = $('reci').value.trim(); if (t) { komanda('reci', { tekst: t }); $('reci').value = ''; } });
+  $('reci').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('dReci').click(); });
+  $('dKomentar').addEventListener('click', () => komanda('testKomentar', { ime: $('tIme').value, tekst: $('tTekst').value }));
+  $('tTekst').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('dKomentar').click(); });
+  $('dTapkanje').addEventListener('click', () => komanda('testTapkanje', { ime: $('tIme').value, broj: 10 }));
+  $('dPoklon').addEventListener('click', () => {
+    const [poklon, coins] = $('tPoklon').value.split('|');
+    komanda('testPoklon', { ime: $('tIme').value, poklon, coins: Number(coins) });
+  });
+
+  function crtaj(m) {
+    const s = m.stanje, sv = m.server;
+    const tik = sv.tiktok || '';
+    $('sTikTok').textContent = tik;
+    $('sTikTok').className = tik.startsWith('povezano') ? 'ok' : tik.includes('isključeno') ? 'zuto' : 'lose';
+    $('sGledaoci').textContent = sv.gledaoci || '–';
+    $('sGlas').textContent = sv.glas === 'edge' ? 'Edge (besplatan)' : sv.glas === 'azure' ? 'Azure' : 'isključen';
+    $('sGlas').className = sv.glasGreska ? 'lose' : 'ok';
+    if (sv.glasGreska) $('sGlas').textContent += ` – greška: ${sv.glasGreska}`;
+    $('sFaza').textContent = (s.pauzirano ? '⏸ PAUZA · ' : '') + (FAZE[s.faza] || s.faza) + (s.faza !== 'cekanje' ? ` · runda ${s.runda}, pitanje ${s.pitanjeURundi}/${s.pitanjaPoRundi}` : '');
+    $('sIgraci').textContent = s.brojIgraca;
+    $('sBanka').textContent = `${s.preostaloPitanjaUBanci} neiskorišćenih od ${s.ukupnoPitanjaUBanci}` + (sv.greskePitanja ? ` (⚠ ${sv.greskePitanja} neispravnih preskočeno)` : '');
+    $('sBot').textContent = sv.testBot ? 'UKLJUČENI' : 'isključeni';
+    $('sBot').className = sv.testBot ? 'zuto' : '';
+    $('dPauza').textContent = s.pauzirano ? '▶ Nastavi' : '⏸ Pauza';
+
+    const q = s.pitanje;
+    if (q) {
+      const tacan = m.kontrola?.tacan;
+      $('trenutno').innerHTML = `<b>${esc(q.tekst)}</b><br>` + q.opcije.map((o, i) =>
+        `<span class="${i === tacan ? 'tacan' : ''}">${SLOVA[i]}) ${esc(o)} ${i === tacan ? '✔' : ''} · ${q.brojOdgovora[i]} odg.</span>`).join('<br>')
+        + `<br><small>Tačnih do sada: ${q.brojTacnih}</small>`;
+    } else {
+      $('trenutno').textContent = s.faza === 'cekanje' ? 'Kviz još nije pokrenut.' : '–';
+    }
+
+    const t = s.tabela;
+    $('tabela').innerHTML = t.length
+      ? t.map((r, i) => `<tr><td>${i + 1}. ${esc(r.ime)}</td><td>${r.poeni}</td></tr>`).join('')
+      : '<tr><td>Još nema poena</td><td></td></tr>';
+  }
+
+  function povezi() {
+    ws = new WebSocket(`ws://${location.host}/ws`);
+    ws.onopen = () => { $('sVeza').textContent = 'radi'; $('sVeza').className = 'ok'; };
+    ws.onmessage = (e) => {
+      const m = JSON.parse(e.data);
+      if (m.tip === 'stanje') { stanje = m; crtaj(m); }
+    };
+    ws.onclose = () => { $('sVeza').textContent = 'nema (da li je crni prozor programa otvoren?)'; $('sVeza').className = 'lose'; setTimeout(povezi, 1500); };
+  }
+  povezi();
+})();
+</script>
+</body>
+</html>

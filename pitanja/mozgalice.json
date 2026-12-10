@@ -1,0 +1,500 @@
+{
+ "kategorija": "Mozgalice",
+ "pitanja": [
+  {
+   "p": "Koliko je 7 puta 8?",
+   "o": [
+    "56",
+    "54",
+    "64"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko je 9 puta 9?",
+   "o": [
+    "81",
+    "72",
+    "99"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko je 12 puta 12?",
+   "o": [
+    "144",
+    "124",
+    "132"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko je 6 puta 7?",
+   "o": [
+    "42",
+    "36",
+    "48"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko je 15 plus 27?",
+   "o": [
+    "42",
+    "32",
+    "43"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko je 100 minus 37?",
+   "o": [
+    "63",
+    "73",
+    "67"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko je 144 podeljeno sa 12?",
+   "o": [
+    "12",
+    "14",
+    "11"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko je polovina od 250?",
+   "o": [
+    "125",
+    "120",
+    "150"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko je četvrtina od 100?",
+   "o": [
+    "25",
+    "20",
+    "40"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko je 10% od 200?",
+   "o": [
+    "20",
+    "10",
+    "2"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko je 50% od 80?",
+   "o": [
+    "40",
+    "50",
+    "30"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko je 2 na treći stepen?",
+   "o": [
+    "8",
+    "6",
+    "9"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliki je kvadratni koren iz 49?",
+   "o": [
+    "7",
+    "9",
+    "8"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliki je kvadratni koren iz 100?",
+   "o": [
+    "10",
+    "50",
+    "20"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji je sledeći broj: 2, 4, 8, 16, …?",
+   "o": [
+    "32",
+    "24",
+    "20"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji je sledeći broj: 1, 3, 5, 7, …?",
+   "o": [
+    "9",
+    "8",
+    "10"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji je sledeći broj: 5, 10, 15, 20, …?",
+   "o": [
+    "25",
+    "30",
+    "22"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji je sledeći broj: 1, 1, 2, 3, 5, 8, …?",
+   "o": [
+    "13",
+    "11",
+    "12"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji je sledeći broj: 100, 90, 80, 70, …?",
+   "o": [
+    "60",
+    "65",
+    "50"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koji je sledeći broj: 1, 4, 9, 16, …?",
+   "o": [
+    "25",
+    "20",
+    "24"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko je rimski broj X?",
+   "o": [
+    "10",
+    "5",
+    "50"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko je rimski broj L?",
+   "o": [
+    "50",
+    "100",
+    "500"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko je rimski broj C?",
+   "o": [
+    "100",
+    "1000",
+    "50"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko je rimski broj XIV?",
+   "o": [
+    "14",
+    "16",
+    "9"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko je rimski broj M?",
+   "o": [
+    "1000",
+    "500",
+    "100"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko ivica ima kocka?",
+   "o": [
+    "12",
+    "8",
+    "6"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko temena ima kocka?",
+   "o": [
+    "8",
+    "6",
+    "12"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko stranica ima šestougao?",
+   "o": [
+    "6",
+    "5",
+    "8"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko stranica ima osmougao?",
+   "o": [
+    "8",
+    "6",
+    "10"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko stepeni ima pravi ugao?",
+   "o": [
+    "90",
+    "180",
+    "45"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliki je zbir uglova u trouglu?",
+   "o": [
+    "180°",
+    "360°",
+    "90°"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko stepeni ima pun krug?",
+   "o": [
+    "360",
+    "180",
+    "100"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Ako je danas sreda, koji je dan prekosutra?",
+   "o": [
+    "Petak",
+    "Četvrtak",
+    "Subota"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Ako je juče bio ponedeljak, koji je dan sutra?",
+   "o": [
+    "Sreda",
+    "Utorak",
+    "Četvrtak"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko meseci ima u tri godine?",
+   "o": [
+    "36",
+    "30",
+    "24"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko minuta ima u dva i po sata?",
+   "o": [
+    "150",
+    "120",
+    "250"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Šta je teže: kilogram gvožđa ili kilogram perja?",
+   "o": [
+    "Isto su teški",
+    "Gvožđe",
+    "Perje"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko je pola od pola?",
+   "o": [
+    "Četvrtina",
+    "Trećina",
+    "Ceo"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja reč je suprotna reči „brzo“?",
+   "o": [
+    "Sporo",
+    "Glasno",
+    "Tiho"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja reč je suprotna reči „visok“?",
+   "o": [
+    "Nizak",
+    "Debeo",
+    "Širok"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja reč je suprotna reči „hladno“?",
+   "o": [
+    "Toplo",
+    "Mokro",
+    "Mekano"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja reč je suprotna reči „dan“?",
+   "o": [
+    "Noć",
+    "Jutro",
+    "Podne"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove reč koja ima isto značenje kao druga reč?",
+   "o": [
+    "Sinonim",
+    "Antonim",
+    "Homonim"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Kako se zove reč suprotnog značenja?",
+   "o": [
+    "Antonim",
+    "Sinonim",
+    "Glagol"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja vrsta reči označava radnju (npr. trčati)?",
+   "o": [
+    "Glagol",
+    "Imenica",
+    "Pridev"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja vrsta reči označava ime bića ili predmeta?",
+   "o": [
+    "Imenica",
+    "Glagol",
+    "Prilog"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja vrsta reči označava osobinu (npr. lep)?",
+   "o": [
+    "Pridev",
+    "Imenica",
+    "Broj"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko samoglasnika ima srpski jezik?",
+   "o": [
+    "5",
+    "6",
+    "7"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koja reč se čita isto i unazad?",
+   "o": [
+    "Oko",
+    "Uho",
+    "Nos"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Šta ima noge, a ne hoda?",
+   "o": [
+    "Sto",
+    "Pas",
+    "Patka"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Šta ima zube, a ne grize?",
+   "o": [
+    "Češalj",
+    "Pas",
+    "Krokodil"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Šta ima vrat, a nema glavu?",
+   "o": [
+    "Flaša",
+    "Žirafa",
+    "Labud"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Šta ima kazaljke, a nema ruke?",
+   "o": [
+    "Sat",
+    "Kompas",
+    "Termometar"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Šta se više uzima, to je veće?",
+   "o": [
+    "Rupa",
+    "Torta",
+    "Kamen"
+   ],
+   "t": 0
+  },
+  {
+   "p": "Koliko je 3 + 3 × 3?",
+   "o": [
+    "12",
+    "18",
+    "9"
+   ],
+   "t": 0
+  }
+ ]
+}
