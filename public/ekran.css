@@ -105,7 +105,7 @@ body.providno { background: transparent; }
 .red span.n { width: 46px; flex: none; }
 .red span.i { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 10px; }
 .red b { color: #c62f2f; }
-.red.z span.i::after { content: ' ★'; color: #e0a800; }
+.red.z span.n { font-size: 30px; }
 .red.novo { background: rgba(255, 226, 122, .7); }
 
 /* ---------------- katedra, sova, balon ---------------- */
@@ -136,11 +136,12 @@ body.providno { background: transparent; }
 @keyframes obavOut { to { opacity: 0; transform: translateY(-20px); } }
 
 /* ---------------- bonus traka ---------------- */
-#bonus { bottom: 70px; right: 40px; left: 40px; display: flex; gap: 20px; }
-#bonus > div { flex: 1; background: #2a4d3a; border: 6px solid #8a5a2b; border-radius: 14px; color: #f4f4ec; padding: 16px 20px; font-size: 30px; font-weight: 800; display: flex; align-items: center; gap: 14px; transition: box-shadow .3s; }
-#bonus i { font-style: normal; font-size: 44px; }
-#bonus b { color: #ffe27a; }
-#bonus small { display: block; font-size: 20px; font-weight: 700; opacity: .8; }
+#bonus { bottom: 60px; right: 40px; left: 40px; display: flex; gap: 16px; }
+#bonus > div { flex: 1; min-width: 0; background: #2a4d3a; border: 6px solid #8a5a2b; border-radius: 14px; color: #f4f4ec; padding: 12px 14px; display: flex; align-items: center; gap: 10px; transition: box-shadow .3s; }
+#bonus i { font-style: normal; font-size: 40px; flex: none; }
+#bonus span { min-width: 0; }
+#bonus b { display: block; color: #ffe27a; font-size: 29px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#bonus small { display: block; font-size: 20px; font-weight: 700; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #bonus.sija > div { animation: sjaj 1s ease-in-out infinite alternate; }
 @keyframes sjaj { from { box-shadow: 0 0 0 rgba(255,226,122,0); } to { box-shadow: 0 0 34px rgba(255,226,122,.9); } }
 

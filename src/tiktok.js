@@ -101,6 +101,10 @@ export class TikTok extends EventEmitter {
       const p = poklonIz(data);
       if (k && p.gotovo && p.coins > 0) this.emit('poklon', k, p.ime, p.coins);
     });
+    veza.on(WebcastEvent.SHARE, (data) => {
+      const k = korisnikIz(data.user);
+      if (k) this.emit('deljenje', k);
+    });
     veza.on(WebcastEvent.FOLLOW, (data) => {
       const k = korisnikIz(data.user);
       if (k) this.emit('pracenje', k);

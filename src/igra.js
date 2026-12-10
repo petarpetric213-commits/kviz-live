@@ -165,6 +165,22 @@ export class Igra extends EventEmitter {
     return poeni;
   }
 
+  /** Deljenje (share) live-a. Ista osoba dobija poene najviše jednom na deljenjeRazmak sekundi. */
+  deljenje(korisnik) {
+    if (!korisnik?.kljuc || !(this.config.poenaZaDeljenje > 0)) return 0;
+    const ig = this._igrac(korisnik);
+    const sada = this.sat.now();
+    if (ig.poslednjeDeljenje != null && sada - ig.poslednjeDeljenje < this.config.deljenjeRazmak * 1000) return 0;
+    ig.poslednjeDeljenje = sada;
+    const poeni = this.config.poenaZaDeljenje;
+    ig.ukupno += poeni;
+    ig.runda += poeni;
+    ig.bonusDeljenje += poeni;
+    this.emit('obavestenje', { tip: 'deljenje', ime: ig.ime, avatar: ig.avatar, poeni });
+    this._javi();
+    return poeni;
+  }
+
   // ------------------------------------------------------------------ stanje za ekran
 
   tabela(polje = 'ukupno', n = 10) {
@@ -213,6 +229,7 @@ export class Igra extends EventEmitter {
         poenaZaTapkanje: this.config.poenaZaTapkanje,
         poenaPoCoinu: this.config.poenaPoCoinu,
         maksPoenaPoPoklonu: this.config.maksPoenaPoPoklonu,
+        poenaZaDeljenje: this.config.poenaZaDeljenje,
       },
       preostaloPitanjaUBanci: this.banka.preostalo,
       ukupnoPitanjaUBanci: this.banka.ukupno,
@@ -226,7 +243,8 @@ export class Igra extends EventEmitter {
     if (!ig) {
       ig = {
         kljuc: k.kljuc, ime: k.ime || k.kljuc, avatar: k.avatar || null,
-        ukupno: 0, runda: 0, tacnih: 0, tapkanja: 0, bonusTapkanje: 0, bonusPoklon: 0,
+        ukupno: 0, runda: 0, tacnih: 0, tapkanja: 0, bonusTapkanje: 0, bonusPoklon: 0, bonusDeljenje: 0,
+        poslednjeDeljenje: null,
         redosled: this.igraci.size,
       };
       this.igraci.set(k.kljuc, ig);

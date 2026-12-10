@@ -11,6 +11,27 @@ const primer = path.join(KOREN, 'podesavanja.primer.env');
 const izvor = fs.existsSync(glavni) ? glavni : primer;
 const ucitano = dotenv.parse(fs.readFileSync(izvor, 'utf8').replace(/^\uFEFF/, ''));
 
+
+/**
+ * Podešavanja koja se mogu menjati i uživo, sa kontrolne table.
+ * env = ime u podesavanja.env, podr = podrazumevano, min/max = dozvoljeno.
+ */
+export const PODESIVO = {
+  vremeZaOdgovor:      { env: 'VREME_ZA_ODGOVOR', podr: 20, min: 5, max: 120, grupa: 'Vreme', opis: 'Vreme za odgovor (sekundi)' },
+  pauzaPosleOdgovora:  { env: 'PAUZA_POSLE_ODGOVORA', podr: 25, min: 3, max: 300, grupa: 'Vreme', opis: 'Bonus vreme posle tačnog odgovora (sekundi)' },
+  pitanjaPoRundi:      { env: 'PITANJA_PO_RUNDI', podr: 10, min: 1, max: 100, grupa: 'Vreme', opis: 'Pitanja u jednoj rundi' },
+  pauzaPosleRunde:     { env: 'PAUZA_POSLE_RUNDE', podr: 30, min: 3, max: 600, grupa: 'Vreme', opis: 'Pauza posle runde (sekundi)' },
+  poeniZaPrvog:        { env: 'POENI_ZA_PRVOG', podr: 100, min: 1, max: 100000, grupa: 'Poeni za odgovor', opis: 'Poeni za prvi tačan odgovor' },
+  poeniKorak:          { env: 'POENI_KORAK', podr: 10, min: 0, max: 100000, grupa: 'Poeni za odgovor', opis: 'Za koliko manje dobija svaki sledeći' },
+  poeniMinimum:        { env: 'POENI_MINIMUM', podr: 10, min: 0, max: 100000, grupa: 'Poeni za odgovor', opis: 'Najmanje poena za tačan odgovor' },
+  tapkanjaZaPoen:      { env: 'TAPKANJA_ZA_POEN', podr: 10, min: 1, max: 100000, grupa: 'Bonusi', opis: 'Koliko tapkanja treba' },
+  poenaZaTapkanje:     { env: 'POENA_ZA_TAPKANJE', podr: 1, min: 0, max: 100000, grupa: 'Bonusi', opis: '… za koliko poena' },
+  poenaPoCoinu:        { env: 'POENA_PO_COINU', podr: 1, min: 0, max: 1000, grupa: 'Bonusi', opis: 'Poena za 1 coin iz poklona', decimalno: true },
+  maksPoenaPoPoklonu:  { env: 'MAKS_POENA_PO_POKLONU', podr: 100, min: 0, max: 1000000, grupa: 'Bonusi', opis: 'Najviše poena po poklonu (0 = bez ograničenja)' },
+  poenaZaDeljenje:     { env: 'POENA_ZA_DELJENJE', podr: 5, min: 0, max: 100000, grupa: 'Bonusi', opis: 'Poena za deljenje (share) live-a (0 = isključeno)' },
+  deljenjeRazmak:      { env: 'DELJENJE_RAZMAK', podr: 60, min: 0, max: 3600, grupa: 'Bonusi', opis: 'Ista osoba dobija poene za deljenje najviše jednom na svakih … sekundi' },
+};
+
 function tekst(ime, podrazumevano) {
   const v = process.env[ime] ?? ucitano[ime];
   return v === undefined || v === '' ? podrazumevano : String(v).trim();
@@ -36,19 +57,7 @@ export const config = {
   nazivKviza: tekst('NAZIV_KVIZA', 'KVIZ VEČE'),
   imeVoditelja: tekst('IME_VODITELJA', 'Profesor Sova'),
 
-  vremeZaOdgovor: broj('VREME_ZA_ODGOVOR', 20, { min: 5, max: 120 }),
-  pauzaPosleOdgovora: broj('PAUZA_POSLE_ODGOVORA', 25, { min: 3, max: 300 }),
-  pitanjaPoRundi: broj('PITANJA_PO_RUNDI', 10, { min: 1, max: 100 }),
-  pauzaPosleRunde: broj('PAUZA_POSLE_RUNDE', 30, { min: 3, max: 600 }),
-
-  poeniZaPrvog: broj('POENI_ZA_PRVOG', 100, { min: 1 }),
-  poeniKorak: broj('POENI_KORAK', 10, { min: 0 }),
-  poeniMinimum: broj('POENI_MINIMUM', 10, { min: 0 }),
-
-  tapkanjaZaPoen: broj('TAPKANJA_ZA_POEN', 10, { min: 1 }),
-  poenaZaTapkanje: broj('POENA_ZA_TAPKANJE', 1, { min: 0 }),
-  poenaPoCoinu: broj('POENA_PO_COINU', 1, { min: 0 }),
-  maksPoenaPoPoklonu: broj('MAKS_POENA_PO_POKLONU', 100, { min: 0 }),
+  ...Object.fromEntries(Object.entries(PODESIVO).map(([k, d]) => [k, broj(d.env, d.podr, d)])),
 
   glas: tekst('GLAS', 'edge').toLowerCase(),
   glasIme: tekst('GLAS_IME', 'sr-RS-NicholasNeural'),
@@ -60,3 +69,38 @@ export const config = {
   port: broj('PORT', 3000, { min: 1, max: 65535 }),
   zahvaljujNaPoklonima: daNe('ZAHVALJUJ_NA_POKLONIMA', true),
 };
+
+/**
+ * Menja podešavanja uživo (sa kontrolne table) i upisuje ih u podesavanja.env.
+ * izmene: { vremeZaOdgovor: 30, ... }. Vraća spisak promenjenih ključeva.
+ */
+export function promeniPodesavanja(izmene) {
+  const promenjeno = [];
+  for (const [k, v] of Object.entries(izmene || {})) {
+    const d = PODESIVO[k];
+    if (!d) continue;
+    let n = Number(String(v).replace(',', '.'));
+    if (!Number.isFinite(n)) continue;
+    n = Math.min(d.max, Math.max(d.min, d.decimalno ? Math.round(n * 100) / 100 : Math.round(n)));
+    if (config[k] !== n) { config[k] = n; promenjeno.push(k); }
+  }
+  if (promenjeno.length) sacuvajUFajl(promenjeno);
+  return promenjeno;
+}
+
+function sacuvajUFajl(kljucevi) {
+  try {
+    let tekstFajla = fs.existsSync(glavni) ? fs.readFileSync(glavni, 'utf8') : fs.readFileSync(primer, 'utf8');
+    tekstFajla = tekstFajla.replace(/^\uFEFF/, '');
+    for (const k of kljucevi) {
+      const { env } = PODESIVO[k];
+      const red = `${env}=${config[k]}`;
+      const re = new RegExp(`^${env}=.*$`, 'm');
+      tekstFajla = re.test(tekstFajla) ? tekstFajla.replace(re, red) : `${tekstFajla.replace(/\s*$/, '')}\n${red}\n`;
+    }
+    fs.writeFileSync(glavni, tekstFajla);
+    config.izvorPodesavanja = path.basename(glavni);
+  } catch (e) {
+    console.error('[PODEŠAVANJA] Ne mogu da sačuvam podesavanja.env:', e.message);
+  }
+}

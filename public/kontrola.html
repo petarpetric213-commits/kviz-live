@@ -33,6 +33,10 @@
   .pregled { position: relative; width: 100%; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; border: 3px solid #8a5a2b; background: #000; }
   .pregled iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   code { background: #1f2a24; padding: 2px 6px; border-radius: 6px; }
+  .podesavanja h3 { margin: 14px 0 6px; font-size: 15px; color: #ffe27a; }
+  .podesavanja label { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+  .podesavanja input { width: 130px; text-align: right; }
+  .podesavanja input.izmenjeno { outline: 2px solid #ffe27a; }
 </style>
 </head>
 <body>
@@ -76,6 +80,17 @@
     </section>
 
     <section>
+      <h2>⚙️ Podešavanja (menjaš uživo)</h2>
+      <div class="pomoc">Promeni broj i klikni <b>Sačuvaj</b>. Vreme važi od sledećeg pitanja, a poeni odmah. Sve se pamti i za sledeći put. Ekran sam pokazuje nova pravila gledaocima.</div>
+      <div id="podesavanja" class="podesavanja"></div>
+      <div class="red">
+        <button class="zeleno" id="dSacuvaj">💾 Sačuvaj podešavanja</button>
+        <button class="sivo" id="dPonisti">Poništi izmene</button>
+        <span id="podPoruka" class="pomoc"></span>
+      </div>
+    </section>
+
+    <section>
       <h2>Trenutno pitanje (samo ti vidiš tačan odgovor)</h2>
       <div class="pitanje" id="trenutno">–</div>
     </section>
@@ -109,6 +124,7 @@
           <option value="Šešir|99">🎩 Šešir (99 coina)</option>
         </select>
         <button id="dPoklon">🎁 Pošalji poklon</button>
+        <button id="dDeljenje">🔁 Deljenje</button>
       </div>
     </section>
   </div>
@@ -152,7 +168,39 @@
     komanda('testPoklon', { ime: $('tIme').value, poklon, coins: Number(coins) });
   });
 
+  $('dDeljenje').addEventListener('click', () => komanda('testDeljenje', { ime: $('tIme').value }));
+
+  // ---- podešavanja uživo
+  let formaNapravljena = false;
+  function napraviFormu(pod) {
+    const grupe = {};
+    for (const [k, d] of Object.entries(pod)) (grupe[d.grupa] ||= []).push([k, d]);
+    $('podesavanja').innerHTML = Object.entries(grupe).map(([g, polja]) => `<h3>${esc(g)}</h3>` + polja.map(([k, d]) =>
+      `<label>${esc(d.opis)}<input type="number" data-pod="${k}" min="${d.min}" max="${d.max}" step="${d.decimalno ? '0.1' : '1'}"></label>`).join('')).join('');
+    document.querySelectorAll('[data-pod]').forEach((inp) => inp.addEventListener('input', () => inp.classList.add('izmenjeno')));
+    formaNapravljena = true;
+  }
+  function popuniFormu(pod, sve = false) {
+    document.querySelectorAll('[data-pod]').forEach((inp) => {
+      if (sve || (!inp.classList.contains('izmenjeno') && document.activeElement !== inp)) {
+        inp.value = pod[inp.dataset.pod].vrednost;
+        inp.classList.remove('izmenjeno');
+      }
+    });
+  }
+  $('dSacuvaj').addEventListener('click', () => {
+    const izmene = {};
+    document.querySelectorAll('[data-pod].izmenjeno').forEach((inp) => { if (inp.value !== '') izmene[inp.dataset.pod] = inp.value; });
+    if (!Object.keys(izmene).length) { $('podPoruka').textContent = 'Nema izmena.'; return; }
+    komanda('podesavanja', { izmene });
+    document.querySelectorAll('[data-pod]').forEach((inp) => inp.classList.remove('izmenjeno'));
+    $('podPoruka').textContent = '✔ Sačuvano!';
+    setTimeout(() => { $('podPoruka').textContent = ''; }, 3000);
+  });
+  $('dPonisti').addEventListener('click', () => { if (stanje) popuniFormu(stanje.podesivo, true); });
+
   function crtaj(m) {
+    if (m.podesivo) { if (!formaNapravljena) napraviFormu(m.podesivo); popuniFormu(m.podesivo); }
     const s = m.stanje, sv = m.server;
     const tik = sv.tiktok || '';
     $('sTikTok').textContent = tik;

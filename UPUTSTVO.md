@@ -49,11 +49,18 @@ Sačuvaj (Ctrl+S) i zatvori. Ostalo već stoji kako smo se dogovorili:
 | `TAPKANJA_ZA_POEN` | 10 | 10 tapkanja = +1 poen |
 | `POENA_PO_COINU` | 1 | 1 coin = 1 poen |
 | `MAKS_POENA_PO_POKLONU` | 100 | najviše 100 poena za jedan poklon (0 = bez ograničenja) |
+| `POENA_ZA_DELJENJE` | 5 | poena kad neko podeli (share) live (0 = isključeno) |
+| `DELJENJE_RAZMAK` | 60 | ista osoba dobija poene za deljenje najviše jednom u 60 sekundi (da ne bi spamovali) |
 | `GLAS_BRZINA` | +0% | brže priča: `+10%`, sporije: `-10%` |
 
 Sva ova pravila se vide i na ekranu (donja traka i tabla), pa gledaoci znaju koliko šta vredi.
 
-Posle svake promene ugasi program i ponovo pokreni `POKRENI.bat`.
+**Lakše:** sva vremena i poene menjaš i **uživo, sa kontrolne table**, u kartici **⚙️ Podešavanja**: upišeš broj i klikneš **Sačuvaj**.
+- Vreme važi od sledećeg pitanja, a poeni odmah.
+- Sve se pamti i za sledeći live.
+- Ekran sam pokazuje gledaocima nova pravila.
+
+Samo TikTok ime, glas i Azure ključ menjaš u ovom fajlu. Posle toga ugasi program i ponovo pokreni `POKRENI.bat`.
 
 ## 4. Pokretanje i proba (bez TikTok-a)
 
@@ -116,7 +123,8 @@ Ovo ćemo zajedno proveriti i namestiti ujutru, zavisno od toga šta tvoj nalog 
 - Odgovor se piše u komentar: **A**, **B** ili **C** (može i ceo odgovor, npr. „Sena“).
 - Važi samo **prvi** odgovor svake osobe na jedno pitanje.
 - Prvi tačan dobija 100, drugi 90, treći 80… najmanje 10. Netačan donosi 0.
-- **10 tapkanja = +1 poen**, **1 coin = 1 poen** (do 100 po poklonu). Ovo važi stalno, a posebno se ističe dok stoji tačan odgovor.
+- **10 tapkanja = +1 poen**, **1 coin = 1 poen** (do 100 po poklonu), **deljenje live-a = +5 poena** (jednom u minuti po osobi). Ovo važi stalno, a posebno se ističe dok stoji tačan odgovor.
+- Na tabeli i obaveštenjima se vidi **TikTok ime (nadimak)** svakog gledaoca. Prva tri imaju medalje 🥇🥈🥉.
 
 ## 8. Glas – Edge (besplatno) i Azure (rezerva)
 

@@ -39,11 +39,18 @@ export function rezultat(tacnoSlovo, tacnoTekst, prvi, brojTacnih, poeniZaPrvog 
 }
 
 export function pozivNaBonus(config) {
-  return nasumicno([
+  const recenice = [
     `Dok čekamo sledeće pitanje, tapkajte ekran! Svakih ${config.tapkanjaZaPoen} tapkanja donosi poen.`,
     `Mala pauza! Ko tapka ekran, skuplja dodatne poene za tabelu.`,
     `Sledeće pitanje stiže uskoro. Tapkanje ekrana vam donosi bonus poene!`,
-  ]);
+  ];
+  if (config.poenaZaDeljenje > 0) {
+    recenice.push(
+      `Podelite live sa drugarima! Deljenje vam donosi ${config.poenaZaDeljenje} poena.`,
+      `Ko podeli live, dobija ${config.poenaZaDeljenje} bonus poena! Što više drugara, to bolji kviz!`,
+    );
+  }
+  return nasumicno(recenice);
 }
 
 export function krajRunde(runda, pobednik) {

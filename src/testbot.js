@@ -34,6 +34,8 @@ export class TestBot {
       if (Math.random() < 0.5) {
         const p = POKLONI[Math.floor(Math.random() * POKLONI.length)];
         this.igra.poklon(this.nasumicanIgrac(), p.ime, p.coins);
+      } else if (Math.random() < 0.5) {
+        this.igra.deljenje(this.nasumicanIgrac());
       }
     }, 9000);
     this._naStanje();

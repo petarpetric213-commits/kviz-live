@@ -41,7 +41,7 @@
       <div class="pravila">
         <div>✏️ Odgovor napiši u komentarima: <b>A</b>, <b>B</b> ili <b>C</b></div>
         <div>⚡ Prvi tačan dobija <b id="pravPrvi">100</b>, drugi <b id="pravDrugi">90</b>…</div>
-        <div>👆 Tapkanje i 🎁 pokloni donose bonus poene</div>
+        <div id="pravBonus">👆 Tapkanje, 🎁 pokloni i 🔁 deljenje donose bonus poene</div>
       </div>
     </div>
 
@@ -143,8 +143,9 @@
 
   <!-- BONUSI -->
   <div id="bonus">
-    <div><i>👆</i><span><span id="bTap">10 tapkanja</span> = <b id="bTapPoeni">+1 poen</b></span></div>
-    <div><i>🎁</i><span>1 coin = <b id="bCoin">1 poen</b><small id="bMaks"></small></span></div>
+    <div><i>👆</i><span><b id="bTapPoeni">+1 poen</b><small id="bTap">za 10 tapkanja</small></span></div>
+    <div><i>🎁</i><span><b id="bCoin">1 coin = 1 poen</b><small id="bMaks"></small></span></div>
+    <div id="bDeljenjeKutija"><i>🔁</i><span><b id="bDeljenje">+5 poena</b><small>za deljenje live-a</small></span></div>
   </div>
 
   <div id="zvukDugme">🔊 Klikni ovde da uključiš zvuk</div>

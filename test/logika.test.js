@@ -13,6 +13,7 @@ const CFG = {
   vremeZaOdgovor: 20, pauzaPosleOdgovora: 25, pitanjaPoRundi: 3, pauzaPosleRunde: 30,
   poeniZaPrvog: 100, poeniKorak: 10, poeniMinimum: 10,
   tapkanjaZaPoen: 10, poenaZaTapkanje: 1, poenaPoCoinu: 1, maksPoenaPoPoklonu: 100,
+  poenaZaDeljenje: 5, deljenjeRazmak: 60,
 };
 
 // Lažni sat: vreme teče samo kad mi kažemo.
@@ -201,4 +202,32 @@ test('pobednik runde i rang runde', () => {
   sat.pomeri(30_000);
   assert.equal(igra.stanje().tabelaRunde.length, 0, 'poeni runde se nuluju');
   assert.equal(igra.tabela()[0].poeni, 300, 'ukupni poeni ostaju');
+});
+
+test('deljenje: +5 poena, ista osoba najviše jednom u 60 s, 0 = isključeno', () => {
+  const { igra, sat } = novaIgra();
+  assert.equal(igra.deljenje(k('maja')), 5);
+  assert.equal(igra.deljenje(k('maja')), 0, 'spam deljenje se ne računa');
+  assert.equal(igra.deljenje(k('nina')), 5, 'druga osoba može');
+  sat.pomeri(59_000);
+  assert.equal(igra.deljenje(k('maja')), 0);
+  sat.pomeri(1_000);
+  assert.equal(igra.deljenje(k('maja')), 5);
+  assert.equal(igra.tabela()[0].poeni, 10);
+  const { igra: bez } = novaIgra({ ...CFG, poenaZaDeljenje: 0 });
+  assert.equal(bez.deljenje(k('maja')), 0);
+  assert.equal(bez.tabela().length, 0);
+});
+
+test('promena podešavanja uživo važi od sledećeg pitanja', () => {
+  const cfg = { ...CFG };
+  const { igra, sat } = novaIgra(cfg);
+  igra.start(); sat.pomeri(12_000);
+  cfg.vremeZaOdgovor = 40; cfg.poeniZaPrvog = 200;
+  sat.pomeri(20_000); assert.equal(igra.faza, 'rezultat', 'tekuće pitanje zadržava staro vreme');
+  sat.pomeri(25_000); assert.equal(igra.faza, 'pitanje');
+  igra.komentar(k('a'), SL[igra.trenutno.tacan]);
+  assert.equal(igra.tabela()[0].poeni, 200);
+  sat.pomeri(39_000); assert.equal(igra.faza, 'pitanje');
+  sat.pomeri(1_000); assert.equal(igra.faza, 'rezultat');
 });

@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { WebSocketServer } from 'ws';
-import { config, KOREN } from './config.js';
+import { config, KOREN, PODESIVO, promeniPodesavanja } from './config.js';
 import { BankaPitanja } from './pitanja.js';
 import { Igra } from './igra.js';
 import { Glas, trajanjeMp3 } from './glas.js';
@@ -77,6 +77,8 @@ function paketStanja() {
       podesavanja: config.izvorPodesavanja,
       greskePitanja: banka.greske.length,
     },
+    // podešavanja koja kontrolna tabla može da menja uživo
+    podesivo: Object.fromEntries(Object.entries(PODESIVO).map(([k, d]) => [k, { ...d, vrednost: config[k] }])),
     // tačan odgovor za kontrolnu tablu (ekran ga ne prikazuje dok se ne otkrije)
     kontrola: { tacan: igra.trenutno && igra.faza !== 'cekanje' ? igra.trenutno.tacan : null },
   };
@@ -183,6 +185,7 @@ tiktok.on('status', (s) => { console.log(`[TIKTOK] ${s}`); javiStanje(); });
 tiktok.on('komentar', (k, tekst) => igra.komentar(k, tekst));
 tiktok.on('tapkanje', (k, n) => igra.tapkanje(k, n));
 tiktok.on('poklon', (k, ime, coins) => igra.poklon(k, ime, coins));
+tiktok.on('deljenje', (k) => igra.deljenje(k));
 tiktok.on('gledaoci', (n) => { gledaoci = n; javiStanje(); });
 
 function obradiKomandu(p) {
@@ -200,6 +203,12 @@ function obradiKomandu(p) {
     case 'testBotStop': bot.zaustavi(); return javiStanje();
     case 'testKomentar': return igra.komentar(bot.nasumicanIgrac(p.ime), String(p.tekst || ''));
     case 'testTapkanje': return igra.tapkanje(bot.nasumicanIgrac(p.ime), Number(p.broj) || 10);
+    case 'testDeljenje': return igra.deljenje(bot.nasumicanIgrac(p.ime));
+    case 'podesavanja': {
+      const promenjeno = promeniPodesavanja(p.izmene);
+      if (promenjeno.length) console.log(`[PODEŠAVANJA] Promenjeno: ${promenjeno.map((k) => `${PODESIVO[k].env}=${config[k]}`).join(', ')}`);
+      return javiStanje();
+    }
     case 'testPoklon': return igra.poklon(bot.nasumicanIgrac(p.ime), p.poklon || 'Ruža', Number(p.coins) || 1);
     default: return undefined;
   }
