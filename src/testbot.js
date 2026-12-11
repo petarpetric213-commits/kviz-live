@@ -9,8 +9,11 @@ const POKLONI = [
 ];
 
 export class TestBot {
-  constructor(igra) {
+  constructor(igra, { komentar, ulazak } = {}) {
     this.igra = igra;
+    // komentari idu kroz server (da i Sova može da reaguje na njih)
+    this.komentar = komentar || ((k, t) => igra.komentar(k, t));
+    this.ulazak = ulazak || (() => {});
     this.tajmeri = new Set();
     this.radi = false;
     this.poslednjePitanje = null;
@@ -38,6 +41,14 @@ export class TestBot {
         this.igra.deljenje(this.nasumicanIgrac());
       }
     }, 9000);
+    // neko uđe na live, ponekad napiše pozdrav ili pohvalu
+    this._ponavljaj(() => {
+      if (Math.random() < 0.6) this.ulazak(this.nasumicanIgrac());
+      if (Math.random() < 0.35) {
+        const t = ['ćao svima', 'pozdrav iz Niša', 'bravo sova', '❤️❤️', 'kako se igra?', 'super kviz', 'zdravo'];
+        this.komentar(this.nasumicanIgrac(), t[Math.floor(Math.random() * t.length)]);
+      }
+    }, 7000);
     this._naStanje();
   }
 
@@ -70,7 +81,7 @@ export class TestBot {
         const pogodi = Math.random() < 0.65;
         const izbor = pogodi ? tacan : (tacan + 1 + Math.floor(Math.random() * 2)) % 3;
         const tekst = Math.random() < 0.8 ? slova[izbor] : this.igra.trenutno?.opcije[izbor] ?? slova[izbor];
-        this.igra.komentar(this.nasumicanIgrac(ime), tekst);
+        this.komentar(this.nasumicanIgrac(ime), tekst);
       }, Math.max(300, kasnjenje));
       this.tajmeri.add(t);
     }

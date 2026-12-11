@@ -114,17 +114,18 @@ export class Igra extends EventEmitter {
   // ------------------------------------------------------------------ događaji sa TikTok-a
 
   /** korisnik: { kljuc, ime, avatar } */
+  /** Vraća true ako je komentar bio odgovor na pitanje (tada Sova ne "ćaska" o njemu). */
   komentar(korisnik, tekst) {
-    if (this.faza !== 'pitanje' || this.pauzirano || !this.trenutno || !korisnik?.kljuc) return;
+    if (this.faza !== 'pitanje' || this.pauzirano || !this.trenutno || !korisnik?.kljuc) return false;
     const t = this.trenutno;
-    if (t.odgovorili.has(korisnik.kljuc)) return; // važi samo prvi odgovor
     const izbor = prepoznajOdgovor(tekst, t.opcije);
-    if (izbor < 0) return;
+    if (izbor < 0) return false;
+    if (t.odgovorili.has(korisnik.kljuc)) return true; // važi samo prvi odgovor
 
     t.odgovorili.add(korisnik.kljuc);
     t.brojOdgovora[izbor]++;
     const ig = this._igrac(korisnik);
-    if (izbor !== t.tacan) { this._javi(); return; }
+    if (izbor !== t.tacan) { this._javi(); return true; }
 
     const mesto = t.tacni.length + 1;
     const poeni = poeniZaMesto(mesto, this.config);
@@ -136,6 +137,7 @@ export class Igra extends EventEmitter {
       sekundi: Math.max(0, (this.sat.now() - t.pocetak) / 1000),
     });
     this._javi();
+    return true;
   }
 
   /** Tapkanje (lajkovi): broj = koliko novih tapkanja je stiglo. */

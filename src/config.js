@@ -90,6 +90,8 @@ export const config = {
 
   port: broj('PORT', 3000, { min: 1, max: 65535 }),
   zahvaljujNaPoklonima: daNe('ZAHVALJUJ_NA_POKLONIMA', true),
+  pozdravljajNove: daNe('POZDRAVLJAJ_NOVE', true),
+  reagujNaKomentare: daNe('REAGUJ_NA_KOMENTARE', true),
 };
 
 if (izvor === glavni && !/^VERZIJA_BODOVANJA=/m.test(fs.readFileSync(glavni, 'utf8'))) {
@@ -115,6 +117,20 @@ export function promeniPodesavanja(izmene) {
   }
   if (promenjeno.length) sacuvajUFajl(promenjeno);
   return promenjeno;
+}
+
+// prekidači koji se menjaju uživo sa kontrolne table (da/ne)
+export const PREKIDACI = {
+  pozdravljajNove: { env: 'POZDRAVLJAJ_NOVE', opis: 'Pozdravljaj nove', pomoc: 'kad neko uđe na live' },
+  reagujNaKomentare: { env: 'REAGUJ_NA_KOMENTARE', opis: 'Reaguj na komentare', pomoc: 'ćao, bravo, kako se igra…' },
+};
+
+export function promeniPrekidac(kljuc, vrednost) {
+  const d = PREKIDACI[kljuc];
+  if (!d) return false;
+  config[kljuc] = Boolean(vrednost);
+  upisiRedove({ [d.env]: config[kljuc] ? 'da' : 'ne' });
+  return true;
 }
 
 /** Upisuje TikTok ime (sa kontrolne table) i čuva ga u podesavanja.env. */

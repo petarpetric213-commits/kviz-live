@@ -21,6 +21,12 @@
   .tiktokIme input { flex: 1; min-width: 0; font: inherit; font-size: 17px; padding: 10px 12px; border-radius: 10px; border: 2px solid #ffffff33; background: #0f2219; color: #fff; }
   .tiktokIme input.prazno { border-color: #ffe27a; }
   .tiktokIme small { display: block; margin-top: 6px; font-size: 13px; opacity: .75; min-height: 1em; }
+  .prekidaci { display: flex; flex-direction: column; gap: 10px; }
+  .prekidac { display: flex; align-items: center; gap: 12px; }
+  .prekidac button { min-width: 150px; }
+  .prekidac button.ukljuceno { background: #1c9a55; }
+  .prekidac button.iskljuceno { background: #56635b; }
+  .prekidac span { font-size: 15px; } .prekidac small { display: block; opacity: .7; font-size: 13px; }
   .ok { color: #7dff9b; } .lose { color: #ff8a8a; } .zuto { color: #ffe27a; }
   .dugmad { display: flex; flex-wrap: wrap; gap: 10px; }
   button { font: inherit; font-size: 16px; font-weight: 700; padding: 12px 16px; border-radius: 10px; border: none; cursor: pointer; background: #3f6b52; color: #fff; }
@@ -91,6 +97,12 @@
     </section>
 
     <section>
+      <h2>💬 Sova priča sa ljudima</h2>
+      <div id="prekidaci" class="prekidaci"></div>
+      <div class="pomoc">Sova priča samo kad je slobodna (nikad ne prekida pitanje), najviše jednom na ~17 sekundi, i ne izgovara psovke.</div>
+    </section>
+
+    <section>
       <h2>⚙️ Podešavanja (menjaš uživo)</h2>
       <div class="pomoc">Promeni broj i klikni <b>Sačuvaj</b>. Vreme važi od sledećeg pitanja, a poeni odmah. Sve se pamti i za sledeći put. Ekran sam pokazuje nova pravila gledaocima.</div>
       <div id="podesavanja" class="podesavanja"></div>
@@ -136,6 +148,7 @@
         </select>
         <button id="dPoklon">🎁 Pošalji poklon</button>
         <button id="dDeljenje">🔁 Deljenje</button>
+        <button id="dUlazak">🚪 Neko je ušao</button>
       </div>
     </section>
   </div>
@@ -163,6 +176,21 @@
 
   function esc(s) { return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
   function komanda(k, dodatno = {}) { if (ws?.readyState === 1) ws.send(JSON.stringify({ komanda: k, ...dodatno })); }
+  function crtajPrekidace(lista) {
+    const box = $('prekidaci');
+    const kljuc = JSON.stringify(lista);
+    if (box.dataset.k === kljuc) return;
+    box.dataset.k = kljuc;
+    box.innerHTML = lista.map((p) => `
+      <div class="prekidac">
+        <button class="${p.vrednost ? 'ukljuceno' : 'iskljuceno'}" data-prekidac="${p.kljuc}" data-v="${p.vrednost ? 1 : 0}">${p.vrednost ? '✅ UKLJUČENO' : '⛔ ISKLJUČENO'}</button>
+        <span>${p.opis}<small>${p.pomoc}</small></span>
+      </div>`).join('');
+  }
+  $('prekidaci').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-prekidac]');
+    if (b) komanda('prekidac', { kljuc: b.dataset.prekidac, vrednost: b.dataset.v !== '1' });
+  });
   function sacuvajTikTok() {
     const polje = $('tiktokIme');
     const ime = polje.value.trim().replace(/^@+/, '');
@@ -194,6 +222,7 @@
   });
 
   $('dDeljenje').addEventListener('click', () => komanda('testDeljenje', { ime: $('tIme').value }));
+  $('dUlazak').addEventListener('click', () => komanda('testUlazak', { ime: $('tIme').value }));
 
   // ---- podešavanja uživo
   let formaNapravljena = false;
@@ -240,6 +269,7 @@
     $('sFaza').textContent = (s.pauzirano ? '⏸ PAUZA · ' : '') + (FAZE[s.faza] || s.faza) + (s.faza !== 'cekanje' ? ` · runda ${s.runda}, pitanje ${s.pitanjeURundi}/${s.pitanjaPoRundi}` : '');
     $('sIgraci').textContent = s.brojIgraca;
     $('sBanka').textContent = `${s.preostaloPitanjaUBanci} neiskorišćenih od ${s.ukupnoPitanjaUBanci}` + (sv.greskePitanja ? ` (⚠ ${sv.greskePitanja} neispravnih preskočeno)` : '');
+    crtajPrekidace(sv.prekidaci || []);
     $('sBot').textContent = sv.testBot ? 'UKLJUČENI' : 'isključeni';
     $('sBot').className = sv.testBot ? 'zuto' : '';
     $('dPauza').textContent = s.pauzirano ? '▶ Nastavi' : '⏸ Pauza';

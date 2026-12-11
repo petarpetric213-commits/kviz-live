@@ -4,7 +4,8 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { WebSocketServer } from 'ws';
-import { config, KOREN, PODESIVO, promeniPodesavanja, promeniTikTokIme } from './config.js';
+import { config, KOREN, PODESIVO, PREKIDACI, promeniPodesavanja, promeniTikTokIme, promeniPrekidac } from './config.js';
+import { Razgovor } from './razgovor.js';
 import { BankaPitanja } from './pitanja.js';
 import { Igra } from './igra.js';
 import { Glas, trajanjeMp3 } from './glas.js';
@@ -36,7 +37,12 @@ if (banka.greske.length) {
 const igra = new Igra({ config, banka });
 const glas = new Glas(config);
 const tiktok = new TikTok(config.tiktokKorisnik);
-const bot = new TestBot(igra);
+const razgovor = new Razgovor({ config });
+// komentar: prvo igra (odgovor A/B/C), a ako nije odgovor – Sova možda reaguje
+function komentar(k, tekst) {
+  if (!igra.komentar(k, tekst)) razgovor.komentar(k, tekst);
+}
+const bot = new TestBot(igra, { komentar, ulazak: (k) => razgovor.ulazak(k) });
 let gledaoci = 0;
 
 // ------------------------------------------------------------------ web server
@@ -76,6 +82,7 @@ function paketStanja() {
       glasGreska: glas.poslednjaGreska,
       gledaoci,
       testBot: bot.radi,
+      prekidaci: Object.entries(PREKIDACI).map(([kljuc, d]) => ({ kljuc, opis: d.opis, pomoc: d.pomoc, vrednost: Boolean(config[kljuc]) })),
       podesavanja: config.izvorPodesavanja,
       greskePitanja: banka.greske.length,
     },
@@ -204,6 +211,22 @@ async function obradiRed() {
   }
 }
 
+// Sova ćaska (pozdravi, reakcije) samo kad je potpuno slobodna i igra nije u ključnom trenutku
+function sovaJeSlobodna() {
+  if (radi || red.length || zadrzanoDo || govoriDo > Date.now() - 800) return false;
+  const st = igra.stanje();
+  if (st.pauzirano) return true;
+  // ne priča u poslednjih 6 s pitanja ni dok se otkriva rezultat
+  if (st.faza === 'pitanje' && st.preostaloMs < 6000) return false;
+  if (st.faza === 'rezultat' && st.trajanjeMs - st.preostaloMs < 1500) return false;
+  return true;
+}
+setInterval(() => {
+  if (!sovaJeSlobodna()) return;
+  const tekst = razgovor.sledece();
+  if (tekst) dodajGovor(tekst, 'nizak');
+}, 1500).unref();
+
 // zahvalnice na poklonima se skupljaju par sekundi pa se izgovore zajedno
 let pokloniZaZahvalnicu = [];
 let zahvalnicaTajmer = null;
@@ -254,7 +277,8 @@ igra.on('krajRunde', ({ runda, tabela }) => {
 });
 
 tiktok.on('status', (s) => { console.log(`[TIKTOK] ${s}`); javiStanje(); });
-tiktok.on('komentar', (k, tekst) => igra.komentar(k, tekst));
+tiktok.on('komentar', komentar);
+tiktok.on('ulazak', (k) => razgovor.ulazak(k));
 tiktok.on('tapkanje', (k, n) => igra.tapkanje(k, n));
 tiktok.on('poklon', (k, ime, coins) => igra.poklon(k, ime, coins));
 tiktok.on('deljenje', (k) => igra.deljenje(k));
@@ -273,7 +297,11 @@ function obradiKomandu(p) {
     case 'reci': return dodajGovor(String(p.tekst || '').slice(0, 400), 'visok');
     case 'testBotStart': bot.pokreni(); return javiStanje();
     case 'testBotStop': bot.zaustavi(); return javiStanje();
-    case 'testKomentar': return igra.komentar(bot.nasumicanIgrac(p.ime), String(p.tekst || ''));
+    case 'testKomentar': return komentar(bot.nasumicanIgrac(p.ime), String(p.tekst || ''));
+    case 'testUlazak': return razgovor.ulazak(bot.nasumicanIgrac(p.ime));
+    case 'prekidac':
+      if (promeniPrekidac(p.kljuc, p.vrednost)) console.log(`[PODEŠAVANJA] ${PREKIDACI[p.kljuc].opis}: ${config[p.kljuc] ? 'uključeno' : 'isključeno'}`);
+      return javiStanje();
     case 'testTapkanje': return igra.tapkanje(bot.nasumicanIgrac(p.ime), Number(p.broj) || 10);
     case 'testDeljenje': return igra.deljenje(bot.nasumicanIgrac(p.ime));
     case 'podesavanja': {
