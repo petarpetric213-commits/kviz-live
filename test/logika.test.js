@@ -37,6 +37,8 @@ function lazniSat() {
 
 function novaIgra(cfg = CFG) {
   const banka = new BankaPitanja({ folder: path.join(KOREN, 'pitanja'), fajlIskoriscenih: null });
+  // testovi bodovanja računaju sa lakim pitanjima (težina 1 = bez množioca)
+  for (const p of banka.sva) p.n = 1;
   const sat = lazniSat();
   const igra = new Igra({ config: cfg, banka, sat });
   const govor = []; igra.on('govor', (g) => govor.push(g));
@@ -362,7 +364,7 @@ test('tabela nedelje: sabira poene, pamti između pokretanja, nova nedelja kreć
 
 test('banka: nova pitanja idu prva, izglasana oblast se poštuje', () => {
   const b = new BankaPitanja({ folder: path.join(KOREN, 'pitanja'), fajlIskoriscenih: null });
-  b.sva.slice(0, 5).forEach((p) => { p.novo = true; });
+  b.sva.forEach((p, i) => { p.novo = i < 5; });
   const nova = new Set(b.sva.slice(0, 5).map((p) => p.id));
   for (let i = 0; i < 5; i++) assert.ok(nova.has(b.sledece().id));
   const oblast = b.kategorije()[0].naziv;

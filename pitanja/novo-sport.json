@@ -104,16 +104,6 @@
 "n": 2
 },
 {
-"p": "U kom gradu se igra Rolan Garos?",
-"o": [
-"Parizu",
-"Londonu",
-"Njujorku"
-],
-"t": 0,
-"n": 2
-},
-{
 "p": "U kom gradu se igra Vimbldon?",
 "o": [
 "Londonu",
@@ -658,16 +648,6 @@
 "Jamajke",
 "SAD",
 "Kenije"
-],
-"t": 0,
-"n": 2
-},
-{
-"p": "Koliko je dug maraton?",
-"o": [
-"42,195 km",
-"40 km",
-"45 km"
 ],
 "t": 0,
 "n": 2
