@@ -30,6 +30,7 @@ export class Igra extends EventEmitter {
     this.banka = banka;
     this.sat = sat;
     this.igraci = new Map();
+    this.cekajGlas = false; // server uključi kad je glas uključen
     this.resetujSve();
   }
 
@@ -44,6 +45,9 @@ export class Igra extends EventEmitter {
     this.pitanjeURundi = 0;
     this.ukupnoPitanja = 0;
     this.trenutno = null;
+    this.pripremljeno = null;
+    this.brojacFaza = (this.brojacFaza || 0) + 1; // stari "kreni" posle reseta ne važi
+    this.cekaGlasSekundi = null;
     this.pobedniciRunde = [];
     this.poslednjiPobednikRunde = null;
     this.krajFaze = 0;
@@ -56,17 +60,20 @@ export class Igra extends EventEmitter {
   start() {
     if (this.pauzirano) return this.nastavi();
     if (this.faza !== 'cekanje') return;
-    this.emit('govor', { tekst: R.dobrodoslica(this.config), prioritet: 'visok' });
     // kratko čekanje da se dobrodošlica izgovori, pa prvo pitanje
-    this._postaviFazu('uvod', 12);
+    this._fazaSaGovorom(R.dobrodoslica(this.config), 'uvod', 12);
+    this._pripremiSledece();
   }
 
   pauziraj() {
     if (this.pauzirano || this.faza === 'cekanje') return;
     this.pauzirano = true;
-    this.preostaloPrePauze = Math.max(0, this.krajFaze - this.sat.now());
+    this.preostaloPrePauze = this.cekaGlasSekundi != null
+      ? this.cekaGlasSekundi * 1000 // sat još nije ni krenuo (čekao se glas)
+      : Math.max(0, this.krajFaze - this.sat.now());
+    this.cekaGlasSekundi = null;
     this._otkaziTajmer();
-    this.emit('govor', { tekst: R.pauza(), prioritet: 'visok' });
+    this.emit('govor', { tekst: R.pauza(), prioritet: 'visok', prekini: true });
     this._javi();
   }
 
@@ -255,6 +262,25 @@ export class Igra extends EventEmitter {
     return ig;
   }
 
+  /**
+   * Prelazak u fazu koju Sova najavljuje. Kad je glas uključen (cekajGlas), sat faze
+   * kreće tek kad glas bude spreman (server pozove kreni) – tekst, sat i glas idu zajedno.
+   * Ako glas ne stigne, faza ipak teče (rezerva od 10 s).
+   */
+  _fazaSaGovorom(tekst, faza, sekundi) {
+    const token = ++this.brojacFaza;
+    this._postaviFazu(faza, this.cekajGlas ? sekundi + 10 : sekundi);
+    let pokrenuto = !this.cekajGlas;
+    this.cekaGlasSekundi = pokrenuto ? null : sekundi;
+    const kreni = () => {
+      if (pokrenuto || token !== this.brojacFaza || this.pauzirano || this.faza !== faza) return;
+      pokrenuto = true;
+      this.cekaGlasSekundi = null;
+      this._postaviFazu(faza, sekundi);
+    };
+    this.emit('govor', { tekst, prioritet: 'visok', prekini: true, kreni });
+  }
+
   _postaviFazu(faza, sekundi) {
     this.faza = faza;
     this.trajanjeFaze = sekundi;
@@ -289,8 +315,30 @@ export class Igra extends EventEmitter {
     }
   }
 
+  /**
+   * Bira sledeće pitanje unapred (dok traje uvod ili bonus vreme), da bi glas
+   * bio napravljen pre nego što se pitanje pojavi – tekst i glas tada kreću zajedno.
+   */
+  _pripremiSledece() {
+    try {
+      const br = this.faza === 'rezultat' && this.pitanjeURundi >= this.config.pitanjaPoRundi ? 1 : this.pitanjeURundi + 1;
+      const p = this.banka.sledece();
+      const tekst = R.pitanje(br, p.tekst, p.opcije, this._poslednje(br));
+      this.pripremljeno = { p, br, tekst, poslednje: this._poslednje(br) };
+      this.emit('pripremi', tekst);
+    } catch {
+      this.pripremljeno = null;
+    }
+  }
+
+  _poslednje(br) {
+    return br === this.config.pitanjaPoRundi && this.config.pitanjaPoRundi > 1;
+  }
+
   _novoPitanje() {
-    const p = this.banka.sledece();
+    const pr = this.pripremljeno;
+    this.pripremljeno = null;
+    const p = pr ? pr.p : this.banka.sledece();
     this.pitanjeURundi += 1;
     this.ukupnoPitanja += 1;
     this.trenutno = {
@@ -300,12 +348,11 @@ export class Igra extends EventEmitter {
       brojOdgovora: p.opcije.map(() => 0),
       tacni: [],
     };
-    const poslednje = this.pitanjeURundi === this.config.pitanjaPoRundi && this.config.pitanjaPoRundi > 1;
-    this.emit('govor', {
-      tekst: R.pitanje(this.pitanjeURundi, p.tekst, p.opcije, poslednje),
-      prioritet: 'visok',
-    });
-    this._postaviFazu('pitanje', this.config.vremeZaOdgovor);
+    // pripremljen tekst važi ako se broj pitanja i "poslednje u rundi" nisu promenili
+    const tekst = pr && pr.br === this.pitanjeURundi && pr.poslednje === this._poslednje(this.pitanjeURundi)
+      ? pr.tekst
+      : R.pitanje(this.pitanjeURundi, p.tekst, p.opcije, this._poslednje(this.pitanjeURundi));
+    this._fazaSaGovorom(tekst, 'pitanje', this.config.vremeZaOdgovor);
   }
 
   _otkrijOdgovor() {
@@ -316,8 +363,8 @@ export class Igra extends EventEmitter {
     if (this.config.tapkanjaZaPoen > 0 && this.config.poenaZaTapkanje > 0 && Math.random() < 0.6) {
       tekst += ` ${R.pozivNaBonus(this.config)}`;
     }
-    this.emit('govor', { tekst, prioritet: 'visok' });
-    this._postaviFazu('rezultat', this.config.pauzaPosleOdgovora);
+    this._fazaSaGovorom(tekst, 'rezultat', this.config.pauzaPosleOdgovora);
+    this._pripremiSledece();
   }
 
   _krajRunde() {
@@ -328,9 +375,8 @@ export class Igra extends EventEmitter {
       ? { ime: pobednik.ime, avatar: pobednik.avatar, runda: pobednik.runda, ukupno: pobednik.ukupno }
       : null;
     if (pobednik) this.pobedniciRunde.push({ runda: this.runda, ime: pobednik.ime, poeni: pobednik.runda });
-    this.emit('govor', { tekst: R.krajRunde(this.runda, this.poslednjiPobednikRunde), prioritet: 'visok' });
     this.emit('krajRunde', { runda: this.runda, tabela: this.tabela('ukupno', 50) });
-    this._postaviFazu('krajRunde', this.config.pauzaPosleRunde);
+    this._fazaSaGovorom(R.krajRunde(this.runda, this.poslednjiPobednikRunde), 'krajRunde', this.config.pauzaPosleRunde);
   }
 
   _javi() {

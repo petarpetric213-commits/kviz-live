@@ -81,6 +81,7 @@ export class Glas {
     this.config = config;
     this.nacin = ['edge', 'azure', 'bez'].includes(config.glas) ? config.glas : 'edge';
     this.kes = new Map();
+    this.uToku = new Map();
     this.uzastopneGreske = 0;
     this.poslednjaGreska = null;
   }
@@ -91,6 +92,14 @@ export class Glas {
   async izgovori(tekst) {
     if (!this.ukljucen || !tekst) return null;
     if (this.kes.has(tekst)) return this.kes.get(tekst);
+    // isti tekst se već pravi (npr. unapred pripremljeno pitanje) – sačekaj taj isti rezultat
+    if (this.uToku.has(tekst)) return this.uToku.get(tekst);
+    const obecanje = this._napravi(tekst).finally(() => this.uToku.delete(tekst));
+    this.uToku.set(tekst, obecanje);
+    return obecanje;
+  }
+
+  async _napravi(tekst) {
     try {
       let audio;
       if (this.nacin === 'azure') {

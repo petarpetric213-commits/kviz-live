@@ -247,6 +247,7 @@
   // ---------------------------------------------------------------- govor, balon i kljun
   const red = [];
   let trenutniGovor = null;
+  let trenutniPrekid = null;
   let audioCtx = null;
   let analizator = null;
   let nivo = 0;
@@ -274,6 +275,11 @@
 
   function dodajGovor(g) {
     debug.primljeno++;
+    // novo pitanje/rezultat: Sova odmah prekida staru rečenicu i čita novo
+    if (g.prekini) {
+      red.length = 0;
+      if (trenutniGovor && trenutniPrekid) trenutniPrekid();
+    }
     // nova važna rečenica (pitanje, rezultat…) izbacuje sve što još čeka u redu,
     // da Sova nikad ne kasni za ekranom (npr. ne čita staro pitanje dok je već rezultat)
     if (g.prioritet !== 'nizak') red.length = 0;
@@ -308,17 +314,30 @@
     if (!g.audio || !ZVUK) {
       // bez zvuka: kljun se pomera onoliko koliko bi trajao govor
       govoriDo = performance.now() + g.trajanje * 1000;
-      setTimeout(zavrsiGovor, g.trajanje * 1000);
+      let gotovoBez = false;
+      const krajBez = () => { if (!gotovoBez) { gotovoBez = true; clearTimeout(tBez); trenutniPrekid = null; govoriDo = 0; zavrsiGovor(); } };
+      const tBez = setTimeout(krajBez, g.trajanje * 1000);
+      trenutniPrekid = krajBez;
       return;
     }
     pripremiAudio();
     const audio = new Audio(`data:audio/mpeg;base64,${g.audio}`);
     let gotovo = false;
-    const kraj = () => { if (!gotovo) { gotovo = true; zavrsiGovor(); } };
+    let osigurac = null;
+    const kraj = () => {
+      if (gotovo) return;
+      gotovo = true;
+      clearTimeout(osigurac);
+      trenutniPrekid = null;
+      try { audio.pause(); } catch { /* već stao */ }
+      govoriDo = 0;
+      zavrsiGovor();
+    };
+    trenutniPrekid = kraj;
     audio.addEventListener('playing', () => { debug.odsvirano++; });
     audio.addEventListener('ended', kraj);
     audio.addEventListener('error', kraj);
-    setTimeout(kraj, (g.trajanje + 4) * 1000); // osigurač
+    osigurac = setTimeout(kraj, (g.trajanje + 4) * 1000); // osigurač
     if (audioCtx && analizator) {
       try { audioCtx.createMediaElementSource(audio).connect(analizator); } catch { /* bez analize */ }
       if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});

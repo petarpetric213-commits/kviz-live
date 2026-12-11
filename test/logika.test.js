@@ -231,3 +231,24 @@ test('promena podešavanja uživo važi od sledećeg pitanja', () => {
   sat.pomeri(39_000); assert.equal(igra.faza, 'pitanje');
   sat.pomeri(1_000); assert.equal(igra.faza, 'rezultat');
 });
+
+test('sat faze kreće tek kad je glas spreman (tekst i glas zajedno)', () => {
+  const { igra, sat, govor } = novaIgra();
+  igra.cekajGlas = true;
+  igra.start();
+  sat.pomeri(3_000); // glas za dobrodošlicu se pravio 3 s
+  govor.at(-1).kreni();
+  sat.pomeri(11_900); assert.equal(igra.faza, 'uvod', 'uvod traje punih 12 s od trenutka kad glas krene');
+  sat.pomeri(200); assert.equal(igra.faza, 'pitanje');
+  sat.pomeri(5_000);
+  govor.at(-1).kreni();
+  assert.equal(igra.stanje().preostaloMs, 20_000, 'vreme za odgovor se računa od početka čitanja');
+  govor.at(-1).kreni(); // drugi poziv ne menja ništa
+  sat.pomeri(19_000); assert.equal(igra.faza, 'pitanje');
+  // ako glas nikad ne stigne, igra ipak ide dalje (rezerva)
+  sat.pomeri(1_000); assert.equal(igra.faza, 'rezultat');
+  sat.pomeri(35_000); assert.equal(igra.faza, 'pitanje');
+  // pauza dok se čeka glas: posle nastavka ostaje puno vreme
+  igra.pauziraj(); sat.pomeri(60_000);
+  igra.nastavi(); assert.equal(igra.stanje().preostaloMs, 20_000);
+});

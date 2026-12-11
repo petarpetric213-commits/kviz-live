@@ -88,7 +88,35 @@ function paketStanja() {
 
 // stanje se šalje najviše ~7 puta u sekundi
 let zakazanoStanje = null;
+// Dok se pravi glas za novo pitanje/rezultat, ekran se ne menja (najduže 3 s),
+// da bi se tekst pojavio u istom trenutku kad Sova počne da čita.
+let zadrzanoDo = 0;
+let cekaKreni = null; // pokreće sat faze kad glas krene
+let zadrzavanjeTajmer = null;
+// ekran čeka glas najviše ovoliko; ako Edge kasni duže, faza ipak kreće
+const MAKS_CEKANJE_GLASA = 8000;
+function zadrziStanje(kreni) {
+  zadrzanoDo = Date.now() + MAKS_CEKANJE_GLASA;
+  cekaKreni = kreni || null;
+  clearTimeout(zadrzavanjeTajmer);
+  clearTimeout(zakazanoStanje); // već zakazano slanje bi otkrilo novu fazu pre glasa
+  zakazanoStanje = null;
+  zadrzavanjeTajmer = setTimeout(pustiStanje, MAKS_CEKANJE_GLASA);
+}
+function pustiStanje() {
+  if (!zadrzanoDo) return;
+  zadrzanoDo = 0;
+  const kreni = cekaKreni;
+  cekaKreni = null;
+  if (kreni) kreni(); // sat faze kreće sada – zajedno sa tekstom i glasom
+  clearTimeout(zadrzavanjeTajmer);
+  clearTimeout(zakazanoStanje);
+  zakazanoStanje = null;
+  svima(paketStanja());
+}
+
 function javiStanje() {
+  if (zadrzanoDo) return; // pošalje se čim glas bude spreman
   if (zakazanoStanje) return;
   zakazanoStanje = setTimeout(() => { zakazanoStanje = null; svima(paketStanja()); }, 140);
 }
@@ -109,8 +137,17 @@ let radi = false;
 let govoriDo = 0;
 let brojacGovora = 0;
 
-function dodajGovor(tekst, prioritet = 'visok') {
+let generacija = 0; // raste sa svakim novim pitanjem/rezultatom
+
+function dodajGovor(tekst, prioritet = 'visok', prekini = false, kreni = null) {
   if (!tekst) return;
+  if (prekini) {
+    // novo pitanje/rezultat: sve što još čeka u redu je zastarelo
+    red.length = 0;
+    generacija += 1;
+    if (glas.ukljucen) zadrziStanje(kreni);
+    else if (kreni) kreni();
+  }
   if (prioritet === 'nizak') {
     const zauzeto = govoriDo - Date.now() > 3000 || red.some((g) => g.prioritet === 'visok');
     if (zauzeto) return; // nevažne rečenice se preskaču kad je Sova zauzeta
@@ -118,7 +155,7 @@ function dodajGovor(tekst, prioritet = 'visok') {
     // važna rečenica izbacuje nevažne koje još čekaju
     for (let i = red.length - 1; i >= 0; i--) if (red[i].prioritet === 'nizak') red.splice(i, 1);
   }
-  red.push({ tekst, prioritet });
+  red.push({ tekst, prioritet, prekini, generacija });
   obradiRed();
 }
 
@@ -129,16 +166,20 @@ async function obradiRed() {
     while (red.length) {
       const g = red.shift();
       const audio = await glas.izgovori(g.tekst);
+      // dok se glas pravio, već je stiglo novo pitanje/rezultat – ovo je zastarelo
+      if (g.generacija !== generacija) continue;
       const trajanje = audio ? trajanjeMp3(audio) : Math.min(12, 1.2 + g.tekst.length * 0.065);
-      govoriDo = Math.max(govoriDo, Date.now()) + trajanje * 1000;
+      govoriDo = (g.prekini ? Date.now() : Math.max(govoriDo, Date.now())) + trajanje * 1000;
       svima({
         tip: 'govor',
         id: ++brojacGovora,
         tekst: g.tekst,
         prioritet: g.prioritet,
+        prekini: Boolean(g.prekini),
         audio: audio ? audio.toString('base64') : null,
         trajanje,
       });
+      if (g.prekini) pustiStanje();
     }
   } finally {
     radi = false;
@@ -167,7 +208,10 @@ function zakaziZahvalnicu(ime, poklon, poeni) {
 // ------------------------------------------------------------------ povezivanje delova
 
 igra.on('stanje', javiStanje);
-igra.on('govor', ({ tekst, prioritet }) => dodajGovor(tekst, prioritet));
+igra.cekajGlas = glas.ukljucen;
+igra.on('govor', ({ tekst, prioritet, prekini, kreni }) => dodajGovor(tekst, prioritet, prekini, kreni));
+// glas za sledeće pitanje se pravi unapred (ide u keš), pa kasnije kreće bez čekanja
+igra.on('pripremi', (tekst) => { glas.izgovori(tekst).catch(() => {}); });
 igra.on('obavestenje', (o) => svima({ tip: 'obavestenje', obavestenje: o }));
 igra.on('poklon', ({ ime, poklon, poeni }) => zakaziZahvalnicu(ime, poklon, poeni));
 igra.on('krajRunde', ({ runda, tabela }) => {
