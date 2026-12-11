@@ -121,3 +121,19 @@ export function niz(ime, broj, bonus) {
 export function zanimljivost(z) {
   return `Da li ste znali? ${z}`;
 }
+
+export function glasanje(oblasti) {
+  const [a, b, c] = oblasti;
+  return nasumicno([
+    `Vi birate oblast sledeće runde! Napišite jedan za ${a}, dva za ${b} ili tri za ${c}!`,
+    `Glasanje! Koja oblast sledeća? Jedan je ${a}, dva je ${b}, tri je ${c}. Pišite broj u komentarima!`,
+  ]);
+}
+
+export function pobedilaOblast(oblast, glasova) {
+  if (!glasova) return `Niko nije glasao, pa biram ja: ${oblast}!`;
+  return nasumicno([
+    `Izglasali ste: ${oblast}!`,
+    `Pobedila je oblast ${oblast}! Idemo!`,
+  ]);
+}

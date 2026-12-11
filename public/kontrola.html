@@ -84,10 +84,12 @@
         <button class="velik zuto" id="dPauza">⏸ Pauza</button>
         <button class="velik" data-k="dalje">⏭ Dalje odmah</button>
         <button class="velik sivo" data-k="preskoci">🔄 Zameni pitanje</button>
+        <button class="velik sivo" data-k="promesaj">🔀 Promešaj pitanja</button>
       </div>
       <div class="pomoc">
         <b>Dalje odmah</b> završava trenutni deo ranije (npr. zatvori pitanje ili preskoči pauzu).
         <b>Zameni pitanje</b> izbacuje trenutno pitanje bez bodovanja i postavlja novo (ako je pitanje loše ili prelako).
+        <b>Promešaj pitanja</b> baca već izabrano sledeće pitanje i bira drugo nasumično. Pitanja se i inače biraju nasumično, nova idu prva, a ona koja su već bila se ne ponavljaju, pa nijedan live ne počinje istim pitanjima.
       </div>
       <div class="dugmad" style="margin-top:14px">
         <button class="crveno" data-k="resetPoena" data-potvrda="Obrisati sve poene i tabelu?">Obriši poene</button>
@@ -162,6 +164,11 @@
     <section>
       <h2>Tabela (ukupno)</h2>
       <table id="tabela"><tr><td>Još nema poena</td><td></td></tr></table>
+    </section>
+    <section>
+      <h2>🏆 Tabela nedelje</h2>
+      <table id="nedelja"><tr><td>Još nema poena ove nedelje</td><td></td></tr></table>
+      <div class="pomoc">Sabira poene od ponedeljka do nedelje, i kad se program ugasi. Sova pozdravlja povratnike sa njihovim poenima.</div>
     </section>
   </div>
 </main>
@@ -283,6 +290,15 @@
     } else {
       $('trenutno').textContent = s.faza === 'cekanje' ? 'Kviz još nije pokrenut.' : '–';
     }
+    if (s.glasanje) {
+      $('trenutno').innerHTML += '<br><b>🗳️ Glasanje za oblast:</b><br>' + s.glasanje.opcije.map((o, i) => `${i + 1}) ${esc(o)} · ${s.glasanje.glasovi[i]} glasova`).join('<br>');
+    } else if (s.oblastRunde) {
+      $('trenutno').innerHTML += `<br><small>🗳️ Izglasana oblast ove runde: ${esc(s.oblastRunde)}</small>`;
+    }
+    const ned = s.nedelja?.top || [];
+    if ($('nedelja')) $('nedelja').innerHTML = ned.length
+      ? ned.map((r, i) => `<tr><td>${i + 1}. ${esc(r.ime)}</td><td>${r.poeni}</td></tr>`).join('')
+      : '<tr><td>Još nema poena ove nedelje</td><td></td></tr>';
 
     const t = s.tabelaUkupno || s.tabela;
     $('tabela').innerHTML = t.length

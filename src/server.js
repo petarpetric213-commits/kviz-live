@@ -7,6 +7,7 @@ import { WebSocketServer } from 'ws';
 import { config, KOREN, PODESIVO, PREKIDACI, promeniPodesavanja, promeniTikTokIme, promeniPrekidac } from './config.js';
 import { Razgovor } from './razgovor.js';
 import { BankaPitanja } from './pitanja.js';
+import { TabelaNedelje } from './nedelja.js';
 import { Igra } from './igra.js';
 import { Glas, trajanjeMp3 } from './glas.js';
 import { TikTok } from './tiktok.js';
@@ -37,7 +38,10 @@ if (banka.greske.length) {
 const igra = new Igra({ config, banka });
 const glas = new Glas(config);
 const tiktok = new TikTok(config.tiktokKorisnik);
-const razgovor = new Razgovor({ config });
+const nedelja = new TabelaNedelje({ fajl: path.join(KOREN, 'podaci', 'nedelja.json') });
+const razgovor = new Razgovor({ config, nedelja });
+// poeni se upisuju u tabelu nedelje na svakih 15 s i na kraju svake runde
+setInterval(() => { if (nedelja.azuriraj(igra.igraci)) javiStanje(); }, 15_000).unref();
 // komentar: prvo igra (odgovor A/B/C), a ako nije odgovor – Sova možda reaguje
 function komentar(k, tekst) {
   if (!igra.komentar(k, tekst)) razgovor.komentar(k, tekst);
@@ -72,9 +76,11 @@ function svima(poruka) {
 }
 
 function paketStanja() {
+  const stanje = igra.stanje();
+  stanje.nedelja = { top: nedelja.top(5).map(({ ime, avatar, poeni }) => ({ ime, avatar, poeni })), prosla: nedelja.prosla };
   return {
     tip: 'stanje',
-    stanje: igra.stanje(),
+    stanje,
     server: {
       tiktok: tiktok.status,
       tiktokKorisnik: config.tiktokKorisnik,
@@ -264,6 +270,7 @@ igra.on('pripremi', (tekst) => { glas.izgovori(tekst).catch(() => {}); });
 igra.on('obavestenje', (o) => svima({ tip: 'obavestenje', obavestenje: o }));
 igra.on('poklon', ({ ime, poklon, poeni }) => zakaziZahvalnicu(ime, poklon, poeni));
 igra.on('krajRunde', ({ runda, tabela }) => {
+  nedelja.azuriraj(igra.igraci);
   try {
     const dan = new Date().toISOString().slice(0, 10);
     const fajl = path.join(KOREN, 'podaci', `rezultati-${dan}.json`);
@@ -291,8 +298,9 @@ function obradiKomandu(p) {
     case 'nastavi': return igra.nastavi();
     case 'dalje': return igra.dalje();
     case 'preskoci': return igra.preskociPitanje();
-    case 'resetPoena': return igra.resetujPoene();
-    case 'resetSve': bot.zaustavi(); return igra.resetujSve();
+    case 'resetPoena': nedelja.azuriraj(igra.igraci); nedelja.zaboraviPrijavljeno(); return igra.resetujPoene();
+    case 'resetSve': bot.zaustavi(); nedelja.azuriraj(igra.igraci); nedelja.zaboraviPrijavljeno(); return igra.resetujSve();
+    case 'promesaj': return igra.promesajPitanja();
     case 'resetPitanja': banka.resetuj(); return javiStanje();
     case 'reci': return dodajGovor(String(p.tekst || '').slice(0, 400), 'visok');
     case 'testBotStart': bot.pokreni(); return javiStanje();
@@ -361,6 +369,7 @@ function otvoriUBrowseru(url) {
 
 function ugasi() {
   console.log('\nGasim program…');
+  nedelja.azuriraj(igra.igraci);
   bot.zaustavi();
   tiktok.zaustavi().finally(() => process.exit(0));
   setTimeout(() => process.exit(0), 2000).unref();

@@ -41,10 +41,12 @@ export function ucitajSvaPitanja(folder) {
       continue;
     }
     const kategorija = sadrzaj.kategorija || path.basename(f, '.json');
+    // fajlovi sa "novo": true imaju prednost – njihova pitanja idu prva
+    const novo = sadrzaj.novo === true;
     (sadrzaj.pitanja || []).forEach((p, i) => {
       const g = proveriPitanje(p);
       if (g.length) greske.push(`${f} #${i + 1}: ${g.join(', ')}`);
-      else svi.push({ ...p, k: kategorija, id: idPitanja(p) });
+      else svi.push({ ...p, k: p.k || kategorija, id: idPitanja(p), novo });
     });
   }
   return { pitanja: svi, greske, fajlovi };
@@ -87,11 +89,36 @@ export class BankaPitanja {
     this.sacuvaj();
   }
 
+  /** Vraća pitanje u banku (pripremljeno, a nije postavljeno – npr. posle mešanja). */
+  vrati(id) {
+    if (this.iskorisceno.delete(id)) this.sacuvaj();
+  }
+
+  /** Spisak oblasti sa brojem još neiskorišćenih pitanja. */
+  kategorije() {
+    const m = new Map();
+    for (const p of this.sva) {
+      const x = m.get(p.k) || { naziv: p.k, ukupno: 0, slobodno: 0 };
+      x.ukupno += 1;
+      if (!this.iskorisceno.has(p.id)) x.slobodno += 1;
+      m.set(p.k, x);
+    }
+    return [...m.values()];
+  }
+
+  /** n nasumičnih oblasti za glasanje (samo one koje imaju dovoljno neiskorišćenih pitanja). */
+  oblastiZaGlasanje(n = 3, najmanje = 5) {
+    let k = this.kategorije().filter((x) => x.slobodno >= najmanje);
+    if (k.length < n) k = this.kategorije().filter((x) => x.ukupno >= najmanje);
+    return promesaj(k).slice(0, n).map((x) => x.naziv);
+  }
+
   /**
    * Sledeće pitanje sa izmešanim ponuđenim odgovorima.
-   * Vraća { id, tekst, opcije, tacan, kategorija }.
+   * Vraća { id, tekst, opcije, tacan, kategorija, tezina, zanimljivost }.
+   * kategorija (nije obavezna): oblast izglasana za ovu rundu.
    */
-  sledece() {
+  sledece({ kategorija = null } = {}) {
     if (!this.sva.length) throw new Error('Nema nijednog ispravnog pitanja u folderu "pitanja".');
     let slobodna = this.sva.filter((p) => !this.iskorisceno.has(p.id));
     if (!slobodna.length) {
@@ -99,8 +126,15 @@ export class BankaPitanja {
       this.iskorisceno.clear();
       slobodna = this.sva.slice();
     }
-    // izbegni istu kategoriju dva puta zaredom ako može
-    const drugaKat = slobodna.filter((p) => p.k !== this.poslednjaKategorija);
+    if (kategorija) {
+      const izOblasti = slobodna.filter((p) => p.k === kategorija);
+      if (izOblasti.length) slobodna = izOblasti;
+    }
+    // nova pitanja idu prva (dok ih ima)
+    const nova = slobodna.filter((p) => p.novo);
+    if (nova.length) slobodna = nova;
+    // izbegni istu kategoriju dva puta zaredom ako može (osim kad je oblast izglasana)
+    const drugaKat = kategorija ? [] : slobodna.filter((p) => p.k !== this.poslednjaKategorija);
     const izbor = (drugaKat.length ? drugaKat : slobodna)[Math.floor(Math.random() * (drugaKat.length || slobodna.length))];
 
     this.iskorisceno.add(izbor.id);

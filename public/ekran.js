@@ -2,6 +2,7 @@
 (() => {
   const params = new URLSearchParams(location.search);
   const ZVUK = params.get('zvuk') !== '0';
+  const MEDALJE = ['🥇', '🥈', '🥉'];
   let poslednjiTik = null;
   let poslednjaFaza = null;
   if (params.get('providno') === '1') document.body.classList.add('providno');
@@ -84,13 +85,18 @@
     // desno u traci: naizmenično cilj u coinima i top donator
     const td = s.topDonator;
     const cilj = s.cilj;
-    const prikaziCilj = cilj && (!td || Math.floor(Date.now() / 6000) % 2 === 0);
+    const sn = s.nedelja?.top?.[0];
+    const izbori = [cilj && 'cilj', td && 'td', sn && 'sn'].filter(Boolean);
+    const sad = izbori.length ? izbori[Math.floor(Date.now() / 6000) % izbori.length] : null;
+    const prikaziCilj = sad === 'cilj';
     let desno;
-    if (prikaziCilj) {
+    if (sad === 'sn') {
+      desno = `${avatarHtml(sn.ime, sn.avatar)}<span>🏆 Šampion nedelje<b>${esc(sn.ime)} · ${sn.poeni}</b></span>`;
+    } else if (prikaziCilj) {
       desno = cilj.sledeceSuper
         ? '<span class="cilj">🎯 Cilj ispunjen!<b>SUPER PITANJE ×3</b></span>'
         : `<span class="cilj">🎯 Cilj: ${cilj.skupljeno} / ${cilj.cilj} coina<b>→ super pitanje ×3</b></span>`;
-    } else if (td) {
+    } else if (sad === 'td') {
       desno = `${avatarHtml(td.ime, td.avatar)}<span>👑 Top donator<b>${esc(td.ime)}</b></span>`;
     } else {
       desno = ruza > 0 ? `<span style="font-size:24px">🌹 Ruža = <b style="display:inline">+${poena(ruza)}</b></span>` : '';
@@ -102,7 +108,7 @@
     // rang lista je po rundi; pobednici prethodnih rundi ostaju zapisani
     $('rangNaslov').textContent = s.faza === 'cekanje' || s.faza === 'uvod' ? 'Rang lista' : `Rang lista · runda ${s.runda}`;
     const pv = s.pobedniciVeceri || [];
-    $('pobedniciVeceri').classList.toggle('vidljiv', pv.length > 0);
+    $('pobedniciVeceri').classList.toggle('vidljiv', pv.length > 0 && !s.glasanje);
     const pvHtml = pv.length ? `👑 <b>Pobednici večeri</b><div>${pv.map((x) => `R${x.runda}: ${esc(x.ime)}`).join(' · ')}</div>` : '';
     if ($('pobedniciVeceri').dataset.k !== pvHtml) { $('pobedniciVeceri').dataset.k = pvHtml; $('pobedniciVeceri').innerHTML = pvHtml; }
 
@@ -148,7 +154,7 @@
     if (q.tekst !== poslednjePitanje) {
       poslednjePitanje = q.tekst;
       const tez = q.tezina === 3 ? '<span class="tez t3">🔴 TEŠKO ×2</span>' : q.tezina === 2 ? '<span class="tez t2">🟡 SREDNJE ×1,5</span>' : '<span class="tez t1">🟢 LAKO</span>';
-      $('kategorija').innerHTML = `${q.kategorija ? `✎ ${esc(q.kategorija)}` : ''} ${tez}`;
+      $('kategorija').innerHTML = `${q.kategorija ? `${s.oblastRunde === q.kategorija ? '🗳️' : '✎'} ${esc(q.kategorija)}` : ''} ${tez}`;
       $('pitanje').textContent = q.tekst;
       $('pitanje').style.fontSize = q.tekst.length > 80 ? '40px' : q.tekst.length > 55 ? '44px' : q.tekst.length > 36 ? '47px' : '50px';
       $('opcije').innerHTML = q.opcije.map((o, i) => `
@@ -202,9 +208,32 @@
   function crtajPrve(s) {
     const lista = $('listaPrvih');
     const tacni = s.pitanje && (s.faza === 'pitanje' || s.faza === 'rezultat') ? s.pitanje.tacni.slice(0, 3) : [];
-    const kljuc = JSON.stringify(tacni.map((t) => [t.ime, t.poeni])) + s.faza;
+    const gl = s.glasanje;
+    const ned = (s.nedelja?.top || []).slice(0, 4);
+    const kljuc = JSON.stringify([tacni.map((t) => [t.ime, t.poeni]), gl, tacni.length ? null : ned]) + s.faza;
     if (lista.dataset.kljuc === kljuc) return;
     lista.dataset.kljuc = kljuc;
+    $('ceduljice').querySelector('.cedNaslov').textContent = gl ? '🗳️ Glasanje' : (!tacni.length && ned.length && s.faza !== 'pitanje' && s.faza !== 'rezultat') ? '🏆 Tabela nedelje' : 'Prvi tačni';
+    if (gl) {
+      const ukupno = Math.max(1, gl.glasovi.reduce((a, b) => a + b, 0));
+      lista.innerHTML = (gl.pobednik
+        ? `<div class="ced glasNaslov"><div class="pin"></div>✅ Pobedila oblast!</div>`
+        : `<div class="ced glasNaslov"><div class="pin"></div>Napiši u komentar: <b>1</b>, <b>2</b> ili <b>3</b></div>`)
+        + gl.opcije.map((o, i) => `
+        <div class="glas${gl.pobednik === o ? ' pobeda' : gl.pobednik ? ' gubi' : ''}"><span class="gBr">${i + 1}</span><span class="gIme">${esc(o)}</span>
+          <i style="width:${Math.round((100 * gl.glasovi[i]) / ukupno)}%"></i><b>${gl.glasovi[i]}</b></div>`).join('');
+      return;
+    }
+    if (!tacni.length && ned.length && s.faza !== 'pitanje' && s.faza !== 'rezultat') {
+      lista.innerHTML = ned.map((t, i) => `
+      <div class="ced"><div class="pin"></div>
+        <div class="r">${MEDALJE[i] || `${i + 1}.`}</div>
+        ${avatarHtml(t.ime, t.avatar)}
+        <div class="ime"><div>${esc(t.ime)}</div><small>${i === 0 ? 'šampion nedelje' : 'ove nedelje'}</small></div>
+        <div class="p">${t.poeni}</div>
+      </div>`).join('');
+      return;
+    }
     if (!tacni.length) {
       const poruka = s.faza === 'rezultat' ? 'Niko nije pogodio 😮' : s.faza === 'pitanje' ? 'Ko će biti prvi? ⚡' : 'Ovde se kače najbrži!';
       lista.innerHTML = `<div class="ced prazna"><div class="pin"></div>${poruka}</div>`;
@@ -219,7 +248,6 @@
       </div>`).join('');
   }
 
-  const MEDALJE = ['🥇', '🥈', '🥉'];
   function crtajRang(s) {
     const t = s.tabela || [];
     const nove = new Map();
@@ -382,6 +410,7 @@
     if (o.tip === 'info') return;
     if (o.tip === 'poklon') return prikaziPoklon(o);
     if (o.tip === 'cilj') return konfete(4500);
+    if (o.tip === 'oblast') return;
     const kljuc = `${o.tip}:${o.ime}`;
     const box = $('obavestenja');
     let st = aktivnaObav.get(kljuc);

@@ -24,8 +24,9 @@ const PRAVILA = /\b(kako (se )?(igra|igrati|igram|ovo radi|radi|ucestvuj\w*|odgo
 const SRCA = /^[\s\uFE0F\u200D❤🧡💛💚💙💜🤍🖤💖💗💓💞💕💘❣♥😍🥰😘👏🔥🙌💯✨⭐🌟]+$/u;
 
 export class Razgovor {
-  constructor({ config, sat = PRAVI_SAT }) {
+  constructor({ config, sat = PRAVI_SAT, nedelja = null }) {
     this.config = config;
+    this.nedelja = nedelja; // tabela nedelje (za "dobro došao nazad")
     this.sat = sat;
     this.pozdravljeni = new Set();
     this.noviZaPozdrav = []; // { ime, kada }
@@ -41,7 +42,9 @@ export class Razgovor {
     this.pozdravljeni.add(k.kljuc);
     const ime = this._ime(k.ime);
     if (!ime) return;
-    this.noviZaPozdrav.push({ ime, kada: this.sat.now() });
+    const poeni = this.nedelja ? this.nedelja.poeni(k.kljuc) : 0;
+    const sampion = poeni > 0 && this.nedelja?.sampion()?.kljuc === k.kljuc;
+    this.noviZaPozdrav.push({ ime, kada: this.sat.now(), poeni, sampion });
     if (this.noviZaPozdrav.length > 8) this.noviZaPozdrav.shift();
   }
 
@@ -91,8 +94,10 @@ export class Razgovor {
       this.poslednjeOsobi.set(r.kljuc, sada);
       tekst = r.vrsta === 'pozdrav' ? this._odzdrav(r.ime) : this._hvala(r.ime);
     } else if (this.noviZaPozdrav.length) {
-      const imena = this.noviZaPozdrav.splice(0).slice(-3).map((x) => x.ime);
-      tekst = this._dobrodoslica(imena);
+      const novi = this.noviZaPozdrav.splice(0).slice(-3);
+      // povratnik sa poenima ove nedelje dobija lični pozdrav
+      const povratnik = novi.find((x) => x.sampion) || novi.find((x) => x.poeni > 0);
+      tekst = povratnik ? this._nazad(povratnik) : this._dobrodoslica(novi.map((x) => x.ime));
     }
     if (tekst) this.poslednjeReceno = sada;
     return tekst;
@@ -118,6 +123,19 @@ export class Razgovor {
     return nasumicno([
       `Dobro došli, ${spisak}! Pišite A, B ili C u komentarima!`,
       `Pozdrav za ${spisak}! Drago mi je što ste tu, igramo!`,
+    ]);
+  }
+
+  _nazad(x) {
+    if (x.sampion) {
+      return nasumicno([
+        `Stigao je šampion nedelje, ${x.ime}! Ove nedelje imaš ${x.poeni} poena. Ko će da te stigne?`,
+        `Aplauz za šampiona nedelje! Dobro došao nazad, ${x.ime}, ${x.poeni} poena ove nedelje!`,
+      ]);
+    }
+    return nasumicno([
+      `Dobro došao nazad, ${x.ime}! Ove nedelje imaš ${x.poeni} poena.`,
+      `${x.ime} je opet sa nama! Već ${x.poeni} poena ove nedelje, samo napred!`,
     ]);
   }
 

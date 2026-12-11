@@ -315,3 +315,74 @@ test('teža pitanja nose više poena, niz od 3 tačna daje bonus', () => {
   assert.equal(igra.igraci.get('Ana').ukupno - pre, 50, 'bonus za niz = pola poena za prvog');
   assert.ok(/za redom|zaredom/.test(govor.at(-1).tekst));
 });
+
+test('glasanje za oblast: 1/2/3 u komentarima, izglasana oblast važi celu rundu', () => {
+  const { igra } = novaIgra({ ...CFG, glasanjeZaOblast: true, pitanjaPoRundi: 3 });
+  igra.start();
+  igra.dalje();
+  for (let i = 0; i < 3; i++) { igra.dalje(); igra.dalje(); }
+  assert.equal(igra.faza, 'krajRunde');
+  const g = igra.stanje().glasanje;
+  assert.ok(g && g.opcije.length === 3);
+  assert.equal(igra.komentar(k('a'), '2'), true);
+  igra.komentar(k('b'), '2');
+  igra.komentar(k('c'), '1');
+  igra.komentar(k('c'), '2'); // predomislio se
+  assert.deepEqual(igra.stanje().glasanje.glasovi, [0, 3, 0]);
+  assert.equal(igra.komentar(k('d'), 'ćao'), false);
+  igra.dalje();
+  assert.equal(igra.oblastRunde, g.opcije[1]);
+  for (let i = 0; i < 3; i++) {
+    assert.equal(igra.trenutno.kategorija, g.opcije[1]);
+    igra.dalje(); if (i < 2) igra.dalje();
+  }
+});
+
+test('tabela nedelje: sabira poene, pamti između pokretanja, nova nedelja kreće od nule', async () => {
+  const { TabelaNedelje } = await import('../src/nedelja.js');
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const fajl = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'ned-')), 'nedelja.json');
+  let sada = new Date(2026, 11, 9, 20).getTime(); // sreda
+  const sat = { now: () => sada };
+  const t = new TabelaNedelje({ fajl, sat });
+  const igraci = new Map([['m', { kljuc: 'm', ime: 'Marko', ukupno: 100 }]]);
+  t.azuriraj(igraci);
+  igraci.get('m').ukupno = 150;
+  t.azuriraj(igraci);
+  assert.equal(t.poeni('m'), 150);
+  const t2 = new TabelaNedelje({ fajl, sat });
+  assert.equal(t2.poeni('m'), 150);
+  assert.equal(t2.sampion().ime, 'Marko');
+  sada = new Date(2026, 11, 14, 20).getTime(); // ponedeljak
+  const t3 = new TabelaNedelje({ fajl, sat });
+  assert.equal(t3.poeni('m'), 0);
+  assert.equal(t3.prosla.ime, 'Marko');
+});
+
+test('banka: nova pitanja idu prva, izglasana oblast se poštuje', () => {
+  const b = new BankaPitanja({ folder: path.join(KOREN, 'pitanja'), fajlIskoriscenih: null });
+  b.sva.slice(0, 5).forEach((p) => { p.novo = true; });
+  const nova = new Set(b.sva.slice(0, 5).map((p) => p.id));
+  for (let i = 0; i < 5; i++) assert.ok(nova.has(b.sledece().id));
+  const oblast = b.kategorije()[0].naziv;
+  for (let i = 0; i < 4; i++) assert.equal(b.sledece({ kategorija: oblast }).kategorija, oblast);
+});
+
+test('glasanje se zatvara 7 s pre kraja pauze i prvo pitanje se priprema unapred', () => {
+  const { igra, sat } = novaIgra({ ...CFG, glasanjeZaOblast: true, pitanjaPoRundi: 3 });
+  const pripremljeno = []; igra.on('pripremi', (t) => pripremljeno.push(t));
+  igra.start(); igra.dalje();
+  for (let i = 0; i < 3; i++) { igra.dalje(); igra.dalje(); }
+  assert.equal(igra.faza, 'krajRunde');
+  igra.komentar(k('a'), '3');
+  const trajanje = igra.trajanjeFaze;
+  sat.pomeri((trajanje - 7) * 1000 + 10);
+  assert.equal(igra.stanje().glasanje.pobednik, igra.stanje().glasanje.opcije[2]);
+  assert.ok(pripremljeno.at(-1).startsWith('Izglasali') || pripremljeno.at(-1).startsWith('Pobedila'));
+  igra.komentar(k('b'), '1'); // kasno – ne računa se
+  assert.deepEqual(igra.stanje().glasanje.glasovi, [0, 0, 1]);
+  sat.pomeri(7000);
+  assert.equal(igra.faza, 'pitanje');
+  assert.equal(igra.trenutno.kategorija, igra.oblastRunde);
+});

@@ -200,3 +200,15 @@ body.providno { background: transparent; }
 #kategorija .tez.t2 { background: rgba(220,170,30,.35); color: #ffe9a0; }
 #kategorija .tez.t3 { background: rgba(220,60,60,.4); color: #ffc4c4; }
 #uputstvo.zanimljivost { font-size: 27px; font-weight: 700; color: #fff6d6; opacity: 1; line-height: 1.25; }
+
+.ced.glasNaslov { font-size: 25px; font-weight: 800; justify-content: center; text-align: center; }
+.ced.glasNaslov b { color: #c0392b; font-size: 30px; margin: 0 3px; }
+.glas { position: relative; display: flex; align-items: center; gap: 12px; margin: 14px 6px 0; padding: 12px 16px; border-radius: 14px;
+  background: rgba(255,250,235,.95); box-shadow: 0 6px 12px rgba(0,0,0,.25); font-size: 30px; font-weight: 900; color: #3e2410; overflow: hidden; }
+.glas i { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(255,200,60,.55); transition: width .5s; z-index: 0; }
+.glas span, .glas b { position: relative; z-index: 1; }
+.glas .gBr { width: 44px; height: 44px; border-radius: 50%; background: #2a4d3a; color: #ffe27a; display: flex; align-items: center; justify-content: center; flex: none; }
+.glas .gIme { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.glas b { color: #c0392b; }
+.glas.pobeda { box-shadow: 0 0 0 4px #ffb02e, 0 0 26px rgba(255,176,46,.9); }
+.glas.gubi { opacity: .55; }
