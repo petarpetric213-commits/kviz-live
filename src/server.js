@@ -54,6 +54,8 @@ const server = http.createServer((req, res) => {
 });
 
 const wss = new WebSocketServer({ server, path: '/ws' });
+// greške porta prijavljuje server.on('error') ispod (lepa poruka umesto pada)
+wss.on('error', () => {});
 
 function posalji(ws, poruka) {
   if (ws.readyState === 1) ws.send(JSON.stringify(poruka));
