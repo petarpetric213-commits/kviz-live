@@ -1,0 +1,1230 @@
+{
+"kategorija": "Nauka i telo",
+"novo": true,
+"pitanja": [
+{
+"p": "Koja je najtoplija planeta Sunčevog sistema?",
+"o": [
+"Venera",
+"Merkur",
+"Mars"
+],
+"t": 0,
+"n": 2,
+"z": "Venera je toplija od Merkura jer gusta atmosfera zadržava toplotu."
+},
+{
+"p": "Koja planeta je najdalja od Sunca?",
+"o": [
+"Neptun",
+"Uran",
+"Pluton"
+],
+"t": 0,
+"n": 2,
+"z": "Pluton se od 2006. ne računa kao planeta, već kao patuljasta planeta."
+},
+{
+"p": "Koje godine je Pluton prestao da se računa kao planeta?",
+"o": [
+"2006.",
+"1999.",
+"2015."
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove najveći Jupiterov mesec?",
+"o": [
+"Ganimed",
+"Titan",
+"Io"
+],
+"t": 0,
+"n": 2,
+"z": "Ganimed je veći i od planete Merkur."
+},
+{
+"p": "Kako se zove najveći Saturnov mesec?",
+"o": [
+"Titan",
+"Ganimed",
+"Europa"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koliko prirodnih satelita ima Zemlja?",
+"o": [
+"1",
+"2",
+"0"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Za koliko vremena, otprilike, svetlost sa Sunca stigne do Zemlje?",
+"o": [
+"8 minuta",
+"8 sekundi",
+"8 sati"
+],
+"t": 0,
+"n": 2,
+"z": "Svetlost putuje brzinom od oko 300.000 kilometara u sekundi."
+},
+{
+"p": "Kolika je brzina svetlosti, otprilike?",
+"o": [
+"300.000 km/s",
+"30.000 km/s",
+"3.000 km/s"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove najbliža velika galaksija Mlečnom putu?",
+"o": [
+"Andromeda",
+"Orion",
+"Magelanov oblak"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je zvezda najbliža Zemlji?",
+"o": [
+"Sunce",
+"Proksima Kentauri",
+"Sirijus"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je najsjajnija zvezda noćnog neba?",
+"o": [
+"Sirijus",
+"Polarnica",
+"Vega"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zvezda pokazuje pravac severa?",
+"o": [
+"Polarnica",
+"Sirijus",
+"Vega"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove oblast oko crne rupe iz koje ni svetlost ne može da pobegne?",
+"o": [
+"Horizont događaja",
+"Korona",
+"Orbita"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koliko vremena treba Mesecu da obiđe Zemlju, otprilike?",
+"o": [
+"27 dana",
+"7 dana",
+"365 dana"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta izaziva plimu i oseku?",
+"o": [
+"Mesec",
+"Vetar",
+"Zemljino jezgro"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove pojava kad Mesec zakloni Sunce?",
+"o": [
+"Pomračenje Sunca",
+"Pomračenje Meseca",
+"Mladina"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je hemijska oznaka za vodu?",
+"o": [
+"H2O",
+"CO2",
+"O2"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koji gas udišemo da bismo živeli?",
+"o": [
+"Kiseonik",
+"Ugljen-dioksid",
+"Helijum"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koja je hemijska oznaka za zlato?",
+"o": [
+"Au",
+"Ag",
+"Zn"
+],
+"t": 0,
+"n": 2,
+"z": "Au dolazi od latinske reči aurum."
+},
+{
+"p": "Koja je hemijska oznaka za srebro?",
+"o": [
+"Ag",
+"Au",
+"Si"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je hemijska oznaka za gvožđe?",
+"o": [
+"Fe",
+"Ge",
+"Gv"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je hemijska oznaka za natrijum?",
+"o": [
+"Na",
+"N",
+"Nt"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji element ima oznaku O?",
+"o": [
+"Kiseonik",
+"Osmijum",
+"Olovo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji element ima oznaku K?",
+"o": [
+"Kalijum",
+"Kalcijum",
+"Kripton"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji je najlakši hemijski element?",
+"o": [
+"Vodonik",
+"Helijum",
+"Litijum"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je najtvrđi prirodni materijal?",
+"o": [
+"Dijamant",
+"Granit",
+"Čelik"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Od kog elementa je napravljen dijamant?",
+"o": [
+"Ugljenika",
+"Silicijuma",
+"Kalcijuma"
+],
+"t": 0,
+"n": 2,
+"z": "I grafit u olovci je od ugljenika, samo drugačije složen."
+},
+{
+"p": "Na kojoj temperaturi je voda najgušća?",
+"o": [
+"4 °C",
+"0 °C",
+"100 °C"
+],
+"t": 0,
+"n": 3,
+"z": "Zato se jezera zimi lede odozgo, a riba preživi u vodi ispod leda."
+},
+{
+"p": "Kako se zove prelazak vode iz tečnog u gasovito stanje?",
+"o": [
+"Isparavanje",
+"Topljenje",
+"Kondenzacija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove kad se led pretvara u vodu?",
+"o": [
+"Topljenje",
+"Isparavanje",
+"Sublimacija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove prelazak iz čvrstog stanja direktno u gas?",
+"o": [
+"Sublimacija",
+"Kondenzacija",
+"Isparavanje"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koliko iznosi pH čiste vode?",
+"o": [
+"7",
+"0",
+"14"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji naučnik je, po predanju, otkrio gravitaciju gledajući jabuku?",
+"o": [
+"Isak Njutn",
+"Galilej",
+"Ajnštajn"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je čuvena Ajnštajnova formula?",
+"o": [
+"E=mc²",
+"F=ma",
+"a²+b²=c²"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kojoj jedinici se meri jačina električne struje?",
+"o": [
+"Amper",
+"Volt",
+"Om"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kojoj jedinici se meri napon struje?",
+"o": [
+"Volt",
+"Vat",
+"Amper"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kojoj jedinici se meri snaga?",
+"o": [
+"Vat",
+"Džul",
+"Njutn"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kojoj jedinici se meri sila?",
+"o": [
+"Njutn",
+"Paskal",
+"Vat"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kojoj jedinici se meri pritisak?",
+"o": [
+"Paskal",
+"Njutn",
+"Džul"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "U kojoj jedinici se meri električni otpor?",
+"o": [
+"Om",
+"Amper",
+"Farad"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koja je jedinica za frekvenciju?",
+"o": [
+"Herc",
+"Decibel",
+"Lumen"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U čemu se meri jačina zvuka?",
+"o": [
+"Decibel",
+"Herc",
+"Luks"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kroz šta zvuk ne može da se prostire?",
+"o": [
+"Vakuum",
+"Vodu",
+"Čelik"
+],
+"t": 0,
+"n": 2,
+"z": "Zato je u svemiru potpuna tišina."
+},
+{
+"p": "Koje boje ima duga?",
+"o": [
+"7",
+"5",
+"9"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja boja duge je na samom vrhu luka?",
+"o": [
+"Crvena",
+"Ljubičasta",
+"Plava"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Na koje boje se deli bela svetlost kroz prizmu?",
+"o": [
+"Boje duge",
+"Crnu i belu",
+"Samo plavu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji naučnik je prvi razložio svetlost prizmom na boje?",
+"o": [
+"Isak Njutn",
+"Galilej",
+"Kepler"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Ko je izumeo sijalicu sa užarenom niti koja se proširila svetom?",
+"o": [
+"Tomas Edison",
+"Nikola Tesla",
+"Bel"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je izumeo telefon, prema najčešćem navodu?",
+"o": [
+"Aleksandar Grejem Bel",
+"Edison",
+"Markoni"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je otkrio penicilin?",
+"o": [
+"Aleksandar Fleming",
+"Luj Paster",
+"Robert Koh"
+],
+"t": 0,
+"n": 2,
+"z": "Fleming je penicilin otkrio slučajno 1928, kad je buđ zarazila njegove posude."
+},
+{
+"p": "Ko je razvio postupak pasterizacije?",
+"o": [
+"Luj Paster",
+"Fleming",
+"Džener"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napravio prvu vakcinu, protiv velikih boginja?",
+"o": [
+"Edvard Džener",
+"Luj Paster",
+"Fleming"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Ko je postavio teoriju evolucije prirodnom selekcijom?",
+"o": [
+"Čarls Darvin",
+"Mendel",
+"Lamark"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko se smatra ocem genetike?",
+"o": [
+"Gregor Mendel",
+"Darvin",
+"Votson"
+],
+"t": 0,
+"n": 3,
+"z": "Mendel je zakone nasleđivanja otkrio ukrštajući graškove."
+},
+{
+"p": "Ko je predložio da je Sunce u centru, a ne Zemlja?",
+"o": [
+"Kopernik",
+"Ptolemej",
+"Aristotel"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Ko je teleskopom otkrio Jupiterove mesece?",
+"o": [
+"Galileo Galilej",
+"Kopernik",
+"Njutn"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je najmanja čestica hemijskog elementa?",
+"o": [
+"Atom",
+"Molekul",
+"Ćelija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje čestice se nalaze u jezgru atoma?",
+"o": [
+"Protoni i neutroni",
+"Elektroni",
+"Fotoni"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja čestica ima negativno nanelektrisanje?",
+"o": [
+"Elektron",
+"Proton",
+"Neutron"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napravio periodni sistem elemenata?",
+"o": [
+"Mendeljejev",
+"Lavoazje",
+"Dalton"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koja je najmanja kost u ljudskom telu?",
+"o": [
+"Uzengija u uhu",
+"Kost prsta",
+"Čašica kolena"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je najveći unutrašnji organ?",
+"o": [
+"Jetra",
+"Pluća",
+"Želudac"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko komora ima ljudsko srce?",
+"o": [
+"4",
+"2",
+"3"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja krvna grupa se zove \"univerzalni primalac\"?",
+"o": [
+"AB pozitivna",
+"0 negativna",
+"B negativna"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja su krvna zrnca zadužena za prenos kiseonika?",
+"o": [
+"Crvena",
+"Bela",
+"Krvne pločice"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja krvna zrnca brane telo od bolesti?",
+"o": [
+"Bela",
+"Crvena",
+"Krvne pločice"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta crvenim krvnim zrncima daje crvenu boju?",
+"o": [
+"Hemoglobin",
+"Hlorofil",
+"Melanin"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji organ filtrira krv i pravi mokraću?",
+"o": [
+"Bubrezi",
+"Jetra",
+"Slezina"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji hormon reguliše šećer u krvi?",
+"o": [
+"Insulin",
+"Adrenalin",
+"Melatonin"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji organ luči insulin?",
+"o": [
+"Gušterača",
+"Jetra",
+"Štitna žlezda"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji hormon nam pomaže da zaspimo?",
+"o": [
+"Melatonin",
+"Adrenalin",
+"Insulin"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji vitamin koža stvara na suncu?",
+"o": [
+"D",
+"C",
+"A"
+],
+"t": 0,
+"n": 2,
+"z": "Samo 10 do 15 minuta sunca dnevno pomaže telu da napravi vitamin D."
+},
+{
+"p": "Nedostatak kog vitamina izaziva skorbut?",
+"o": [
+"C",
+"D",
+"B12"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kog vitamina ima najviše u šargarepi?",
+"o": [
+"A",
+"C",
+"K"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko zuba ima mlečna denticija deteta?",
+"o": [
+"20",
+"32",
+"28"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je najjači mišić prema veličini?",
+"o": [
+"Žvačni mišić",
+"Biceps",
+"Srce"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko mišića, otprilike, ima ljudsko telo?",
+"o": [
+"Oko 600",
+"Oko 60",
+"Oko 6.000"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove crni krug u sredini oka?",
+"o": [
+"Zenica",
+"Dužica",
+"Rožnjača"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kojim čulom osećamo miris?",
+"o": [
+"Njuh",
+"Ukus",
+"Dodir"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko čula se tradicionalno navodi kod čoveka?",
+"o": [
+"5",
+"3",
+"7"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koji deo mozga je najveći?",
+"o": [
+"Veliki mozak",
+"Mali mozak",
+"Moždano stablo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji deo mozga je zadužen za ravnotežu?",
+"o": [
+"Mali mozak",
+"Veliki mozak",
+"Hipofiza"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koliko litara krvi otprilike ima odrasla osoba?",
+"o": [
+"5",
+"2",
+"10"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kolika je normalna temperatura ljudskog tela?",
+"o": [
+"Oko 36,6 °C",
+"Oko 34 °C",
+"Oko 39 °C"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove bolest u kojoj telo ne pravi dovoljno insulina?",
+"o": [
+"Dijabetes",
+"Anemija",
+"Astma"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji organ je oštećen kod hepatitisa?",
+"o": [
+"Jetra",
+"Srce",
+"Pluća"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove molekul koji nosi genetske informacije?",
+"o": [
+"DNK",
+"ATP",
+"Protein"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja dva naučnika su 1953. opisala strukturu DNK?",
+"o": [
+"Votson i Krik",
+"Darvin i Mendel",
+"Kiri i Bor"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koliko hromozoma ima ljudska ćelija?",
+"o": [
+"46",
+"23",
+"64"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove osnovna jedinica života?",
+"o": [
+"Ćelija",
+"Atom",
+"Organ"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji deo ćelije sadrži DNK?",
+"o": [
+"Jedro",
+"Membrana",
+"Ribozom"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zovu \"elektrane\" ćelije?",
+"o": [
+"Mitohondrije",
+"Ribozomi",
+"Lizozomi"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji zeleni pigment biljkama omogućava fotosintezu?",
+"o": [
+"Hlorofil",
+"Melanin",
+"Karoten"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta biljke proizvode tokom fotosinteze, osim šećera?",
+"o": [
+"Kiseonik",
+"Ugljen-dioksid",
+"Azot"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Protiv čega antibiotici ne deluju?",
+"o": [
+"Virusa",
+"Bakterija",
+"Infekcija rane"
+],
+"t": 0,
+"n": 2,
+"z": "Zato antibiotici ne pomažu protiv obične prehlade, koju izaziva virus."
+},
+{
+"p": "Ko je prvi mikroskopom video bakterije?",
+"o": [
+"Levenhuk",
+"Galilej",
+"Paster"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta meri termometar?",
+"o": [
+"Temperaturu",
+"Pritisak",
+"Vlažnost"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kojim instrumentom se mere zemljotresi?",
+"o": [
+"Seizmograf",
+"Barometar",
+"Anemometar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kojom skalom se najčešće izražava jačina zemljotresa?",
+"o": [
+"Rihterovom",
+"Celzijusovom",
+"Bofortovom"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kojom skalom se meri jačina vetra?",
+"o": [
+"Bofortovom",
+"Rihterovom",
+"Merkalijevom"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Kako se zove sloj atmosfere koji nas štiti od UV zračenja?",
+"o": [
+"Ozonski omotač",
+"Jonosfera",
+"Troposfera"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove zagrevanje Zemlje zbog gasova u atmosferi?",
+"o": [
+"Efekat staklene bašte",
+"Kisela kiša",
+"El Ninjo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji gas se najviše vezuje za globalno zagrevanje?",
+"o": [
+"Ugljen-dioksid",
+"Kiseonik",
+"Helijum"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Od čega se sastoji Zemljino jezgro uglavnom?",
+"o": [
+"Gvožđa i nikla",
+"Granita",
+"Vode"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove rastopljena stena ispod zemlje?",
+"o": [
+"Magma",
+"Lava",
+"Bazalt"
+],
+"t": 0,
+"n": 2,
+"z": "Kad izađe na površinu, magma se zove lava."
+},
+{
+"p": "Koji je najzastupljeniji gas u Zemljinoj atmosferi?",
+"o": [
+"Azot",
+"Kiseonik",
+"Argon"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko procenata vazduha čini kiseonik?",
+"o": [
+"Oko 21%",
+"Oko 50%",
+"Oko 78%"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koliko procenata Zemljine površine pokriva voda?",
+"o": [
+"Oko 71%",
+"Oko 50%",
+"Oko 90%"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove nauka o vremenu i klimi?",
+"o": [
+"Meteorologija",
+"Geologija",
+"Astrologija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove nauka o životinjama?",
+"o": [
+"Zoologija",
+"Botanika",
+"Ekologija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove nauka o biljkama?",
+"o": [
+"Botanika",
+"Zoologija",
+"Geologija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove nauka o gljivama?",
+"o": [
+"Mikologija",
+"Botanika",
+"Entomologija"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Kako se zove nauka o insektima?",
+"o": [
+"Entomologija",
+"Ornitologija",
+"Mikologija"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Kako se zove nauka o pticama?",
+"o": [
+"Ornitologija",
+"Entomologija",
+"Ihtiologija"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Kako se zove lekar za zube?",
+"o": [
+"Stomatolog",
+"Dermatolog",
+"Kardiolog"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove lekar za srce?",
+"o": [
+"Kardiolog",
+"Neurolog",
+"Oftalmolog"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove lekar za kožu?",
+"o": [
+"Dermatolog",
+"Kardiolog",
+"Urolog"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove lekar za oči?",
+"o": [
+"Oftalmolog",
+"Otorinolaringolog",
+"Ortoped"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Ko je izumeo dinamit?",
+"o": [
+"Alfred Nobel",
+"Edison",
+"Tesla"
+],
+"t": 0,
+"n": 2,
+"z": "Nobel je bogatstvo od dinamita ostavio za čuvene Nobelove nagrade."
+},
+{
+"p": "Koji naučnik je smislio skalu temperature sa 0 i 100 za vodu?",
+"o": [
+"Celzijus",
+"Farenhajt",
+"Kelvin"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Na kojoj temperaturi je apsolutna nula?",
+"o": [
+"-273 °C",
+"-100 °C",
+"-459 °C"
+],
+"t": 0,
+"n": 3
+}
+]
+}

@@ -1,0 +1,998 @@
+{
+"kategorija": "Priroda i životinje",
+"novo": true,
+"pitanja": [
+{
+"p": "Koja je najviša životinja na svetu?",
+"o": [
+"Žirafa",
+"Slon",
+"Noj"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koja je najbrža ptica u obrušavanju?",
+"o": [
+"Sivi soko",
+"Orao",
+"Noj"
+],
+"t": 0,
+"n": 2,
+"z": "U obrušavanju sivi soko prelazi 300 km/h."
+},
+{
+"p": "Koja ptica ima najveći raspon krila?",
+"o": [
+"Albatros",
+"Kondor",
+"Orao"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja ptica se smatra simbolom mira?",
+"o": [
+"Golub",
+"Labud",
+"Roda"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko krakova ima lignja, računajući dva duža pipka?",
+"o": [
+"10",
+"8",
+"12"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje boje je krv hobotnice?",
+"o": [
+"Plave",
+"Zelene",
+"Crvene"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja životinja spava i do 20 sati dnevno?",
+"o": [
+"Koala",
+"Lenjivac",
+"Mačka"
+],
+"t": 0,
+"n": 2,
+"z": "Koala jede eukaliptus koji ima vrlo malo energije, pa mnogo spava."
+},
+{
+"p": "Čime se gotovo isključivo hrani koala?",
+"o": [
+"Eukaliptusom",
+"Bambusom",
+"Travom"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Čime se uglavnom hrani panda?",
+"o": [
+"Bambusom",
+"Ribom",
+"Eukaliptusom"
+],
+"t": 0,
+"n": 2,
+"z": "Panda pojede i do 40 kg bambusa dnevno."
+},
+{
+"p": "U kojoj zemlji divlje žive džinovske pande?",
+"o": [
+"Kini",
+"Japanu",
+"Indiji"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Na kom kontinentu žive kengur i koala?",
+"o": [
+"Australija",
+"Afrika",
+"Južna Amerika"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove kengurovo mladunče?",
+"o": [
+"Džoi",
+"Ždrebe",
+"Lane"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove mladunče koze?",
+"o": [
+"Jare",
+"Jagnje",
+"Tele"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove mladunče žabe?",
+"o": [
+"Punoglavac",
+"Larva",
+"Gusenica"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U šta se pretvara gusenica?",
+"o": [
+"Leptira",
+"Pčelu",
+"Bubamaru"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove ženka svinje?",
+"o": [
+"Krmača",
+"Junica",
+"Kobila"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove ženka konja?",
+"o": [
+"Kobila",
+"Krava",
+"Ovca"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove ženka jelena?",
+"o": [
+"Košuta",
+"Srna",
+"Kobila"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koja je najveća mačka na svetu?",
+"o": [
+"Tigar",
+"Lav",
+"Jaguar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja velika mačka živi u Južnoj Americi?",
+"o": [
+"Jaguar",
+"Leopard",
+"Gepard"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko grba ima dromedar?",
+"o": [
+"1",
+"2",
+"3"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko grba ima baktrijska kamila?",
+"o": [
+"2",
+"1",
+"3"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta kamila čuva u grbi?",
+"o": [
+"Mast",
+"Vodu",
+"Krv"
+],
+"t": 0,
+"n": 2,
+"z": "Mnogi misle da je to voda, ali grba je zapravo zaliha masti."
+},
+{
+"p": "Koja životinja ima najjači ugriz među današnjim životinjama?",
+"o": [
+"Morski krokodil",
+"Ajkula",
+"Lav"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se slepi miš orijentiše u mraku?",
+"o": [
+"Eholokacijom",
+"Mirisom",
+"Vidom"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja riba je poznata po tome što pliva uzvodno da bi položila ikru?",
+"o": [
+"Losos",
+"Šaran",
+"Som"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove najveća riba na svetu?",
+"o": [
+"Kitova ajkula",
+"Bela ajkula",
+"Plavi kit"
+],
+"t": 0,
+"n": 2,
+"z": "Plavi kit nije riba nego sisar."
+},
+{
+"p": "Kojoj grupi životinja pripada žaba?",
+"o": [
+"Vodozemcima",
+"Gmizavcima",
+"Ribama"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kojoj grupi životinja pripada zmija?",
+"o": [
+"Gmizavcima",
+"Vodozemcima",
+"Sisarima"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kojoj grupi pripada kornjača?",
+"o": [
+"Gmizavcima",
+"Vodozemcima",
+"Sisarima"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja životinja ima oklop i može da živi više od 150 godina?",
+"o": [
+"Džinovska kornjača",
+"Krokodil",
+"Jež"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je najotrovnija zmija na kopnu?",
+"o": [
+"Unutrašnji tajpan",
+"Kobra",
+"Crna mamba"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zmija se smatra najdužom na svetu?",
+"o": [
+"Mrežasti piton",
+"Anakonda",
+"Kobra"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji insekt pravi med?",
+"o": [
+"Pčela",
+"Osa",
+"Bumbar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja pčela u košnici polaže jaja?",
+"o": [
+"Matica",
+"Radilica",
+"Trut"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove muška pčela?",
+"o": [
+"Trut",
+"Radilica",
+"Matica"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji insekt svetli u mraku?",
+"o": [
+"Svitac",
+"Bubamara",
+"Cvrčak"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji insekt prenosi malariju?",
+"o": [
+"Komarac",
+"Muva",
+"Krpelj"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji insekt ima tačkice na crvenim krilima?",
+"o": [
+"Bubamara",
+"Leptir",
+"Skakavac"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko tačkica najčešće ima naša sedmotačkasta bubamara?",
+"o": [
+"7",
+"5",
+"9"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja životinja ima bodlje i sklupča se u loptu?",
+"o": [
+"Jež",
+"Dikobraz",
+"Krtica"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja životinja živi pod zemljom i skoro je slepa?",
+"o": [
+"Krtica",
+"Jež",
+"Zec"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja ptica podmeće jaja u tuđa gnezda?",
+"o": [
+"Kukavica",
+"Svraka",
+"Vrana"
+],
+"t": 0,
+"n": 2,
+"z": "Mladunče kukavice često izbaci prava jaja iz gnezda."
+},
+{
+"p": "Koja ptica je poznata po tome što krade sjajne stvari?",
+"o": [
+"Svraka",
+"Golub",
+"Vrabac"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove pojava kad ptice zimi odlaze na jug?",
+"o": [
+"Selidba",
+"Hibernacija",
+"Mitarenje"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja životinja spava zimskim snom?",
+"o": [
+"Medved",
+"Vuk",
+"Lisica"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja ptica može da imitira ljudski govor?",
+"o": [
+"Papagaj",
+"Vrabac",
+"Golub"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove veliki šareni papagaj iz Južne Amerike?",
+"o": [
+"Ara",
+"Kakadu",
+"Tigrica"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja životinja ima tri srca?",
+"o": [
+"Hobotnica",
+"Žirafa",
+"Kit"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja morska životinja ima pet krakova?",
+"o": [
+"Morska zvezda",
+"Meduza",
+"Rak"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja morska životinja nema mozak ni srce?",
+"o": [
+"Meduza",
+"Rak",
+"Hobotnica"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja životinja se zove \"morski konjić\" iako je riba?",
+"o": [
+"Morski konjić",
+"Murina",
+"Raža"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji mužjak riba nosi mlade u stomaku?",
+"o": [
+"Morski konjić",
+"Losos",
+"Šaran"
+],
+"t": 0,
+"n": 2,
+"z": "Kod morskih konjića mužjak \"rađa\" mlade."
+},
+{
+"p": "Koje boje je list kad je biljka zdrava?",
+"o": [
+"Zelene",
+"Plave",
+"Ljubičaste"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koje drvo daje žir?",
+"o": [
+"Hrast",
+"Bukva",
+"Bor"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje drvo daje kestenje?",
+"o": [
+"Kesten",
+"Orah",
+"Lipa"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Od kog drveta se pravi čaj koji smiruje?",
+"o": [
+"Lipe",
+"Hrasta",
+"Bora"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje drvo je simbol Kanade?",
+"o": [
+"Javor",
+"Bor",
+"Breza"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Od čijeg soka se pravi javorov sirup?",
+"o": [
+"Javora",
+"Breze",
+"Bora"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje drvo ima belu koru sa crnim prugama?",
+"o": [
+"Breza",
+"Bukva",
+"Topola"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje drvo je najstarije poznato drvo na svetu?",
+"o": [
+"Bor čekinjaste šišarke",
+"Hrast",
+"Sekvoja"
+],
+"t": 0,
+"n": 2,
+"z": "Neki od tih borova u Kaliforniji stari su skoro 5.000 godina."
+},
+{
+"p": "Koje drvo je najviše na svetu?",
+"o": [
+"Sekvoja",
+"Eukaliptus",
+"Jela"
+],
+"t": 0,
+"n": 2,
+"z": "Najviša sekvoja ima više od 115 metara."
+},
+{
+"p": "Koje cveće je simbol Holandije?",
+"o": [
+"Lala",
+"Ruža",
+"Suncokret"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje cveće je simbol Japana?",
+"o": [
+"Cvet trešnje",
+"Lotos",
+"Ruža"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja biljka se koristi za pravljenje tekstila za farmerke?",
+"o": [
+"Pamuk",
+"Lan",
+"Konoplja"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja biljka je kaktus poznat po tome što čuva vodu?",
+"o": [
+"Kaktus",
+"Paprat",
+"Mahovina"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja biljka se hrani insektima?",
+"o": [
+"Muholovka",
+"Kaktus",
+"Paprat"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja biljka nema cvet i razmnožava se sporama?",
+"o": [
+"Paprat",
+"Ruža",
+"Lala"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je najveći cvet na svetu?",
+"o": [
+"Raflezija",
+"Suncokret",
+"Lotos"
+],
+"t": 0,
+"n": 2,
+"z": "Raflezija može da bude široka skoro metar i miriše na trulo meso."
+},
+{
+"p": "Koje drvo gubi iglice zimi?",
+"o": [
+"Ariš",
+"Bor",
+"Smrča"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta je pečurka?",
+"o": [
+"Gljiva",
+"Biljka",
+"Životinja"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je najotrovnija gljiva u Evropi?",
+"o": [
+"Zelena pupavka",
+"Vrganj",
+"Lisičarka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja jestiva gljiva je žute boje i raste u šumi?",
+"o": [
+"Lisičarka",
+"Muhara",
+"Pupavka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja gljiva je crvena sa belim tačkama i otrovna je?",
+"o": [
+"Muhara",
+"Vrganj",
+"Šampinjon"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja životinja je simbol Australije uz kengura?",
+"o": [
+"Emu",
+"Noj",
+"Kondor"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove ptica bez krila, simbol Novog Zelanda?",
+"o": [
+"Kivi",
+"Emu",
+"Dodo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja ptica je izumrla na ostrvu Mauricijus?",
+"o": [
+"Dodo",
+"Kivi",
+"Moa"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji sisar polaže jaja?",
+"o": [
+"Kljunar",
+"Kengur",
+"Delfin"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja životinja može da regeneriše izgubljeni rep?",
+"o": [
+"Gušter",
+"Mačka",
+"Zmija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja životinja ima najduži jezik u odnosu na telo?",
+"o": [
+"Kameleon",
+"Žirafa",
+"Mravojed"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje boje je koža polarnog medveda ispod krzna?",
+"o": [
+"Crne",
+"Bele",
+"Roze"
+],
+"t": 0,
+"n": 2,
+"z": "Njegovo krzno je zapravo providno, a izgleda belo zbog odbijanja svetlosti."
+},
+{
+"p": "Gde žive polarni medvedi?",
+"o": [
+"Na Arktiku",
+"Na Antarktiku",
+"Na Aljasci samo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Gde žive pingvini u divljini?",
+"o": [
+"Na južnoj polulopti",
+"Na Arktiku",
+"Svuda po svetu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja ajkula je najpoznatija po napadima, iz filma \"Ajkula\"?",
+"o": [
+"Bela ajkula",
+"Kitova ajkula",
+"Čekićarka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko redova zuba može imati ajkula?",
+"o": [
+"Više redova",
+"Samo jedan",
+"Nijedan"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja riba je poznata po tome što se naduva kad je u opasnosti?",
+"o": [
+"Riba balon",
+"Šaran",
+"Pastrmka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je najveći majmun na svetu?",
+"o": [
+"Gorila",
+"Šimpanza",
+"Orangutan"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji majmun je genetski najbliži čoveku?",
+"o": [
+"Šimpanza",
+"Gorila",
+"Babun"
+],
+"t": 0,
+"n": 2,
+"z": "Čovek i šimpanza dele oko 98% DNK."
+},
+{
+"p": "Koji majmun ima crveno-narandžasto krzno i živi na Borneu?",
+"o": [
+"Orangutan",
+"Gorila",
+"Mandril"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove grupa vukova?",
+"o": [
+"Čopor",
+"Krdo",
+"Jato"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove grupa ptica u letu?",
+"o": [
+"Jato",
+"Čopor",
+"Roj"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove grupa pčela?",
+"o": [
+"Roj",
+"Jato",
+"Krdo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove grupa ovaca?",
+"o": [
+"Stado",
+"Čopor",
+"Jato"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta jede biljojed?",
+"o": [
+"Biljke",
+"Meso",
+"Insekte"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove životinja koja jede i biljke i meso?",
+"o": [
+"Svaštojed",
+"Biljojed",
+"Mesojed"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je najveća zmija Južne Amerike?",
+"o": [
+"Anakonda",
+"Piton",
+"Boa"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja ptica je simbol Amerike?",
+"o": [
+"Beloglavi orao",
+"Ćurka",
+"Kondor"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja životinja je simbol WWF-a?",
+"o": [
+"Panda",
+"Tigar",
+"Slon"
+],
+"t": 0,
+"n": 2
+}
+]
+}

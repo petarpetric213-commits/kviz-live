@@ -1,0 +1,1167 @@
+{
+"kategorija": "Film i serije",
+"novo": true,
+"pitanja": [
+{
+"p": "Kako se zove Harijev najbolji prijatelj sa crvenom kosom?",
+"o": [
+"Ron Vizli",
+"Nevil Longbotom",
+"Drako Melfoj"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove najpametnija Harijeva drugarica?",
+"o": [
+"Hermiona Grejndžer",
+"Ðini Vizli",
+"Luna Lavgud"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove glavni negativac u Hari Poteru?",
+"o": [
+"Lord Voldemor",
+"Sauron",
+"Darth Vejder"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove direktor Hogvortsa sa dugom belom bradom?",
+"o": [
+"Albus Dambldor",
+"Severus Snejp",
+"Rubeus Hagrid"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U koju kuću Hogvortsa je raspoređen Hari Poter?",
+"o": [
+"Grifindor",
+"Sliterin",
+"Rejvenklo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove zelena čudovišna figura koja živi u močvari?",
+"o": [
+"Šrek",
+"Hulk",
+"Grinč"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Kako se zove mačak sa čizmama iz Šreka?",
+"o": [
+"Mačak u čizmama",
+"Garfild",
+"Tom"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove riba koju traži otac u crtanom filmu \"U potrazi za Nemom\"?",
+"o": [
+"Nemo",
+"Dori",
+"Marlin"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Kako se zove plava riba koja zaboravlja, iz \"U potrazi za Nemom\"?",
+"o": [
+"Dori",
+"Nemo",
+"Brus"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji crtani lav postaje kralj u \"Kralju lavova\"?",
+"o": [
+"Simba",
+"Mufasa",
+"Skar"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Kako se zove Simbin zli stric?",
+"o": [
+"Skar",
+"Mufasa",
+"Rafiki"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove sneška iz \"Zaleđenog kraljevstva\"?",
+"o": [
+"Olaf",
+"Sven",
+"Kristof"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove kraljica sa ledenim moćima iz \"Zaleđenog kraljevstva\"?",
+"o": [
+"Elsa",
+"Ana",
+"Moana"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja Diznijeva princeza izgubi staklenu cipelicu?",
+"o": [
+"Pepeljuga",
+"Snežana",
+"Aurora"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja princeza ima dugu kosu i živi u kuli?",
+"o": [
+"Zlatokosa",
+"Pepeljuga",
+"Belle"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove Diznijeva sirena?",
+"o": [
+"Arijel",
+"Elsa",
+"Moana"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove miš, najpoznatiji Diznijev lik?",
+"o": [
+"Miki Maus",
+"Džeri",
+"Pikaču"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove Paja Patak na engleskom?",
+"o": [
+"Donald Dak",
+"Dafi Dak",
+"Hjui"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove mačak koji juri miša Džerija?",
+"o": [
+"Tom",
+"Silvester",
+"Garfild"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove zec koji kaže \"Šta ima, doco?\"",
+"o": [
+"Duško Dugouško",
+"Plutko",
+"Roger"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove mačak koji voli lazanje?",
+"o": [
+"Garfild",
+"Tom",
+"Silvester"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja porodica živi u Springfildu i žute je boje?",
+"o": [
+"Simpsonovi",
+"Kremenkovi",
+"Grifinovi"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove otac porodice Simpson?",
+"o": [
+"Homer",
+"Bart",
+"Ned"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove kameni čovek iz crtanog filma \"Kremenko\"?",
+"o": [
+"Fred",
+"Barni",
+"Dino"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove pas Čarlija Brauna?",
+"o": [
+"Snupi",
+"Plutko",
+"Odi"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje je pravo ime Spajdermena?",
+"o": [
+"Piter Parker",
+"Brus Vejn",
+"Klark Kent"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje je pravo ime Betmena?",
+"o": [
+"Brus Vejn",
+"Toni Stark",
+"Piter Parker"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje je pravo ime Supermena?",
+"o": [
+"Klark Kent",
+"Brus Vejn",
+"Stiv Rodžers"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Sa koje planete dolazi Supermen?",
+"o": [
+"Kripton",
+"Mars",
+"Asgard"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove Betmenov najveći neprijatelj, klovn?",
+"o": [
+"Džoker",
+"Pingvin",
+"Bejn"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji superheroj ima čekić Mjolnir?",
+"o": [
+"Tor",
+"Loki",
+"Hulk"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji superheroj je zapravo Toni Stark?",
+"o": [
+"Ajron Men",
+"Kapetan Amerika",
+"Hulk"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji superheroj nosi okrugli štit sa zvezdom?",
+"o": [
+"Kapetan Amerika",
+"Tor",
+"Ajron Men"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove tim superheroja u kome su Ajron Men, Tor i Hulk?",
+"o": [
+"Osvetnici",
+"Liga pravde",
+"Iks-Men"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove zlikovac sa rukavicom sa kamenjem u \"Osvetnicima\"?",
+"o": [
+"Tanos",
+"Loki",
+"Ultron"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove čuveni negativac iz \"Ratova zvezda\" u crnom oklopu?",
+"o": [
+"Darth Vejder",
+"Imperator",
+"Boba Fet"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove mladi junak prve trilogije \"Ratova zvezda\"?",
+"o": [
+"Luk Skajvoker",
+"Han Solo",
+"Obi-Van"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove mali zeleni Džedaj učitelj?",
+"o": [
+"Joda",
+"E.T.",
+"Grut"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove Han Soloov krzneni saputnik?",
+"o": [
+"Čubaka",
+"Joda",
+"R2-D2"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove svetleći mač iz \"Ratova zvezda\"?",
+"o": [
+"Svetlosna sablja",
+"Laserski mač",
+"Ekskalibur"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove prsten iz \"Gospodara prstenova\" koji svi žele?",
+"o": [
+"Jedan prsten",
+"Zlatni prsten",
+"Silmaril"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove hobit koji nosi prsten u Mordor?",
+"o": [
+"Frodo",
+"Bilbo",
+"Sem"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove sivi čarobnjak iz \"Gospodara prstenova\"?",
+"o": [
+"Gandalf",
+"Saruman",
+"Dambldor"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje stvorenje kaže \"Moje zlato\"?",
+"o": [
+"Golum",
+"Frodo",
+"Orko"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je režirao filmsku trilogiju \"Gospodar prstenova\"?",
+"o": [
+"Piter Džekson",
+"Stiven Spilberg",
+"Džordž Lukas"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je režirao \"Ajkulu\" i \"Park iz doba jure\"?",
+"o": [
+"Stiven Spilberg",
+"Džejms Kameron",
+"Ridli Skot"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je režirao \"Titanik\" i \"Avatar\"?",
+"o": [
+"Džejms Kameron",
+"Spilberg",
+"Kristofer Nolan"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji glumac je igrao Džeka u filmu \"Titanik\"?",
+"o": [
+"Leonardo Dikaprio",
+"Bred Pit",
+"Džoni Dep"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja glumica je igrala Rouz u filmu \"Titanik\"?",
+"o": [
+"Kejt Vinslet",
+"Nikol Kidman",
+"Džulija Roberts"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji film je najzarađeniji film svih vremena, bez korekcije za inflaciju?",
+"o": [
+"Avatar",
+"Titanik",
+"Osvetnici: Kraj igre"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove plavo pleme iz filma \"Avatar\"?",
+"o": [
+"Navi",
+"Smurfovi",
+"Džedaji"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji glumac igra kapetana Džeka Sparoua?",
+"o": [
+"Džoni Dep",
+"Orlando Blum",
+"Bred Pit"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove filmski serijal o piratima sa Džekom Sparouom?",
+"o": [
+"Pirati sa Kariba",
+"Gusari",
+"Ostrvo blaga"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji tajni agent ima šifru 007?",
+"o": [
+"Džejms Bond",
+"Itan Hant",
+"Džejson Born"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji glumac je prvi igrao Džejmsa Bonda u filmovima?",
+"o": [
+"Šon Koneri",
+"Rodžer Mur",
+"Danijel Krejg"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji glumac igra Itana Hanta u \"Nemogućoj misiji\"?",
+"o": [
+"Tom Kruz",
+"Met Dejmon",
+"Bred Pit"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji glumac je bio Terminator?",
+"o": [
+"Arnold Švarceneger",
+"Silvester Stalone",
+"Brus Vilis"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koju rečenicu izgovara Terminator pre odlaska?",
+"o": [
+"Vratiću se",
+"Zbogom",
+"Hasta la vista"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji glumac je igrao Rokija i Ramba?",
+"o": [
+"Silvester Stalone",
+"Švarceneger",
+"Van Dam"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji film počinje rečima \"Davno, u jednoj dalekoj galaksiji\"?",
+"o": [
+"Ratovi zvezda",
+"Zvezdane staze",
+"Avatar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove zli klaun iz Kingovog romana i filma \"To\"?",
+"o": [
+"Penivajz",
+"Džoker",
+"Čaki"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove lutka ubica iz horor filmova?",
+"o": [
+"Čaki",
+"Anabel",
+"Penivajz"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove film o dinosaurusima vraćenim u život?",
+"o": [
+"Park iz doba jure",
+"Ledeno doba",
+"Kingkong"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove džinovski majmun na Empajer stejt bildingu?",
+"o": [
+"King Kong",
+"Godzila",
+"Džo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji glumac je igrao Forest Gampa?",
+"o": [
+"Tom Henks",
+"Robin Vilijams",
+"Džim Keri"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta je Forest Gamp govorio da je život, kao kutija...?",
+"o": [
+"Čokolada",
+"Bombona",
+"Igračaka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom filmu glumac ponavlja \"Ja sam Grut\"?",
+"o": [
+"Čuvari galaksije",
+"Osvetnici",
+"Tor"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji film je dobio najviše Oskara, zajedno sa \"Titanikom\" i \"Ben Hurom\"?",
+"o": [
+"Povratak kralja",
+"Avatar",
+"Kum"
+],
+"t": 0,
+"n": 2,
+"z": "Sva tri filma su dobila po 11 Oskara."
+},
+{
+"p": "Kako se zove nagrada za televizijske serije u SAD?",
+"o": [
+"Emi",
+"Oskar",
+"Toni"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu se održava filmski festival sa Zlatnom palmom?",
+"o": [
+"Kanu",
+"Veneciji",
+"Berlinu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji festival dodeljuje Zlatnog lava?",
+"o": [
+"Venecijanski",
+"Kanski",
+"Berlinski"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji festival dodeljuje Zlatnog medveda?",
+"o": [
+"Berlinski",
+"Kanski",
+"Venecijanski"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom delu Los Anđelesa je centar filmske industrije?",
+"o": [
+"Holivud",
+"Bel Er",
+"Malibu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove filmska industrija Indije sa centrom u Mumbaju?",
+"o": [
+"Bolivud",
+"Holivud",
+"Nolivud"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove Hičkokov film sa čuvenom scenom pod tušem?",
+"o": [
+"Psiho",
+"Ptice",
+"Vrtoglavica"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je režirao \"Kuma\"?",
+"o": [
+"Frensis Ford Kopola",
+"Martin Skorseze",
+"Spilberg"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji glumac je igrao Vita Korleonea u \"Kumu\"?",
+"o": [
+"Marlon Brando",
+"Al Paćino",
+"Robert De Niro"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji Kventin Tarantinov film ima scenu plesa Travolte i Urme Turman?",
+"o": [
+"Petparačke priče",
+"Kil Bil",
+"Mrtvi ozbiljno"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove brod iz serije \"Zvezdane staze\"?",
+"o": [
+"Enterprajz",
+"Milenijumski soko",
+"Nostromo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove serija o hemičaru koji pravi drogu?",
+"o": [
+"Čista hemija",
+"Narkos",
+"Ozark"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove serija u kojoj se porodice bore za Gvozdeni presto?",
+"o": [
+"Igra prestola",
+"Vikinzi",
+"Veštac"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove kopile Neda Starka iz \"Igre prestola\"?",
+"o": [
+"Džon Snežni",
+"Tirion",
+"Bran"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove serija o šestoro prijatelja u Njujorku?",
+"o": [
+"Prijatelji",
+"Seinfeld",
+"Kako sam upoznao vašu majku"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove kafić u seriji \"Prijatelji\"?",
+"o": [
+"Central Perk",
+"Monk's",
+"MakLarens"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove južnokorejska serija sa smrtonosnim dečjim igrama?",
+"o": [
+"Igra lignje",
+"Kraljevstvo",
+"Alisa u zemlji"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove serija o deci iz Hokinsa i Naopakom svetu?",
+"o": [
+"Stranger Things",
+"Mračno",
+"Ozark"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove španska serija o pljački kovnice novca?",
+"o": [
+"Kuća od papira",
+"Elita",
+"Narkos"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove serija o porodici Šelbi iz Birmingema?",
+"o": [
+"Pikiti blajnders",
+"Kruna",
+"Šerlok"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove britanska serija o kraljici Elizabeti II?",
+"o": [
+"Kruna",
+"Viktorija",
+"Tjudori"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji detektiv živi u Ulici Bejker 221b?",
+"o": [
+"Šerlok Holms",
+"Herkul Poaro",
+"Kolombo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove Šerlok Holmsov pomoćnik?",
+"o": [
+"Doktor Votson",
+"Hejstings",
+"Lestrad"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji belgijski detektiv je lik Agate Kristi?",
+"o": [
+"Herkul Poaro",
+"Šerlok Holms",
+"Megre"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove plavi narod iz Pejoovog stripa?",
+"o": [
+"Štrumpfovi",
+"Navi",
+"Minjoni"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zovu žuta stvorenja iz \"Gru, ja zlobni\"?",
+"o": [
+"Minjoni",
+"Štrumpfovi",
+"Gremlini"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji crtani film prati devojčicu Moanu na okeanu?",
+"o": [
+"Moana",
+"Merida",
+"Zaleđeno kraljevstvo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove zlobnica iz filma \"101 dalmatinac\"?",
+"o": [
+"Kruela de Vil",
+"Ursula",
+"Malefisenta"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove vila iz Petra Pana?",
+"o": [
+"Zvončica",
+"Flora",
+"Mirabel"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji dečak nikad ne odrasta?",
+"o": [
+"Petar Pan",
+"Pinokio",
+"Mogli"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kome raste nos kad laže?",
+"o": [
+"Pinokiju",
+"Petru Panu",
+"Aladinu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove dečak kojeg su odgajili vukovi u \"Knjizi o džungli\"?",
+"o": [
+"Mogli",
+"Tarzan",
+"Petar Pan"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove medved iz \"Knjige o džungli\"?",
+"o": [
+"Balu",
+"Bagira",
+"Vini"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove medvedić koji voli med?",
+"o": [
+"Vini Pu",
+"Balu",
+"Paddington"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove Vini Puov prijatelj, prasence?",
+"o": [
+"Praščić",
+"Tigar",
+"Ija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove Aladinova čarobna stvar iz koje izlazi duh?",
+"o": [
+"Lampa",
+"Prsten",
+"Ćup"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove sova u Hari Poteru koja nosi pisma Hariju?",
+"o": [
+"Hedviga",
+"Erol",
+"Fokus"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji glumac je igrao Hari Potera?",
+"o": [
+"Danijel Redklif",
+"Rupert Grint",
+"Tom Felton"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji film je o igračkama koje oživljavaju kad ljudi odu?",
+"o": [
+"Priča o igračkama",
+"Coco",
+"Zootopija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji Piksarov film prati pacova koji kuva?",
+"o": [
+"Ratatuj",
+"Kola",
+"Up"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji Piksarov film prati čoveka koji balonima podigne kuću?",
+"o": [
+"Do neba",
+"Kola",
+"Ratatuj"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji Piksarov film prati robota koji čisti Zemlju?",
+"o": [
+"Voli",
+"Do neba",
+"Inkredibli"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji Piksarov film je smešten u Meksiku za Dan mrtvih?",
+"o": [
+"Koko",
+"Enkanto",
+"Luka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove trkački automobil iz filma \"Automobili\"?",
+"o": [
+"Munja Makvin",
+"Mejter",
+"Doktor Hadson"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove lav iz crtanog filma \"Madagaskar\"?",
+"o": [
+"Aleks",
+"Marti",
+"Simba"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji zli zeleni lik krade Božić?",
+"o": [
+"Grinč",
+"Šrek",
+"Hulk"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji dečak ostaje sam kod kuće za Božić i brani je od lopova?",
+"o": [
+"Kevin",
+"Hari",
+"Čarli"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji glumac je igrao Kevina u filmu \"Sam u kući\"?",
+"o": [
+"Makoli Kalkin",
+"Danijel Redklif",
+"Elajdža Vud"
+],
+"t": 0,
+"n": 2
+}
+]
+}

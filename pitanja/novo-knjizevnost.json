@@ -1,0 +1,1179 @@
+{
+"kategorija": "Književnost",
+"novo": true,
+"pitanja": [
+{
+"p": "Ko je napisao \"Romea i Juliju\"?",
+"o": [
+"Vilijam Šekspir",
+"Čarls Dikens",
+"Gete"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Ko je napisao \"Hamleta\"?",
+"o": [
+"Vilijam Šekspir",
+"Kristofer Marlo",
+"Molijer"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji Šekspirov junak izgovara \"Biti ili ne biti\"?",
+"o": [
+"Hamlet",
+"Makbet",
+"Otelo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Don Kihota\"?",
+"o": [
+"Migel de Servantes",
+"Lope de Vega",
+"Garsija Lorka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove Don Kihotov verni štitonoša?",
+"o": [
+"Sančo Pansa",
+"Rosinante",
+"Dulsineja"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Protiv čega se Don Kihot borio misleći da su divovi?",
+"o": [
+"Vetrenjača",
+"Ovaca",
+"Drveća"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Rat i mir\"?",
+"o": [
+"Lav Tolstoj",
+"Dostojevski",
+"Čehov"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Anu Karenjinu\"?",
+"o": [
+"Lav Tolstoj",
+"Puškin",
+"Turgenjev"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Zločin i kaznu\"?",
+"o": [
+"Fjodor Dostojevski",
+"Tolstoj",
+"Gogolj"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove glavni junak \"Zločina i kazne\"?",
+"o": [
+"Raskoljnikov",
+"Mikin",
+"Karamazov"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Braću Karamazove\"?",
+"o": [
+"Dostojevski",
+"Tolstoj",
+"Bulgakov"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Majstora i Margaritu\"?",
+"o": [
+"Mihail Bulgakov",
+"Pasternak",
+"Gorki"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Evgenija Onjegina\"?",
+"o": [
+"Aleksandar Puškin",
+"Ljermontov",
+"Tolstoj"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Mrtve duše\"?",
+"o": [
+"Nikolaj Gogolj",
+"Čehov",
+"Puškin"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Tri sestre\" i \"Višnjik\"?",
+"o": [
+"Anton Čehov",
+"Gorki",
+"Gogolj"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Ilijadu\" i \"Odiseju\"?",
+"o": [
+"Homer",
+"Sofokle",
+"Vergilije"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove junak koji se deset godina vraćao kući posle Trojanskog rata?",
+"o": [
+"Odisej",
+"Ahil",
+"Eneja"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove Odisejeva verna žena?",
+"o": [
+"Penelopa",
+"Helena",
+"Andromaha"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Božanstvenu komediju\"?",
+"o": [
+"Dante Aligijeri",
+"Petrarka",
+"Bokačo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kroz koja tri dela prolazi Dante u \"Božanstvenoj komediji\"?",
+"o": [
+"Pakao, Čistilište, Raj",
+"Nebo, Zemlja, More",
+"Noć, Dan, Zora"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Fausta\"?",
+"o": [
+"Gete",
+"Šiler",
+"Hajne"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Jadnike\"?",
+"o": [
+"Viktor Igo",
+"Balzak",
+"Dima"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Bogorodičinu crkvu u Parizu\"?",
+"o": [
+"Viktor Igo",
+"Emil Zola",
+"Flober"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove grbavac iz \"Bogorodičine crkve u Parizu\"?",
+"o": [
+"Kvazimodo",
+"Frolo",
+"Valžan"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Tri musketara\"?",
+"o": [
+"Aleksandar Dima",
+"Viktor Igo",
+"Žil Vern"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove mladi gaskonjac koji se pridružuje musketarima?",
+"o": [
+"D'Artanjan",
+"Atos",
+"Portos"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Grof Monte Kristo\"?",
+"o": [
+"Aleksandar Dima",
+"Igo",
+"Stendal"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Put oko sveta za 80 dana\"?",
+"o": [
+"Žil Vern",
+"H. Dž. Vels",
+"Dima"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"20.000 milja pod morem\"?",
+"o": [
+"Žil Vern",
+"Stivenson",
+"Defo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove kapetan podmornice Nautilus?",
+"o": [
+"Kapetan Nemo",
+"Kapetan Hok",
+"Kapetan Ahab"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Robinzona Krusoa\"?",
+"o": [
+"Danijel Defo",
+"Džonatan Svift",
+"Stivenson"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove Robinzonov drug sa ostrva?",
+"o": [
+"Petko",
+"Sančo",
+"Džim"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Guliverova putovanja\"?",
+"o": [
+"Džonatan Svift",
+"Defo",
+"Dikens"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Ostrvo s blagom\"?",
+"o": [
+"Robert Luis Stivenson",
+"Žil Vern",
+"Mark Tven"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Oliver Tvista\"?",
+"o": [
+"Čarls Dikens",
+"Tomas Hardi",
+"Vilijam Tekeri"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Božićnu priču\" sa Ebenezerom Skrudžom?",
+"o": [
+"Čarls Dikens",
+"Oskar Vajld",
+"Šekspir"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Ponos i predrasude\"?",
+"o": [
+"Džejn Ostin",
+"Šarlota Bronte",
+"Virdžinija Vulf"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Orkanske visove\"?",
+"o": [
+"Emili Bronte",
+"Šarlota Bronte",
+"Džejn Ostin"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Džejn Ejr\"?",
+"o": [
+"Šarlota Bronte",
+"Emili Bronte",
+"Džejn Ostin"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Slika Dorijana Greja\"?",
+"o": [
+"Oskar Vajld",
+"Bernard Šo",
+"Džojs"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao roman \"1984\"?",
+"o": [
+"Džordž Orvel",
+"Oldos Hakslij",
+"Rej Bredberi"
+],
+"t": 0,
+"n": 2,
+"z": "Iz tog romana potiče izraz Veliki brat."
+},
+{
+"p": "Ko je napisao \"Životinjsku farmu\"?",
+"o": [
+"Džordž Orvel",
+"Hakslij",
+"Golding"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Vrli novi svet\"?",
+"o": [
+"Oldos Hakslij",
+"Orvel",
+"Bredberi"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Starac i more\"?",
+"o": [
+"Ernest Hemingvej",
+"Džon Stajnbek",
+"Fokner"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Zbogom oružje\"?",
+"o": [
+"Ernest Hemingvej",
+"Ficdžerald",
+"Remark"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Velikog Getsbija\"?",
+"o": [
+"F. Skot Ficdžerald",
+"Hemingvej",
+"Stajnbek"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Avanture Toma Sojera\"?",
+"o": [
+"Mark Tven",
+"Džek London",
+"Hemingvej"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Belog Očnjaka\"?",
+"o": [
+"Džek London",
+"Mark Tven",
+"Kipling"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Knjigu o džungli\"?",
+"o": [
+"Radjard Kipling",
+"Džek London",
+"Stivenson"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Alisu u zemlji čuda\"?",
+"o": [
+"Luis Kerol",
+"Lajman Frenk Baum",
+"Dž. M. Bari"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Čarobnjaka iz Oza\"?",
+"o": [
+"Lajman Frenk Baum",
+"Luis Kerol",
+"Rold Dal"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Petra Pana\"?",
+"o": [
+"Dž. M. Bari",
+"Kerol",
+"Kipling"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Malog princa\"?",
+"o": [
+"Antoan de Sent Egziperi",
+"Žil Vern",
+"Viktor Igo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Sa koje planete dolazi Mali princ?",
+"o": [
+"Asteroida B612",
+"Marsa",
+"Venere"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Pinokija\"?",
+"o": [
+"Karlo Kolodi",
+"Đani Rodari",
+"Gvido Gocano"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao bajke \"Ružno pače\" i \"Mala sirena\"?",
+"o": [
+"Hans Kristijan Andersen",
+"Braća Grim",
+"Šarl Pero"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko su autori bajki \"Ivica i Marica\" i \"Snežana\"?",
+"o": [
+"Braća Grim",
+"Andersen",
+"Pero"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Crvenkapu\" i \"Mačka u čizmama\"?",
+"o": [
+"Šarl Pero",
+"Braća Grim",
+"Andersen"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Hobita\"?",
+"o": [
+"Dž. R. R. Tolkin",
+"K. S. Luis",
+"Rouling"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Hronike Narnije\"?",
+"o": [
+"K. S. Luis",
+"Tolkin",
+"Rouling"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisala knjige o Hariju Poteru?",
+"o": [
+"Dž. K. Rouling",
+"Agata Kristi",
+"Suzan Kolins"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisala \"Igre gladi\"?",
+"o": [
+"Suzan Kolins",
+"Rouling",
+"Stefani Majer"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Šifru Da Vinči\"?",
+"o": [
+"Den Braun",
+"Džon Grišam",
+"Stiven King"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao horor roman \"To\"?",
+"o": [
+"Stiven King",
+"Edgar Alan Po",
+"Din Kunc"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao pesmu \"Gavran\"?",
+"o": [
+"Edgar Alan Po",
+"Volt Vitmen",
+"Emili Dikinson"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisala \"Ubistvo u Orijent ekspresu\"?",
+"o": [
+"Agata Kristi",
+"Dorotej Sejers",
+"Patriša Hajsmit"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je stvorio Šerloka Holmsa?",
+"o": [
+"Artur Konan Dojl",
+"Agata Kristi",
+"Edgar Alan Po"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Drakulu\"?",
+"o": [
+"Brem Stoker",
+"Meri Šeli",
+"Edgar Alan Po"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisala \"Frankenštajna\"?",
+"o": [
+"Meri Šeli",
+"Brem Stoker",
+"Džejn Ostin"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Sto godina samoće\"?",
+"o": [
+"Gabrijel Garsija Markes",
+"Borhes",
+"Pablo Neruda"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Alhemičara\"?",
+"o": [
+"Paulo Koeljo",
+"Žoze Saramago",
+"Markes"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Proces\"?",
+"o": [
+"Franc Kafka",
+"Tomas Man",
+"Herman Hese"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U šta se pretvorio Gregor Samsa u Kafkinom \"Preobražaju\"?",
+"o": [
+"Insekta",
+"Psa",
+"Pticu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Na Zapadu ništa novo\"?",
+"o": [
+"Erih Marija Remark",
+"Tomas Man",
+"Hese"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je pisao čuveni dnevnik dok se krila u Amsterdamu?",
+"o": [
+"Ana Frank",
+"Agata Kristi",
+"Simon de Bovoar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Lovca u žitu\"?",
+"o": [
+"Dž. D. Selindžer",
+"Stajnbek",
+"Kerouak"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Ubiti pticu rugalicu\"?",
+"o": [
+"Harper Li",
+"Tejlor",
+"Morison"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Mobi Dika\"?",
+"o": [
+"Herman Melvil",
+"Džek London",
+"Hemingvej"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove kapetan koji juri belog kita Mobi Dika?",
+"o": [
+"Ahab",
+"Nemo",
+"Hok"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji Andrićev roman nosi ime po mostu?",
+"o": [
+"Na Drini ćuprija",
+"Prokleta avlija",
+"Travnička hronika"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu je most iz romana \"Na Drini ćuprija\"?",
+"o": [
+"Višegradu",
+"Sarajevu",
+"Mostaru"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Derviš i smrt\"?",
+"o": [
+"Meša Selimović",
+"Ivo Andrić",
+"Branko Ćopić"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Seobe\"?",
+"o": [
+"Miloš Crnjanski",
+"Andrić",
+"Selimović"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Prokletu avliju\"?",
+"o": [
+"Ivo Andrić",
+"Crnjanski",
+"Kiš"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Grobnica za Borisa Davidoviča\"?",
+"o": [
+"Danilo Kiš",
+"Pekić",
+"Andrić"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Hazarski rečnik\"?",
+"o": [
+"Milorad Pavić",
+"Danilo Kiš",
+"Borislav Pekić"
+],
+"t": 0,
+"n": 2,
+"z": "Roman je napisan kao rečnik i može da se čita bilo kojim redom."
+},
+{
+"p": "Ko je napisao \"Koreni\" i \"Vreme smrti\"?",
+"o": [
+"Dobrica Ćosić",
+"Pekić",
+"Crnjanski"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Kad su cvetale tikve\"?",
+"o": [
+"Dragoslav Mihailović",
+"Ćosić",
+"Pekić"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Orlovi rano lete\"?",
+"o": [
+"Branko Ćopić",
+"Desanka Maksimović",
+"Ivo Andrić"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Bašta sljezove boje\"?",
+"o": [
+"Branko Ćopić",
+"Andrić",
+"Kiš"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Sumnjivo lice\"?",
+"o": [
+"Branislav Nušić",
+"Sterija",
+"Kostić"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Ožalošćenu porodicu\"?",
+"o": [
+"Branislav Nušić",
+"Sterija",
+"Glišić"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Zonu Zamfirovu\"?",
+"o": [
+"Stevan Sremac",
+"Bora Stanković",
+"Nušić"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Nečistu krv\"?",
+"o": [
+"Borisav Stanković",
+"Sremac",
+"Matavulj"
+],
+"t": 0,
+"n": 2,
+"z": "Glavna junakinja je Sofka iz Vranja."
+},
+{
+"p": "Kako se zove glavna junakinja \"Nečiste krvi\"?",
+"o": [
+"Sofka",
+"Koštana",
+"Zona"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Krvavu bajku\"?",
+"o": [
+"Desanka Maksimović",
+"Vasko Popa",
+"Dis"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisala pesmu \"Strepnja\"?",
+"o": [
+"Desanka Maksimović",
+"Isidora Sekulić",
+"Milica Stojadinović"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao pesmu \"Đulići i uveoci\"?",
+"o": [
+"Jovan Jovanović Zmaj",
+"Laza Kostić",
+"Branko Radičević"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Đački rastanak\"?",
+"o": [
+"Branko Radičević",
+"Zmaj",
+"Kostić"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji pesnik je napisao \"Plave grobnice\"?",
+"o": [
+"Milutin Bojić",
+"Rakić",
+"Dis"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Kraljević Marko po drugi put među Srbima\"?",
+"o": [
+"Radoje Domanović",
+"Nušić",
+"Sremac"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Stradiju\"?",
+"o": [
+"Radoje Domanović",
+"Nušić",
+"Kočić"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Jazavca pred sudom\"?",
+"o": [
+"Petar Kočić",
+"Domanović",
+"Ćopić"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Prvi put s ocem na jutrenje\"?",
+"o": [
+"Laza Lazarević",
+"Glišić",
+"Veselinović"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Glavu šećera\" i \"Podvalu\"?",
+"o": [
+"Milovan Glišić",
+"Lazarević",
+"Sremac"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je reformisao srpski jezik i pismo?",
+"o": [
+"Vuk Stefanović Karadžić",
+"Dositej",
+"Đura Daničić"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Čije je geslo \"Piši kao što govoriš\"?",
+"o": [
+"Vuka Karadžića",
+"Dositeja",
+"Njegoša"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao autobiografiju \"Život i priključenija\"?",
+"o": [
+"Dositej Obradović",
+"Vuk Karadžić",
+"Njegoš"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove prva srpska ćirilička knjiga štampana u Crnoj Gori?",
+"o": [
+"Oktoih prvoglasnik",
+"Miroslavljevo jevanđelje",
+"Dušanov zakonik"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove najstariji sačuvani srpski ćirilički rukopis?",
+"o": [
+"Miroslavljevo jevanđelje",
+"Oktoih",
+"Krmčija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji Vukov saradnik je pomogao reformu, slovenački filolog?",
+"o": [
+"Jernej Kopitar",
+"Daničić",
+"Šafarik"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Dnevnik o Čarnojeviću\"?",
+"o": [
+"Miloš Crnjanski",
+"Rastko Petrović",
+"Andrić"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao roman \"Tvrđava\"?",
+"o": [
+"Meša Selimović",
+"Andrić",
+"Pekić"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Besnilo\" i \"Kako upokojiti vampira\"?",
+"o": [
+"Borislav Pekić",
+"Kiš",
+"Pavić"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Knjigu o Milutinu\"?",
+"o": [
+"Danko Popović",
+"Ćosić",
+"Mihailović"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao \"Ivkovu slavu\"?",
+"o": [
+"Stevan Sremac",
+"Nušić",
+"Stanković"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja knjiga je najprodavanija knjiga na svetu?",
+"o": [
+"Biblija",
+"Kuran",
+"Don Kihot"
+],
+"t": 0,
+"n": 2
+}
+]
+}

@@ -1,0 +1,1060 @@
+{
+"kategorija": "Muzika",
+"novo": true,
+"pitanja": [
+{
+"p": "Koliko žica ima bas gitara najčešće?",
+"o": [
+"4",
+"6",
+"5"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko žica ima violina?",
+"o": [
+"4",
+"5",
+"6"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko dirki ima standardni klavir?",
+"o": [
+"88",
+"76",
+"100"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja nota dolazi posle \"sol\"?",
+"o": [
+"La",
+"Fa",
+"Si"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je najveći gudački instrument u orkestru?",
+"o": [
+"Kontrabas",
+"Violončelo",
+"Viola"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji instrument je najviši po tonu među gudačima?",
+"o": [
+"Violina",
+"Viola",
+"Violončelo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kojoj grupi instrumenata pripada truba?",
+"o": [
+"Limeni duvački",
+"Gudački",
+"Udaraljke"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kojoj grupi instrumenata pripada flauta?",
+"o": [
+"Drveni duvački",
+"Limeni duvački",
+"Gudački"
+],
+"t": 0,
+"n": 2,
+"z": "Flauta je u grupi drvenih duvačkih iako je danas najčešće od metala."
+},
+{
+"p": "Kojoj grupi pripada ksilofon?",
+"o": [
+"Udaraljke",
+"Gudački",
+"Duvački"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove osoba koja vodi orkestar?",
+"o": [
+"Dirigent",
+"Kompozitor",
+"Solista"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove štapić kojim diriguje dirigent?",
+"o": [
+"Palica",
+"Gudalo",
+"Batić"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove štap kojim se svira violina?",
+"o": [
+"Gudalo",
+"Palica",
+"Trzalica"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove pločica kojom se trza gitara?",
+"o": [
+"Trzalica",
+"Gudalo",
+"Batić"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove pevanje bez instrumenata?",
+"o": [
+"A kapela",
+"Solo",
+"Duet"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove nastup dva izvođača?",
+"o": [
+"Duet",
+"Trio",
+"Solo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove muzičko delo za orkestar u više stavova?",
+"o": [
+"Simfonija",
+"Arija",
+"Balada"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove pozorišno delo u kojem se peva umesto da se govori?",
+"o": [
+"Opera",
+"Balet",
+"Drama"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove umetnost igranja uz klasičnu muziku na prstima?",
+"o": [
+"Balet",
+"Tango",
+"Valcer"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz kog grada je bio Mocart?",
+"o": [
+"Salcburga",
+"Beča",
+"Minhena"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji kompozitor je napisao \"Labudovo jezero\"?",
+"o": [
+"Čajkovski",
+"Rahmanjinov",
+"Musorgski"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji kompozitor je napisao balet \"Krcko Oraščić\"?",
+"o": [
+"Čajkovski",
+"Stravinski",
+"Prokofjev"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji kompozitor je napisao \"Na lepom plavom Dunavu\"?",
+"o": [
+"Johan Štraus",
+"Mocart",
+"Šubert"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji poljski kompozitor je pisao noktirna za klavir?",
+"o": [
+"Šopen",
+"List",
+"Šuman"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji italijanski kompozitor je napisao operu \"Aida\"?",
+"o": [
+"Verdi",
+"Pučini",
+"Rosini"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji kompozitor je napisao \"Figarovu ženidbu\"?",
+"o": [
+"Mocart",
+"Rosini",
+"Verdi"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji kompozitor je napisao \"Seviljskog berberina\"?",
+"o": [
+"Rosini",
+"Mocart",
+"Verdi"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji kompozitor je napisao \"Odu radosti\", himnu EU?",
+"o": [
+"Betoven",
+"Bah",
+"Hajdn"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji kompozitor je napisao \"Bolero\"?",
+"o": [
+"Ravel",
+"Debisi",
+"Bize"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji kompozitor je napisao operu \"Karmen\"?",
+"o": [
+"Bize",
+"Verdi",
+"Pučini"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji italijanski tenor je bio jedan od \"Tri tenora\"?",
+"o": [
+"Lučano Pavaroti",
+"Andrea Bočeli",
+"Enriko Karuzo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz kog grada potiču Bitlsi?",
+"o": [
+"Liverpula",
+"Londona",
+"Mančestera"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko članova su imali Bitlsi?",
+"o": [
+"4",
+"5",
+"3"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji Bitls je ubijen 1980. u Njujorku?",
+"o": [
+"Džon Lenon",
+"Pol Makartni",
+"Džordž Harison"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove pesma Bitlsa o žutoj podmornici?",
+"o": [
+"Yellow Submarine",
+"Help!",
+"Let It Be"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji ples je proslavio Majkl Džekson?",
+"o": [
+"Mesečev hod",
+"Tango",
+"Tvist"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove najprodavaniji album Majkla Džeksona?",
+"o": [
+"Thriller",
+"Bad",
+"Dangerous"
+],
+"t": 0,
+"n": 2,
+"z": "Thriller je najprodavaniji album svih vremena."
+},
+{
+"p": "Koja grupa je snimila \"Bohemian Rhapsody\"?",
+"o": [
+"Kvin",
+"Bitlsi",
+"Rolingstonsi"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je pevač grupe Rolingstonsi?",
+"o": [
+"Mik Džeger",
+"Kit Ričards",
+"Rod Stjuart"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja grupa je snimila pesmu \"Smells Like Teen Spirit\"?",
+"o": [
+"Nirvana",
+"Pearl Jam",
+"Metallica"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je bio pevač grupe Nirvana?",
+"o": [
+"Kurt Kobejn",
+"Edi Veder",
+"Dejv Grol"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje je grupa ABBA?",
+"o": [
+"Švedske",
+"Norveške",
+"Danske"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Sa kojom pesmom je ABBA pobedila na Evroviziji 1974?",
+"o": [
+"Waterloo",
+"Mamma Mia",
+"Dancing Queen"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja irska grupa ima pevača Bona?",
+"o": [
+"U2",
+"The Cranberries",
+"Coldplay"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja grupa je snimila \"Stairway to Heaven\"?",
+"o": [
+"Led Zeppelin",
+"Pink Floyd",
+"Deep Purple"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja grupa je snimila album \"The Wall\"?",
+"o": [
+"Pink Floyd",
+"Kvin",
+"The Who"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja grupa je snimila \"Hotel California\"?",
+"o": [
+"Eagles",
+"Queen",
+"Toto"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja australijska grupa je snimila \"Highway to Hell\"?",
+"o": [
+"AC/DC",
+"INXS",
+"Midnight Oil"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja grupa je snimila \"Smoke on the Water\"?",
+"o": [
+"Deep Purple",
+"Black Sabbath",
+"Led Zeppelin"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je pevač Ajron Mejdena?",
+"o": [
+"Brus Dikinson",
+"Ozi Ozborn",
+"Džejms Hetfild"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja grupa je snimila \"Nothing Else Matters\"?",
+"o": [
+"Metallica",
+"Guns N' Roses",
+"Bon Jovi"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja grupa je snimila \"Sweet Child o' Mine\"?",
+"o": [
+"Guns N' Roses",
+"Bon Jovi",
+"Aerosmith"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja pevačica je poznata kao \"Kraljica popa\"?",
+"o": [
+"Madona",
+"Beyoncé",
+"Rijana"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje je pevačica Šakira?",
+"o": [
+"Kolumbije",
+"Meksika",
+"Španije"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje je pevač Džastin Biber?",
+"o": [
+"Kanade",
+"SAD",
+"Australije"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje je pevačica Adel?",
+"o": [
+"Engleske",
+"SAD",
+"Irske"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje je pevačica Rijana?",
+"o": [
+"Barbadosa",
+"Jamajke",
+"SAD"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja pevačica je snimila \"Shake It Off\"?",
+"o": [
+"Tejlor Svift",
+"Kejti Peri",
+"Ariana Grande"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji reper se zove i Slim Šejdi?",
+"o": [
+"Eminem",
+"Snup Dog",
+"Dr. Dre"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje je grupa BTS?",
+"o": [
+"Južne Koreje",
+"Japana",
+"Kine"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji kantautor je dobio Nobelovu nagradu za književnost 2016?",
+"o": [
+"Bob Dilan",
+"Leonard Koen",
+"Brus Springstin"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji pevač je poznat po pesmi \"Imagine\"?",
+"o": [
+"Džon Lenon",
+"Pol Makartni",
+"Elton Džon"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji pevač je snimio \"Rocket Man\" i \"Your Song\"?",
+"o": [
+"Elton Džon",
+"Džordž Majkl",
+"Fil Kolins"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji pevač je poznat kao \"Bos\" iz Nju Džersija?",
+"o": [
+"Brus Springstin",
+"Bon Džovi",
+"Bili Džoel"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji pevač je izveo \"My Way\"?",
+"o": [
+"Frenk Sinatra",
+"Elvis",
+"Din Martin"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji muzičar je proslavio rege muziku?",
+"o": [
+"Bob Marli",
+"Lusijano",
+"Šegi"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje potiče rege?",
+"o": [
+"Jamajke",
+"Kube",
+"Brazila"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje potiče tango?",
+"o": [
+"Argentine",
+"Španije",
+"Brazila"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje potiče samba?",
+"o": [
+"Brazila",
+"Kube",
+"Meksika"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje potiče flamenko?",
+"o": [
+"Španije",
+"Portugala",
+"Meksika"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje potiče fado?",
+"o": [
+"Portugala",
+"Španije",
+"Italije"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz kog grada potiče džez?",
+"o": [
+"Nju Orleansa",
+"Čikaga",
+"Njujorka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji trubač je poznat po pesmi \"What a Wonderful World\"?",
+"o": [
+"Luj Armstrong",
+"Majls Dejvis",
+"Dizi Gilespi"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja je najviše puta pobedila na Evroviziji?",
+"o": [
+"Irska i Švedska",
+"Francuska",
+"Velika Britanija"
+],
+"t": 0,
+"n": 2,
+"z": "Irska i Švedska imaju po sedam pobeda."
+},
+{
+"p": "U kom gradu je održana Evrovizija 2008?",
+"o": [
+"Beogradu",
+"Moskvi",
+"Helsinkiju"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji italijanski festival je stariji od Evrovizije?",
+"o": [
+"Sanremo",
+"Venecijanski",
+"Milanski"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja grupa je pobedila na Evroviziji 2021. za Italiju?",
+"o": [
+"Måneskin",
+"Il Volo",
+"Mahmood"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Sa kojom pesmom je Loreen dva puta pobedila na Evroviziji?",
+"o": [
+"Euphoria i Tattoo",
+"Waterloo i Euphoria",
+"Tattoo i Arcade"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji pevač je imao nadimak \"Satchmo\"?",
+"o": [
+"Luj Armstrong",
+"Rej Čarls",
+"Frenk Sinatra"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove muzika sa ritmom i rimovanim govorom?",
+"o": [
+"Rep",
+"Bluz",
+"Kantri"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji muzički žanr je nastao među Afroamerikancima na jugu SAD i pevaju se tužne pesme?",
+"o": [
+"Bluz",
+"Kantri",
+"Disko"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove grupa od četiri muzičara?",
+"o": [
+"Kvartet",
+"Trio",
+"Kvintet"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove grupa od pet muzičara?",
+"o": [
+"Kvintet",
+"Kvartet",
+"Sekstet"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove dečji instrument sa pločicama u bojama, po kojima se udara?",
+"o": [
+"Metalofon",
+"Harfa",
+"Bubanj"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji instrument ima pedale i velike cevi u crkvama?",
+"o": [
+"Orgulje",
+"Harfa",
+"Klavir"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji instrument ima 47 žica i svira se prstima?",
+"o": [
+"Harfa",
+"Citra",
+"Lira"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji instrument se svira mehom i dirkama, a popularan je na Balkanu?",
+"o": [
+"Harmonika",
+"Klavir",
+"Orgulje"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji tradicionalni instrument ima jednu žicu i prati deseterac?",
+"o": [
+"Gusle",
+"Tamburica",
+"Frula"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji duvački instrument je popularan u narodnoj muzici Srbije?",
+"o": [
+"Frula",
+"Saksofon",
+"Klarinet"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji instrument je u centru Guče?",
+"o": [
+"Truba",
+"Harmonika",
+"Gitara"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji festival trube se održava svake godine u Srbiji?",
+"o": [
+"Guča",
+"Egzit",
+"Nišville"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu se održava Egzit festival?",
+"o": [
+"Novom Sadu",
+"Beogradu",
+"Nišu"
+],
+"t": 0,
+"n": 2,
+"z": "Egzit se održava na Petrovaradinskoj tvrđavi."
+},
+{
+"p": "U kom gradu se održava Nišville džez festival?",
+"o": [
+"Nišu",
+"Novom Sadu",
+"Beogradu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je komponovao muziku za film \"Andergraund\"?",
+"o": [
+"Goran Bregović",
+"Emir Kusturica",
+"Zoran Simjanović"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja grupa je snimila pesmu \"Đurđevdan\"?",
+"o": [
+"Bijelo dugme",
+"Riblja čorba",
+"Azra"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je pevač grupe Riblja čorba?",
+"o": [
+"Bora Đorđević",
+"Bajaga",
+"Džoni Štulić"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je bio vođa grupe Azra?",
+"o": [
+"Džoni Štulić",
+"Bora Đorđević",
+"Bajaga"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je pevač grupe Bajaga i Instruktori?",
+"o": [
+"Momčilo Bajagić",
+"Zele Lipovača",
+"Bora Đorđević"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji kantautor je napisao \"Ne lomite mi bagrenje\"?",
+"o": [
+"Đorđe Balašević",
+"Arsen Dedić",
+"Bajaga"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja pevačica je otpevala \"Jugoslovenku\"?",
+"o": [
+"Lepa Brena",
+"Neda Ukraden",
+"Vesna Zmijanac"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je otpevao pesmu \"Lane moje\" na Evroviziji 2004?",
+"o": [
+"Željko Joksimović",
+"Zdravko Čolić",
+"Aca Lukas"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji kantautor iz Novog Sada je pisao \"Računajte na nas\"?",
+"o": [
+"Đorđe Balašević",
+"Bajaga",
+"Kemal Monteno"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji dalmatinski pevač je otpevao \"Cesaricu\"?",
+"o": [
+"Oliver Dragojević",
+"Tereza Kesovija",
+"Miro Ungar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je pevač grupe Bijelo dugme u prvim godinama?",
+"o": [
+"Željko Bebek",
+"Mladen Vojičić",
+"Alen Islamović"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je bio osnivač i gitarista Bijelog dugmeta?",
+"o": [
+"Goran Bregović",
+"Zele Lipovača",
+"Bora Đorđević"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je pevač grupe Van Gogh?",
+"o": [
+"Zvonimir Đukić",
+"Bajaga",
+"Bora Đorđević"
+],
+"t": 0,
+"n": 2
+}
+]
+}

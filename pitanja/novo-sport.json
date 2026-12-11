@@ -1,0 +1,1208 @@
+{
+"kategorija": "Sport",
+"novo": true,
+"pitanja": [
+{
+"p": "Koliko traje regularno vreme fudbalske utakmice?",
+"o": [
+"90 minuta",
+"80 minuta",
+"100 minuta"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko četvrtina ima košarkaška utakmica?",
+"o": [
+"4",
+"2",
+"3"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko minuta traje jedna četvrtina u FIBA košarci?",
+"o": [
+"10",
+"12",
+"15"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko minuta traje četvrtina u NBA ligi?",
+"o": [
+"12",
+"10",
+"15"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kolika je visina košarkaškog obruča?",
+"o": [
+"3,05 m",
+"2,75 m",
+"3,25 m"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko setova treba osvojiti za pobedu u odbojci?",
+"o": [
+"3",
+"2",
+"4"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Do koliko poena se igra set u odbojci, osim petog?",
+"o": [
+"25",
+"21",
+"15"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko poena ima set u stonom tenisu?",
+"o": [
+"11",
+"21",
+"15"
+],
+"t": 0,
+"n": 2,
+"z": "Do 2001. se igralo do 21 poena."
+},
+{
+"p": "Kako se zove rezultat 40:40 u tenisu?",
+"o": [
+"Deuce",
+"Nula",
+"Gem"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove nula u tenisu?",
+"o": [
+"Love",
+"Zero",
+"Nil"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu se igra Rolan Garos?",
+"o": [
+"Parizu",
+"Londonu",
+"Njujorku"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu se igra Vimbldon?",
+"o": [
+"Londonu",
+"Parizu",
+"Melburnu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu se igra Australijan open?",
+"o": [
+"Melburnu",
+"Sidneju",
+"Pertu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko grend slem turnira ima u godini?",
+"o": [
+"4",
+"3",
+"5"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je osvojio najviše grend slem titula u muškom tenisu?",
+"o": [
+"Novak Đoković",
+"Rafael Nadal",
+"Rodžer Federer"
+],
+"t": 0,
+"n": 2,
+"z": "Đoković ima 24 grend slem titule."
+},
+{
+"p": "Koliko puta je Rafael Nadal osvojio Rolan Garos?",
+"o": [
+"14",
+"10",
+"12"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je osvojio najviše titula na Vimbldonu u muškoj konkurenciji?",
+"o": [
+"Rodžer Federer",
+"Novak Đoković",
+"Pit Sampras"
+],
+"t": 0,
+"n": 2,
+"z": "Federer je Vimbldon osvojio 8 puta."
+},
+{
+"p": "Iz koje zemlje je Rodžer Federer?",
+"o": [
+"Švajcarske",
+"Austrije",
+"Nemačke"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje je Rafael Nadal?",
+"o": [
+"Španije",
+"Argentine",
+"Italije"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja teniserka ima 23 grend slem titule u Open eri?",
+"o": [
+"Serena Vilijams",
+"Štefi Graf",
+"Marija Šarapova"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje godine je Đoković osvojio olimpijsko zlato?",
+"o": [
+"2024.",
+"2016.",
+"2012."
+],
+"t": 0,
+"n": 2,
+"z": "Zlato je osvojio u Parizu, pobedivši Karlosa Alkaraza u finalu."
+},
+{
+"p": "Koliko je često Svetsko prvenstvo u fudbalu?",
+"o": [
+"Na 4 godine",
+"Na 2 godine",
+"Svake godine"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koja zemlja je osvojila najviše svetskih prvenstava u fudbalu?",
+"o": [
+"Brazil",
+"Nemačka",
+"Italija"
+],
+"t": 0,
+"n": 2,
+"z": "Brazil je svetski prvak bio pet puta."
+},
+{
+"p": "Ko je osvojio Svetsko prvenstvo u fudbalu 2022?",
+"o": [
+"Argentina",
+"Francuska",
+"Hrvatska"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kojoj zemlji je održano Svetsko prvenstvo u fudbalu 2022?",
+"o": [
+"Katar",
+"Rusija",
+"SAD"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je osvojio Svetsko prvenstvo u fudbalu 2018?",
+"o": [
+"Francuska",
+"Hrvatska",
+"Nemačka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja je bila domaćin prvog Svetskog prvenstva u fudbalu 1930?",
+"o": [
+"Urugvaj",
+"Brazil",
+"Italija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja je domaćin Svetskog prvenstva 2026. zajedno sa Kanadom i Meksikom?",
+"o": [
+"SAD",
+"Brazil",
+"Argentina"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji fudbaler je osvojio najviše Zlatnih lopti?",
+"o": [
+"Lionel Mesi",
+"Kristijano Ronaldo",
+"Mišel Platini"
+],
+"t": 0,
+"n": 2,
+"z": "Mesi je osvojio osam Zlatnih lopti."
+},
+{
+"p": "Za koju reprezentaciju igra Kristijano Ronaldo?",
+"o": [
+"Portugal",
+"Brazil",
+"Španiju"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Za koji klub je Mesi igrao najveći deo karijere?",
+"o": [
+"Barselonu",
+"Real Madrid",
+"PSŽ"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji klub je osvojio najviše titula Lige šampiona?",
+"o": [
+"Real Madrid",
+"Milan",
+"Bajern"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz kog grada je fudbalski klub Juventus?",
+"o": [
+"Torina",
+"Milana",
+"Rima"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz kog grada su Liverpul i Everton?",
+"o": [
+"Liverpula",
+"Mančestera",
+"Londona"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz kog grada je Bajern?",
+"o": [
+"Minhena",
+"Berlina",
+"Dortmunda"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove stadion Real Madrida?",
+"o": [
+"Santjago Bernabeu",
+"Kamp Nou",
+"Metropolitano"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove stadion Barselone?",
+"o": [
+"Kamp Nou",
+"Bernabeu",
+"Mestalja"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove čuveni stadion u Londonu gde igra Engleska?",
+"o": [
+"Vembli",
+"Old Traford",
+"Enfild"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji fudbalski klub igra na Old Trafordu?",
+"o": [
+"Mančester junajted",
+"Liverpul",
+"Čelsi"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje je pravo ime fudbalske legende Pelea?",
+"o": [
+"Edson Arantes do Nasimento",
+"Ronaldo Nazario",
+"Rikardo Kaka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko puta je Pele osvojio Svetsko prvenstvo?",
+"o": [
+"3",
+"2",
+"1"
+],
+"t": 0,
+"n": 2,
+"z": "Pele je jedini fudbaler sa tri titule svetskog prvaka."
+},
+{
+"p": "Ko je postigao gol \"Božjom rukom\" 1986?",
+"o": [
+"Dijego Maradona",
+"Pele",
+"Zidan"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji fudbaler je udario glavom Materacija u finalu 2006?",
+"o": [
+"Zinedin Zidan",
+"Tijeri Anri",
+"Patrik Vijera"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove nagrada za najboljeg fudbalera sveta?",
+"o": [
+"Zlatna lopta",
+"Zlatna kopačka",
+"Zlatni gol"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove najbolja fudbalska liga Engleske?",
+"o": [
+"Premijer liga",
+"La Liga",
+"Serija A"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove najviša fudbalska liga Italije?",
+"o": [
+"Serija A",
+"La Liga",
+"Bundesliga"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove najviša fudbalska liga Nemačke?",
+"o": [
+"Bundesliga",
+"Premijer liga",
+"Liga 1"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je najjača košarkaška liga na svetu?",
+"o": [
+"NBA",
+"Evroliga",
+"ABA liga"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji košarkaš je poznat kao \"Njegovo vazdušno veličanstvo\"?",
+"o": [
+"Majkl Džordan",
+"Lebron Džejms",
+"Kobi Brajant"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Za koji NBA klub je igrao Kobi Brajant?",
+"o": [
+"Los Anđeles lejkers",
+"Čikago bulsi",
+"Boston seltiks"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Za koji tim je Majkl Džordan osvojio šest NBA titula?",
+"o": [
+"Čikago bulsi",
+"Lejkers",
+"Majami hit"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je NBA igrač sa najviše poena u istoriji lige?",
+"o": [
+"Lebron Džejms",
+"Karim Abdul-Džabar",
+"Majkl Džordan"
+],
+"t": 0,
+"n": 2,
+"z": "Lebron je rekord Abdul-Džabara oborio 2023. godine."
+},
+{
+"p": "Iz koje zemlje je košarkaš Janis Adetokunbo?",
+"o": [
+"Grčke",
+"Nigerije",
+"Italije"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje je Luka Dončić?",
+"o": [
+"Slovenije",
+"Hrvatske",
+"Srbije"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove NBA nagrada za najkorisnijeg igrača?",
+"o": [
+"MVP",
+"MIP",
+"ROY"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko kolutova ima olimpijska zastava?",
+"o": [
+"5",
+"4",
+"6"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Na koliko godina se održavaju Letnje olimpijske igre?",
+"o": [
+"4",
+"2",
+"5"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu su održane Olimpijske igre 2024?",
+"o": [
+"Parizu",
+"Tokiju",
+"Los Anđelesu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu će biti Letnje olimpijske igre 2028?",
+"o": [
+"Los Anđelesu",
+"Brizbejnu",
+"Rimu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu su održane Olimpijske igre 2021?",
+"o": [
+"Tokiju",
+"Pekingu",
+"Riju"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Gde su održane prve moderne Olimpijske igre 1896?",
+"o": [
+"Atini",
+"Parizu",
+"Londonu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je osnovao moderne Olimpijske igre?",
+"o": [
+"Pjer de Kuberten",
+"Avero",
+"Samaran"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji plivač ima najviše olimpijskih medalja?",
+"o": [
+"Majkl Felps",
+"Mark Špic",
+"Ian Torp"
+],
+"t": 0,
+"n": 2,
+"z": "Felps je osvojio 28 olimpijskih medalja, od toga 23 zlatne."
+},
+{
+"p": "Koji atletičar drži svetski rekord na 100 m?",
+"o": [
+"Jusein Bolt",
+"Karl Luis",
+"Tajson Gej"
+],
+"t": 0,
+"n": 2,
+"z": "Bolt je istrčao 9,58 sekundi 2009. u Berlinu."
+},
+{
+"p": "Iz koje zemlje je Jusein Bolt?",
+"o": [
+"Jamajke",
+"SAD",
+"Kenije"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je dug maraton?",
+"o": [
+"42,195 km",
+"40 km",
+"45 km"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je dug olimpijski bazen?",
+"o": [
+"50 m",
+"25 m",
+"100 m"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja disciplina obuhvata plivanje, vožnju bicikla i trčanje?",
+"o": [
+"Triatlon",
+"Desetoboj",
+"Biatlon"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zimska disciplina spaja skijaško trčanje i gađanje?",
+"o": [
+"Biatlon",
+"Triatlon",
+"Slalom"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko disciplina ima desetoboj?",
+"o": [
+"10",
+"7",
+"5"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko disciplina ima sedmoboj?",
+"o": [
+"7",
+"10",
+"5"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je najprestižnija biciklistička trka na svetu?",
+"o": [
+"Tur de Frans",
+"Điro d'Italija",
+"Vuelta"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje boje je majica vodećeg na Tur de Fransu?",
+"o": [
+"Žuta",
+"Roze",
+"Zelena"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje boje je majica vodećeg na Điro d'Italiji?",
+"o": [
+"Roze",
+"Žuta",
+"Crvena"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji vozač Formule 1 ima sedam titula, zajedno sa Šumaherom?",
+"o": [
+"Luis Hamilton",
+"Sebastijan Fetel",
+"Ajrton Sena"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji tim Formule 1 ima crvene bolide i konja u grbu?",
+"o": [
+"Ferari",
+"Mekleren",
+"Red Bul"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje je vozač Maks Verstapen?",
+"o": [
+"Holandije",
+"Belgije",
+"Austrije"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove trka Formule 1 po ulicama kneževine na moru?",
+"o": [
+"Velika nagrada Monaka",
+"VN Italije",
+"VN Belgije"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom sportu postoje \"strajk\" i \"houm ran\"?",
+"o": [
+"Bejzbol",
+"Kriket",
+"Golf"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom sportu se koristi izraz \"hol in uan\"?",
+"o": [
+"Golf",
+"Tenis",
+"Kuglanje"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom sportu se ruši deset čunjeva?",
+"o": [
+"Kuglanje",
+"Bilijar",
+"Golf"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom sportu postoje \"šah-mat\" i \"rokada\"?",
+"o": [
+"Šah",
+"Dame",
+"Go"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je najjača figura u šahu?",
+"o": [
+"Dama",
+"Kralj",
+"Top"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji Norvežanin je bio dugogodišnji svetski šampion u šahu?",
+"o": [
+"Magnus Karlsen",
+"Gari Kasparov",
+"Viši Anand"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji sport se igra sa loptom u obliku jajeta i golovima u obliku slova H?",
+"o": [
+"Ragbi",
+"Rukomet",
+"Kriket"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove najveća utakmica američkog fudbala?",
+"o": [
+"Superboul",
+"Veliko finale",
+"NBA finale"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom sportu je čuveni Muhamed Ali?",
+"o": [
+"Boksu",
+"Rvanju",
+"Karateu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje je pravo ime boksera Muhameda Alija?",
+"o": [
+"Kasijus Klej",
+"Džo Frejzer",
+"Sonij Liston"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji bokser je odgrizao deo uva protivniku 1997?",
+"o": [
+"Majk Tajson",
+"Džordž Formen",
+"Holifild"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove borba u kojoj je dozvoljeno udaranje i rvanje u kavezu?",
+"o": [
+"MMA",
+"Sumo",
+"Džudo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje potiče sumo?",
+"o": [
+"Japana",
+"Kine",
+"Koreje"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje potiče džudo?",
+"o": [
+"Japana",
+"Kine",
+"Brazila"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje potiče tekvondo?",
+"o": [
+"Koreje",
+"Japana",
+"Kine"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji pojas označava najviši nivo u karateu, od uobičajenih?",
+"o": [
+"Crni",
+"Crveni",
+"Beli"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje potiče kriket?",
+"o": [
+"Engleske",
+"Indije",
+"Australije"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje potiče košarka?",
+"o": [
+"SAD",
+"Kanade",
+"Engleske"
+],
+"t": 0,
+"n": 2,
+"z": "Košarku je 1891. izmislio Džejms Nejsmit, Kanađanin koji je radio u SAD."
+},
+{
+"p": "Ko je izmislio košarku?",
+"o": [
+"Džejms Nejsmit",
+"Majkl Džordan",
+"Vilijam Morgan"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje potiče odbojka?",
+"o": [
+"SAD",
+"Brazila",
+"Italije"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje potiče stoni tenis?",
+"o": [
+"Engleske",
+"Kine",
+"Japana"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja dominira u stonom tenisu poslednjih decenija?",
+"o": [
+"Kina",
+"Švedska",
+"Nemačka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom sportu se takmiče skakaonice i \"let\"?",
+"o": [
+"Ski skokovi",
+"Biatlon",
+"Bob"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja je osvojila najviše medalja na Zimskim olimpijskim igrama?",
+"o": [
+"Norveška",
+"SAD",
+"Rusija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja reprezentacija je osvojila Evropsko prvenstvo u fudbalu 2024?",
+"o": [
+"Španija",
+"Engleska",
+"Italija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja je osvojila Evropsko prvenstvo u fudbalu 2016?",
+"o": [
+"Portugal",
+"Francuska",
+"Nemačka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja je pobedila na Evropskom prvenstvu u fudbalu 2004?",
+"o": [
+"Grčka",
+"Portugal",
+"Češka"
+],
+"t": 0,
+"n": 2,
+"z": "Grčka je bila veliko iznenađenje, a pobedila je domaćina Portugal u finalu."
+},
+{
+"p": "Koja zemlja ima najviše olimpijskih zlata u vaterpolu?",
+"o": [
+"Mađarska",
+"Srbija",
+"Italija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači crveni karton u fudbalu?",
+"o": [
+"Isključenje",
+"Opomena",
+"Penal"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove situacija u fudbalu kad napadač stoji iza poslednjeg odbrambenog igrača?",
+"o": [
+"Ofsajd",
+"Faul",
+"Korner"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Sa koliko metara se izvodi penal u fudbalu?",
+"o": [
+"11",
+"9",
+"16"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove kad igrač postigne tri gola na utakmici?",
+"o": [
+"Het-trik",
+"Dubl",
+"Poker"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko minuta traje poluvreme u fudbalu?",
+"o": [
+"45",
+"40",
+"50"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko traje jedna runda u profesionalnom boksu?",
+"o": [
+"3 minuta",
+"5 minuta",
+"2 minuta"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko rundi ima borba za titulu u profesionalnom boksu?",
+"o": [
+"12",
+"10",
+"15"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom sportu se izvodi skok aksel?",
+"o": [
+"Umetničko klizanje",
+"Hokej",
+"Brzo klizanje"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove sport u kom se kamen klizi po ledu, a igrači ga čiste metlama?",
+"o": [
+"Karling",
+"Bob",
+"Hokej"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko trkača ima štafeta 4x100 metara?",
+"o": [
+"4",
+"2",
+"8"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji sport ima pozicije \"libero\" i \"tehničar\"?",
+"o": [
+"Odbojka",
+"Rukomet",
+"Košarka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko metara je dugačak teren za košarku po FIBA pravilima?",
+"o": [
+"28",
+"24",
+"32"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu je čuveni turnir golfa \"Masters\"?",
+"o": [
+"Ogasti",
+"Glazgovu",
+"Majamiju"
+],
+"t": 0,
+"n": 2
+}
+]
+}

@@ -1,0 +1,1232 @@
+{
+"kategorija": "Geografija",
+"novo": true,
+"pitanja": [
+{
+"p": "Koji je glavni grad Slovačke?",
+"o": [
+"Bratislava",
+"Košice",
+"Prag"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je glavni grad Ukrajine?",
+"o": [
+"Kijev",
+"Harkov",
+"Odesa"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je glavni grad Belorusije?",
+"o": [
+"Minsk",
+"Gomel",
+"Vilnjus"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je glavni grad Litvanije?",
+"o": [
+"Vilnjus",
+"Kaunas",
+"Riga"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji je glavni grad Letonije?",
+"o": [
+"Riga",
+"Talin",
+"Vilnjus"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji je glavni grad Estonije?",
+"o": [
+"Talin",
+"Riga",
+"Tartu"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji je glavni grad Moldavije?",
+"o": [
+"Kišinjev",
+"Tiraspolj",
+"Odesa"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji je glavni grad Islanda?",
+"o": [
+"Rejkjavik",
+"Akurejri",
+"Nuk"
+],
+"t": 0,
+"n": 2,
+"z": "Rejkjavik je najseverniji glavni grad suverene države na svetu."
+},
+{
+"p": "Koji je glavni grad Maroka?",
+"o": [
+"Rabat",
+"Kazablanka",
+"Marakeš"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je glavni grad Nigerije?",
+"o": [
+"Abudža",
+"Lagos",
+"Kano"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji je glavni grad Kenije?",
+"o": [
+"Najrobi",
+"Mombasa",
+"Adis Abeba"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je glavni grad Etiopije?",
+"o": [
+"Adis Abeba",
+"Najrobi",
+"Asmara"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji je glavni grad Čilea?",
+"o": [
+"Santjago",
+"Valparaiso",
+"Lima"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji je glavni grad Perua?",
+"o": [
+"Lima",
+"Kusko",
+"Kito"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je glavni grad Kolumbije?",
+"o": [
+"Bogota",
+"Medeljin",
+"Kali"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji je glavni grad Venecuele?",
+"o": [
+"Karakas",
+"Marakaibo",
+"Bogota"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji je glavni grad Meksika?",
+"o": [
+"Meksiko Siti",
+"Gvadalahara",
+"Kankun"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je glavni grad Kube?",
+"o": [
+"Havana",
+"Santjago de Kuba",
+"San Huan"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je glavni grad Južne Koreje?",
+"o": [
+"Seul",
+"Busan",
+"Pjongjang"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je glavni grad Pakistana?",
+"o": [
+"Islamabad",
+"Karači",
+"Lahor"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji je glavni grad Tajlanda?",
+"o": [
+"Bangkok",
+"Puket",
+"Čang Maj"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je glavni grad Vijetnama?",
+"o": [
+"Hanoj",
+"Ho Ši Min",
+"Hue"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji je glavni grad Indonezije?",
+"o": [
+"Džakarta",
+"Bali",
+"Surabaja"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji je glavni grad Irana?",
+"o": [
+"Teheran",
+"Isfahan",
+"Bagdad"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je glavni grad Iraka?",
+"o": [
+"Bagdad",
+"Basra",
+"Damask"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je glavni grad Saudijske Arabije?",
+"o": [
+"Rijad",
+"Džeda",
+"Meka"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji je glavni grad Novog Zelanda?",
+"o": [
+"Velington",
+"Okland",
+"Krajstčerč"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji je glavni grad Kazahstana?",
+"o": [
+"Astana",
+"Almati",
+"Taškent"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koja je druga najveća država na svetu po površini?",
+"o": [
+"Kanada",
+"SAD",
+"Kina"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je najmanja država na svetu?",
+"o": [
+"Vatikan",
+"Monako",
+"San Marino"
+],
+"t": 0,
+"n": 1,
+"z": "Vatikan ima površinu manju od pola kvadratnog kilometra."
+},
+{
+"p": "Koja je najduža reka na svetu?",
+"o": [
+"Nil",
+"Amazon",
+"Jangce"
+],
+"t": 0,
+"n": 1,
+"z": "Neka merenja daju prednost Amazonu, pa se naučnici i dalje spore."
+},
+{
+"p": "Koja reka nosi najviše vode na svetu?",
+"o": [
+"Amazon",
+"Nil",
+"Kongo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je druga najviša planina na svetu?",
+"o": [
+"K2",
+"Kangčendzenga",
+"Mont Everest"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je najviša planina Afrike?",
+"o": [
+"Kilimandžaro",
+"Kenija",
+"Atlas"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je najviša planina Južne Amerike?",
+"o": [
+"Akonkagva",
+"Čimboraso",
+"Kotopaksi"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je najviša planina Severne Amerike?",
+"o": [
+"Denali",
+"Mon Blan",
+"Akonkagva"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji je najviši vrh Alpa?",
+"o": [
+"Mon Blan",
+"Materhorn",
+"Ajger"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je najdublji deo okeana na svetu?",
+"o": [
+"Marijanski rov",
+"Portorikanski rov",
+"Javanski rov"
+],
+"t": 0,
+"n": 2,
+"z": "Dubok je skoro 11 kilometara, dublje nego što je Everest visok."
+},
+{
+"p": "Koja je najveća pustinja na svetu, ako se računaju i hladne?",
+"o": [
+"Antarktik",
+"Sahara",
+"Arabijska"
+],
+"t": 0,
+"n": 3,
+"z": "Pustinja je svako područje sa vrlo malo padavina, pa i ledeni Antarktik."
+},
+{
+"p": "Koja je najsuvlja pustinja na svetu?",
+"o": [
+"Atakama",
+"Sahara",
+"Gobi"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje je najveće jezero na svetu?",
+"o": [
+"Kaspijsko jezero",
+"Bajkalsko jezero",
+"Gornje jezero"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje je najdublje jezero na svetu?",
+"o": [
+"Bajkalsko jezero",
+"Tanganjika",
+"Kaspijsko jezero"
+],
+"t": 0,
+"n": 2,
+"z": "Bajkal sadrži oko petinu sve slatke tečne vode na površini Zemlje."
+},
+{
+"p": "Koje more je toliko slano da se u njemu lako pluta?",
+"o": [
+"Mrtvo more",
+"Crno more",
+"Crveno more"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je najniža tačka kopna na Zemlji?",
+"o": [
+"Obala Mrtvog mora",
+"Dolina smrti",
+"Kaspijska nizija"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Kako se zove čuveni vodopad na reci Zambezi?",
+"o": [
+"Viktorijini slapovi",
+"Nijagarini",
+"Iguasu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je najviši vodopad na svetu?",
+"o": [
+"Anđeoski slapovi",
+"Nijagarini slapovi",
+"Viktorijini slapovi"
+],
+"t": 0,
+"n": 2,
+"z": "Nalazi se u Venecueli i visok je skoro kilometar."
+},
+{
+"p": "Na granici kojih zemalja su Nijagarini vodopadi?",
+"o": [
+"SAD i Kanade",
+"SAD i Meksika",
+"Brazila i Argentine"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji kontinent ima najviše država?",
+"o": [
+"Afrika",
+"Azija",
+"Evropa"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je najmnogoljudniji kontinent?",
+"o": [
+"Azija",
+"Afrika",
+"Evropa"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kroz koliko država teče Dunav?",
+"o": [
+"10",
+"6",
+"14"
+],
+"t": 0,
+"n": 2,
+"z": "Dunav protiče kroz više država nego bilo koja druga reka na svetu."
+},
+{
+"p": "U koje more se uliva Dunav?",
+"o": [
+"Crno more",
+"Jadransko more",
+"Egejsko more"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Na kojoj reci leži Pariz?",
+"o": [
+"Sena",
+"Rona",
+"Loara"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Na kojoj reci leži London?",
+"o": [
+"Temza",
+"Sena",
+"Tajn"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Na kojoj reci leži Rim?",
+"o": [
+"Tibar",
+"Po",
+"Arno"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Na kojoj reci leži Prag?",
+"o": [
+"Vltava",
+"Dunav",
+"Laba"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Na kojoj reci leži Varšava?",
+"o": [
+"Visla",
+"Odra",
+"Dnjepar"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Na kojoj reci leži Kijev?",
+"o": [
+"Dnjepar",
+"Don",
+"Volga"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja planina razdvaja Evropu i Aziju?",
+"o": [
+"Ural",
+"Kavkaz",
+"Altaj"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji moreuz razdvaja Evropu i Afriku?",
+"o": [
+"Gibraltarski",
+"Bosfor",
+"Dardaneli"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji moreuz deli Istanbul na evropski i azijski deo?",
+"o": [
+"Bosfor",
+"Gibraltar",
+"Dardaneli"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji kanal povezuje Sredozemno i Crveno more?",
+"o": [
+"Suecki kanal",
+"Panamski kanal",
+"Kilski kanal"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji kanal povezuje Atlantski i Tihi okean?",
+"o": [
+"Panamski kanal",
+"Suecki kanal",
+"Korintski kanal"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove najveći koralni greben na svetu?",
+"o": [
+"Veliki koralni greben",
+"Crveni greben",
+"Belizejski greben"
+],
+"t": 0,
+"n": 2,
+"z": "Toliko je veliki da se vidi iz svemira."
+},
+{
+"p": "Kod koje zemlje se nalazi Veliki koralni greben?",
+"o": [
+"Australije",
+"Indonezije",
+"Filipina"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kojoj zemlji su ostrva Bali i Java?",
+"o": [
+"Indonezija",
+"Tajland",
+"Filipini"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Kojoj zemlji pripada Grenland?",
+"o": [
+"Danskoj",
+"Kanadi",
+"Norveškoj"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kojoj zemlji pripada ostrvo Korzika?",
+"o": [
+"Francuskoj",
+"Italiji",
+"Španiji"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kojoj zemlji pripada ostrvo Sardinija?",
+"o": [
+"Italiji",
+"Francuskoj",
+"Grčkoj"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kojoj zemlji pripadaju Kanarska ostrva?",
+"o": [
+"Španiji",
+"Portugalu",
+"Maroku"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kojoj zemlji pripadaju Azorska ostrva?",
+"o": [
+"Portugalu",
+"Španiji",
+"Francuskoj"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koje je najveće ostrvo Sredozemnog mora?",
+"o": [
+"Sicilija",
+"Sardinija",
+"Kipar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje je najveće grčko ostrvo?",
+"o": [
+"Krit",
+"Rodos",
+"Krf"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Na kom ostrvu se nalazi vulkan Etna?",
+"o": [
+"Sicilija",
+"Sardinija",
+"Krit"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kojoj državi pripada Havaji?",
+"o": [
+"SAD",
+"Japanu",
+"Australiji"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko država ima SAD?",
+"o": [
+"50",
+"52",
+"48"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koja je najveća američka savezna država?",
+"o": [
+"Aljaska",
+"Teksas",
+"Kalifornija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kojoj državi SAD je grad Las Vegas?",
+"o": [
+"Nevada",
+"Kalifornija",
+"Arizona"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kojoj državi SAD se nalazi Holivud?",
+"o": [
+"Kalifornija",
+"Florida",
+"Njujork"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kojoj državi SAD se nalazi Veliki kanjon?",
+"o": [
+"Arizona",
+"Kolorado",
+"Juta"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji grad je poznat kao \"Velika jabuka\"?",
+"o": [
+"Njujork",
+"Čikago",
+"Los Anđeles"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu se nalazi Kip slobode?",
+"o": [
+"Njujorku",
+"Vašingtonu",
+"Bostonu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu se nalazi Ajfelov toranj?",
+"o": [
+"Parizu",
+"Lionu",
+"Briselu"
+],
+"t": 0,
+"n": 1,
+"z": "Ajfelov toranj je trebalo da stoji samo 20 godina, pa da bude srušen."
+},
+{
+"p": "U kom gradu je krivi toranj?",
+"o": [
+"Pizi",
+"Firenci",
+"Veneciji"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "U kom gradu se nalazi Big Ben?",
+"o": [
+"Londonu",
+"Edinburgu",
+"Dablinu"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "U kom gradu se nalazi Sagrada Familija?",
+"o": [
+"Barseloni",
+"Madridu",
+"Sevilji"
+],
+"t": 0,
+"n": 2,
+"z": "Gradi se od 1882. i još nije završena."
+},
+{
+"p": "U kom gradu se nalazi Akropolj?",
+"o": [
+"Atini",
+"Rimu",
+"Istanbulu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu je Brandenburška kapija?",
+"o": [
+"Berlinu",
+"Beču",
+"Minhenu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu je Crveni trg?",
+"o": [
+"Moskvi",
+"Sankt Peterburgu",
+"Kijevu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu je Opera sa krovom kao jedra?",
+"o": [
+"Sidneju",
+"Melburnu",
+"Oklandu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu je Hram Aja Sofija?",
+"o": [
+"Istanbulu",
+"Atini",
+"Kairu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu je čuveni Tadž Mahal?",
+"o": [
+"Agri",
+"Nju Delhiju",
+"Mumbaju"
+],
+"t": 0,
+"n": 2,
+"z": "Tadž Mahal je mauzolej koji je car podigao u spomen na svoju ženu."
+},
+{
+"p": "U kojoj zemlji je Petra, grad isklesan u steni?",
+"o": [
+"Jordanu",
+"Egiptu",
+"Siriji"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kojoj zemlji je Maču Pikču?",
+"o": [
+"Peruu",
+"Boliviji",
+"Čileu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kojoj zemlji su kipovi sa Uskršnjeg ostrva?",
+"o": [
+"Čileu",
+"Peruu",
+"Novom Zelandu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kojoj zemlji se nalazi Angkor Vat?",
+"o": [
+"Kambodži",
+"Tajlandu",
+"Vijetnamu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kojoj zemlji je Stounhendž?",
+"o": [
+"Engleskoj",
+"Irskoj",
+"Škotskoj"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kroz koji grad prolaze kanali umesto ulica?",
+"o": [
+"Veneciju",
+"Firencu",
+"Napulj"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja ima najviše vremenskih zona, računajući sve teritorije?",
+"o": [
+"Francuska",
+"Rusija",
+"SAD"
+],
+"t": 0,
+"n": 2,
+"z": "Zahvaljujući prekomorskim teritorijama, Francuska ima 12 vremenskih zona."
+},
+{
+"p": "Na kom kontinentu je Južni pol?",
+"o": [
+"Antarktik",
+"Australija",
+"Južna Amerika"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koji okean okružuje Severni pol?",
+"o": [
+"Severni ledeni",
+"Atlantski",
+"Tihi"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Kako se zove linija koja deli Zemlju na severnu i južnu polulopu?",
+"o": [
+"Ekvator",
+"Grinič",
+"Povratnik"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kroz koji grad u Engleskoj prolazi nulti meridijan?",
+"o": [
+"Grinič",
+"Oksford",
+"Mančester"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje je najveće jezero u Africi?",
+"o": [
+"Viktorijino jezero",
+"Tanganjika",
+"Čad"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz kog jezera ističe Beli Nil?",
+"o": [
+"Viktorijinog",
+"Tana",
+"Čad"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja reka protiče kroz Bagdad?",
+"o": [
+"Tigar",
+"Eufrat",
+"Jordan"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje dve reke omeđuju Mesopotamiju?",
+"o": [
+"Tigar i Eufrat",
+"Nil i Jordan",
+"Ind i Gang"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koja je sveta reka u Indiji?",
+"o": [
+"Gang",
+"Ind",
+"Bramaputra"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja planina je najviša u Japanu?",
+"o": [
+"Fudži",
+"Asahi",
+"Kita"
+],
+"t": 0,
+"n": 2,
+"z": "Fudži je vulkan koji je poslednji put eruptirao 1707. godine."
+},
+{
+"p": "Sa kojom jedinom državom se graniči Portugal?",
+"o": [
+"Španijom",
+"Francuskom",
+"Andorom"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koja zemlja se zove i \"Zemlja izlazećeg sunca\"?",
+"o": [
+"Japan",
+"Kina",
+"Koreja"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja je poznata kao \"Zemlja hiljadu jezera\"?",
+"o": [
+"Finska",
+"Švedska",
+"Kanada"
+],
+"t": 0,
+"n": 2,
+"z": "Finska ima oko 188.000 jezera."
+},
+{
+"p": "U kojoj zemlji se nalaze fjordovi Gejranger?",
+"o": [
+"Norveškoj",
+"Islandu",
+"Švedskoj"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je najviši vrh Evrope, ako se računa Kavkaz?",
+"o": [
+"Elbrus",
+"Mon Blan",
+"Kazbek"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko država se graniči sa Nemačkom?",
+"o": [
+"9",
+"7",
+"5"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Na kom kontinentu je pustinja Kalahari?",
+"o": [
+"Afrika",
+"Azija",
+"Australija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji okean je između Afrike i Australije?",
+"o": [
+"Indijski",
+"Tihi",
+"Atlantski"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zovu domoroci Novog Zelanda?",
+"o": [
+"Maori",
+"Aboridžini",
+"Inuiti"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zovu domorodački narodi severa Kanade i Grenlanda?",
+"o": [
+"Inuiti",
+"Maori",
+"Sami"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji grad je bio glavni grad Japana pre Tokija?",
+"o": [
+"Kjoto",
+"Osaka",
+"Nara"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "U kojoj zemlji je najviša zgrada na svetu, Burdž Kalifa?",
+"o": [
+"UAE",
+"Saudijskoj Arabiji",
+"Kataru"
+],
+"t": 0,
+"n": 3,
+"z": "Visoka je 828 metara."
+},
+{
+"p": "U kom gradu je Burdž Kalifa?",
+"o": [
+"Dubaiju",
+"Abu Dabiju",
+"Dohi"
+],
+"t": 0,
+"n": 2
+}
+]
+}

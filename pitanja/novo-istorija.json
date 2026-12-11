@@ -1,0 +1,1422 @@
+{
+"kategorija": "Istorija",
+"novo": true,
+"pitanja": [
+{
+"p": "U kom gradu je ubijen nadvojvoda Franc Ferdinand 1914?",
+"o": [
+"Sarajevu",
+"Beogradu",
+"Beču"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Ko je otkrio Ameriku 1492. godine?",
+"o": [
+"Kristofor Kolumbo",
+"Vasko da Gama",
+"Magelan"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koji brod je potonuo 1912. posle udara u santu leda?",
+"o": [
+"Titanik",
+"Lusitanija",
+"Britanik"
+],
+"t": 0,
+"n": 1,
+"z": "Titanik je potonuo na svom prvom putovanju, iz Sautemptona za Njujork."
+},
+{
+"p": "Koji zid je pao 1989. godine?",
+"o": [
+"Berlinski zid",
+"Kineski zid",
+"Hadrijanov zid"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Kako se zvao grčki junak Trojanskog rata sa ranjivom petom?",
+"o": [
+"Ahil",
+"Odisej",
+"Hektor"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koji car je, prema predanju, svirao dok je Rim goreo?",
+"o": [
+"Neron",
+"Kaligula",
+"Avgust"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Ko je bio vođa nacističke Nemačke?",
+"o": [
+"Adolf Hitler",
+"Benito Musolini",
+"Oto fon Bizmark"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Ko je bio italijanski fašistički diktator?",
+"o": [
+"Benito Musolini",
+"Franko",
+"Salazar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvala operacija iskrcavanja u Normandiji 1944?",
+"o": [
+"Overlord",
+"Barbarosa",
+"Market Garden"
+],
+"t": 0,
+"n": 2,
+"z": "Dan D, 6. jun 1944, bio je najveće pomorsko iskrcavanje u istoriji."
+},
+{
+"p": "Kako se zvao nemački napad na SSSR 1941?",
+"o": [
+"Barbarosa",
+"Overlord",
+"Tajfun"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji grad je pogođen prvom atomskom bombom?",
+"o": [
+"Hirošima",
+"Nagasaki",
+"Tokio"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Ko je bio britanski premijer tokom većeg dela Drugog svetskog rata?",
+"o": [
+"Vinston Čerčil",
+"Nevil Čemberlen",
+"Klement Atli"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje godine je počela Francuska revolucija?",
+"o": [
+"1789.",
+"1776.",
+"1815."
+],
+"t": 0,
+"n": 2,
+"z": "Revolucija je počela padom Bastilje 14. jula, što je danas francuski nacionalni praznik."
+},
+{
+"p": "Koja tvrđava je pala 14. jula 1789. u Parizu?",
+"o": [
+"Bastilja",
+"Luvr",
+"Versaj"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kod kog mesta je Napoleon konačno poražen 1815?",
+"o": [
+"Vaterlo",
+"Austerlic",
+"Lajpcig"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Na koje ostrvo je Napoleon poslat u svoje poslednje izgnanstvo?",
+"o": [
+"Sveta Jelena",
+"Elba",
+"Korzika"
+],
+"t": 0,
+"n": 2,
+"z": "Na Svetoj Jeleni, usred Atlantika, Napoleon je i umro 1821."
+},
+{
+"p": "Na kom ostrvu je rođen Napoleon Bonaparta?",
+"o": [
+"Korzika",
+"Sardinija",
+"Sicilija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao Deklaraciju nezavisnosti SAD?",
+"o": [
+"Tomas Džeferson",
+"Džordž Vašington",
+"Bendžamin Frenklin"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koje godine je proglašena nezavisnost SAD?",
+"o": [
+"1776.",
+"1789.",
+"1812."
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je bio američki predsednik ubijen u Dalasu 1963?",
+"o": [
+"Džon F. Kenedi",
+"Abraham Linkoln",
+"Ričard Nikson"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koji američki predsednik je ukinuo ropstvo?",
+"o": [
+"Abraham Linkoln",
+"Džordž Vašington",
+"Teodor Ruzvelt"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji američki predsednik je podneo ostavku zbog afere Votergejt?",
+"o": [
+"Ričard Nikson",
+"Džimi Karter",
+"Ronald Regan"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je bio prvi car ujedinjene Kine?",
+"o": [
+"Ći Šihuang",
+"Kublaj-kan",
+"Puji"
+],
+"t": 0,
+"n": 2,
+"z": "Sahranjen je sa vojskom od hiljada glinenih ratnika."
+},
+{
+"p": "Kako se zove vojska od pečene gline pronađena u Kini?",
+"o": [
+"Teracota vojska",
+"Zlatna armija",
+"Mermerna garda"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvao osnivač Mongolskog carstva?",
+"o": [
+"Džingis-kan",
+"Kublaj-kan",
+"Atila"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvao vođa Huna?",
+"o": [
+"Atila",
+"Alarik",
+"Džingis-kan"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji grad je bio prestonica Vizantije?",
+"o": [
+"Carigrad",
+"Atina",
+"Rim"
+],
+"t": 0,
+"n": 2,
+"z": "Danas se taj grad zove Istanbul."
+},
+{
+"p": "Koje godine su Turci osvojili Carigrad?",
+"o": [
+"1453.",
+"1389.",
+"1492."
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji narod je osvojio i opljačkao Rim 410. godine?",
+"o": [
+"Vizigoti",
+"Vandali",
+"Huni"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje godine je, po tradiciji, propalo Zapadno rimsko carstvo?",
+"o": [
+"476.",
+"395.",
+"1453."
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Ko je bio rimski vojskovođa ubijen na martovske ide?",
+"o": [
+"Julije Cezar",
+"Marko Antonije",
+"Pompej"
+],
+"t": 0,
+"n": 1,
+"z": "Cezar je ubijen 15. marta 44. godine pre nove ere."
+},
+{
+"p": "Koju reku je Cezar prešao rekavši \"Kocka je bačena\"?",
+"o": [
+"Rubikon",
+"Tibar",
+"Rajna"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je bio prvi rimski car?",
+"o": [
+"Oktavijan Avgust",
+"Julije Cezar",
+"Neron"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji vulkan je zatrpao Pompeju?",
+"o": [
+"Vezuv",
+"Etna",
+"Stromboli"
+],
+"t": 0,
+"n": 2,
+"z": "Erupcija iz 79. godine je sačuvala grad ispod pepela skoro 1700 godina."
+},
+{
+"p": "Ko je bio kartaginski vojskovođa koji je slonovima prešao Alpe?",
+"o": [
+"Hanibal",
+"Hamilkar",
+"Scipion"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvala egipatska kraljica, ljubavnica Marka Antonija?",
+"o": [
+"Kleopatra",
+"Nefertiti",
+"Hatšepsut"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Čiju grobnicu je Hauard Karter otkrio 1922?",
+"o": [
+"Tutankamona",
+"Ramzesa II",
+"Keopsa"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji makedonski kralj je osvojio Persijsko carstvo?",
+"o": [
+"Aleksandar Veliki",
+"Filip II",
+"Darije"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Ko je bio učitelj Aleksandra Velikog?",
+"o": [
+"Aristotel",
+"Platon",
+"Sokrat"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu su održane prve antičke Olimpijske igre?",
+"o": [
+"Olimpiji",
+"Atini",
+"Sparti"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je spartanskih vojnika, po predanju, branilo Termopile?",
+"o": [
+"300",
+"1000",
+"30"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja bitka 490. pre n. e. je dala ime trci od 42 km?",
+"o": [
+"Maraton",
+"Salamina",
+"Plateja"
+],
+"t": 0,
+"n": 3,
+"z": "Glasnik je po predanju trčao do Atine da javi vest o pobedi nad Persijancima."
+},
+{
+"p": "Koji je grčki filozof osuđen da popije otrov kukute?",
+"o": [
+"Sokrat",
+"Platon",
+"Diogen"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvala dinastija francuskih kraljeva kojoj je pripadao Luj XIV?",
+"o": [
+"Burboni",
+"Valoa",
+"Kapeti"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Kog francuskog kralja su zvali \"Kralj Sunce\"?",
+"o": [
+"Luj XIV",
+"Luj XVI",
+"Šarl Veliki"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja francuska kraljica je pogubljena giljotinom 1793?",
+"o": [
+"Marija Antoaneta",
+"Katarina Mediči",
+"Eleonora"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja seljanka je predvodila francusku vojsku i spaljena je 1431?",
+"o": [
+"Jovanka Orleanka",
+"Marija Kiri",
+"Katarina Velika"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Između koje dve zemlje je vođen Stogodišnji rat?",
+"o": [
+"Engleske i Francuske",
+"Španije i Portugala",
+"Nemačke i Rusije"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je stvarno trajao Stogodišnji rat?",
+"o": [
+"116 godina",
+"100 godina",
+"99 godina"
+],
+"t": 0,
+"n": 3,
+"z": "Trajao je od 1337. do 1453, sa dugim prekidima."
+},
+{
+"p": "Koji engleski kralj je imao šest žena?",
+"o": [
+"Henri VIII",
+"Ričard Lavlje Srce",
+"Džordž III"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja britanska kraljica je vladala tokom većeg dela 19. veka?",
+"o": [
+"Viktorija",
+"Elizabeta I",
+"Ana"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je godina vladala kraljica Elizabeta II?",
+"o": [
+"70",
+"50",
+"63"
+],
+"t": 0,
+"n": 1,
+"z": "Elizabeta II je vladala od 1952. do 2022. godine."
+},
+{
+"p": "Koja španska armada je poražena 1588?",
+"o": [
+"Nepobediva armada",
+"Kraljevska flota",
+"Zlatna armada"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji moreplovac je prvi oplovio Afriku i stigao do Indije?",
+"o": [
+"Vasko da Gama",
+"Kolumbo",
+"Bartolomeo Dijas"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Čija ekspedicija je prva oplovila svet?",
+"o": [
+"Magelanova",
+"Kolumbova",
+"Kukova"
+],
+"t": 0,
+"n": 2,
+"z": "Magelan je poginuo na Filipinima, a put je završio Huan Sebastijan Elkano."
+},
+{
+"p": "Koji Venecijanac je opisao putovanje u Kinu Kublaj-kana?",
+"o": [
+"Marko Polo",
+"Kazanova",
+"Vivaldi"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja civilizacija je osnovala grad Tenočtitlan?",
+"o": [
+"Asteci",
+"Inke",
+"Maje"
+],
+"t": 0,
+"n": 2,
+"z": "Na mestu Tenočtitlana danas se nalazi Meksiko Siti."
+},
+{
+"p": "Koji španski konkistador je osvojio Astečko carstvo?",
+"o": [
+"Ernan Kortes",
+"Fransisko Pizaro",
+"Kolumbo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji konkistador je osvojio Carstvo Inka?",
+"o": [
+"Fransisko Pizaro",
+"Ernan Kortes",
+"Balboa"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja je poklonila Kip slobode Americi?",
+"o": [
+"Francuska",
+"Engleska",
+"Italija"
+],
+"t": 0,
+"n": 1,
+"z": "Kip je stigao u delovima, spakovan u 214 sanduka."
+},
+{
+"p": "Ko je bio ruski car koji je osnovao Sankt Peterburg?",
+"o": [
+"Petar Veliki",
+"Ivan Grozni",
+"Nikolaj II"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvao poslednji ruski car?",
+"o": [
+"Nikolaj II",
+"Aleksandar III",
+"Petar III"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje godine se dogodila Oktobarska revolucija?",
+"o": [
+"1917.",
+"1905.",
+"1921."
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je predvodio boljševike u Oktobarskoj revoluciji?",
+"o": [
+"Lenjin",
+"Staljin",
+"Trocki"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji ruski car je dobio nadimak \"Grozni\"?",
+"o": [
+"Ivan IV",
+"Petar I",
+"Aleksandar II"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji ruski vladar je prodao Aljasku Americi?",
+"o": [
+"Aleksandar II",
+"Nikolaj II",
+"Petar Veliki"
+],
+"t": 0,
+"n": 2,
+"z": "Aljaska je prodata 1867. za 7,2 miliona dolara."
+},
+{
+"p": "Ko je bio vođa Sovjetskog Saveza tokom Drugog svetskog rata?",
+"o": [
+"Staljin",
+"Lenjin",
+"Hruščov"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je bio poslednji predsednik Sovjetskog Saveza?",
+"o": [
+"Mihail Gorbačov",
+"Boris Jeljcin",
+"Leonid Brežnjev"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje godine se raspao Sovjetski Savez?",
+"o": [
+"1991.",
+"1989.",
+"1985."
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvala hladna podela Evrope posle 1945?",
+"o": [
+"Gvozdena zavesa",
+"Zlatni zid",
+"Crna linija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kriza oko čega je 1962. dovela svet na ivicu nuklearnog rata?",
+"o": [
+"Raketa na Kubi",
+"Berlinskog zida",
+"Sueckog kanala"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Ko je bio vođa Kubanske revolucije?",
+"o": [
+"Fidel Kastro",
+"Če Gevara",
+"Batista"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je bio indijski vođa nenasilnog otpora?",
+"o": [
+"Mahatma Gandi",
+"Nehru",
+"Indira Gandi"
+],
+"t": 0,
+"n": 1,
+"z": "Gandijev rođendan, 2. oktobar, je Međunarodni dan nenasilja."
+},
+{
+"p": "Ko je održao govor \"Imam san\" 1963?",
+"o": [
+"Martin Luter King",
+"Malkolm X",
+"Barak Obama"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Ko je bio prvi crni predsednik Južne Afrike?",
+"o": [
+"Nelson Mandela",
+"Desmond Tutu",
+"Kofi Anan"
+],
+"t": 0,
+"n": 1,
+"z": "Mandela je pre toga proveo 27 godina u zatvoru."
+},
+{
+"p": "Ko je bio prvi crni predsednik SAD?",
+"o": [
+"Barak Obama",
+"Kolin Pauel",
+"Džo Bajden"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koje godine su napadnuti Svetski trgovinski centri u Njujorku?",
+"o": [
+"2001.",
+"1999.",
+"2003."
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje godine se dogodila nesreća u nuklearki Černobilj?",
+"o": [
+"1986.",
+"1979.",
+"1991."
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvao američki program koji je ljude odveo na Mesec?",
+"o": [
+"Apolo",
+"Merkjuri",
+"Džemini"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvao prvi veštački satelit?",
+"o": [
+"Sputnjik 1",
+"Vostok 1",
+"Eksplorer 1"
+],
+"t": 0,
+"n": 2,
+"z": "Lansirao ga je SSSR 4. oktobra 1957."
+},
+{
+"p": "Koji pas je prvi kružio oko Zemlje?",
+"o": [
+"Lajka",
+"Belka",
+"Strelka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji izumitelj je oko 1440. usavršio štampu pokretnim slovima?",
+"o": [
+"Gutenberg",
+"Edison",
+"Da Vinči"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja knjiga je prva štampana Gutenbergovom presom?",
+"o": [
+"Biblija",
+"Kuran",
+"Ilijada"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja bolest je u 14. veku zvana \"Crna smrt\"?",
+"o": [
+"Kuga",
+"Kolera",
+"Velike boginje"
+],
+"t": 0,
+"n": 2,
+"z": "Kuga je za nekoliko godina pomorila trećinu stanovnika Evrope."
+},
+{
+"p": "Koji dokument je engleski kralj Jovan potpisao 1215?",
+"o": [
+"Magna karta",
+"Bil o pravima",
+"Ustav"
+],
+"t": 0,
+"n": 3,
+"z": "Magna karta je ograničila kraljevu vlast i smatra se pretečom ustava."
+},
+{
+"p": "Ko je pokrenuo protestantsku reformaciju 1517?",
+"o": [
+"Martin Luter",
+"Žan Kalvin",
+"Erazmo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji kralj je ujedinio Franke i krunisan za cara 800. godine?",
+"o": [
+"Karlo Veliki",
+"Pipin",
+"Klodvig"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zovu ratni pohodi hrišćana na Svetu zemlju?",
+"o": [
+"Krstaški ratovi",
+"Stogodišnji rat",
+"Ratovi ruža"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji su ratovi vodile kuće Lankaster i Jork?",
+"o": [
+"Ratovi ruža",
+"Krstaški ratovi",
+"Tridesetogodišnji rat"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji mirovni ugovor je okončao Prvi svetski rat sa Nemačkom?",
+"o": [
+"Versajski",
+"Vestfalski",
+"Berlinski"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koja organizacija je osnovana 1945. da čuva mir u svetu?",
+"o": [
+"Ujedinjene nacije",
+"NATO",
+"Liga naroda"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvala međunarodna organizacija pre UN?",
+"o": [
+"Liga naroda",
+"Savet Evrope",
+"Društvo država"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koje godine je osnovan NATO?",
+"o": [
+"1949.",
+"1955.",
+"1945."
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvao sporazum iz 1938. kojim je Čehoslovačka predata Hitleru?",
+"o": [
+"Minhenski",
+"Jaltski",
+"Potsdamski"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "U kom gradu su se 1945. sastali Staljin, Ruzvelt i Čerčil?",
+"o": [
+"Jalti",
+"Berlinu",
+"Parizu"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Ko je bio vođa Kine posle revolucije 1949?",
+"o": [
+"Mao Cedung",
+"Ći Šihuang",
+"Sun Jatsen"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvao dugi pohod kineskih komunista 1934. i 1935?",
+"o": [
+"Dugi marš",
+"Veliki skok",
+"Kulturna revolucija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvala japanska ratnička klasa?",
+"o": [
+"Samuraji",
+"Nindže",
+"Šoguni"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Kako se zvala japanska vojna vlast šoguna u Edu?",
+"o": [
+"Tokugava šogunat",
+"Meidži",
+"Heian"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koliki je Kineski zid otprilike, sa svim granama?",
+"o": [
+"Više od 20.000 km",
+"Oko 500 km",
+"Oko 2.000 km"
+],
+"t": 0,
+"n": 1,
+"z": "Prema merenju iz 2012, sa svim krakovima ima oko 21.196 km."
+},
+{
+"p": "Koja je zemlja prva dala ženama pravo glasa, 1893?",
+"o": [
+"Novi Zeland",
+"Švedska",
+"SAD"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji brod je 1620. doveo puritance u Ameriku?",
+"o": [
+"Mejflauer",
+"Santa Marija",
+"Bigl"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvao brod kojim je Darvin plovio oko sveta?",
+"o": [
+"Bigl",
+"Endevor",
+"Mejflauer"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji kapetan je istražio istočnu obalu Australije 1770?",
+"o": [
+"Džejms Kuk",
+"Abel Tasman",
+"Fransis Drejk"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji pirat je bio poznat kao Crnobradi?",
+"o": [
+"Edvard Tič",
+"Henri Morgan",
+"Vilijam Kid"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvao grad koji je, po legendi, osnovao Romul?",
+"o": [
+"Rim",
+"Atinu",
+"Kartaginu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je grad bio sedište jevrejskog Hrama koji su Rimljani srušili 70. godine?",
+"o": [
+"Jerusalim",
+"Vavilon",
+"Damask"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji vavilonski kralj je doneo jedan od najstarijih zakonika?",
+"o": [
+"Hamurabi",
+"Nabukodonosor",
+"Darije"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koje čudo starog sveta se, prema predanju, nalazilo u Vavilonu?",
+"o": [
+"Viseći vrtovi",
+"Kolos sa Rodosa",
+"Svetionik"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje je jedino od sedam svetskih čuda starog veka koje i danas postoji?",
+"o": [
+"Keopsova piramida",
+"Kolos sa Rodosa",
+"Aleksandrijski svetionik"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu se nalazila čuvena antička biblioteka?",
+"o": [
+"Aleksandriji",
+"Atini",
+"Rimu"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Kako se zvao rimski amfiteatar za borbe gladijatora u Rimu?",
+"o": [
+"Koloseum",
+"Panteon",
+"Forum"
+],
+"t": 0,
+"n": 2,
+"z": "Koloseum je mogao da primi oko 50.000 gledalaca."
+},
+{
+"p": "Koji gladijator je predvodio veliki ustanak robova?",
+"o": [
+"Spartak",
+"Komod",
+"Maksimus"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji rimski car je podigao zid preko severne Britanije?",
+"o": [
+"Hadrijan",
+"Trajan",
+"Konstantin"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji rimski car je sagradio palatu u današnjem Splitu?",
+"o": [
+"Dioklecijan",
+"Konstantin",
+"Neron"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Ko je osnovao prva vikinška naselja na Grenlandu?",
+"o": [
+"Erik Crveni",
+"Ragnar",
+"Leif Erikson"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je, po sagama, stigao do Severne Amerike oko 1000. godine?",
+"o": [
+"Leif Erikson",
+"Erik Crveni",
+"Kolumbo"
+],
+"t": 0,
+"n": 3,
+"z": "Vikinzi su to mesto nazvali Vinland."
+},
+{
+"p": "Koje godine je bila Bitka kod Hejstingsa?",
+"o": [
+"1066.",
+"1215.",
+"1314."
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Kako se zvao ugovor kojim je 1494. svet podeljen između Španije i Portugala?",
+"o": [
+"Tordesiljaski",
+"Utrehtski",
+"Pariski"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja revolucija je u 18. i 19. veku donela parne mašine i fabrike?",
+"o": [
+"Industrijska",
+"Francuska",
+"Zelena"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je u 18. veku usavršio parnu mašinu?",
+"o": [
+"Džejms Vat",
+"Tomas Edison",
+"Nikola Tesla"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Između koja dva dela SAD je vođen Građanski rat?",
+"o": [
+"Severa i Juga",
+"Istoka i Zapada",
+"Teksasa i Meksika"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji američki general je predvodio vojsku Juga?",
+"o": [
+"Robert Li",
+"Uliks Grant",
+"Šerman"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koja kineska dinastija je sagradila najveći deo današnjeg Kineskog zida?",
+"o": [
+"Ming",
+"Han",
+"Tang"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvala trgovačka ruta od Kine do Sredozemlja?",
+"o": [
+"Put svile",
+"Put začina",
+"Zlatni put"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koja bitka 1942. i 1943. je bila prekretnica na istočnom frontu?",
+"o": [
+"Staljingradska",
+"Kurska",
+"Moskovska"
+],
+"t": 0,
+"n": 2,
+"z": "Bitka je trajala više od pet meseci i smatra se jednom od najkrvavijih u istoriji."
+},
+{
+"p": "Koje godine je Perl Harbor napadnut od Japana?",
+"o": [
+"1941.",
+"1939.",
+"1943."
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koliko je trajala opsada Lenjingrada?",
+"o": [
+"Oko 900 dana",
+"Oko 90 dana",
+"Oko 9 godina"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvala ruska svemirska stanica koja je radila od 1986. do 2001?",
+"o": [
+"Mir",
+"Saljut",
+"Sojuz"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koja žena je prva dobila Nobelovu nagradu?",
+"o": [
+"Marija Kiri",
+"Majka Tereza",
+"Berta fon Zutner"
+],
+"t": 0,
+"n": 2,
+"z": "Marija Kiri je jedina osoba sa Nobelovim nagradama iz dve nauke, fizike i hemije."
+},
+{
+"p": "Ko je bio vođa francuske vojske koji je postao car 1804?",
+"o": [
+"Napoleon",
+"Luj XVIII",
+"Robespjer"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvao period terora za vreme Francuske revolucije?",
+"o": [
+"Jakobinski teror",
+"Crni dani",
+"Velika čistka"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koje godine su se ujedinile Istočna i Zapadna Nemačka?",
+"o": [
+"1990.",
+"1989.",
+"1992."
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Ko je bio prvi kancelar ujedinjene Nemačke 1871?",
+"o": [
+"Oto fon Bizmark",
+"Vilhelm II",
+"Konrad Adenauer"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koje godine je osnovana Evropska ekonomska zajednica, preteča EU?",
+"o": [
+"1957.",
+"1945.",
+"1973."
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Kako se zvao avion braće Rajt koji je prvi poleteo 1903?",
+"o": [
+"Flajer",
+"Spirit",
+"Albatros"
+],
+"t": 0,
+"n": 2,
+"z": "Prvi let je trajao samo 12 sekundi."
+},
+{
+"p": "Ko je prvi sam preleteo Atlantski okean bez sletanja 1927?",
+"o": [
+"Čarls Lindberg",
+"Amelija Erhart",
+"Brat Rajt"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja pilotkinja je nestala iznad Tihog okeana 1937?",
+"o": [
+"Amelija Erhart",
+"Valentina Tereškova",
+"Bese Kolman"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je bila prva žena u svemiru?",
+"o": [
+"Valentina Tereškova",
+"Sali Rajd",
+"Svetlana Savicka"
+],
+"t": 0,
+"n": 2
+}
+]
+}
