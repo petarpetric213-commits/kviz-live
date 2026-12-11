@@ -386,3 +386,31 @@ test('glasanje se zatvara 7 s pre kraja pauze i prvo pitanje se priprema unapred
   assert.equal(igra.faza, 'pitanje');
   assert.equal(igra.trenutno.kategorija, igra.oblastRunde);
 });
+
+test('zaštita od pada: poeni, runda i pobednici se vraćaju posle ponovnog pokretanja', () => {
+  const { igra } = novaIgra();
+  igra.poklon(k('marko'), 'Ruža', 5);
+  igra.runda = 3;
+  igra.pobedniciRunde.push({ runda: 2, ime: 'Ana', poeni: 300 });
+  const sacuvano = JSON.parse(JSON.stringify(igra.zaCuvanje()));
+  const { igra: nova } = novaIgra();
+  assert.equal(nova.vrati(sacuvano), true);
+  assert.equal(nova.runda, 3);
+  assert.equal(nova.tabela()[0].ime, 'marko');
+  assert.equal(nova.tabela()[0].poeni, igra.tabela()[0].poeni);
+  assert.equal(nova.stanje().pobedniciVeceri[0].ime, 'Ana');
+});
+
+test('izveštaj: pokloni, aktivni i pobednici; probni igrači se ne broje', async () => {
+  const { Izvestaj } = await import('../src/izvestaj.js');
+  const iz = new Izvestaj();
+  iz.komentar(k('ana')); iz.komentar(k('ana')); iz.komentar({ kljuc: 'test:bot', ime: 'bot' });
+  iz.poklon(k('marko'), 'Ruža', 1); iz.poklon(k('marko'), 'Lav', 29999);
+  iz.pobednikRunde(1, { ime: 'ana', runda: 200 });
+  const d = iz.podaci(null);
+  assert.equal(d.ljudi, 2);
+  assert.equal(d.coina, 30000);
+  assert.equal(d.donatori[0].ime, 'marko');
+  assert.equal(d.aktivni[0].komentara, 2);
+  assert.match(iz.html(null), /Pobednici rundi/);
+});

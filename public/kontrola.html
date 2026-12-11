@@ -94,12 +94,13 @@
       <div class="dugmad" style="margin-top:14px">
         <button class="crveno" data-k="resetPoena" data-potvrda="Obrisati sve poene i tabelu?">Obriši poene</button>
         <button class="crveno" data-k="resetSve" data-potvrda="Vratiti kviz na početak (poeni, runde, sve)?">Novi kviz od početka</button>
+        <button class="sivo" onclick="window.open('/izvestaj','_blank')">📊 Izveštaj (ovaj live)</button>
         <button class="sivo" data-k="resetPitanja" data-potvrda="Dozvoliti ponovo sva pitanja (i ona koja su već bila na prošlim live-ovima)?">Ponovo sva pitanja</button>
       </div>
     </section>
 
     <section>
-      <h2>💬 Sova priča sa ljudima</h2>
+      <h2>💬 Sova i automatika</h2>
       <div id="prekidaci" class="prekidaci"></div>
       <div class="pomoc">Sova priča samo kad je slobodna (nikad ne prekida pitanje), najviše jednom na ~17 sekundi, i ne izgovara psovke.</div>
     </section>
@@ -151,6 +152,8 @@
         <button id="dPoklon">🎁 Pošalji poklon</button>
         <button id="dDeljenje">🔁 Deljenje</button>
         <button id="dUlazak">🚪 Neko je ušao</button>
+        <button data-k="testLiveStart">🔴 Probno: live počeo</button>
+        <button data-k="testLiveKraj">⬛ Probno: live završen</button>
       </div>
     </section>
   </div>

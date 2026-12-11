@@ -8,6 +8,7 @@ import { config, KOREN, PODESIVO, PREKIDACI, promeniPodesavanja, promeniTikTokIm
 import { Razgovor } from './razgovor.js';
 import { BankaPitanja } from './pitanja.js';
 import { TabelaNedelje } from './nedelja.js';
+import { Izvestaj } from './izvestaj.js';
 import { Igra } from './igra.js';
 import { Glas, trajanjeMp3 } from './glas.js';
 import { TikTok } from './tiktok.js';
@@ -44,8 +45,34 @@ const razgovor = new Razgovor({ config, nedelja });
 setInterval(() => { if (nedelja.azuriraj(igra.igraci)) javiStanje(); }, 15_000).unref();
 // komentar: prvo igra (odgovor A/B/C), a ako nije odgovor – Sova možda reaguje
 function komentar(k, tekst) {
+  izvestaj.komentar(k);
   if (!igra.komentar(k, tekst)) razgovor.komentar(k, tekst);
 }
+const izvestaj = new Izvestaj();
+const FAJL_STANJA = path.join(KOREN, 'podaci', 'stanje.json');
+const FOLDER_IZVESTAJA = path.join(KOREN, 'podaci', 'izvestaji');
+
+// ---- zaštita od pada: poeni, runda i izveštaj se čuvaju na 10 s; posle pada (ili ponovnog
+// pokretanja u roku od 3 sata) sve se vraća kako je bilo
+function sacuvajStanje() {
+  try {
+    fs.mkdirSync(path.dirname(FAJL_STANJA), { recursive: true });
+    fs.writeFileSync(FAJL_STANJA, JSON.stringify({ igra: igra.zaCuvanje(), izvestaj: izvestaj.uJson() }));
+  } catch (e) { console.error('[ZAŠTITA] Ne mogu da sačuvam stanje:', e.message); }
+}
+try {
+  if (fs.existsSync(FAJL_STANJA)) {
+    const d = JSON.parse(fs.readFileSync(FAJL_STANJA, 'utf8'));
+    if (d?.igra && Date.now() - d.igra.vreme < 3 * 3600_000 && d.igra.igraci?.length && igra.vrati(d.igra)) {
+      izvestaj.izJson(d.izvestaj);
+      console.log(`[ZAŠTITA] Vraćeni poeni od malopre: ${d.igra.igraci.length} igrača, runda ${igra.runda}.`);
+    }
+  }
+} catch (e) { console.error('[ZAŠTITA] Sačuvano stanje nije moglo da se učita:', e.message); }
+let promenjeno = false;
+igra.on('stanje', () => { promenjeno = true; });
+setInterval(() => { if (promenjeno) { promenjeno = false; sacuvajStanje(); } }, 10_000).unref();
+
 const bot = new TestBot(igra, { komentar, ulazak: (k) => razgovor.ulazak(k) });
 let gledaoci = 0;
 
@@ -54,6 +81,10 @@ let gledaoci = 0;
 const server = http.createServer((req, res) => {
   let putanja = decodeURIComponent((req.url || '/').split('?')[0]);
   if (putanja === '/') putanja = '/kontrola.html';
+  if (putanja === '/izvestaj') {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+    return res.end(izvestaj.html(igra, 'Izveštaj – ovaj live'));
+  }
   const fajl = path.normalize(path.join(JAVNO, putanja));
   if (!fajl.startsWith(JAVNO)) { res.writeHead(403); return res.end(); }
   fs.readFile(fajl, (err, sadrzaj) => {
@@ -269,8 +300,10 @@ igra.on('govor', ({ tekst, prioritet, prekini, kreni }) => dodajGovor(tekst, pri
 igra.on('pripremi', (tekst) => { glas.izgovori(tekst).catch(() => {}); });
 igra.on('obavestenje', (o) => svima({ tip: 'obavestenje', obavestenje: o }));
 igra.on('poklon', ({ ime, poklon, poeni }) => zakaziZahvalnicu(ime, poklon, poeni));
-igra.on('krajRunde', ({ runda, tabela }) => {
+igra.on('krajRunde', ({ runda, tabela, pobednik }) => {
   nedelja.azuriraj(igra.igraci);
+  izvestaj.pobednikRunde(runda, pobednik);
+  sacuvajStanje();
   try {
     const dan = new Date().toISOString().slice(0, 10);
     const fajl = path.join(KOREN, 'podaci', `rezultati-${dan}.json`);
@@ -286,20 +319,67 @@ igra.on('krajRunde', ({ runda, tabela }) => {
 tiktok.on('status', (s) => { console.log(`[TIKTOK] ${s}`); javiStanje(); });
 tiktok.on('komentar', komentar);
 tiktok.on('ulazak', (k) => razgovor.ulazak(k));
-tiktok.on('tapkanje', (k, n) => igra.tapkanje(k, n));
-tiktok.on('poklon', (k, ime, coins) => igra.poklon(k, ime, coins));
-tiktok.on('deljenje', (k) => igra.deljenje(k));
-tiktok.on('gledaoci', (n) => { gledaoci = n; javiStanje(); });
+tiktok.on('tapkanje', (k, n) => { izvestaj.tapkanje(k, n); igra.tapkanje(k, n); });
+tiktok.on('poklon', (k, ime, coins) => { izvestaj.poklon(k, ime, coins); igra.poklon(k, ime, coins); });
+tiktok.on('deljenje', (k) => { izvestaj.deljenje(k); igra.deljenje(k); });
+tiktok.on('pracenje', () => izvestaj.pracenje());
+tiktok.on('gledaoci', (n) => { gledaoci = n; izvestaj.gledaoci(n); javiStanje(); });
+
+// ---- sam kreni kad se upali live, pauziraj kad se live završi
+let autoStartTajmer = null;
+let pauziranoZbogLiva = false;
+let liveTraje = false;
+tiktok.on('povezano', () => {
+  liveTraje = true;
+  if (!config.samKreni) return;
+  if (igra.pauzirano && pauziranoZbogLiva) {
+    pauziranoZbogLiva = false;
+    console.log('[LIVE] Live je ponovo uživo – nastavljam kviz.');
+    return igra.nastavi();
+  }
+  if (igra.faza === 'cekanje' && !autoStartTajmer) {
+    console.log('[LIVE] Live je počeo – kviz kreće za 20 sekundi.');
+    autoStartTajmer = setTimeout(() => {
+      autoStartTajmer = null;
+      if (config.samKreni && igra.faza === 'cekanje') igra.start();
+    }, 20_000);
+  }
+});
+function liveJeGotov() {
+  clearTimeout(autoStartTajmer);
+  autoStartTajmer = null;
+  if (!liveTraje) return;
+  liveTraje = false;
+  if (config.samKreni && igra.faza !== 'cekanje' && !igra.pauzirano) {
+    igra.pauziraj();
+    pauziranoZbogLiva = true;
+    console.log('[LIVE] Live je završen – kviz je pauziran (nastaviće se kad opet upališ live).');
+  }
+  nedelja.azuriraj(igra.igraci);
+  const fajl = izvestaj.sacuvaj(FOLDER_IZVESTAJA, igra);
+  if (fajl) {
+    console.log(`[IZVEŠTAJ] Izveštaj sa live-a je sačuvan: ${fajl}`);
+    izvestaj.novi();
+  }
+  sacuvajStanje();
+}
+tiktok.on('krajLiva', liveJeGotov);
+tiktok.on('nijeUzivo', liveJeGotov);
 
 function obradiKomandu(p) {
   switch (p.komanda) {
-    case 'start': return igra.start();
-    case 'pauza': return igra.pauziraj();
-    case 'nastavi': return igra.nastavi();
+    case 'start': clearTimeout(autoStartTajmer); autoStartTajmer = null; pauziranoZbogLiva = false; return igra.start();
+    case 'pauza': pauziranoZbogLiva = false; return igra.pauziraj();
+    case 'nastavi': pauziranoZbogLiva = false; return igra.nastavi();
     case 'dalje': return igra.dalje();
     case 'preskoci': return igra.preskociPitanje();
     case 'resetPoena': nedelja.azuriraj(igra.igraci); nedelja.zaboraviPrijavljeno(); return igra.resetujPoene();
-    case 'resetSve': bot.zaustavi(); nedelja.azuriraj(igra.igraci); nedelja.zaboraviPrijavljeno(); return igra.resetujSve();
+    case 'resetSve': bot.zaustavi(); nedelja.azuriraj(igra.igraci); nedelja.zaboraviPrijavljeno(); igra.resetujSve(); izvestaj.novi(); return sacuvajStanje();
+    case 'sacuvajIzvestaj': {
+      const fajl = izvestaj.sacuvaj(FOLDER_IZVESTAJA, igra);
+      if (fajl) console.log(`[IZVEŠTAJ] Sačuvan: ${fajl}`);
+      return undefined;
+    }
     case 'promesaj': return igra.promesajPitanja();
     case 'resetPitanja': banka.resetuj(); return javiStanje();
     case 'reci': return dodajGovor(String(p.tekst || '').slice(0, 400), 'visok');
@@ -310,6 +390,9 @@ function obradiKomandu(p) {
     case 'prekidac':
       if (promeniPrekidac(p.kljuc, p.vrednost)) console.log(`[PODEŠAVANJA] ${PREKIDACI[p.kljuc].opis}: ${config[p.kljuc] ? 'uključeno' : 'isključeno'}`);
       return javiStanje();
+    // probni početak/kraj live-a (proverava "sam kreni" i izveštaj bez pravog live-a)
+    case 'testLiveStart': return tiktok.emit('povezano');
+    case 'testLiveKraj': return tiktok.emit('krajLiva');
     case 'testTapkanje': return igra.tapkanje(bot.nasumicanIgrac(p.ime), Number(p.broj) || 10);
     case 'testDeljenje': return igra.deljenje(bot.nasumicanIgrac(p.ime));
     case 'podesavanja': {
@@ -334,6 +417,7 @@ server.on('error', (e) => {
   if (e.code === 'EADDRINUSE') {
     console.error(`\n[GREŠKA] Port ${config.port} je zauzet. Program je verovatno već pokrenut u drugom prozoru.`);
     console.error('Zatvori drugi crni prozor programa (ili promeni PORT u podesavanja.env) pa pokušaj ponovo.\n');
+    process.exit(2); // 2 = ne pokušavaj ponovo (POKRENI.bat)
   } else {
     console.error('[GREŠKA] Server:', e.message);
   }
@@ -370,6 +454,9 @@ function otvoriUBrowseru(url) {
 function ugasi() {
   console.log('\nGasim program…');
   nedelja.azuriraj(igra.igraci);
+  sacuvajStanje();
+  const fajl = izvestaj.sacuvaj(FOLDER_IZVESTAJA, igra);
+  if (fajl) console.log(`Izveštaj sa live-a: ${fajl}`);
   bot.zaustavi();
   tiktok.zaustavi().finally(() => process.exit(0));
   setTimeout(() => process.exit(0), 2000).unref();
@@ -377,3 +464,9 @@ function ugasi() {
 process.on('SIGINT', ugasi);
 process.on('SIGTERM', ugasi);
 process.on('unhandledRejection', (e) => console.error('[GREŠKA]', e?.message || e));
+// neočekivana greška: sačuvaj sve i izađi – POKRENI.bat odmah pokreće program ponovo, a poeni ostaju
+process.on('uncaughtException', (e) => {
+  console.error('[GREŠKA] Program je naleteo na grešku:', e?.stack || e);
+  try { sacuvajStanje(); nedelja.azuriraj(igra.igraci); } catch { /* ignore */ }
+  process.exit(1);
+});

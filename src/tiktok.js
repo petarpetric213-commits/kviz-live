@@ -146,6 +146,7 @@ export class TikTok extends EventEmitter {
       if (n) this.emit('gledaoci', n);
     });
     veza.on(WebcastEvent.STREAM_END, () => {
+      this.emit('krajLiva');
       this._zakaziPonovo(60, 'live je završen');
     });
     veza.on(ControlEvent.DISCONNECTED, () => {
@@ -162,11 +163,13 @@ export class TikTok extends EventEmitter {
       if (this.veza !== veza) { try { await veza.disconnect(); } catch { /* ignore */ } return; } // ime je u međuvremenu promenjeno
       this.pokusaj = 0;
       this._postaviStatus(`povezano na @${this.korisnickoIme}`);
+      this.emit('povezano');
     } catch (e) {
       if (this.veza !== veza) return; // stari pokušaj (ime je promenjeno)
       const poruka = String(e?.message || e);
       const offline = e instanceof UserOfflineError || /offline|not live|isn't online|LIVE has ended/i.test(poruka);
       if (offline) {
+        this.emit('nijeUzivo');
         this._zakaziPonovo(20, `@${this.korisnickoIme} trenutno nije uživo`);
       } else {
         const greske = e?.requestErrs || e?.config?.requestErrs || e?.errors || [];

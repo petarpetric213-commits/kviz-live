@@ -297,6 +297,37 @@ export class Igra extends EventEmitter {
     };
   }
 
+  // ------------------------------------------------------------------ zaštita od pada
+
+  /** Sve što treba da preživi pad programa (poeni, runda, pobednici, cilj). */
+  zaCuvanje() {
+    return {
+      vreme: this.sat.now(),
+      runda: this.runda,
+      ukupnoPitanja: this.ukupnoPitanja,
+      pobedniciRunde: this.pobedniciRunde,
+      coinaZaCilj: this.coinaZaCilj,
+      dostignutoCiljeva: this.dostignutoCiljeva,
+      sledeceSuper: this.sledeceSuper,
+      igraci: [...this.igraci.values()].map((ig) => ({ ...ig, poslednjeDeljenje: null })),
+    };
+  }
+
+  /** Vraća sačuvano stanje (posle pada). Igra čeka start, ali poeni i runda ostaju. */
+  vrati(d) {
+    if (!d || !Array.isArray(d.igraci)) return false;
+    this.runda = Math.max(1, Number(d.runda) || 1);
+    this.ukupnoPitanja = Number(d.ukupnoPitanja) || 0;
+    this.pobedniciRunde = Array.isArray(d.pobedniciRunde) ? d.pobedniciRunde : [];
+    this.coinaZaCilj = Number(d.coinaZaCilj) || 0;
+    this.dostignutoCiljeva = Number(d.dostignutoCiljeva) || 0;
+    this.sledeceSuper = Boolean(d.sledeceSuper);
+    this.igraci.clear();
+    for (const ig of d.igraci) if (ig?.kljuc) this.igraci.set(ig.kljuc, ig);
+    this._javi();
+    return true;
+  }
+
   // ------------------------------------------------------------------ unutrašnje
 
   _igrac(k) {

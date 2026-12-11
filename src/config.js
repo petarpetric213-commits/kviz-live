@@ -102,6 +102,7 @@ export const config = {
   pozdravljajNove: daNe('POZDRAVLJAJ_NOVE', true),
   reagujNaKomentare: daNe('REAGUJ_NA_KOMENTARE', true),
   glasanjeZaOblast: daNe('GLASANJE_ZA_OBLAST', true),
+  samKreni: daNe('SAM_KRENI', true),
 };
 
 if (Object.keys(nadogradjeno).length) upisiRedove(nadogradjeno);
@@ -128,6 +129,7 @@ export function promeniPodesavanja(izmene) {
 export const PREKIDACI = {
   pozdravljajNove: { env: 'POZDRAVLJAJ_NOVE', opis: 'Pozdravljaj nove', pomoc: 'kad neko uđe na live' },
   reagujNaKomentare: { env: 'REAGUJ_NA_KOMENTARE', opis: 'Reaguj na komentare', pomoc: 'ćao, bravo, kako se igra…' },
+  samKreni: { env: 'SAM_KRENI', opis: 'Sam kreni kad upališ live', pomoc: 'kviz kreće ~20 s posle početka live-a, a staje kad se live završi' },
   glasanjeZaOblast: { env: 'GLASANJE_ZA_OBLAST', opis: 'Glasanje za oblast', pomoc: 'posle runde ljudi pišu 1, 2 ili 3' },
 };
 
