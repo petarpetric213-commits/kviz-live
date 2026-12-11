@@ -30,3 +30,11 @@ test('poklon: obična cena × količina, combo se broji tek na kraju', () => {
     { ime: 'Univerzum', coins: 34999, gotovo: true });
   assert.equal(poklonIz({}).coins, 0);
 });
+
+test('glas: srpski tekst se pre izgovora prebacuje u ćirilicu', async () => {
+  const { uCirilicu, tekstZaGlas } = await import('../src/glas.js');
+  assert.equal(uCirilicu('Dobro veče, Đorđe! Ljubljana, Njegoš, džem.'), 'Добро вече, Ђорђе! Љубљана, Његош, џем.');
+  assert.equal(uCirilicu('A: Sena. B: Temza. C: Rajna. 100 poena!'), 'А: Сена. Б: Темза. Ц: Рајна. 100 поена!');
+  assert.equal(tekstZaGlas('Sova', 'sr-RS-NicholasNeural'), 'Сова');
+  assert.equal(tekstZaGlas('Sova', 'hr-HR-SreckoNeural'), 'Sova');
+});

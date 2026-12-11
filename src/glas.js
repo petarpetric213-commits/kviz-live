@@ -13,11 +13,34 @@ function xml(s) {
     .replace(/'/g, '&apos;');
 }
 
+// Srpski glasovi (sr-RS) čitaju ćirilicu; latinicu izgovaraju pogrešno.
+// Zato se tekst pre izgovora prebacuje u ćirilicu (na ekranu ostaje latinica).
+const DVOSLOVA = { lj: 'љ', Lj: 'Љ', LJ: 'Љ', nj: 'њ', Nj: 'Њ', NJ: 'Њ', 'dž': 'џ', 'Dž': 'Џ', 'DŽ': 'Џ' };
+const SLOVA = {
+  a: 'а', b: 'б', v: 'в', g: 'г', d: 'д', đ: 'ђ', e: 'е', ž: 'ж', z: 'з', i: 'и', j: 'ј', k: 'к', l: 'л', m: 'м',
+  n: 'н', o: 'о', p: 'п', r: 'р', s: 'с', t: 'т', ć: 'ћ', u: 'у', f: 'ф', h: 'х', c: 'ц', č: 'ч', š: 'ш',
+  q: 'к', w: 'в', x: 'кс', y: 'ј',
+};
+export function uCirilicu(tekst) {
+  return String(tekst)
+    .replace(/[LlNn][Jj]|[Dd][Žž]/g, (d) => DVOSLOVA[d] || DVOSLOVA[d[0] + d[1].toLowerCase()] || d)
+    .replace(/[A-Za-zĐđŽžĆćČčŠš]/g, (c) => {
+      const malo = SLOVA[c.toLowerCase()];
+      if (!malo) return c;
+      return c === c.toLowerCase() ? malo : malo.charAt(0).toUpperCase() + malo.slice(1);
+    });
+}
+
+/** Tekst kakav ide u glas: za srpski (sr-*) u ćirilici. */
+export function tekstZaGlas(tekst, glasIme) {
+  return /^sr-/i.test(glasIme || '') ? uCirilicu(tekst) : String(tekst);
+}
+
 async function edgeGovor(tekst, config) {
   const tts = new MsEdgeTTS({ connectionTimeoutMs: 10000, synthesisTimeoutMs: 20000 });
   try {
     await tts.setMetadata(config.glasIme, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
-    const { audioStream } = tts.toStream(xml(tekst), { rate: config.glasBrzina, pitch: config.glasVisina });
+    const { audioStream } = tts.toStream(xml(tekstZaGlas(tekst, config.glasIme)), { rate: config.glasBrzina, pitch: config.glasVisina });
     return await new Promise((resolve, reject) => {
       const delovi = [];
       audioStream.on('data', (d) => delovi.push(d));
@@ -34,7 +57,7 @@ async function azureGovor(tekst, config) {
   const jezik = config.glasIme.split('-').slice(0, 2).join('-');
   const ssml = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${jezik}">`
     + `<voice name="${xml(config.glasIme)}"><prosody rate="${xml(config.glasBrzina)}" pitch="${xml(config.glasVisina)}">`
-    + `${xml(tekst)}</prosody></voice></speak>`;
+    + `${xml(tekstZaGlas(tekst, config.glasIme))}</prosody></voice></speak>`;
   const odgovor = await fetch(`https://${config.azureRegion}.tts.speech.microsoft.com/cognitiveservices/v1`, {
     method: 'POST',
     headers: {
