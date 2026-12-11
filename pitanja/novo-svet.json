@@ -1,0 +1,1389 @@
+{
+"kategorija": "Svet i običaji",
+"novo": true,
+"pitanja": [
+{
+"p": "Koja je valuta Kine?",
+"o": [
+"Juan",
+"Jen",
+"Rupija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je valuta Indije?",
+"o": [
+"Rupija",
+"Rubalj",
+"Taka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je valuta Rusije?",
+"o": [
+"Rubalj",
+"Kuna",
+"Zlot"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je valuta Poljske?",
+"o": [
+"Zlot",
+"Forinta",
+"Kruna"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je valuta Mađarske?",
+"o": [
+"Forinta",
+"Lej",
+"Zlot"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je valuta Rumunije?",
+"o": [
+"Lej",
+"Lev",
+"Forinta"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je valuta Bugarske?",
+"o": [
+"Lev",
+"Lej",
+"Dinar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je valuta Švajcarske?",
+"o": [
+"Franak",
+"Evro",
+"Kruna"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je valuta Švedske?",
+"o": [
+"Kruna",
+"Evro",
+"Franak"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je valuta Turske?",
+"o": [
+"Lira",
+"Dinar",
+"Rijal"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je valuta Brazila?",
+"o": [
+"Real",
+"Pezos",
+"Dolar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je valuta Meksika?",
+"o": [
+"Pezos",
+"Real",
+"Dolar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je valuta Južne Koreje?",
+"o": [
+"Von",
+"Jen",
+"Juan"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je valuta Saudijske Arabije?",
+"o": [
+"Rijal",
+"Dinar",
+"Lira"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je valuta Severne Makedonije?",
+"o": [
+"Denar",
+"Dinar",
+"Lev"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je valuta Bosne i Hercegovine?",
+"o": [
+"Konvertibilna marka",
+"Dinar",
+"Evro"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja koristi evro iako nije u EU, na Balkanu?",
+"o": [
+"Crna Gora",
+"Srbija",
+"Albanija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je valuta Hrvatske od 2023?",
+"o": [
+"Evro",
+"Kuna",
+"Dinar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje godine je evro uveden u gotovini?",
+"o": [
+"2002.",
+"1999.",
+"2005."
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko zvezdica ima na zastavi Evropske unije?",
+"o": [
+"12",
+"15",
+"27"
+],
+"t": 0,
+"n": 1,
+"z": "Broj zvezdica ne zavisi od broja članica, već simbolizuje celovitost."
+},
+{
+"p": "Koja zemlja ima crveni krug na beloj zastavi?",
+"o": [
+"Japan",
+"Južna Koreja",
+"Bangladeš"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja ima zastavu sa zvezdama i prugama?",
+"o": [
+"SAD",
+"Liberija",
+"Malezija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko zvezda ima na zastavi SAD?",
+"o": [
+"50",
+"48",
+"52"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko pruga ima na zastavi SAD?",
+"o": [
+"13",
+"50",
+"7"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja ima zastavu sa kedrom?",
+"o": [
+"Liban",
+"Kipar",
+"Izrael"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja ima obris ostrva na zastavi?",
+"o": [
+"Kipar",
+"Malta",
+"Island"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja ima zmaja na zastavi, u Evropi?",
+"o": [
+"Vels",
+"Škotska",
+"Irska"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja ima zastavu koja nije pravougaona?",
+"o": [
+"Nepal",
+"Butan",
+"Tibet"
+],
+"t": 0,
+"n": 2,
+"z": "Zastava Nepala ima oblik dva trougla, jedan iznad drugog."
+},
+{
+"p": "Koja je jedina država sa kvadratnom zastavom, uz Vatikan?",
+"o": [
+"Švajcarska",
+"Japan",
+"Danska"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja ima najstariju zastavu koja se i danas koristi?",
+"o": [
+"Danska",
+"Francuska",
+"Grčka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja ima trobojku zelena, bela, crvena uspravno?",
+"o": [
+"Italija",
+"Irska",
+"Meksiko"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja ima trobojku zelena, bela, narandžasta uspravno?",
+"o": [
+"Irska",
+"Italija",
+"Indija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje boje je zastava Ukrajine?",
+"o": [
+"Plava i žuta",
+"Crvena i bela",
+"Zelena i bela"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je nacionalni simbol Irske?",
+"o": [
+"Detelina",
+"Ruža",
+"Lala"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je nacionalni cvet Engleske?",
+"o": [
+"Ruža",
+"Lala",
+"Detelina"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja životinja je simbol Škotske, mitska?",
+"o": [
+"Jednorog",
+"Zmaj",
+"Lav"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja životinja je nacionalni simbol Francuske?",
+"o": [
+"Petao",
+"Orao",
+"Lav"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja životinja je simbol Kine i kineskog Novog leta?",
+"o": [
+"Zmaj",
+"Tigar",
+"Panda"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko znakova ima kineski horoskop?",
+"o": [
+"12",
+"10",
+"9"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove kineska Nova godina?",
+"o": [
+"Prolećni festival",
+"Divali",
+"Hanami"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove indijski praznik svetlosti?",
+"o": [
+"Divali",
+"Holi",
+"Ramazan"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove indijski praznik boja?",
+"o": [
+"Holi",
+"Divali",
+"Pongal"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove japansko posmatranje cvetanja trešanja?",
+"o": [
+"Hanami",
+"Ikebana",
+"Obon"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove meksički Dan mrtvih?",
+"o": [
+"Dia de los Muertos",
+"Sinko de Majo",
+"Fiesta"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove američki praznik zahvalnosti sa ćurkom?",
+"o": [
+"Dan zahvalnosti",
+"Noć veštica",
+"Dan nezavisnosti"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kog datuma se slavi Noć veštica?",
+"o": [
+"31. oktobra",
+"1. novembra",
+"13. oktobra"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje povrće se izdubljuje za Noć veštica?",
+"o": [
+"Bundeva",
+"Krompir",
+"Lubenica"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kog datuma je Dan zaljubljenih?",
+"o": [
+"14. februara",
+"8. marta",
+"1. maja"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kog datuma je Međunarodni dan žena?",
+"o": [
+"8. marta",
+"14. februara",
+"1. maja"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kog datuma je Praznik rada?",
+"o": [
+"1. maja",
+"8. marta",
+"9. maja"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kog datuma se slavi Dan pobede nad fašizmom?",
+"o": [
+"9. maja",
+"1. maja",
+"22. juna"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je nacionalni praznik SAD 4. jula?",
+"o": [
+"Dan nezavisnosti",
+"Dan zahvalnosti",
+"Dan rada"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je nacionalni praznik Francuske 14. jula?",
+"o": [
+"Dan Bastilje",
+"Dan pobede",
+"Dan republike"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kojoj zemlji se održava čuveni karneval u Riju?",
+"o": [
+"Brazilu",
+"Argentini",
+"Kubi"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu je čuveni karneval sa maskama i gondolama?",
+"o": [
+"Veneciji",
+"Nici",
+"Kelnu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu se održava trka sa bikovima San Fermin?",
+"o": [
+"Pamploni",
+"Madridu",
+"Sevilji"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu se održava bitka paradajzom \"La Tomatina\"?",
+"o": [
+"Bunjolu",
+"Valensiji",
+"Barseloni"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove japanska odeća sa širokim rukavima i pojasom?",
+"o": [
+"Kimono",
+"Sari",
+"Kilt"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove indijska ženska haljina od dugog platna?",
+"o": [
+"Sari",
+"Kimono",
+"Kaftan"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove škotska muška karirana suknja?",
+"o": [
+"Kilt",
+"Sari",
+"Toga"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove meksički šešir širokog oboda?",
+"o": [
+"Sombrero",
+"Fes",
+"Beret"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove francuska ravna kapa?",
+"o": [
+"Beretka",
+"Fes",
+"Kačket"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove turska crvena kapa sa kićankom?",
+"o": [
+"Fes",
+"Turban",
+"Beretka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove japansko pozorište sa maskama?",
+"o": [
+"No",
+"Kabuki",
+"Butoh"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove japanska pesma od tri stiha?",
+"o": [
+"Haiku",
+"Tanka",
+"Soneta"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove japanski borilački mač?",
+"o": [
+"Katana",
+"Sablja",
+"Jatagan"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove japanski hotel sa podovima od tatamija?",
+"o": [
+"Rjokan",
+"Pagoda",
+"Dođo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove kineska igra sa pločicama?",
+"o": [
+"Mahdžong",
+"Go",
+"Šogi"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove kineska filozofija sa jin i jang?",
+"o": [
+"Taoizam",
+"Budizam",
+"Šintoizam"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je osnivač budizma?",
+"o": [
+"Buda (Sidarta Gautama)",
+"Konfucije",
+"Lao Ce"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je kineski filozof poznat po izrekama o poštovanju starijih?",
+"o": [
+"Konfucije",
+"Buda",
+"Lao Ce"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je najmnogobrojnija religija na svetu?",
+"o": [
+"Hrišćanstvo",
+"Islam",
+"Hinduizam"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je sveta knjiga islama?",
+"o": [
+"Kuran",
+"Tora",
+"Vede"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je sveta knjiga judaizma?",
+"o": [
+"Tora",
+"Kuran",
+"Vede"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je najsvetiji grad islama?",
+"o": [
+"Meka",
+"Medina",
+"Jerusalim"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove mesec posta kod muslimana?",
+"o": [
+"Ramazan",
+"Bajram",
+"Hadž"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove hodočašće u Meku?",
+"o": [
+"Hadž",
+"Ramazan",
+"Kurban"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove poglavar Katoličke crkve?",
+"o": [
+"Papa",
+"Patrijarh",
+"Dalaj Lama"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove duhovni vođa tibetanskog budizma?",
+"o": [
+"Dalaj Lama",
+"Papa",
+"Mula"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je apostola imao Isus?",
+"o": [
+"12",
+"10",
+"7"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Na kojoj planini je Mojsije dobio deset zapovesti?",
+"o": [
+"Sinaj",
+"Ararat",
+"Tabor"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Na kojoj planini se, po Bibliji, zaustavila Nojeva barka?",
+"o": [
+"Ararat",
+"Sinaj",
+"Olimp"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji grad je sveti za Jevreje, hrišćane i muslimane?",
+"o": [
+"Jerusalim",
+"Meka",
+"Rim"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Na kojoj planini su, po grčkoj mitologiji, živeli bogovi?",
+"o": [
+"Olimp",
+"Parnas",
+"Ida"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je bio vrhovni bog u grčkoj mitologiji?",
+"o": [
+"Zevs",
+"Posejdon",
+"Had"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je grčki bog podzemlja?",
+"o": [
+"Had",
+"Ares",
+"Hermes"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je grčka boginja mudrosti?",
+"o": [
+"Atina",
+"Afrodita",
+"Hera"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je grčka boginja ljubavi?",
+"o": [
+"Afrodita",
+"Atina",
+"Artemida"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je grčki bog rata?",
+"o": [
+"Ares",
+"Apolon",
+"Hermes"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je grčki glasnik bogova sa krilatim sandalama?",
+"o": [
+"Hermes",
+"Ares",
+"Hefest"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove rimski bog rata?",
+"o": [
+"Mars",
+"Jupiter",
+"Merkur"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove rimski vrhovni bog?",
+"o": [
+"Jupiter",
+"Mars",
+"Neptun"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je u grčkom mitu ukrao vatru bogovima i dao je ljudima?",
+"o": [
+"Prometej",
+"Herakle",
+"Ikar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je poleteo previsoko sa voštanim krilima?",
+"o": [
+"Ikar",
+"Dedal",
+"Persej"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji junak je izvršio 12 podviga?",
+"o": [
+"Herakle",
+"Ahil",
+"Odisej"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje čudovište ima zmije umesto kose?",
+"o": [
+"Meduza",
+"Hidra",
+"Kiklop"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje biće ima jedno oko na čelu?",
+"o": [
+"Kiklop",
+"Kentaur",
+"Minotaur"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove biće pola čovek, pola konj?",
+"o": [
+"Kentaur",
+"Minotaur",
+"Satir"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove biće pola čovek, pola bik, u lavirintu?",
+"o": [
+"Minotaur",
+"Kentaur",
+"Kiklop"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove troglavi pas koji čuva podzemlje?",
+"o": [
+"Kerber",
+"Fenrir",
+"Hidra"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove ptica koja se rađa iz sopstvenog pepela?",
+"o": [
+"Feniks",
+"Grifon",
+"Pegaz"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove krilati konj iz grčke mitologije?",
+"o": [
+"Pegaz",
+"Kentaur",
+"Feniks"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je vrhovni bog nordijske mitologije?",
+"o": [
+"Odin",
+"Tor",
+"Loki"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove nordijski bog groma?",
+"o": [
+"Tor",
+"Odin",
+"Frej"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove dvorana palih ratnika kod Vikinga?",
+"o": [
+"Valhala",
+"Asgard",
+"Midgard"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je najstariji univerzitet u Evropi koji radi bez prekida?",
+"o": [
+"Bolonjski",
+"Oksfordski",
+"Pariski"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove čuveni univerzitet u Masačusetsu, najstariji u SAD?",
+"o": [
+"Harvard",
+"Jejl",
+"Prinston"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu je sedište Ujedinjenih nacija?",
+"o": [
+"Njujorku",
+"Ženevi",
+"Parizu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu je sedište NATO-a?",
+"o": [
+"Briselu",
+"Vašingtonu",
+"Hagu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu je Međunarodni sud pravde?",
+"o": [
+"Hagu",
+"Ženevi",
+"Strazburu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu je sedište Međunarodnog Crvenog krsta?",
+"o": [
+"Ženevi",
+"Parizu",
+"Beču"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu je Evropski parlament, glavno sedište?",
+"o": [
+"Strazburu",
+"Briselu",
+"Luksemburgu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu je sedište FIFA?",
+"o": [
+"Cirihu",
+"Parizu",
+"Londonu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu je sedište Međunarodnog olimpijskog komiteta?",
+"o": [
+"Lozani",
+"Atini",
+"Ženevi"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko država je članica UN?",
+"o": [
+"193",
+"150",
+"210"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko država je članica Evropske unije od 2020?",
+"o": [
+"27",
+"28",
+"25"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja je napustila EU 2020?",
+"o": [
+"Velika Britanija",
+"Grčka",
+"Norveška"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja organizacija dodeljuje status svetske baštine?",
+"o": [
+"UNESKO",
+"UNICEF",
+"WHO"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove organizacija UN za decu?",
+"o": [
+"UNICEF",
+"UNESKO",
+"WHO"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove Svetska zdravstvena organizacija skraćeno?",
+"o": [
+"WHO",
+"UNESKO",
+"NATO"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko dodeljuje Nobelovu nagradu za mir?",
+"o": [
+"Norveški komitet",
+"Švedska akademija",
+"UN"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu se dodeljuje Nobelova nagrada za mir?",
+"o": [
+"Oslu",
+"Stokholmu",
+"Ženevi"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kojoj zemlji se vozi levom stranom puta, u Evropi?",
+"o": [
+"Velikoj Britaniji",
+"Francuskoj",
+"Nemačkoj"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kojoj azijskoj zemlji se vozi levom stranom?",
+"o": [
+"Japanu",
+"Kini",
+"Koreji"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja ima najviše piramida na svetu?",
+"o": [
+"Sudan",
+"Egipat",
+"Meksiko"
+],
+"t": 0,
+"n": 2,
+"z": "Sudan ima oko 200 piramida, više od Egipta."
+},
+{
+"p": "Koja zemlja ima najviše ostrva na svetu?",
+"o": [
+"Švedska",
+"Indonezija",
+"Filipini"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja je najveći proizvođač kakaa na svetu?",
+"o": [
+"Obala Slonovače",
+"Brazil",
+"Švajcarska"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja je poznata kao \"zemlja kengura\"?",
+"o": [
+"Australija",
+"Novi Zeland",
+"Južna Afrika"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja je poznata po fjordovima i trolovima?",
+"o": [
+"Norveška",
+"Švedska",
+"Finska"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja je poznata po samurajima?",
+"o": [
+"Japan",
+"Kina",
+"Koreja"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja je poznata po sambi i karnevalu?",
+"o": [
+"Brazil",
+"Kuba",
+"Kolumbija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kojoj zemlji je Ermitaž, a pije se votka i jede boršč?",
+"o": [
+"Rusiji",
+"Poljskoj",
+"Ukrajini"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kojoj zemlji ljudi jedu štapićima i piju zeleni čaj, a glavni grad je Tokio?",
+"o": [
+"Japanu",
+"Kini",
+"Koreji"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji pozdrav koriste Havajci?",
+"o": [
+"Aloha",
+"Namaste",
+"Šalom"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji pozdrav sa sklopljenim dlanovima se koristi u Indiji?",
+"o": [
+"Namaste",
+"Aloha",
+"Konničiva"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači hebrejska reč \"šalom\"?",
+"o": [
+"Mir",
+"Hvala",
+"Ljubav"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači arapska reč \"selam\"?",
+"o": [
+"Mir, pozdrav",
+"Hvala",
+"Dobro jutro"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači japanska reč \"konničiva\"?",
+"o": [
+"Dobar dan",
+"Hvala",
+"Zbogom"
+],
+"t": 0,
+"n": 2
+}
+]
+}

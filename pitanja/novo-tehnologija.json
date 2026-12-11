@@ -1,0 +1,1209 @@
+{
+"kategorija": "Tehnologija",
+"novo": true,
+"pitanja": [
+{
+"p": "Ko je osnivač kompanije Majkrosoft, zajedno sa Polom Alenom?",
+"o": [
+"Bil Gejts",
+"Stiv Džobs",
+"Mark Zakerberg"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Ko je osnovao Epl zajedno sa Stivom Voznijakom?",
+"o": [
+"Stiv Džobs",
+"Bil Gejts",
+"Ilon Mask"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Ko je osnovao Fejsbuk?",
+"o": [
+"Mark Zakerberg",
+"Džek Dorsi",
+"Lari Pejdž"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko su osnivači Gugla?",
+"o": [
+"Lari Pejdž i Sergej Brin",
+"Gejts i Alen",
+"Džobs i Voznijak"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja kompanija pravi Ajfon?",
+"o": [
+"Epl",
+"Samsung",
+"Majkrosoft"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje godine je predstavljen prvi Ajfon?",
+"o": [
+"2007.",
+"2001.",
+"2010."
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja kompanija pravi operativni sistem Windows?",
+"o": [
+"Majkrosoft",
+"Epl",
+"Gugl"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja kompanija pravi Android?",
+"o": [
+"Gugl",
+"Epl",
+"Samsung"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja kompanija je vlasnik Instagrama i Vocapa?",
+"o": [
+"Meta",
+"Gugl",
+"Majkrosoft"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja kompanija je vlasnik Jutjuba?",
+"o": [
+"Gugl",
+"Meta",
+"Amazon"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je osnovao Amazon?",
+"o": [
+"Džef Bezos",
+"Ilon Mask",
+"Bil Gejts"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je vlasnik kompanija Tesla i SpejsIks?",
+"o": [
+"Ilon Mask",
+"Džef Bezos",
+"Mark Zakerberg"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvala društvena mreža Tviter posle 2023?",
+"o": [
+"X",
+"Treds",
+"Bluski"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje je kompanija Samsung?",
+"o": [
+"Južne Koreje",
+"Japana",
+"Kine"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje je kompanija Sony?",
+"o": [
+"Japana",
+"Južne Koreje",
+"SAD"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje je kompanija Nokia?",
+"o": [
+"Finske",
+"Švedske",
+"Norveške"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje je TikTok, odnosno kompanija ByteDance?",
+"o": [
+"Kine",
+"Japana",
+"SAD"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje potiče Spotify?",
+"o": [
+"Švedske",
+"SAD",
+"Nemačke"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje je kompanija Huavej?",
+"o": [
+"Kine",
+"Tajvana",
+"Južne Koreje"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači skraćenica \"www\"?",
+"o": [
+"World Wide Web",
+"Wide World Window",
+"Web World Wire"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je izmislio World Wide Web?",
+"o": [
+"Tim Berners-Li",
+"Bil Gejts",
+"Vint Serf"
+],
+"t": 0,
+"n": 2,
+"z": "Berners-Li je prvu veb stranicu objavio 1991. u CERN-u."
+},
+{
+"p": "Šta znači skraćenica CPU?",
+"o": [
+"Procesor",
+"Memorija",
+"Grafička kartica"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači skraćenica RAM?",
+"o": [
+"Radna memorija",
+"Hard disk",
+"Procesor"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji deo računara prikazuje sliku?",
+"o": [
+"Monitor",
+"Tastatura",
+"Miš"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji uređaj služi za kucanje teksta?",
+"o": [
+"Tastatura",
+"Miš",
+"Zvučnik"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove najmanja jedinica informacije?",
+"o": [
+"Bit",
+"Bajt",
+"Kilobajt"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko bitova ima jedan bajt?",
+"o": [
+"8",
+"10",
+"16"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko megabajta ima jedan gigabajt, po binarnom računanju?",
+"o": [
+"1024",
+"1000",
+"100"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta je veće, terabajt ili gigabajt?",
+"o": [
+"Terabajt",
+"Gigabajt",
+"Isti su"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji brojni sistem koriste računari?",
+"o": [
+"Binarni",
+"Dekadni",
+"Rimski"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje dve cifre koristi binarni sistem?",
+"o": [
+"0 i 1",
+"1 i 2",
+"0 i 9"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove program za pregled internet stranica?",
+"o": [
+"Pregledač",
+"Antivirus",
+"Operativni sistem"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je najpopularniji internet pregledač?",
+"o": [
+"Gugl Krom",
+"Fajerfoks",
+"Safari"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove štetni program koji se širi po računarima?",
+"o": [
+"Virus",
+"Kolačić",
+"Drajver"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove lažna poruka koja krade lozinke?",
+"o": [
+"Fišing",
+"Spam",
+"Bekap"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove neželjena reklamna e-pošta?",
+"o": [
+"Spam",
+"Fišing",
+"Virus"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove rezervna kopija podataka?",
+"o": [
+"Bekap",
+"Kolačić",
+"Keš"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove znak @ u e-mail adresi kod nas?",
+"o": [
+"Majmunče",
+"Puž",
+"Kukica"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Čemu najčešće služi USB priključak?",
+"o": [
+"Povezivanju uređaja",
+"Hlađenju računara",
+"Pojačavanju zvuka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove bežična mreža za internet u kući?",
+"o": [
+"Vaj-faj",
+"Blutut",
+"NFC"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove tehnologija za bežično povezivanje slušalica?",
+"o": [
+"Blutut",
+"Vaj-faj",
+"GPS"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Po kom vikinškom kralju je Blutut dobio ime?",
+"o": [
+"Haraldu Plavozubom",
+"Eriku Crvenom",
+"Ragnaru"
+],
+"t": 0,
+"n": 2,
+"z": "Logo Bluetooth-a sastoji se od dve rune njegovih inicijala."
+},
+{
+"p": "Čemu služi GPS?",
+"o": [
+"Određivanju položaja",
+"Slanju poruka",
+"Gledanju TV-a"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači skraćenica AI?",
+"o": [
+"Veštačka inteligencija",
+"Automatski internet",
+"Analogni ispis"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove humanoidni robot kompanije Boston Dynamics?",
+"o": [
+"Atlas",
+"R2-D2",
+"Asimo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove Eplova pametna asistentkinja?",
+"o": [
+"Siri",
+"Aleksa",
+"Kortana"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove Amazonova pametna asistentkinja?",
+"o": [
+"Aleksa",
+"Siri",
+"Bixby"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove Eplov pametni sat?",
+"o": [
+"Epl voč",
+"Galaksi voč",
+"Fitbit"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove Eplov operativni sistem za telefone?",
+"o": [
+"iOS",
+"Android",
+"Windows"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove Eplov operativni sistem za računare?",
+"o": [
+"macOS",
+"Linux",
+"Windows"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji operativni sistem ima pingvina kao maskotu?",
+"o": [
+"Linuks",
+"Windows",
+"macOS"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je stvorio Linuks?",
+"o": [
+"Linus Torvalds",
+"Bil Gejts",
+"Ričard Stalman"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji programski jezik ima ime po zmiji?",
+"o": [
+"Python",
+"Java",
+"Ruby"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji programski jezik se koristi za veb stranice u pregledaču?",
+"o": [
+"JavaScript",
+"Cobol",
+"Fortran"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove jezik za opis izgleda veb stranica?",
+"o": [
+"CSS",
+"SQL",
+"C++"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove jezik za pravljenje strukture veb stranica?",
+"o": [
+"HTML",
+"PHP",
+"CSS"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove greška u programu?",
+"o": [
+"Bag",
+"Fajl",
+"Link"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove sajt za kupovinu sa logom osmeha od A do Z?",
+"o": [
+"Amazon",
+"eBay",
+"Alibaba"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove najveća internet enciklopedija?",
+"o": [
+"Vikipedija",
+"Britanika",
+"Gugl"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje godine je pokrenuta Vikipedija?",
+"o": [
+"2001.",
+"1995.",
+"2008."
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje godine je pokrenut Jutjub?",
+"o": [
+"2005.",
+"2000.",
+"2010."
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje godine je pokrenut Fejsbuk?",
+"o": [
+"2004.",
+"1999.",
+"2008."
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove sadržaj koji se munjevito proširi internetom?",
+"o": [
+"Viralni",
+"Linearni",
+"Statični"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove lice ili slika koja predstavlja korisnika na mreži?",
+"o": [
+"Avatar",
+"Link",
+"Hešteg"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove znak # na društvenim mrežama?",
+"o": [
+"Hešteg",
+"Lajk",
+"Emodži"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zovu male slike lica u porukama?",
+"o": [
+"Emodži",
+"Ikone",
+"Stikeri"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje potiču emodži?",
+"o": [
+"Japana",
+"SAD",
+"Kine"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove igračka konzola kompanije Sony?",
+"o": [
+"Plejstejšn",
+"Iks boks",
+"Svič"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja kompanija pravi konzolu Iks boks?",
+"o": [
+"Majkrosoft",
+"Sony",
+"Nintendo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja kompanija pravi konzolu Svič?",
+"o": [
+"Nintendo",
+"Sony",
+"Sega"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove Nintendov vodoinstalater u crvenom?",
+"o": [
+"Mario",
+"Luiđi",
+"Vario"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove zeleni brat Super Marija?",
+"o": [
+"Luiđi",
+"Joši",
+"Vario"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove brzi plavi jež iz video-igara?",
+"o": [
+"Sonik",
+"Mario",
+"Pakmen"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove video-igra sa padajućim kockicama iz Rusije?",
+"o": [
+"Tetris",
+"Pakmen",
+"Pong"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove igra gradnje od kockica sa Stivom?",
+"o": [
+"Majnkraft",
+"Roblox",
+"Fortnajt"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove žuti električni Pokemon?",
+"o": [
+"Pikaču",
+"Čarmander",
+"Bulbasaur"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove igra u kojoj 100 igrača pada na ostrvo i bori se?",
+"o": [
+"Fortnajt",
+"Tetris",
+"Sims"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove igra u kojoj se upravlja životom virtuelnih ljudi?",
+"o": [
+"Sims",
+"Majnkraft",
+"FIFA"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove čuvena igra iz 1972, elektronski stoni tenis?",
+"o": [
+"Pong",
+"Pakmen",
+"Tetris"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove žuta okrugla figura koja jede tačkice?",
+"o": [
+"Pakmen",
+"Mario",
+"Sonik"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koju popularnu igru je napravio srpski studio Nordeus?",
+"o": [
+"Top Eleven",
+"Fortnajt",
+"Hitman"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove čuveni srpski studio igara iz Beograda koji je prodat za 378 miliona dolara?",
+"o": [
+"Nordeus",
+"3Lateral",
+"Mad Head"
+],
+"t": 0,
+"n": 2,
+"z": "Nordeus je kupila kompanija Take-Two 2021. godine."
+},
+{
+"p": "Ko je izumeo naizmeničnu struju koju danas koristimo?",
+"o": [
+"Nikola Tesla",
+"Edison",
+"Volta"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je izumeo radio, prema američkom sudu iz 1943?",
+"o": [
+"Nikola Tesla",
+"Markoni",
+"Edison"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je izumeo prvi telegraf sa kodom od tačaka i crta?",
+"o": [
+"Semjuel Morze",
+"Bel",
+"Edison"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji poziv u pomoć se šalje Morzeovom azbukom?",
+"o": [
+"SOS",
+"HELP",
+"STOP"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je izumeo fonograf?",
+"o": [
+"Tomas Edison",
+"Tesla",
+"Bel"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je izmislio prvi praktični automobil na benzin?",
+"o": [
+"Karl Benc",
+"Henri Ford",
+"Ferdinand Porše"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je pokrenuo masovnu proizvodnju automobila na traci?",
+"o": [
+"Henri Ford",
+"Karl Benc",
+"Enco Ferari"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji automobil je bio prvi masovno proizveden na traci?",
+"o": [
+"Ford model T",
+"Folksvagen buba",
+"Fiat 500"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja je dala automobil \"Folksvagen buba\"?",
+"o": [
+"Nemačka",
+"Italija",
+"Francuska"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje je proizvođač automobila Volvo?",
+"o": [
+"Švedske",
+"Norveške",
+"Nemačke"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje je proizvođač Škoda?",
+"o": [
+"Češke",
+"Slovačke",
+"Poljske"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje je proizvođač Fiat?",
+"o": [
+"Italije",
+"Francuske",
+"Španije"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje je proizvođač Pežo?",
+"o": [
+"Francuske",
+"Italije",
+"Belgije"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje je Tojota?",
+"o": [
+"Japana",
+"Koreje",
+"Kine"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji automobil se proizvodio u Kragujevcu i zvao \"Fića\"?",
+"o": [
+"Zastava 750",
+"Jugo 45",
+"Zastava 101"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvao automobil Zastave koji se izvozio u SAD?",
+"o": [
+"Jugo",
+"Fića",
+"Stojadin"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja kompanija pravi električni automobil \"Model S\"?",
+"o": [
+"Tesla",
+"BMW",
+"Audi"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje je proizvođač motora Harli-Dejvidson?",
+"o": [
+"SAD",
+"Japana",
+"Italije"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je izumeo avion koji je prvi poleteo 1903?",
+"o": [
+"Braća Rajt",
+"Braća Limijer",
+"Lindberg"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko su izumitelji filmske kamere i prve projekcije 1895?",
+"o": [
+"Braća Limijer",
+"Braća Rajt",
+"Edison i Tesla"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove čuveni britansko-francuski nadzvučni putnički avion?",
+"o": [
+"Konkord",
+"Boing 747",
+"Erbas A380"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je najveći putnički avion na svetu?",
+"o": [
+"Erbas A380",
+"Boing 747",
+"Konkord"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove uređaj koji pretvara zvuk u električni signal?",
+"o": [
+"Mikrofon",
+"Zvučnik",
+"Antena"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove brzi voz u Japanu?",
+"o": [
+"Šinkansen",
+"TGV",
+"Maglev"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove brzi voz u Francuskoj?",
+"o": [
+"TGV",
+"ICE",
+"Šinkansen"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove kosmički teleskop lansiran 1990?",
+"o": [
+"Habl",
+"Džejms Veb",
+"Kepler"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove kosmički teleskop lansiran 2021?",
+"o": [
+"Džejms Veb",
+"Habl",
+"Spitzer"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove Međunarodna svemirska stanica skraćeno?",
+"o": [
+"ISS",
+"NASA",
+"ESA"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove američka svemirska agencija?",
+"o": [
+"NASA",
+"ESA",
+"SpejsIks"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove evropska svemirska agencija?",
+"o": [
+"ESA",
+"NASA",
+"CERN"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove najveći akcelerator čestica na svetu, kod Ženeve?",
+"o": [
+"Veliki hadronski sudarač",
+"Tevatron",
+"Fermilab"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove kriptovaluta koju je osmislio Satoši Nakamoto?",
+"o": [
+"Bitkoin",
+"Eterijum",
+"Dodžkoin"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove kod sa crnim kvadratićima koji se skenira telefonom?",
+"o": [
+"QR kod",
+"Bar kod",
+"PIN"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove lozinka od četiri cifre za karticu?",
+"o": [
+"PIN",
+"PUK",
+"IMEI"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači skraćenica SMS?",
+"o": [
+"Kratka tekstualna poruka",
+"Sigurna mreža",
+"Satelitski signal"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je obavio prvi poziv mobilnim telefonom 1973?",
+"o": [
+"Martin Kuper",
+"Stiv Džobs",
+"Bil Gejts"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvao čuveni Nokijin telefon poznat po izdržljivosti?",
+"o": [
+"Nokia 3310",
+"Nokia Lumia",
+"N-Gage"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači oznaka 5G kod mobilne mreže?",
+"o": [
+"Peta generacija",
+"Pet gigabajta",
+"Pet gigaherca"
+],
+"t": 0,
+"n": 2
+}
+]
+}

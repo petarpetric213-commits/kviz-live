@@ -1,0 +1,1397 @@
+{
+"kategorija": "Jezik i reči",
+"novo": true,
+"pitanja": [
+{
+"p": "Koja reč je suprotna od reči \"brz\"?",
+"o": [
+"Spor",
+"Jak",
+"Tih"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koja reč je suprotna od reči \"hrabar\"?",
+"o": [
+"Plašljiv",
+"Pametan",
+"Vredan"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koja reč je suprotna od reči \"škrt\"?",
+"o": [
+"Darežljiv",
+"Bogat",
+"Vredan"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja reč je suprotna od reči \"optimista\"?",
+"o": [
+"Pesimista",
+"Realista",
+"Idealista"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta je sinonim za reč \"lep\"?",
+"o": [
+"Zgodan",
+"Ružan",
+"Visok"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Šta je sinonim za reč \"hitro\"?",
+"o": [
+"Brzo",
+"Polako",
+"Kasno"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta je sinonim za reč \"drugar\"?",
+"o": [
+"Prijatelj",
+"Neprijatelj",
+"Komšija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta je sinonim za reč \"tužan\"?",
+"o": [
+"Setan",
+"Veseo",
+"Ljut"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"avlija\"?",
+"o": [
+"Dvorište",
+"Kuhinja",
+"Tavan"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"ćuprija\"?",
+"o": [
+"Most",
+"Bunar",
+"Kula"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"pendžer\"?",
+"o": [
+"Prozor",
+"Vrata",
+"Krov"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"komšija\"?",
+"o": [
+"Sused",
+"Rođak",
+"Gost"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"sokak\"?",
+"o": [
+"Ulica",
+"Trg",
+"Reka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"ćilim\"?",
+"o": [
+"Tepih",
+"Zavesa",
+"Jastuk"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"dućan\"?",
+"o": [
+"Prodavnica",
+"Kafana",
+"Pekara"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"kašika\"?",
+"o": [
+"Žlica",
+"Viljuška",
+"Nož"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"jastuk\"?",
+"o": [
+"Uzglavlje",
+"Ćebe",
+"Čaršav"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"baštovan\"?",
+"o": [
+"Vrtlar",
+"Kuvar",
+"Krojač"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"berberin\"?",
+"o": [
+"Brijač",
+"Pekar",
+"Kovač"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"terzija\"?",
+"o": [
+"Krojač",
+"Obućar",
+"Kovač"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"abadžija\"?",
+"o": [
+"Krojač narodne odeće",
+"Pekar",
+"Zidar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"kujundžija\"?",
+"o": [
+"Zlatar",
+"Kovač",
+"Pekar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"ćevabdžija\"?",
+"o": [
+"Majstor za ćevape",
+"Pekar",
+"Mesar sa pijace"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"kafedžija\"?",
+"o": [
+"Kafanski gazda",
+"Pekar",
+"Kelner"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"šegrt\"?",
+"o": [
+"Učenik zanata",
+"Majstor",
+"Gazda"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"kalfa\"?",
+"o": [
+"Pomoćnik majstora",
+"Gazda",
+"Kupac"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"inat\"?",
+"o": [
+"Prkos",
+"Sreća",
+"Strah"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"merak\"?",
+"o": [
+"Uživanje",
+"Tuga",
+"Ljutnja"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"sevdah\"?",
+"o": [
+"Ljubavna čežnja",
+"Gnev",
+"Radost"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"dert\"?",
+"o": [
+"Briga",
+"Radost",
+"Svađa"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"taze\"?",
+"o": [
+"Sveže",
+"Staro",
+"Kiselo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"baksuz\"?",
+"o": [
+"Nesrećnik",
+"Srećnik",
+"Pametnjaković"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"ćeif\"?",
+"o": [
+"Volja, raspoloženje",
+"Bol",
+"Hrana"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"jok\"?",
+"o": [
+"Ne",
+"Da",
+"Možda"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"aferim\"?",
+"o": [
+"Bravo",
+"Zbogom",
+"Pazi"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"hajde\"?",
+"o": [
+"Kreni",
+"Stani",
+"Sedi"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"bre\" u govoru?",
+"o": [
+"Poštapalica za naglasak",
+"Psovka",
+"Pozdrav"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"kompjuter\" na srpskom?",
+"o": [
+"Računar",
+"Televizor",
+"Telefon"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"hobi\"?",
+"o": [
+"Omiljena zanimacija",
+"Posao",
+"Odmor"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"fer\"?",
+"o": [
+"Pošteno",
+"Brzo",
+"Jako"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"vikend\"?",
+"o": [
+"Kraj sedmice",
+"Početak meseca",
+"Praznik"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"intervju\"?",
+"o": [
+"Razgovor",
+"Pesma",
+"Igra"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"autobiografija\"?",
+"o": [
+"Priča o sopstvenom životu",
+"Knjiga o autu",
+"Rečnik"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"anonimno\"?",
+"o": [
+"Bez imena",
+"Javno",
+"Brzo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"dilema\"?",
+"o": [
+"Nedoumica",
+"Sreća",
+"Odluka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"fijasko\"?",
+"o": [
+"Potpuni neuspeh",
+"Velika pobeda",
+"Zabava"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"euforija\"?",
+"o": [
+"Preterano oduševljenje",
+"Tuga",
+"Bes"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"nostalgija\"?",
+"o": [
+"Čežnja za prošlim",
+"Strah od budućnosti",
+"Ljutnja"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"panorama\"?",
+"o": [
+"Pogled na široko",
+"Slika lica",
+"Mapa grada"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"kontrast\"?",
+"o": [
+"Suprotnost",
+"Sličnost",
+"Boja"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"prioritet\"?",
+"o": [
+"Prednost",
+"Kazna",
+"Kraj"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"inicijativa\"?",
+"o": [
+"Pokretanje akcije",
+"Završetak",
+"Odustajanje"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"improvizovati\"?",
+"o": [
+"Snaći se bez pripreme",
+"Planirati",
+"Odbiti"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"monolog\"?",
+"o": [
+"Govor jedne osobe",
+"Razgovor dvoje",
+"Pesma"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"dijalog\"?",
+"o": [
+"Razgovor",
+"Govor jednog",
+"Pismo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"solidarnost\"?",
+"o": [
+"Uzajamna pomoć",
+"Samoća",
+"Takmičenje"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"skepticizam\"?",
+"o": [
+"Sumnjičavost",
+"Vera",
+"Radost"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"efemerno\"?",
+"o": [
+"Kratkotrajno",
+"Večno",
+"Skupo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači reč \"ambivalentno\"?",
+"o": [
+"Dvojako, protivrečno",
+"Jasno",
+"Veselo"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Šta znači reč \"eklektičan\"?",
+"o": [
+"Sastavljen od raznih stilova",
+"Jednostavan",
+"Star"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Šta znači reč \"sinekura\"?",
+"o": [
+"Dobro plaćen posao bez rada",
+"Bolest",
+"Vrsta jela"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Šta znači reč \"kakofonija\"?",
+"o": [
+"Neskladni zvuci",
+"Lepa muzika",
+"Tišina"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Šta znači reč \"eufemizam\"?",
+"o": [
+"Ublažen izraz",
+"Psovka",
+"Preterivanje"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Kako se zove preterivanje u govoru radi efekta?",
+"o": [
+"Hiperbola",
+"Metafora",
+"Ironija"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Kako se zove izraz koji kaže suprotno od onoga što misli, sa podsmehom?",
+"o": [
+"Ironija",
+"Metafora",
+"Rima"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Kako se zove reč koja se isto čita i unazad, kao \"ana\"?",
+"o": [
+"Palindrom",
+"Anagram",
+"Akronim"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja reč je palindrom?",
+"o": [
+"Kapak",
+"Kamen",
+"Krov"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove reč dobijena premeštanjem slova druge reči?",
+"o": [
+"Anagram",
+"Palindrom",
+"Sinonim"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove reč koja se isto piše, a ima različita značenja?",
+"o": [
+"Homonim",
+"Sinonim",
+"Antonim"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove skraćenica od početnih slova, npr. NATO?",
+"o": [
+"Akronim",
+"Anagram",
+"Sinonim"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko padeža ima srpski jezik?",
+"o": [
+"7",
+"5",
+"6"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji padež odgovara na pitanje \"ko, šta\"?",
+"o": [
+"Nominativ",
+"Genitiv",
+"Akuzativ"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji padež odgovara na pitanje \"koga, čega\"?",
+"o": [
+"Genitiv",
+"Dativ",
+"Vokativ"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji padež se koristi kad dozivamo nekoga?",
+"o": [
+"Vokativ",
+"Nominativ",
+"Lokativ"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji padež odgovara na pitanje \"o kome, o čemu\"?",
+"o": [
+"Lokativ",
+"Dativ",
+"Instrumental"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji padež odgovara na pitanje \"s kim, čime\"?",
+"o": [
+"Instrumental",
+"Genitiv",
+"Lokativ"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji padež odgovara na pitanje \"kome, čemu\"?",
+"o": [
+"Dativ",
+"Akuzativ",
+"Genitiv"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji padež odgovara na pitanje \"koga, šta\" (vidim)?",
+"o": [
+"Akuzativ",
+"Genitiv",
+"Nominativ"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja slova ćirilice nemaju jedno slovo u latinici?",
+"o": [
+"Lj, Nj, Dž",
+"Č, Ć, Ž",
+"Đ, Š, Ž"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove reč koja imenuje bića i predmete?",
+"o": [
+"Imenica",
+"Glagol",
+"Zamenica"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja vrsta reči je \"brzo\" u rečenici \"Trči brzo\"?",
+"o": [
+"Prilog",
+"Pridev",
+"Glagol"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja vrsta reči je \"ja, ti, on\"?",
+"o": [
+"Zamenica",
+"Imenica",
+"Prilog"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko glasova ima srpski jezik?",
+"o": [
+"30",
+"25",
+"33"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta je množina od reči \"čovek\"?",
+"o": [
+"Ljudi",
+"Čoveci",
+"Čovekovi"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta je množina od reči \"dete\"?",
+"o": [
+"Deca",
+"Detići",
+"Deteta"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta je množina od reči \"oko\"?",
+"o": [
+"Oči",
+"Oka",
+"Okovi"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta je množina od reči \"uvo\"?",
+"o": [
+"Uši",
+"Uva",
+"Uvi"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se kaže \"hvala\" na engleskom?",
+"o": [
+"Thank you",
+"Please",
+"Sorry"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se kaže \"hvala\" na italijanskom?",
+"o": [
+"Grazie",
+"Merci",
+"Gracias"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se kaže \"hvala\" na francuskom?",
+"o": [
+"Merci",
+"Danke",
+"Grazie"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se kaže \"hvala\" na nemačkom?",
+"o": [
+"Danke",
+"Merci",
+"Tak"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se kaže \"hvala\" na španskom?",
+"o": [
+"Gracias",
+"Grazie",
+"Obrigado"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se kaže \"hvala\" na portugalskom?",
+"o": [
+"Obrigado",
+"Gracias",
+"Merci"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se kaže \"hvala\" na japanskom?",
+"o": [
+"Arigato",
+"Sajonara",
+"Konničiva"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Šta znači \"Ciao\" na italijanskom?",
+"o": [
+"Zdravo ili ćao",
+"Hvala",
+"Laku noć"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači \"Bonjour\" na francuskom?",
+"o": [
+"Dobar dan",
+"Laku noć",
+"Zbogom"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači \"Guten Morgen\" na nemačkom?",
+"o": [
+"Dobro jutro",
+"Laku noć",
+"Dobro veče"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači \"Hola\" na španskom?",
+"o": [
+"Zdravo",
+"Zbogom",
+"Hvala"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači \"Sayonara\" na japanskom?",
+"o": [
+"Doviđenja",
+"Zdravo",
+"Hvala"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači \"Amigo\" na španskom?",
+"o": [
+"Prijatelj",
+"Brat",
+"Kuća"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači \"Amore\" na italijanskom?",
+"o": [
+"Ljubav",
+"Prijatelj",
+"More"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači engleska reč \"dog\"?",
+"o": [
+"Pas",
+"Mačka",
+"Konj"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači engleska reč \"apple\"?",
+"o": [
+"Jabuka",
+"Kruška",
+"Šljiva"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači engleska reč \"house\"?",
+"o": [
+"Kuća",
+"Miš",
+"Konj"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači engleska reč \"window\"?",
+"o": [
+"Prozor",
+"Vrata",
+"Vetar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači engleska reč \"always\"?",
+"o": [
+"Uvek",
+"Nikad",
+"Ponekad"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači latinski izraz \"carpe diem\"?",
+"o": [
+"Iskoristi dan",
+"Bog je velik",
+"Kocka je bačena"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači latinski izraz \"veni, vidi, vici\"?",
+"o": [
+"Dođoh, videh, pobedih",
+"Živi i pusti druge",
+"Ko rano rani"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je izgovorio \"Veni, vidi, vici\"?",
+"o": [
+"Julije Cezar",
+"Napoleon",
+"Aleksandar Veliki"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači latinska reč \"terra\"?",
+"o": [
+"Zemlja",
+"Voda",
+"Vatra"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači latinska reč \"aqua\"?",
+"o": [
+"Voda",
+"Vazduh",
+"Svetlost"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači izraz \"mens sana in corpore sano\"?",
+"o": [
+"Zdrav duh u zdravom telu",
+"Život je kratak",
+"Učenje je moć"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači izraz \"per aspera ad astra\"?",
+"o": [
+"Kroz trnje do zvezda",
+"Kocka je bačena",
+"Iskoristi dan"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se završava poslovica \"Ko rano rani...\"?",
+"o": [
+"Dve sreće grabi",
+"Kasno legne",
+"Ne zakasni"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se završava poslovica \"Ko drugome jamu kopa...\"?",
+"o": [
+"Sam u nju pada",
+"Lopatu nosi",
+"Brzo umori"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se završava poslovica \"Bolje vrabac u ruci...\"?",
+"o": [
+"Nego golub na grani",
+"Nego ništa",
+"Nego dva u gnezdu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se završava poslovica \"Gvožđe se kuje...\"?",
+"o": [
+"Dok je vruće",
+"Dok je mlado",
+"Čekićem"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se završava poslovica \"Ko se dima ne nadimi...\"?",
+"o": [
+"Taj se vatre ne ogreje",
+"Taj ne kašlje",
+"Taj ne kuva"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se završava poslovica \"Tiha voda...\"?",
+"o": [
+"Breg roni",
+"Duboko teče",
+"Ne žubori"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se završava poslovica \"Ne pada sneg da pokrije breg...\"?",
+"o": [
+"Već da zverka pokaže trag",
+"Nego da zemlja odmori",
+"Već da deca uživaju"
+],
+"t": 0,
+"n": 2,
+"z": "Poslovica znači da se u teškim vremenima vidi ko je kakav."
+},
+{
+"p": "Kako se završava poslovica \"Pametnom i iver...\"?",
+"o": [
+"Dosta",
+"Pomaže",
+"Smeta"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se završava poslovica \"Kad mačke nema...\"?",
+"o": [
+"Miševi kolo vode",
+"Psi laju",
+"Mleko ostane"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se završava poslovica \"Ispeci pa...\"?",
+"o": [
+"Reci",
+"Pojedi",
+"Prodaj"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se završava poslovica \"Ko pita...\"?",
+"o": [
+"Ne skita",
+"Mnogo zna",
+"Dobije odgovor"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se završava poslovica \"Kako došlo...\"?",
+"o": [
+"Tako prošlo",
+"Tako ostalo",
+"Tako se vratilo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači izraz \"imati dugačke prste\"?",
+"o": [
+"Biti lopov",
+"Biti pijanista",
+"Biti visok"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači izraz \"praviti se lud\"?",
+"o": [
+"Pretvarati se da ne znaš",
+"Biti bolestan",
+"Šaliti se"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači izraz \"baciti peškir\"?",
+"o": [
+"Odustati",
+"Pobediti",
+"Okupati se"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači izraz \"obesiti o klin\"?",
+"o": [
+"Prestati sa nečim",
+"Okačiti kaput",
+"Popraviti"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači izraz \"pala mu je sekira u med\"?",
+"o": [
+"Imao je sreće",
+"Izgubio je posao",
+"Povredio se"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači izraz \"mlatiti praznu slamu\"?",
+"o": [
+"Pričati bez veze",
+"Raditi teško",
+"Žeti žito"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači izraz \"biti na sedmom nebu\"?",
+"o": [
+"Biti veoma srećan",
+"Biti u avionu",
+"Biti tužan"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači izraz \"krokodilske suze\"?",
+"o": [
+"Lažna tuga",
+"Velika tuga",
+"Suze radosnice"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači izraz \"Ahilova peta\"?",
+"o": [
+"Slaba tačka",
+"Brzina",
+"Hrabrost"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači izraz \"Sizifov posao\"?",
+"o": [
+"Uzaludan, beskrajan rad",
+"Lak posao",
+"Dobro plaćen posao"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači izraz \"Trojanski konj\"?",
+"o": [
+"Skrivena prevara",
+"Jak konj",
+"Poklon iz srca"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači izraz \"Pandorina kutija\"?",
+"o": [
+"Izvor mnogih nevolja",
+"Kutija nakita",
+"Tajna sreće"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači izraz \"Damoklov mač\"?",
+"o": [
+"Stalna opasnost",
+"Oružje heroja",
+"Pravda"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači izraz \"brat bratu\" kad se govori o ceni?",
+"o": [
+"U najmanju ruku",
+"Mnogo skuplje",
+"Ništa"
+],
+"t": 0,
+"n": 2
+}
+]
+}

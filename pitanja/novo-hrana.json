@@ -1,0 +1,1142 @@
+{
+"kategorija": "Hrana i piće",
+"novo": true,
+"pitanja": [
+{
+"p": "Iz kog italijanskog grada potiče pica margarita?",
+"o": [
+"Napulja",
+"Rima",
+"Milana"
+],
+"t": 0,
+"n": 2,
+"z": "Po predanju je nazvana po kraljici Margariti, u bojama italijanske zastave."
+},
+{
+"p": "Šta je glavni sastojak sušija, uz ribu?",
+"o": [
+"Pirinač",
+"Krompir",
+"Testenina"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje potiču tako i burito?",
+"o": [
+"Meksika",
+"Španije",
+"Argentine"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje potiče paelja?",
+"o": [
+"Španije",
+"Portugala",
+"Italije"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je glavni začin koji paelji daje žutu boju?",
+"o": [
+"Šafran",
+"Kurkuma",
+"Paprika"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji začin je najskuplji na svetu?",
+"o": [
+"Šafran",
+"Vanila",
+"Biber"
+],
+"t": 0,
+"n": 2,
+"z": "Za kilogram šafrana potrebno je oko 150.000 cvetova."
+},
+{
+"p": "Iz koje zemlje potiče gulaš?",
+"o": [
+"Mađarske",
+"Austrije",
+"Češke"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje potiče musaka koju znamo?",
+"o": [
+"Grčke",
+"Turske",
+"Italije"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje potiče fondi sa topljenim sirom?",
+"o": [
+"Švajcarske",
+"Francuske",
+"Holandije"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje potiče šnicla na bečki način?",
+"o": [
+"Austrije",
+"Nemačke",
+"Mađarske"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje potiče kari?",
+"o": [
+"Indije",
+"Kine",
+"Tajlanda"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje potiču špageti bolonjeze?",
+"o": [
+"Italije",
+"Španije",
+"Grčke"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz kog grada potiče sos bolonjeze?",
+"o": [
+"Bolonje",
+"Rima",
+"Napulja"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove italijanska testenina u obliku leptira?",
+"o": [
+"Farfale",
+"Penne",
+"Fusili"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove italijanska testenina u obliku cevčica koso sečenih?",
+"o": [
+"Pene",
+"Farfale",
+"Špageti"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove italijanski kolač sa kafom i maskarponeom?",
+"o": [
+"Tiramisu",
+"Pana kota",
+"Kanoli"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove italijanski sladoled?",
+"o": [
+"Đelato",
+"Šerbet",
+"Parfe"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove sir koji se stavlja na picu i razvlači se?",
+"o": [
+"Mocarela",
+"Parmezan",
+"Gorgonzola"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje potiče sir gauda?",
+"o": [
+"Holandije",
+"Švajcarske",
+"Francuske"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje potiče sir brie?",
+"o": [
+"Francuske",
+"Belgije",
+"Italije"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje potiče sir sa rupama ementaler?",
+"o": [
+"Švajcarske",
+"Holandije",
+"Nemačke"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje potiče feta sir?",
+"o": [
+"Grčke",
+"Turske",
+"Bugarske"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Od kog mleka se pravi prava feta?",
+"o": [
+"Ovčijeg i kozjeg",
+"Kravljeg",
+"Bivoljeg"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Od kog mleka se pravi prava mocarela di bufala?",
+"o": [
+"Bivoljeg",
+"Kravljeg",
+"Ovčijeg"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove francuski tanki palačinak?",
+"o": [
+"Krep",
+"Kroasan",
+"Brioš"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove francuska duga vekna hleba?",
+"o": [
+"Baget",
+"Kroasan",
+"Brioš"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove francuska riblja čorba iz Marselja?",
+"o": [
+"Bujabes",
+"Ratatuj",
+"Vichyssoise"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove francusko jelo od dinstanog povrća?",
+"o": [
+"Ratatuj",
+"Bujabes",
+"Kiš"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove britansko jelo od pohovane ribe i pomfrita?",
+"o": [
+"Fiš end čips",
+"Rozbif",
+"Pudding"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje piće Englezi tradicionalno piju u pet popodne?",
+"o": [
+"Čaj",
+"Kafa",
+"Pivo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje piće je nacionalno u Japanu, od pirinča?",
+"o": [
+"Sake",
+"Soju",
+"Rakija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Od čega se pravi tekila?",
+"o": [
+"Agave",
+"Kaktusa",
+"Šećerne trske"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Od čega se pravi rum?",
+"o": [
+"Šećerne trske",
+"Krompira",
+"Ječma"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Od čega se tradicionalno pravi votka?",
+"o": [
+"Žitarica ili krompira",
+"Grožđa",
+"Jabuka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Od čega se pravi vino?",
+"o": [
+"Grožđa",
+"Jabuka",
+"Ječma"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Od čega se pravi pivo?",
+"o": [
+"Ječma i hmelja",
+"Grožđa",
+"Pirinča"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Od čega se pravi sidr (jabukovača)?",
+"o": [
+"Jabuka",
+"Krušaka",
+"Grožđa"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje potiče šampanjac?",
+"o": [
+"Francuske",
+"Italije",
+"Španije"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja je najveći proizvođač kafe na svetu?",
+"o": [
+"Brazil",
+"Kolumbija",
+"Etiopija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje, po predanju, potiče kafa?",
+"o": [
+"Etiopije",
+"Brazila",
+"Turske"
+],
+"t": 0,
+"n": 2,
+"z": "Legenda kaže da je pastir primetio da njegove koze skakuću posle jedenja zrna kafe."
+},
+{
+"p": "Kako se zove kafa sa mlekom i penom iz Italije?",
+"o": [
+"Kapućino",
+"Espreso",
+"Turska kafa"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove jaka kratka italijanska kafa?",
+"o": [
+"Espreso",
+"Late",
+"Moka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove kafa sa sladoledom?",
+"o": [
+"Afogato",
+"Late",
+"Frape"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja je najveći proizvođač čaja?",
+"o": [
+"Kina",
+"Indija",
+"Šri Lanka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje voće ima najviše vitamina C od navedenih?",
+"o": [
+"Kivi",
+"Banana",
+"Jabuka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje voće ima seme sa spoljne strane?",
+"o": [
+"Jagoda",
+"Malina",
+"Trešnja"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje voće se naziva \"kraljem voća\" u Aziji, a jako smrdi?",
+"o": [
+"Durijan",
+"Mango",
+"Liči"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje voće je zapravo bobica: banana ili jagoda?",
+"o": [
+"Banana",
+"Jagoda",
+"Ni jedno"
+],
+"t": 0,
+"n": 2,
+"z": "Botanički, banana jeste bobica, a jagoda nije."
+},
+{
+"p": "Koje je povrće zapravo voće, botanički?",
+"o": [
+"Paradajz",
+"Šargarepa",
+"Krompir"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje povrće je najzastupljenije u kečapu?",
+"o": [
+"Paradajz",
+"Paprika",
+"Šargarepa"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Od čega se pravi humus?",
+"o": [
+"Leblebija",
+"Pasulja",
+"Sočiva"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Od čega se pravi tofu?",
+"o": [
+"Soje",
+"Pirinča",
+"Krompira"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Gde je nastala mlečna čokolada?",
+"o": [
+"Švajcarskoj",
+"Belgiji",
+"Meksiku"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Od čega se pravi kokice?",
+"o": [
+"Kukuruza",
+"Pirinča",
+"Pšenice"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Od čega se pravi palenta, odnosno kačamak?",
+"o": [
+"Kukuruznog brašna",
+"Krompira",
+"Pirinča"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Od čega se pravi majonez?",
+"o": [
+"Žumanca i ulja",
+"Mleka i brašna",
+"Paradajza"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Od čega se pravi puter?",
+"o": [
+"Pavlake",
+"Ulja",
+"Sira"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Od čega se pravi med?",
+"o": [
+"Nektara cveća",
+"Šećera",
+"Voća"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove namirnica koja nikad ne može da se pokvari ako je dobro zatvorena?",
+"o": [
+"Med",
+"Mleko",
+"Hleb"
+],
+"t": 0,
+"n": 2,
+"z": "U egipatskim grobnicama pronađen je med star 3.000 godina, i dalje jestiv."
+},
+{
+"p": "Koji orah se koristi za pravljenje marcipana?",
+"o": [
+"Badem",
+"Lešnik",
+"Orah"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji orašasti plod je u nutelli?",
+"o": [
+"Lešnik",
+"Badem",
+"Kikiriki"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Da li je kikiriki orah ili mahunarka?",
+"o": [
+"Mahunarka",
+"Orah",
+"Voće"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji začin se dobija od kore drveta?",
+"o": [
+"Cimet",
+"Biber",
+"Karanfilić"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji začin je najčešći na svetu posle soli?",
+"o": [
+"Biber",
+"Cimet",
+"Kurkuma"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja ljuta paprika je jedna od najljućih na svetu?",
+"o": [
+"Karolina riper",
+"Jalapenjo",
+"Babura"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kojom skalom se meri ljutina paprika?",
+"o": [
+"Skovilovom",
+"Celzijusovom",
+"Rihterovom"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove zeleni japanski ljuti sos uz suši?",
+"o": [
+"Vasabi",
+"Sriraća",
+"Tabasko"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove japanska supa sa rezancima?",
+"o": [
+"Ramen",
+"Pho",
+"Miso"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove vijetnamska supa sa rezancima?",
+"o": [
+"Fo",
+"Ramen",
+"Udon"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove korejsko jelo od fermentisanog kupusa?",
+"o": [
+"Kimči",
+"Bulgogi",
+"Bibimbap"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove kinesko jelo sa patkom, iz Pekinga?",
+"o": [
+"Pekinška patka",
+"Kung pao",
+"Dim sum"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zovu kineske knedle na pari?",
+"o": [
+"Dim sum",
+"Suši",
+"Tako"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove američki sendvič sa mlevenim mesom u zemički?",
+"o": [
+"Hamburger",
+"Hot dog",
+"Tako"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove kobasica u dugom pecivu?",
+"o": [
+"Hot dog",
+"Hamburger",
+"Burito"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zovu male američke palačinke debele kao dlan?",
+"o": [
+"Penkejk",
+"Krep",
+"Vafl"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove belgijski kolač sa kockicama?",
+"o": [
+"Vafl",
+"Krofna",
+"Mafin"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove pecivo sa rupom u sredini?",
+"o": [
+"Krofna",
+"Kroasan",
+"Mafin"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove turski desert od kora i oraha natopljen sirupom?",
+"o": [
+"Baklava",
+"Tulumba",
+"Ratluk"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove slatkiš u kockicama posut šećerom u prahu?",
+"o": [
+"Ratluk",
+"Halva",
+"Baklava"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove slatkiš od susama ili suncokreta?",
+"o": [
+"Halva",
+"Ratluk",
+"Krempita"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove slatko testo u obliku rebrastog valjka, prženo i preliveno sirupom?",
+"o": [
+"Tulumba",
+"Baklava",
+"Krofna"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove grčka pita od spanaća i sira?",
+"o": [
+"Spanakopita",
+"Musaka",
+"Suvlaki"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove grčki ražnjić?",
+"o": [
+"Suvlaki",
+"Giros",
+"Musaka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove grčki umak od jogurta i krastavca?",
+"o": [
+"Caciki",
+"Humus",
+"Tahini"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zovu pržene loptice od leblebija?",
+"o": [
+"Falafel",
+"Humus",
+"Kebab"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove ovsena kaša za doručak na engleski način?",
+"o": [
+"Poridž",
+"Pire",
+"Musli"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je glavni sastojak supe boršč?",
+"o": [
+"Cvekla",
+"Kupus",
+"Paradajz"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove skupa delikatesa od jaja jesetre?",
+"o": [
+"Kavijar",
+"Pastrami",
+"Tartar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove skupa podzemna gljiva koju traže psi i svinje?",
+"o": [
+"Tartuf",
+"Vrganj",
+"Šampinjon"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove sušena svinjska šunka iz Italije?",
+"o": [
+"Pršut",
+"Salama",
+"Kulen"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove sušena šunka iz Španije?",
+"o": [
+"Hamon",
+"Pršut",
+"Čorizo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove ljuta kobasica iz Španije?",
+"o": [
+"Čorizo",
+"Kulen",
+"Salama"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji nemački kupus je kiseo i rendan?",
+"o": [
+"Kiseli kupus",
+"Prokelj",
+"Kelj"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove bela kobasica iz Minhena?",
+"o": [
+"Vajsvurst",
+"Hot dog",
+"Čorizo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove nemački festival piva u Minhenu?",
+"o": [
+"Oktoberfest",
+"Beerfest",
+"Karneval"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom mesecu najvećim delom traje Oktoberfest?",
+"o": [
+"Septembru",
+"Oktobru",
+"Avgustu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove britanski kolač sa grožđicama za Božić?",
+"o": [
+"Puding",
+"Brauni",
+"Čizkejk"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove američki čokoladni kolačić sa kockicama čokolade?",
+"o": [
+"Kuki",
+"Mafin",
+"Brauni"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove kolač sa krem sirom na podlozi od keksa?",
+"o": [
+"Čizkejk",
+"Tiramisu",
+"Krempita"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove austrijski kolač sa čokoladom i kajsijom, iz hotela \"Saher\"?",
+"o": [
+"Saher torta",
+"Linc",
+"Doboš"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove mađarska torta sa karamelom na vrhu?",
+"o": [
+"Doboš torta",
+"Saher",
+"Esterhazi"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove austrijska pita sa jabukama u tankim korama?",
+"o": [
+"Štrudla",
+"Pita",
+"Kuglof"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje piće je pomešano od soka paradajza i votke?",
+"o": [
+"Krvava Meri",
+"Mohito",
+"Pina kolada"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji koktel sadrži rum, mentu, limetu i sodu?",
+"o": [
+"Mohito",
+"Margarita",
+"Kosmopoliten"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji koktel sadrži tekilu i limetu, sa solju na čaši?",
+"o": [
+"Margarita",
+"Mohito",
+"Daikiri"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje gazirano piće je nastalo 1886. u Atlanti?",
+"o": [
+"Koka-kola",
+"Pepsi",
+"Fanta"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje gazirano piće je nastalo u Nemačkoj tokom Drugog svetskog rata?",
+"o": [
+"Fanta",
+"Sprajt",
+"Koka-kola"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko kalorija ima voda?",
+"o": [
+"0",
+"10",
+"50"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta se dobija kad se mleko ukiseli i zgusne bakterijama?",
+"o": [
+"Jogurt",
+"Puter",
+"Pavlaka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove namirnica od kukuruza koja \"pukne\" na vatri?",
+"o": [
+"Kokice",
+"Čips",
+"Krekeri"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kog minerala ima najviše u mleku za jake kosti?",
+"o": [
+"Kalcijuma",
+"Gvožđa",
+"Cinka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kog minerala ima mnogo u spanaću, po čuvenom mitu?",
+"o": [
+"Gvožđa",
+"Kalcijuma",
+"Natrijuma"
+],
+"t": 0,
+"n": 2,
+"z": "Mit o ogromnoj količini gvožđa u spanaću dugo je bio popularan zbog Popaja."
+},
+{
+"p": "Koji crtani junak jede spanać da bi bio jak?",
+"o": [
+"Popaj",
+"Paja Patak",
+"Garfild"
+],
+"t": 0,
+"n": 2
+}
+]
+}

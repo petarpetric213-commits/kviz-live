@@ -1,0 +1,1410 @@
+{
+"kategorija": "Srbija i Balkan",
+"novo": true,
+"pitanja": [
+{
+"p": "Koji je glavni grad Srbije?",
+"o": [
+"Beograd",
+"Novi Sad",
+"Niš"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koje dve reke se spajaju u Beogradu?",
+"o": [
+"Sava i Dunav",
+"Morava i Dunav",
+"Drina i Sava"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koja je najduža reka koja teče samo kroz Srbiju?",
+"o": [
+"Velika Morava",
+"Drina",
+"Tisa"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je najviši vrh u Srbiji, na Kosovu i Metohiji?",
+"o": [
+"Đeravica",
+"Midžor",
+"Pančićev vrh"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je najviši vrh centralne Srbije?",
+"o": [
+"Midžor",
+"Pančićev vrh",
+"Rtanj"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Na kojoj planini se nalazi Midžor?",
+"o": [
+"Staroj planini",
+"Kopaoniku",
+"Zlatiboru"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Na kojoj planini je Pančićev vrh?",
+"o": [
+"Kopaoniku",
+"Tari",
+"Zlatiboru"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja planina ima oblik piramide i čuvena je po čaju?",
+"o": [
+"Rtanj",
+"Ozren",
+"Suva planina"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Na kojoj planini se nalazi Mokra Gora i Šarganska osmica?",
+"o": [
+"Zlatiboru",
+"Tari",
+"Kopaoniku"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove čuvena pruga u obliku osmice kod Mokre Gore?",
+"o": [
+"Šarganska osmica",
+"Ćiro",
+"Plavi voz"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji nacionalni park u Srbiji je poznat po Pančićevoj omorici?",
+"o": [
+"Tara",
+"Fruška gora",
+"Kopaonik"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove endemska vrsta četinara koju je otkrio Josif Pančić?",
+"o": [
+"Pančićeva omorika",
+"Molika",
+"Munika"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji nacionalni park ima najviše manastira?",
+"o": [
+"Fruška gora",
+"Tara",
+"Đerdap"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove arheološko nalazište na Dunavu sa skulpturama ribolikih ljudi?",
+"o": [
+"Lepenski vir",
+"Vinča",
+"Viminacijum"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove neolitska kultura sa nalazištem blizu Beograda?",
+"o": [
+"Vinčanska",
+"Starčevačka",
+"Lepenska"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove rimski grad kod Kostolca?",
+"o": [
+"Viminacijum",
+"Sirmijum",
+"Naisus"
+],
+"t": 0,
+"n": 2,
+"z": "U Viminacijumu je pronađen i skelet mamuta."
+},
+{
+"p": "Kako se zvao rimski grad na mestu današnje Sremske Mitrovice?",
+"o": [
+"Sirmijum",
+"Singidunum",
+"Naisus"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvao Beograd u rimsko doba?",
+"o": [
+"Singidunum",
+"Sirmijum",
+"Naisus"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvao Niš u rimsko doba?",
+"o": [
+"Naisus",
+"Singidunum",
+"Ulpijana"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji car je rođen u rimskom Sirmijumu, uz još nekoliko careva?",
+"o": [
+"Probus",
+"Konstantin",
+"Trajan"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove carska palata kod Zaječara, na listi UNESKO?",
+"o": [
+"Feliks Romulijana",
+"Medijana",
+"Justinijana Prima"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je podigao palatu Feliks Romulijana?",
+"o": [
+"Car Galerije",
+"Konstantin",
+"Dioklecijan"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove čuvena tvrđava na ušću Save u Dunav?",
+"o": [
+"Beogradska tvrđava",
+"Petrovaradin",
+"Smederevska"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove tvrđava preko puta Novog Sada?",
+"o": [
+"Petrovaradinska",
+"Golubačka",
+"Fetislam"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je podigao Smederevsku tvrđavu?",
+"o": [
+"Despot Đurađ Branković",
+"Car Dušan",
+"Knez Lazar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji despot je Beograd učinio prestonicom 1404?",
+"o": [
+"Stefan Lazarević",
+"Đurađ Branković",
+"Vuk Branković"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji manastir, zadužbina Stefana Nemanje, je na listi UNESKO?",
+"o": [
+"Studenica",
+"Žiča",
+"Mileševa"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji manastir je zadužbina Stefana Nemanje na Svetoj Gori?",
+"o": [
+"Hilandar",
+"Studenica",
+"Dečani"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje godine je Srpska crkva postala autokefalna?",
+"o": [
+"1219.",
+"1389.",
+"1346."
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvao Sveti Sava pre zamonašenja?",
+"o": [
+"Rastko",
+"Vukan",
+"Stefan"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji manastir je bio sedište prve srpske arhiepiskopije?",
+"o": [
+"Žiča",
+"Studenica",
+"Pećka patrijaršija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Gde se krunisao prvi srpski kralj?",
+"o": [
+"U Žiči",
+"U Studenici",
+"U Dečanima"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je bio prvi srpski kralj?",
+"o": [
+"Stefan Prvovenčani",
+"Stefan Nemanja",
+"Dušan"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje godine je Stefan Prvovenčani krunisan za kralja?",
+"o": [
+"1217.",
+"1389.",
+"1346."
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje godine je Dušan krunisan za cara?",
+"o": [
+"1346.",
+"1331.",
+"1371."
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu je krunisan car Dušan?",
+"o": [
+"Skoplju",
+"Prizrenu",
+"Beogradu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove čuveni zakonik cara Dušana?",
+"o": [
+"Dušanov zakonik",
+"Zakonopravilo",
+"Krmčija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je bio poslednji car srpskog carstva?",
+"o": [
+"Car Uroš",
+"Car Dušan",
+"Knez Lazar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je ubio sultana Murata na Kosovu 1389?",
+"o": [
+"Miloš Obilić",
+"Vuk Branković",
+"Kraljević Marko"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je bila žena kneza Lazara?",
+"o": [
+"Carica Milica",
+"Jelena",
+"Jefimija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja monahinja je izvezla \"Pohvalu knezu Lazaru\"?",
+"o": [
+"Jefimija",
+"Milica",
+"Jelena Balšić"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji manastir je zadužbina kneza Lazara?",
+"o": [
+"Ravanica",
+"Ljubostinja",
+"Manasija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji manastir je zadužbina despota Stefana Lazarevića?",
+"o": [
+"Manasija",
+"Ravanica",
+"Kalenić"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji manastir je zadužbina kralja Milutina na Kosovu?",
+"o": [
+"Gračanica",
+"Dečani",
+"Pećka patrijaršija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji manastir je zadužbina Stefana Dečanskog?",
+"o": [
+"Visoki Dečani",
+"Gračanica",
+"Banjska"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove istorijska oblast u Srbiji sa centrom u Kragujevcu?",
+"o": [
+"Šumadija",
+"Mačva",
+"Raška"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu je bila prva prestonica moderne Srbije?",
+"o": [
+"Kragujevcu",
+"Beogradu",
+"Kruševcu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove plan Ilije Garašanina iz 1844?",
+"o": [
+"Načertanije",
+"Sretenjski ustav",
+"Memorandum"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji praznik se slavi 15. februara u Srbiji?",
+"o": [
+"Sretenje, Dan državnosti",
+"Vidovdan",
+"Đurđevdan"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Zašto je 15. februar Dan državnosti Srbije?",
+"o": [
+"Prvi ustanak i ustav",
+"Kosovska bitka",
+"Oslobođenje Beograda"
+],
+"t": 0,
+"n": 2,
+"z": "Na Sretenje 1804. počeo je Prvi srpski ustanak, a 1835. donet je Sretenjski ustav."
+},
+{
+"p": "Gde je počeo Drugi srpski ustanak 1815?",
+"o": [
+"U Takovu",
+"U Orašcu",
+"U Topoli"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji vojvoda je rekao \"Glavu dajem, Krajinu ne dajem\"?",
+"o": [
+"Hajduk Veljko",
+"Stevan Sinđelić",
+"Karađorđe"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je zapalio barutanu na Čegru 1809?",
+"o": [
+"Stevan Sinđelić",
+"Hajduk Veljko",
+"Janko Katić"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja kula na Beogradskoj tvrđavi je bila tamnica?",
+"o": [
+"Kula Nebojša",
+"Ćele-kula",
+"Sahat kula"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje godine je Srbija dobila nezavisnost na Berlinskom kongresu?",
+"o": [
+"1878.",
+"1804.",
+"1918."
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje godine je Srbija postala kraljevina?",
+"o": [
+"1882.",
+"1878.",
+"1903."
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja dinastija je vladala Srbijom posle 1903?",
+"o": [
+"Karađorđevići",
+"Obrenovići",
+"Nemanjići"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvao kralj Petar I među narodom?",
+"o": [
+"Kralj Oslobodilac",
+"Kralj Ujedinitelj",
+"Kralj Sunce"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako je nazivan kralj Aleksandar Karađorđević?",
+"o": [
+"Ujedinitelj",
+"Oslobodilac",
+"Veliki"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu je ubijen kralj Aleksandar 1934?",
+"o": [
+"Marselju",
+"Parizu",
+"Beogradu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja bitka 1914. je bila prva saveznička pobeda u Prvom svetskom ratu?",
+"o": [
+"Cerska",
+"Kolubarska",
+"Bitka na Drini"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove ostrvo na kom su se oporavljali srpski vojnici 1916?",
+"o": [
+"Krf",
+"Vido",
+"Krit"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove ostrvo kod Krfa, poznato kao \"Ostrvo smrti\"?",
+"o": [
+"Vido",
+"Paksos",
+"Lefkada"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove pesma Milutina Bojića o vojnicima kod Krfa?",
+"o": [
+"Plave grobnice",
+"Tamo daleko",
+"Kreće se lađa"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove pesma iz Prvog svetskog rata o otadžbini daleko?",
+"o": [
+"Tamo daleko",
+"Marš na Drinu",
+"Ide Mile"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove čuveni marš posvećen bitci na Ceru?",
+"o": [
+"Marš na Drinu",
+"Tamo daleko",
+"Kreće se lađa"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja zemlja je nastala 1. decembra 1918?",
+"o": [
+"Kraljevina SHS",
+"SFRJ",
+"Kraljevina Srbija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvala Jugoslavija od 1929. do 1941?",
+"o": [
+"Kraljevina Jugoslavija",
+"SFRJ",
+"FNRJ"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je bio predsednik SFRJ do 1980?",
+"o": [
+"Josip Broz Tito",
+"Edvard Kardelj",
+"Aleksandar Ranković"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu je bio Kongres nesvrstanih 1961?",
+"o": [
+"Beogradu",
+"Kairu",
+"Nju Delhiju"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu su održane Zimske olimpijske igre 1984?",
+"o": [
+"Sarajevu",
+"Ljubljani",
+"Zagrebu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvala maskota Olimpijade u Sarajevu?",
+"o": [
+"Vučko",
+"Medo",
+"Lisko"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje godine se Crna Gora odvojila od Srbije?",
+"o": [
+"2006.",
+"2003.",
+"2000."
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji grad Ustav Crne Gore naziva prijestonicom?",
+"o": [
+"Cetinje",
+"Podgorica",
+"Kotor"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove najveći zaliv u Crnoj Gori?",
+"o": [
+"Bokokotorski",
+"Tivatski",
+"Budvanski"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove jezero između Crne Gore i Albanije?",
+"o": [
+"Skadarsko",
+"Ohridsko",
+"Prespansko"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove kanjon u Crnoj Gori, najdublji u Evropi?",
+"o": [
+"Kanjon Tare",
+"Kanjon Morače",
+"Kanjon Pive"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove crnogorska planina sa Njegoševim mauzolejem?",
+"o": [
+"Lovćen",
+"Durmitor",
+"Orjen"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove jezero u Severnoj Makedoniji, jedno od najstarijih u Evropi?",
+"o": [
+"Ohridsko",
+"Dojransko",
+"Prespansko"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove najveći grad Republike Srpske?",
+"o": [
+"Banjaluka",
+"Bijeljina",
+"Trebinje"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji grad u BiH je poznat po Starom mostu?",
+"o": [
+"Mostar",
+"Višegrad",
+"Sarajevo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja reka teče ispod Starog mosta u Mostaru?",
+"o": [
+"Neretva",
+"Bosna",
+"Una"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove čuvena ulica u Sarajevu sa zanatskim radnjama?",
+"o": [
+"Baščaršija",
+"Ferhadija",
+"Marindvor"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji hrvatski grad se zove \"Biser Jadrana\"?",
+"o": [
+"Dubrovnik",
+"Split",
+"Zadar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove nacionalni park u Hrvatskoj sa 16 jezera?",
+"o": [
+"Plitvička jezera",
+"Krka",
+"Brijuni"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove čuveno jezero u Sloveniji sa ostrvcem i crkvom?",
+"o": [
+"Bledsko",
+"Bohinjsko",
+"Cerkniško"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove najviši vrh Slovenije?",
+"o": [
+"Triglav",
+"Grintovec",
+"Snežnik"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja ptica je na grbu Srbije?",
+"o": [
+"Dvoglavi orao",
+"Soko",
+"Gavran"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove himna Srbije?",
+"o": [
+"Bože pravde",
+"Hej, Sloveni",
+"Oj, Srbijo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je napisao muziku za himnu \"Bože pravde\"?",
+"o": [
+"Davorin Jenko",
+"Stevan Mokranjac",
+"Kornelije Stanković"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove čuveni srpski kompozitor \"Rukoveti\"?",
+"o": [
+"Stevan Mokranjac",
+"Davorin Jenko",
+"Josif Marinković"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je najveći grad u Vojvodini?",
+"o": [
+"Novi Sad",
+"Subotica",
+"Zrenjanin"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji grad u Srbiji je poznat po secesijskoj Gradskoj kući i Paliću?",
+"o": [
+"Subotica",
+"Sombor",
+"Novi Sad"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove jezero kod Subotice?",
+"o": [
+"Palić",
+"Srebrno",
+"Ludaško"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove jezero kod Velikog Gradišta?",
+"o": [
+"Srebrno jezero",
+"Palić",
+"Zlatarsko"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove najveće veštačko jezero u Srbiji, na Dunavu?",
+"o": [
+"Đerdapsko",
+"Vlasinsko",
+"Perućac"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove jezero sa plutajućim ostrvima u južnoj Srbiji?",
+"o": [
+"Vlasinsko",
+"Palić",
+"Gružansko"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove peščara u Vojvodini, \"Evropska Sahara\"?",
+"o": [
+"Deliblatska",
+"Subotička",
+"Ramska"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove čuvena pećina kod Despotovca?",
+"o": [
+"Resavska",
+"Zlotska",
+"Potpeć"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja banja je najpoznatija u Srbiji?",
+"o": [
+"Vrnjačka",
+"Sokobanja",
+"Niška"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kojoj opštini se nalazi Guča?",
+"o": [
+"Lučani",
+"Čačak",
+"Ivanjica"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji grad u Srbiji je poznat po Vidovdanskim svečanostima i Lazaru?",
+"o": [
+"Kruševac",
+"Kragujevac",
+"Čačak"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji grad je poznat po Kalemegdanu?",
+"o": [
+"Beograd",
+"Novi Sad",
+"Niš"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove čuveno beogradsko ostrvo-plaža?",
+"o": [
+"Ada Ciganlija",
+"Veliko ratno ostrvo",
+"Ada Huja"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove najduža pešačka ulica u Beogradu?",
+"o": [
+"Knez Mihailova",
+"Skadarlija",
+"Terazije"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove boemska ulica u Beogradu sa kafanama?",
+"o": [
+"Skadarlija",
+"Knez Mihailova",
+"Dorćol"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove beogradski stadion Crvene zvezde?",
+"o": [
+"Marakana",
+"JNA",
+"Karađorđe"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove stara beogradska kafana preko puta Saborne crkve?",
+"o": [
+"Kafana \"?\"",
+"Tri šešira",
+"Dva jelena"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove beogradski most nazvan po pesniku?",
+"o": [
+"Brankov most",
+"Gazela",
+"Pančevački"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove najviša zgrada u Beogradu, u Beogradu na vodi?",
+"o": [
+"Kula Beograd",
+"Ušće",
+"Genex"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove kula u Novom Beogradu sa okruglim restoranom na vrhu?",
+"o": [
+"Geneks kula",
+"Avalski toranj",
+"Ušće"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Na kojoj planini kod Beograda je televizijski toranj?",
+"o": [
+"Avali",
+"Kosmaju",
+"Fruškoj gori"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove spomenik na Avali?",
+"o": [
+"Spomenik Neznanom junaku",
+"Pobednik",
+"Spomenik Francuskoj"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Od čega se pravi ajvar?",
+"o": [
+"Paprike",
+"Paradajza",
+"Patlidžana"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove srpska kobasica od svinjskog mesa i paprike iz Vojvodine?",
+"o": [
+"Kulen",
+"Čajna",
+"Sudžuk"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz kog sela potiče čuveni zlatiborski pršut?",
+"o": [
+"Mačkat",
+"Sirogojno",
+"Kremna"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove selo-muzej na Zlatiboru poznato po džemperima?",
+"o": [
+"Sirogojno",
+"Mačkat",
+"Drvengrad"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove tradicionalna srpska kapa?",
+"o": [
+"Šajkača",
+"Fes",
+"Šubara"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove tradicionalna srpska obuća?",
+"o": [
+"Opanci",
+"Papuče",
+"Čizme"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji praznik je krsna slava porodice?",
+"o": [
+"Slava",
+"Badnji dan",
+"Vidovdan"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje drvo se loži na Badnji dan?",
+"o": [
+"Badnjak (hrast)",
+"Bor",
+"Jela"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove hleb sa novčićem za Božić?",
+"o": [
+"Česnica",
+"Pogača",
+"Kolač"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kog datuma pravoslavni Srbi slave Božić?",
+"o": [
+"7. januara",
+"25. decembra",
+"1. januara"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kog datuma se slavi Srpska nova godina?",
+"o": [
+"14. januara",
+"1. januara",
+"7. januara"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji svetac se slavi 6. maja?",
+"o": [
+"Sveti Đorđe",
+"Sveti Nikola",
+"Sveti Jovan"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je najčešća krsna slava u Srbiji?",
+"o": [
+"Sveti Nikola",
+"Sveti Jovan",
+"Sveti Đorđe"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kog datuma je Vidovdan?",
+"o": [
+"28. juna",
+"15. februara",
+"6. maja"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji svetac, po verovanju, upravlja gromovima?",
+"o": [
+"Sveti Ilija",
+"Sveti Đorđe",
+"Sveti Nikola"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji srpski plivač je 2009. postao svetski prvak na 50 m delfin?",
+"o": [
+"Milorad Čavić",
+"Velimir Stjepanović",
+"Andrej Barna"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kojoj disciplini se takmiči Ivana Španović?",
+"o": [
+"Skok udalj",
+"Skok uvis",
+"Bacanje koplja"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja srpska teniserka je bila prva na svetu 2008?",
+"o": [
+"Jelena Janković",
+"Ana Ivanović",
+"Monika Seleš"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja srpska teniserka je osvojila Rolan Garos 2008?",
+"o": [
+"Ana Ivanović",
+"Jelena Janković",
+"Monika Seleš"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji košarkaš iz Sombora je MVP NBA lige?",
+"o": [
+"Nikola Jokić",
+"Bogdan Bogdanović",
+"Vlade Divac"
+],
+"t": 0,
+"n": 2,
+"z": "Jokić je MVP NBA lige postao tri puta: 2021, 2022. i 2024. godine."
+},
+{
+"p": "Za koji NBA tim igra Nikola Jokić?",
+"o": [
+"Denver nagetse",
+"Sakramento kingse",
+"Lejkerse"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje životinje Nikola Jokić obožava i gaji?",
+"o": [
+"Konje",
+"Pse",
+"Golubove"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je bio selektor srpske košarke sa najviše trofeja, \"Duda\"?",
+"o": [
+"Dušan Ivković",
+"Svetislav Pešić",
+"Željko Obradović"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji košarkaški trener ima najviše titula Evrolige?",
+"o": [
+"Željko Obradović",
+"Dušan Ivković",
+"Pešić"
+],
+"t": 0,
+"n": 2,
+"z": "Obradović je Evroligu osvojio devet puta."
+},
+{
+"p": "Koji klub je osvojio Kup evropskih šampiona u fudbalu 1991?",
+"o": [
+"Crvena zvezda",
+"Partizan",
+"Hajduk"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu je Zvezda osvojila Kup šampiona 1991?",
+"o": [
+"Bariju",
+"Rimu",
+"Beču"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji srpski fudbalski klub ima nadimak \"Crno-beli\"?",
+"o": [
+"Partizan",
+"Crvena zvezda",
+"Vojvodina"
+],
+"t": 0,
+"n": 2
+}
+]
+}

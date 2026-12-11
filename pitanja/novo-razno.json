@@ -1,0 +1,1606 @@
+{
+"kategorija": "Svaštara",
+"novo": true,
+"pitanja": [
+{
+"p": "Koje boje je svetlo na semaforu koje znači \"stani\"?",
+"o": [
+"Crveno",
+"Zeleno",
+"Žuto"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koliko točkova ima tricikl?",
+"o": [
+"Tri",
+"Dva",
+"Četiri"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Šta se meri anemometrom?",
+"o": [
+"Brzina vetra",
+"Vlaga",
+"Pritisak"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta se meri higrometrom?",
+"o": [
+"Vlažnost vazduha",
+"Temperatura",
+"Visina"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta se meri seizmografom?",
+"o": [
+"Zemljotresi",
+"Kiša",
+"Vetar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta se meri odometrom u autu?",
+"o": [
+"Pređeni put",
+"Brzina",
+"Gorivo"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Čime se meri jačina zvuka?",
+"o": [
+"Decibelima",
+"Hercima",
+"Vatima"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U čemu se meri električna snaga?",
+"o": [
+"Vatima",
+"Voltima",
+"Omima"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U čemu se meri električni napon?",
+"o": [
+"Voltima",
+"Amperima",
+"Vatima"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U čemu se meri jačina struje?",
+"o": [
+"Amperima",
+"Voltima",
+"Džulima"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U čemu se meri frekvencija?",
+"o": [
+"Hercima",
+"Decibelima",
+"Njutnima"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U čemu se meri sila?",
+"o": [
+"Njutnima",
+"Paskalima",
+"Vatima"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U čemu se meri pritisak?",
+"o": [
+"Paskalima",
+"Njutnima",
+"Džulima"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U čemu se meri energija?",
+"o": [
+"Džulima",
+"Vatima",
+"Amperima"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko volti ima napon u utičnici u Srbiji?",
+"o": [
+"230",
+"110",
+"380"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je oznaka hemijskog elementa natrijuma?",
+"o": [
+"Na",
+"N",
+"Nt"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je oznaka hemijskog elementa kalijuma?",
+"o": [
+"K",
+"Ka",
+"P"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je oznaka hemijskog elementa olova?",
+"o": [
+"Pb",
+"Ol",
+"Pl"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je oznaka hemijskog elementa žive?",
+"o": [
+"Hg",
+"Ž",
+"Me"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je oznaka hemijskog elementa srebra?",
+"o": [
+"Ag",
+"Sr",
+"Si"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je hemijska oznaka ugljen-dioksida?",
+"o": [
+"CO2",
+"CO",
+"C2O"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je hemijska formula kuhinjske soli?",
+"o": [
+"NaCl",
+"KCl",
+"NaOH"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji gas čini najveći deo vazduha?",
+"o": [
+"Azot",
+"Kiseonik",
+"Ugljen-dioksid"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji gas biljke oslobađaju danju?",
+"o": [
+"Kiseonik",
+"Azot",
+"Metan"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji gas se koristi za balone koji lete?",
+"o": [
+"Helijum",
+"Kiseonik",
+"Azot"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji metal najbolje provodi struju?",
+"o": [
+"Srebro",
+"Gvožđe",
+"Aluminijum"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Od koje legure je bronza?",
+"o": [
+"Bakar i kalaj",
+"Bakar i cink",
+"Gvožđe i ugalj"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Od koje legure je mesing?",
+"o": [
+"Bakar i cink",
+"Bakar i kalaj",
+"Gvožđe i nikl"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Od čega se pravi staklo?",
+"o": [
+"Pesak",
+"Glina",
+"Kreč"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Od čega se pravi papir?",
+"o": [
+"Drvo",
+"Pamuk",
+"Kamen"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Od čega se pravi svila?",
+"o": [
+"Čaure svilene bube",
+"Pamuk",
+"Lan"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Od koje biljke se pravi lan?",
+"o": [
+"Lan",
+"Konoplja",
+"Pamuk"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Od čega se pravi guma prirodno?",
+"o": [
+"Kaučuka",
+"Smole bora",
+"Nafte"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Od čega se dobija benzin?",
+"o": [
+"Nafte",
+"Uglja",
+"Gasa"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja životinja daje vunu najčešće?",
+"o": [
+"Ovca",
+"Koza",
+"Krava"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko srce kuca u minuti u mirovanju, otprilike?",
+"o": [
+"60 do 100 puta",
+"20 puta",
+"200 puta"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kojim vitaminom je bogata pomorandža?",
+"o": [
+"C",
+"D",
+"B12"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji vitamin je važan za vid?",
+"o": [
+"A",
+"C",
+"K"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji mineral jača kosti?",
+"o": [
+"Kalcijum",
+"Gvožđe",
+"Natrijum"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Nedostatak kog minerala najčešće izaziva malokrvnost?",
+"o": [
+"Gvožđa",
+"Kalcijuma",
+"Cinka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji organ prečišćava krv i pravi mokraću?",
+"o": [
+"Bubreg",
+"Jetra",
+"Slezina"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove najduži mišić u telu?",
+"o": [
+"Krojački mišić",
+"Biceps",
+"Srčani mišić"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji organ je najveći u ljudskom telu?",
+"o": [
+"Koža",
+"Jetra",
+"Pluća"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove strah od visine?",
+"o": [
+"Akrofobija",
+"Klaustrofobija",
+"Arahnofobija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove strah od paukova?",
+"o": [
+"Arahnofobija",
+"Akrofobija",
+"Agorafobija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove strah od zatvorenog prostora?",
+"o": [
+"Klaustrofobija",
+"Akrofobija",
+"Hidrofobija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove strah od vode?",
+"o": [
+"Hidrofobija",
+"Klaustrofobija",
+"Akrofobija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja planeta je najveća u Sunčevom sistemu?",
+"o": [
+"Jupiter",
+"Saturn",
+"Neptun"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja patuljasta planeta je ranije bila deveta planeta?",
+"o": [
+"Pluton",
+"Ceres",
+"Eris"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko dugo putuje svetlost od Sunca do Zemlje?",
+"o": [
+"Oko 8 minuta",
+"Oko 8 sekundi",
+"Oko 8 sati"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove zvezda koja pokazuje sever?",
+"o": [
+"Polarna zvezda",
+"Večernjača",
+"Sirijus"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja planeta se vidi kao \"Zornjača\" i \"Večernjača\"?",
+"o": [
+"Venera",
+"Mars",
+"Jupiter"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvala prva životinja u orbiti?",
+"o": [
+"Lajka",
+"Belka",
+"Strelka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zvala misija koja je odvela ljude na Mesec?",
+"o": [
+"Apolo 11",
+"Vostok 1",
+"Džemini 4"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja država je prva poslala satelit u svemir?",
+"o": [
+"SSSR",
+"SAD",
+"Kina"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je izmislio sijalicu, po popularnoj priči?",
+"o": [
+"Tomas Edison",
+"Nikola Tesla",
+"Džejms Vat"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je izumeo štampariju sa pokretnim slovima u Evropi?",
+"o": [
+"Gutenberg",
+"Edison",
+"Galilej"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je razvio vakcinu protiv besnila?",
+"o": [
+"Luj Paster",
+"Fleming",
+"Edvard Džener"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja braća su prikazala prvi film 1895?",
+"o": [
+"Braća Limijer",
+"Braća Rajt",
+"Braća Grim"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je otkrio radioaktivnost polonijuma i radijuma?",
+"o": [
+"Marija Kiri",
+"Ajnštajn",
+"Bor"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta je izmislio Laslo Biro?",
+"o": [
+"Hemijsku olovku",
+"Rubikovu kocku",
+"Šibicu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko je izmislio Rubikovu kocku?",
+"o": [
+"Erne Rubik",
+"Laslo Biro",
+"Tetris tim"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje je igra Tetris?",
+"o": [
+"SSSR",
+"Japan",
+"SAD"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje je LEGO?",
+"o": [
+"Danske",
+"Nemačke",
+"Švedske"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje je IKEA?",
+"o": [
+"Švedske",
+"Norveške",
+"Danske"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Iz koje zemlje je Ferari?",
+"o": [
+"Italije",
+"Nemačke",
+"Francuske"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U kom gradu se pravio automobil Zastava 101?",
+"o": [
+"Kragujevcu",
+"Kraljevu",
+"Nišu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko minuta traje fudbalska utakmica bez dodatka?",
+"o": [
+"90",
+"80",
+"100"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko poena vredi trojka u košarci?",
+"o": [
+"3",
+"2",
+"4"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko kegli se ruši u kuglanju sa deset čunjeva?",
+"o": [
+"10",
+"9",
+"12"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko kilometara je dug maraton, otprilike?",
+"o": [
+"42",
+"21",
+"50"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja šahovska figura se kreće samo dijagonalno?",
+"o": [
+"Lovac",
+"Top",
+"Skakač"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove kraj šahovske partije pobedom?",
+"o": [
+"Šah-mat",
+"Pat",
+"Remi"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko kockica se baca u igri \"Ne ljuti se, čoveče\"?",
+"o": [
+"Jedna",
+"Dve",
+"Tri"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kojom bojom figura se počinje partija šaha?",
+"o": [
+"Belom",
+"Crnom",
+"Bilo kojom"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove muzički znak za početak notnog sistema za visoke tonove?",
+"o": [
+"Violinski ključ",
+"Bas ključ",
+"Pauza"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje je boje hlorofil?",
+"o": [
+"Zelene",
+"Crvene",
+"Žute"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koja životinja spava stojeći?",
+"o": [
+"Konj",
+"Pas",
+"Mačka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja ptica ne može da leti, a najbrže trči?",
+"o": [
+"Noj",
+"Pingvin",
+"Kivi"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko godina može da živi kornjača, najduže zabeleženo?",
+"o": [
+"Preko 180",
+"Oko 50",
+"Oko 20"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove mužjak svinje?",
+"o": [
+"Vepar",
+"Bik",
+"Jarac"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove mužjak koze?",
+"o": [
+"Jarac",
+"Ovan",
+"Bik"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove mužjak ovce?",
+"o": [
+"Ovan",
+"Jarac",
+"Vepar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove dom medveda zimi?",
+"o": [
+"Brlog",
+"Košnica",
+"Štala"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je broj za hitne slučajeve u SAD?",
+"o": [
+"911",
+"112",
+"999"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko popravlja cevi i slavine?",
+"o": [
+"Vodoinstalater",
+"Električar",
+"Stolar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko pravi nameštaj od drveta?",
+"o": [
+"Stolar",
+"Kovač",
+"Zidar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko kuje gvožđe i potkovice?",
+"o": [
+"Kovač",
+"Stolar",
+"Krojač"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko šije odela po meri?",
+"o": [
+"Krojač",
+"Obućar",
+"Kovač"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko popravlja cipele?",
+"o": [
+"Obućar",
+"Krojač",
+"Stolar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko leči životinje?",
+"o": [
+"Veterinar",
+"Pedijatar",
+"Farmaceut"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove lekar za decu?",
+"o": [
+"Pedijatar",
+"Ortoped",
+"Dermatolog"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove lekar za kosti i zglobove?",
+"o": [
+"Ortoped",
+"Okulista",
+"Pedijatar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove lekar za uho, grlo i nos?",
+"o": [
+"Otorinolaringolog",
+"Oftalmolog",
+"Ortoped"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko proučava prošlost iskopavanjem?",
+"o": [
+"Arheolog",
+"Geolog",
+"Istoričar umetnosti"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko proučava vreme i prognozu?",
+"o": [
+"Meteorolog",
+"Geolog",
+"Ekolog"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko upravlja brodom?",
+"o": [
+"Kapetan",
+"Pilot",
+"Mašinovođa"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko upravlja vozom?",
+"o": [
+"Mašinovođa",
+"Kapetan",
+"Kondukter"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko u avionu služi putnike?",
+"o": [
+"Stjuard ili stjuardesa",
+"Pilot",
+"Kondukter"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko pravi hleb u pekari?",
+"o": [
+"Pekar",
+"Mesar",
+"Poslastičar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko pravi torte i kolače?",
+"o": [
+"Poslastičar",
+"Pekar",
+"Kuvar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko piše muziku?",
+"o": [
+"Kompozitor",
+"Dirigent",
+"Režiser"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko vodi snimanje filma?",
+"o": [
+"Režiser",
+"Producent",
+"Scenarista"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko piše tekst za film?",
+"o": [
+"Scenarista",
+"Režiser",
+"Glumac"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ko sudi fudbalsku utakmicu?",
+"o": [
+"Sudija",
+"Trener",
+"Kapiten"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove sportski vođa tima na terenu?",
+"o": [
+"Kapiten",
+"Trener",
+"Sudija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači saobraćajni znak sa crvenim osmouglom?",
+"o": [
+"Stop",
+"Zabranjen prolaz",
+"Opasnost"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kog oblika je znak \"Opasnost\" na putu?",
+"o": [
+"Trougao",
+"Krug",
+"Kvadrat"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači zebra na putu?",
+"o": [
+"Pešački prelaz",
+"Biciklistička staza",
+"Parking"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kojom stranom puta se vozi u Srbiji?",
+"o": [
+"Desnom",
+"Levom",
+"Bilo kojom"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je ograničenje brzine u naselju u Srbiji?",
+"o": [
+"50 km/h",
+"60 km/h",
+"40 km/h"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je ograničenje brzine na autoputu u Srbiji?",
+"o": [
+"130 km/h",
+"120 km/h",
+"150 km/h"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta je potrebno za vožnju automobila?",
+"o": [
+"Vozačka dozvola",
+"Pasoš",
+"Indeks"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove dokument za putovanje u inostranstvo?",
+"o": [
+"Pasoš",
+"Vozačka dozvola",
+"Zdravstvena knjižica"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Na koliko godina se izdaje lična karta u Srbiji punoletnima?",
+"o": [
+"10",
+"5",
+"20"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Sa koliko godina se postaje punoletan u Srbiji?",
+"o": [
+"18",
+"16",
+"21"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko traje redovna osnovna škola u Srbiji?",
+"o": [
+"8 godina",
+"6 godina",
+"9 godina"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko traje gimnazija u Srbiji?",
+"o": [
+"4 godine",
+"3 godine",
+"5 godina"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja je najveća ocena u srpskoj školi?",
+"o": [
+"5",
+"10",
+"1"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko ima zimskih meseci u godini?",
+"o": [
+"3",
+"4",
+"2"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kad počinje astronomsko proleće?",
+"o": [
+"Oko 21. marta",
+"1. marta",
+"1. aprila"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kad počinje astronomska zima?",
+"o": [
+"Oko 21. decembra",
+"1. decembra",
+"1. januara"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je najkraći dan u godini na severu?",
+"o": [
+"Oko 21. decembra",
+"Oko 21. juna",
+"1. januara"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je najduži dan u godini na severu?",
+"o": [
+"Oko 21. juna",
+"Oko 21. marta",
+"1. jula"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta se pomera unapred na letnje računanje vremena?",
+"o": [
+"Sat za jedan sat",
+"Kalendar",
+"Datum"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove alat za zakucavanje eksera?",
+"o": [
+"Čekić",
+"Klešta",
+"Odvijač"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kojim alatom se zavrću šrafovi?",
+"o": [
+"Odvijačem",
+"Čekićem",
+"Testerom"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kojim alatom se seče drvo?",
+"o": [
+"Testerom",
+"Odvijačem",
+"Kleštima"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kojim alatom se proverava da li je nešto ravno?",
+"o": [
+"Libelom",
+"Metrom",
+"Turpijom"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kojim priborom se crta krug?",
+"o": [
+"Šestarom",
+"Lenjirom",
+"Uglomerom"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kojim priborom se meri ugao?",
+"o": [
+"Uglomerom",
+"Šestarom",
+"Lenjirom"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta se koristi za skidanje grafitne olovke?",
+"o": [
+"Gumica",
+"Korektor",
+"Rezač"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko dana traje jedna mesečeva mena, ceo ciklus?",
+"o": [
+"Oko 29,5",
+"Oko 7",
+"Oko 365"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove Mesec kad se uopšte ne vidi?",
+"o": [
+"Mlad mesec",
+"Pun mesec",
+"Prva četvrt"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta je \"ponoć\"?",
+"o": [
+"00:00",
+"12:00",
+"06:00"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je sati \"podne\"?",
+"o": [
+"12:00",
+"00:00",
+"15:00"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači skraćenica \"npr.\"?",
+"o": [
+"Na primer",
+"Na pravi način",
+"Nije prihvaćeno"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači skraćenica \"itd.\"?",
+"o": [
+"I tako dalje",
+"I to dvaput",
+"Isti tekst dole"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači skraćenica \"tj.\"?",
+"o": [
+"To jest",
+"Tačno je",
+"Tako jedno"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta je na kraju pisma \"S poštovanjem\"?",
+"o": [
+"Pozdrav",
+"Adresa",
+"Datum"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta stavljamo na koverat da bi stiglo poštom?",
+"o": [
+"Marku",
+"Pečat",
+"Žig"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove mesto gde se šalju pisma i paketi?",
+"o": [
+"Pošta",
+"Banka",
+"Opština"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove novac koji se ostavlja konobaru?",
+"o": [
+"Bakšiš",
+"Kusur",
+"Kirija"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove novac koji se plaća za stan svakog meseca?",
+"o": [
+"Kirija",
+"Bakšiš",
+"Kusur"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove novac koji ti vrate kad platiš više?",
+"o": [
+"Kusur",
+"Kirija",
+"Kamata"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove novac koji banka zaračuna na kredit?",
+"o": [
+"Kamata",
+"Kusur",
+"Porez"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove plata koju dobijaju penzioneri?",
+"o": [
+"Penzija",
+"Stipendija",
+"Honorar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove novac koji dobijaju dobri studenti?",
+"o": [
+"Stipendija",
+"Penzija",
+"Dnevnica"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove novac koji se plaća državi?",
+"o": [
+"Porez",
+"Kirija",
+"Bakšiš"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta je bankomat?",
+"o": [
+"Aparat za podizanje novca",
+"Prodavnica",
+"Menjačnica"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Gde se menja strani novac?",
+"o": [
+"U menjačnici",
+"U pekari",
+"U pošti za marke"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja kartica služi za plaćanje novcem sa računa?",
+"o": [
+"Debitna",
+"Lična",
+"Zdravstvena"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko obično ima cifara PIN kod kartice?",
+"o": [
+"4",
+"6",
+"8"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja slova srpska latinica ima kao dvoslove?",
+"o": [
+"Dž, lj, nj",
+"Ch, sh, zh",
+"Ts, dz, ks"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko slova ima engleska abeceda?",
+"o": [
+"26",
+"30",
+"24"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta je \"QR kod\"?",
+"o": [
+"Kvadratni kod za skeniranje",
+"Šifra za Wi-Fi",
+"Vrsta baterije"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta znači \"Wi-Fi\" u praksi?",
+"o": [
+"Bežični internet",
+"Kabl za struju",
+"Vrsta telefona"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kako se zove mala slika koja izražava osećaj u poruci?",
+"o": [
+"Emodži",
+"Hashtag",
+"Link"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kojim znakom počinje heštag?",
+"o": [
+"#",
+"@",
+"&"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kojim znakom se odvaja ime i domen u mejlu?",
+"o": [
+"@",
+"#",
+"%"
+],
+"t": 0,
+"n": 2
+}
+]
+}

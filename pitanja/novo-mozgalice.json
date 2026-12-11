@@ -1,0 +1,1822 @@
+{
+"kategorija": "Mozgalice",
+"novo": true,
+"pitanja": [
+{
+"p": "Koliko je 6 × 9?",
+"o": [
+"54",
+"55",
+"44"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koliko je 8 × 6?",
+"o": [
+"48",
+"50",
+"38"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koliko je 11 × 11?",
+"o": [
+"121",
+"123",
+"119"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 15 × 4?",
+"o": [
+"60",
+"50",
+"70"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koliko je 13 × 3?",
+"o": [
+"39",
+"40",
+"49"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koliko je 25 × 4?",
+"o": [
+"100",
+"90",
+"98"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 14 × 5?",
+"o": [
+"70",
+"60",
+"72"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koliko je 16 × 3?",
+"o": [
+"48",
+"49",
+"38"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koliko je 19 × 2?",
+"o": [
+"38",
+"40",
+"28"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koliko je 17 × 4?",
+"o": [
+"68",
+"66",
+"70"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koliko je 23 × 3?",
+"o": [
+"69",
+"59",
+"71"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koliko je 12 × 15?",
+"o": [
+"180",
+"182",
+"181"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 81 : 9?",
+"o": [
+"9",
+"7",
+"8"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 56 : 7?",
+"o": [
+"8",
+"9",
+"10"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 96 : 8?",
+"o": [
+"12",
+"10",
+"14"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 125 : 5?",
+"o": [
+"25",
+"15",
+"27"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 169 : 13?",
+"o": [
+"13",
+"12",
+"15"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 225 : 15?",
+"o": [
+"15",
+"25",
+"13"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 1000 : 8?",
+"o": [
+"125",
+"115",
+"127"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 47 + 38?",
+"o": [
+"85",
+"185",
+"84"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koliko je 125 + 75?",
+"o": [
+"200",
+"199",
+"100"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 999 + 1?",
+"o": [
+"1000",
+"1010",
+"900"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 256 + 256?",
+"o": [
+"512",
+"522",
+"412"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 387 + 213?",
+"o": [
+"600",
+"610",
+"590"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 1250 + 750?",
+"o": [
+"2000",
+"2001",
+"2010"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 1000 − 1?",
+"o": [
+"999",
+"1000",
+"1001"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 503 − 98?",
+"o": [
+"405",
+"406",
+"404"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 72 − 29?",
+"o": [
+"43",
+"42",
+"41"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 1000 − 333?",
+"o": [
+"667",
+"665",
+"677"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 4 na kvadrat?",
+"o": [
+"16",
+"6",
+"25"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koliko je 7 na kvadrat?",
+"o": [
+"49",
+"42",
+"59"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koliko je 13 na kvadrat?",
+"o": [
+"169",
+"196",
+"179"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 15 na kvadrat?",
+"o": [
+"225",
+"215",
+"240"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 20 na kvadrat?",
+"o": [
+"400",
+"359",
+"441"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 25 na kvadrat?",
+"o": [
+"625",
+"650",
+"635"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliki je kvadratni koren iz 81?",
+"o": [
+"9",
+"10",
+"8"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliki je kvadratni koren iz 121?",
+"o": [
+"11",
+"12",
+"10"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliki je kvadratni koren iz 144?",
+"o": [
+"12",
+"13",
+"11"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliki je kvadratni koren iz 196?",
+"o": [
+"14",
+"15",
+"13"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliki je kvadratni koren iz 400?",
+"o": [
+"20",
+"21",
+"19"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliki je kvadratni koren iz 625?",
+"o": [
+"25",
+"26",
+"24"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 2 na 5. stepen?",
+"o": [
+"32",
+"30",
+"48"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 2 na 10. stepen?",
+"o": [
+"1024",
+"1536",
+"512"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koliko je 3 na 3. stepen?",
+"o": [
+"27",
+"40",
+"14"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 10 na 3. stepen?",
+"o": [
+"1000",
+"1010",
+"1500"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koliko je 5 na 3. stepen?",
+"o": [
+"125",
+"123",
+"187"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 25% od 400?",
+"o": [
+"100",
+"105",
+"50"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 20% od 150?",
+"o": [
+"30",
+"15",
+"25"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 5% od 60?",
+"o": [
+"3",
+"13",
+"8"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 75% od 200?",
+"o": [
+"150",
+"225",
+"75"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 15% od 200?",
+"o": [
+"30",
+"15",
+"25"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 1% od 500?",
+"o": [
+"5",
+"15",
+"10"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 2 + 3 × 4?",
+"o": [
+"14",
+"20",
+"15"
+],
+"t": 0,
+"n": 3,
+"z": "Prvo se množi, pa sabira!"
+},
+{
+"p": "Koliko je 10 + 2 × 5?",
+"o": [
+"20",
+"60",
+"21"
+],
+"t": 0,
+"n": 3,
+"z": "Prvo se množi, pa sabira!"
+},
+{
+"p": "Koliko je 20 + 4 × 2?",
+"o": [
+"28",
+"48",
+"29"
+],
+"t": 0,
+"n": 3,
+"z": "Prvo se množi, pa sabira!"
+},
+{
+"p": "Koliko je 8 : 2 × 4?",
+"o": [
+"16",
+"1",
+"8"
+],
+"t": 0,
+"n": 3,
+"z": "Deljenje i množenje idu redom, s leva na desno."
+},
+{
+"p": "Koliko je 0 × 1000?",
+"o": [
+"0",
+"1000",
+"1"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 1 na stoti stepen?",
+"o": [
+"1",
+"100",
+"0"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je pola od pola od 100?",
+"o": [
+"25",
+"50",
+"10"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je trećina od 90?",
+"o": [
+"30",
+"45",
+"27"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je četvrtina od 1000?",
+"o": [
+"250",
+"200",
+"400"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji broj je rimski IV?",
+"o": [
+"4",
+"5",
+"6"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji broj je rimski IX?",
+"o": [
+"9",
+"14",
+"8"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji broj je rimski XL?",
+"o": [
+"40",
+"39",
+"38"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji broj je rimski XC?",
+"o": [
+"90",
+"100",
+"80"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji broj je rimski D?",
+"o": [
+"500",
+"490",
+"600"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji broj je rimski XIX?",
+"o": [
+"19",
+"20",
+"14"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji broj je rimski MMXXIV?",
+"o": [
+"2024",
+"2014",
+"2025"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji broj je rimski MCMXCIX?",
+"o": [
+"1999",
+"2000",
+"2009"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji broj sledi: 2, 4, 6, 8, ?",
+"o": [
+"10",
+"12",
+"9"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji broj sledi: 1, 3, 5, 7, ?",
+"o": [
+"9",
+"8",
+"11"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji broj sledi: 5, 10, 15, 20, ?",
+"o": [
+"25",
+"30",
+"22"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji broj sledi: 1, 2, 4, 8, 16, ?",
+"o": [
+"32",
+"24",
+"20"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji broj sledi: 1, 4, 9, 16, 25, ?",
+"o": [
+"36",
+"30",
+"49"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji broj sledi: 1, 1, 2, 3, 5, 8, ?",
+"o": [
+"13",
+"11",
+"10"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji broj sledi: 3, 6, 12, 24, ?",
+"o": [
+"48",
+"36",
+"30"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji broj sledi: 2, 3, 5, 7, 11, ?",
+"o": [
+"13",
+"12",
+"15"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji broj sledi: 1, 10, 100, ?",
+"o": [
+"1000",
+"110",
+"200"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji broj sledi: 81, 27, 9, 3, ?",
+"o": [
+"1",
+"0",
+"2"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji broj sledi: 0, 1, 3, 6, 10, ?",
+"o": [
+"15",
+"14",
+"16"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji broj sledi: 7, 14, 21, 28, ?",
+"o": [
+"35",
+"32",
+"42"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji broj sledi: 1, 8, 27, 64, ?",
+"o": [
+"125",
+"100",
+"81"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji broj sledi: 10, 8, 6, 4, ?",
+"o": [
+"2",
+"0",
+"3"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko mililitara ima jedan litar?",
+"o": [
+"1000",
+"100",
+"10"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koliko sekundi ima jedan sat?",
+"o": [
+"3600",
+"600",
+"6000"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko sati ima jedna nedelja?",
+"o": [
+"168",
+"148",
+"144"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko minuta ima jedan dan?",
+"o": [
+"1440",
+"1200",
+"2400"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko dana ima februar u prestupnoj godini?",
+"o": [
+"29",
+"28",
+"30"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko kilograma ima jedna tona?",
+"o": [
+"1000",
+"100",
+"10000"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koliko je kvadratnih metara jedan ar?",
+"o": [
+"100",
+"1000",
+"10"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koliko ara ima jedan hektar?",
+"o": [
+"100",
+"10",
+"1000"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koliko komada ima jedan tuce?",
+"o": [
+"12",
+"10",
+"6"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Koliko godina ima jedna decenija?",
+"o": [
+"10",
+"100",
+"12"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je zbir uglova u četvorouglu?",
+"o": [
+"360°",
+"180°",
+"540°"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko nula ima milion?",
+"o": [
+"6",
+"9",
+"5"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko nula ima milijarda?",
+"o": [
+"9",
+"6",
+"12"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je stotina u hiljadi?",
+"o": [
+"10",
+"100",
+"1000"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliki je zbir tačaka na suprotnim stranama kockice?",
+"o": [
+"7",
+"6",
+"12"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je najmanji prost broj?",
+"o": [
+"2",
+"1",
+"3"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je jedini paran prost broj?",
+"o": [
+"2",
+"4",
+"0"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko prostih brojeva ima manjih od 10?",
+"o": [
+"4",
+"5",
+"3"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliki je obim kvadrata stranice 5 cm?",
+"o": [
+"20 cm",
+"25 cm",
+"10 cm"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kolika je površina kvadrata stranice 6 cm?",
+"o": [
+"36 cm²",
+"24 cm²",
+"12 cm²"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Kolika je površina pravougaonika 4 cm × 7 cm?",
+"o": [
+"28 cm²",
+"22 cm²",
+"11 cm²"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 0,5 izraženo u procentima?",
+"o": [
+"50%",
+"5%",
+"0,5%"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 3/4 izraženo u procentima?",
+"o": [
+"75%",
+"34%",
+"80%"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je razlomak veći?",
+"o": [
+"2/3",
+"3/5",
+"1/2"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji broj je deljiv sa 3?",
+"o": [
+"111",
+"100",
+"214"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji broj je deljiv sa 9?",
+"o": [
+"729",
+"730",
+"719"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 2 + 2 × 2?",
+"o": [
+"6",
+"8",
+"4"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koliko je (2 + 2) × 2?",
+"o": [
+"8",
+"6",
+"4"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 10 − 10 : 10?",
+"o": [
+"9",
+"0",
+"1"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je broj pi zaokružen na dve decimale?",
+"o": [
+"3,14",
+"3,41",
+"3,12"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 1/2 + 1/4?",
+"o": [
+"3/4",
+"2/6",
+"1/8"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 1/3 od 1/3?",
+"o": [
+"1/9",
+"2/3",
+"1/6"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je rezultat 7 − 7 × 0?",
+"o": [
+"7",
+"0",
+"49"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 11 × 11 × 0 + 1?",
+"o": [
+"1",
+"122",
+"0"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliki je prosek brojeva 2, 4 i 9?",
+"o": [
+"5",
+"6",
+"4"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta ima ključeve, a ne može da otključa vrata?",
+"o": [
+"Klavir",
+"Brava",
+"Auto"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Šta ima oko, a ne vidi?",
+"o": [
+"Igla",
+"Kamera",
+"Sova"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Šta ide gore i dole, a ne pomera se?",
+"o": [
+"Stepenice",
+"Lift",
+"Jo-jo"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Šta postaje mokrije što više suši?",
+"o": [
+"Peškir",
+"Fen",
+"Sunđer"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Šta se lomi kad izgovoriš njegovo ime?",
+"o": [
+"Tišina",
+"Staklo",
+"Led"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Šta može da putuje oko sveta, a stoji u ćošku?",
+"o": [
+"Poštanska marka",
+"Kofer",
+"Globus"
+],
+"t": 0,
+"n": 1
+},
+{
+"p": "Šta pripada tebi, a drugi ga više koriste?",
+"o": [
+"Tvoje ime",
+"Tvoj telefon",
+"Tvoja kuća"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta ima grad, reke i šume, ali nema ljude?",
+"o": [
+"Mapa",
+"Pustinja",
+"Slika"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta ima jednu nogu, a ne može da hoda?",
+"o": [
+"Pečurka",
+"Stolica",
+"Roda"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta uvek dolazi, a nikad ne stigne?",
+"o": [
+"Sutra",
+"Voz",
+"Leto"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta možeš da držiš u desnoj, a nikad u levoj ruci?",
+"o": [
+"Levi lakat",
+"Olovku",
+"Šolju"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta pada, a nikad se ne povredi?",
+"o": [
+"Kiša",
+"Lišće",
+"Mačka"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta ima mnogo prstenova, a nema prste?",
+"o": [
+"Drvo",
+"Saturn",
+"Telefon"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta ima srce koje ne kuca?",
+"o": [
+"Artičoka",
+"Robot",
+"Kamen"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Šta se penje, a nikad ne silazi?",
+"o": [
+"Godine",
+"Dim",
+"Lift"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Petrova mama ima tri sina: Peru, Mišu i...?",
+"o": [
+"Petra",
+"Žiku",
+"Laza"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko meseci ima 28 dana?",
+"o": [
+"Svih 12",
+"Jedan",
+"Dva"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ako u sobi ima 4 ugla i u svakom mačka, koliko mačaka ima u sobi?",
+"o": [
+"4",
+"16",
+"8"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Sa stola sa 3 jabuke uzmeš 2. Koliko jabuka ti imaš?",
+"o": [
+"2",
+"1",
+"3"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U trci pretekneš drugog. Koji si sad?",
+"o": [
+"Drugi",
+"Prvi",
+"Treći"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "U trci pretekneš poslednjeg. Koji si sad?",
+"o": [
+"To je nemoguće",
+"Pretposlednji",
+"Poslednji"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko životinja je Mojsije uveo u barku?",
+"o": [
+"Nijednu, to je bio Noje",
+"Po dve",
+"Po sedam"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Avion padne tačno na granicu. Gde se sahranjuju preživeli?",
+"o": [
+"Preživeli se ne sahranjuju",
+"Na granici",
+"U obe zemlje"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Električni voz ide na sever, vetar duva na jug. Na koju stranu ide dim?",
+"o": [
+"Nema dima",
+"Na jug",
+"Na sever"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Petao snese jaje na vrh krova. Na koju stranu ono padne?",
+"o": [
+"Petao ne nosi jaja",
+"Levo",
+"Desno"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja reč se uvek piše pogrešno?",
+"o": [
+"Pogrešno",
+"Tačno",
+"Greška"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ako imaš samo jednu šibicu i uđeš u mračnu sobu sa svećom i lampom, šta prvo pališ?",
+"o": [
+"Šibicu",
+"Sveću",
+"Lampu"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko puta možeš da oduzmeš 5 od 25?",
+"o": [
+"Jednom",
+"Pet puta",
+"Nijednom"
+],
+"t": 0,
+"n": 2,
+"z": "Posle prvog puta više nije 25, nego 20."
+},
+{
+"p": "Lekar ti da 3 tablete, jednu na pola sata. Za koliko minuta ih popiješ sve?",
+"o": [
+"60",
+"90",
+"30"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ako jedna kokoška snese jedno jaje za dan, koliko jaja snesu 3 kokoške za 3 dana?",
+"o": [
+"9",
+"3",
+"6"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ako 5 mašina pravi 5 šrafova za 5 minuta, za koliko minuta 100 mašina napravi 100 šrafova?",
+"o": [
+"5",
+"100",
+"20"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Lopta i palica koštaju 110 dinara. Palica je 100 dinara skuplja. Koliko košta lopta?",
+"o": [
+"5 dinara",
+"10 dinara",
+"1 dinar"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Lokvanj se svaki dan udvostruči i pokrije jezero za 48 dana. Za koliko dana pokrije pola?",
+"o": [
+"47",
+"24",
+"46"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Brat ima 4 godine, sestra 3 puta više. Koliko će sestra imati kad brat napuni 8?",
+"o": [
+"16",
+"24",
+"20"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Ako je 3 mačke za 3 minuta pojedu 3 miša, koliko mačaka pojede 100 miševa za 100 minuta?",
+"o": [
+"3",
+"100",
+"33"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Ćerka ima onoliko braće koliko sestara, a svaki brat dvaput više sestara nego braće. Koliko dece ima?",
+"o": [
+"7",
+"5",
+"6"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Puž se popne 3 m danju, sklizne 2 m noću. Za koliko dana izađe iz bunara od 10 m?",
+"o": [
+"8",
+"10",
+"7"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji broj je veći: šest stotina ili sto šezdeset?",
+"o": [
+"Šest stotina",
+"Sto šezdeset",
+"Isti su"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je kocki potrebno za kocku 3×3×3?",
+"o": [
+"27",
+"9",
+"18"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko trouglova ima Davidova zvezda, malih i velikih?",
+"o": [
+"8",
+"6",
+"2"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je 3 tuceta?",
+"o": [
+"36",
+"30",
+"33"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ako je danas utorak, koji je dan za 10 dana?",
+"o": [
+"Petak",
+"Četvrtak",
+"Subota"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Ako je sad 10 sati, koliko je sati posle 15 sati?",
+"o": [
+"1 sat",
+"25 sati",
+"5 sati"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko puta se kazaljke sata preklope za 12 sati?",
+"o": [
+"11",
+"12",
+"24"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko cifara ima broj sto hiljada?",
+"o": [
+"6",
+"5",
+"7"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je najveći trocifreni broj?",
+"o": [
+"999",
+"100",
+"900"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je najmanji dvocifreni broj?",
+"o": [
+"10",
+"11",
+"1"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko je dvocifrenih brojeva?",
+"o": [
+"90",
+"99",
+"100"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko puta se cifra 1 pojavi u brojevima od 1 do 20?",
+"o": [
+"12",
+"11",
+"10"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koliko nula ima na kraju broja 10 × 20 × 30?",
+"o": [
+"3",
+"4",
+"2"
+],
+"t": 0,
+"n": 3
+},
+{
+"p": "Koji mesec dolazi pre jula?",
+"o": [
+"Jun",
+"Avgust",
+"Maj"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je dvanaesti mesec u godini?",
+"o": [
+"Decembar",
+"Novembar",
+"Januar"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je peti dan u nedelji, ako je ponedeljak prvi?",
+"o": [
+"Petak",
+"Četvrtak",
+"Subota"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koje slovo dolazi posle A u azbuci?",
+"o": [
+"B",
+"V",
+"G"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koja životinja je uljez: pas, mačka, orao, krava?",
+"o": [
+"Orao",
+"Pas",
+"Krava"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je uljez: jabuka, kruška, šargarepa, šljiva?",
+"o": [
+"Šargarepa",
+"Kruška",
+"Šljiva"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je uljez: Pariz, Rim, Beč, Milano?",
+"o": [
+"Milano",
+"Rim",
+"Beč"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je uljez: trougao, kvadrat, kocka, krug?",
+"o": [
+"Kocka",
+"Krug",
+"Kvadrat"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je uljez: Merkur, Venera, Mesec, Mars?",
+"o": [
+"Mesec",
+"Mars",
+"Venera"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je uljez: kit, ajkula, delfin, foka?",
+"o": [
+"Ajkula",
+"Kit",
+"Foka"
+],
+"t": 0,
+"n": 2,
+"z": "Kit, delfin i foka su sisari, a ajkula je riba."
+},
+{
+"p": "Koji je uljez: violina, gitara, bubanj, harfa?",
+"o": [
+"Bubanj",
+"Harfa",
+"Gitara"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je uljez: 2, 4, 7, 8?",
+"o": [
+"7",
+"4",
+"8"
+],
+"t": 0,
+"n": 2
+},
+{
+"p": "Koji je uljez: 3, 5, 9, 11?",
+"o": [
+"9",
+"5",
+"11"
+],
+"t": 0,
+"n": 2
+}
+]
+}
