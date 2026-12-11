@@ -252,3 +252,35 @@ test('sat faze kreće tek kad je glas spreman (tekst i glas zajedno)', () => {
   igra.pauziraj(); sat.pomeri(60_000);
   igra.nastavi(); assert.equal(igra.stanje().preostaloMs, 20_000);
 });
+
+test('cilj u coinima: kad se skupi, sledeće pitanje vredi 3×', () => {
+  const { igra, sat, govor } = novaIgra({ ...CFG, ciljCoina: 100 });
+  igra.start(); sat.pomeri(12_000);
+  igra.poklon(k('Ana'), 'Ruža', 60);
+  assert.equal(igra.stanje().cilj.skupljeno, 60);
+  igra.poklon(k('Vuk'), 'Šešir', 50);
+  const st = igra.stanje();
+  assert.equal(st.cilj.dostignuto, 1);
+  assert.equal(st.cilj.skupljeno, 10, 'višak ide u sledeći cilj');
+  assert.ok(st.cilj.sledeceSuper);
+  assert.ok(govor.some((g) => g.prioritet === 'zahvalnica' && /coina/.test(g.tekst)));
+  sat.pomeri(CFG.vremeZaOdgovor * 1000); sat.pomeri(CFG.pauzaPosleOdgovora * 1000);
+  const t = igra.trenutno;
+  assert.equal(t.mnozilac, 3);
+  igra.komentar(k('Pera'), 'abc'[t.tacan]);
+  assert.equal(igra.trenutno.tacni[0].poeni, CFG.poeniZaPrvog * 3);
+  assert.equal(igra.stanje().cilj.sledeceSuper, false);
+});
+
+test('tabela na ekranu je po rundi, ukupno se čuva posebno', () => {
+  const { igra, sat } = novaIgra();
+  igra.start(); sat.pomeri(12_000);
+  igra.komentar(k('Ana'), 'abc'[igra.trenutno.tacan]);
+  for (let i = 0; i < CFG.pitanjaPoRundi; i++) { sat.pomeri(CFG.vremeZaOdgovor * 1000); sat.pomeri(CFG.pauzaPosleOdgovora * 1000); }
+  assert.equal(igra.faza, 'krajRunde');
+  assert.equal(igra.stanje().pobedniciVeceri[0].ime, 'Ana');
+  sat.pomeri(CFG.pauzaPosleRunde * 1000);
+  const st = igra.stanje();
+  assert.equal(st.tabela.length, 0, 'nova runda kreće od nule');
+  assert.equal(st.tabelaUkupno[0].ime, 'Ana');
+});

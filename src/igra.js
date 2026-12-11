@@ -50,6 +50,9 @@ export class Igra extends EventEmitter {
     this.cekaGlasSekundi = null;
     this.pobedniciRunde = [];
     this.poslednjiPobednikRunde = null;
+    this.coinaZaCilj = 0; // coini skupljeni za trenutni cilj
+    this.dostignutoCiljeva = 0;
+    this.sledeceSuper = false; // sledeće pitanje vredi 3×
     this.krajFaze = 0;
     this.trajanjeFaze = 0;
     this.igraci.clear();
@@ -128,7 +131,7 @@ export class Igra extends EventEmitter {
     if (izbor !== t.tacan) { this._javi(); return true; }
 
     const mesto = t.tacni.length + 1;
-    const poeni = poeniZaMesto(mesto, this.config);
+    const poeni = poeniZaMesto(mesto, this.config) * (t.mnozilac || 1);
     ig.ukupno += poeni;
     ig.runda += poeni;
     ig.tacnih += 1;
@@ -170,6 +173,7 @@ export class Igra extends EventEmitter {
     ig.bonusPoklon += poeni;
     this.emit('obavestenje', { tip: 'poklon', ime: ig.ime, avatar: ig.avatar, poeni, poklon: imePoklona, coins });
     this.emit('poklon', { ime: ig.ime, poklon: imePoklona, poeni });
+    this._dodajZaCilj(coins);
     this._javi();
     return poeni;
   }
@@ -223,10 +227,17 @@ export class Igra extends EventEmitter {
           ukupnoOdgovora: t.odgovorili.size,
           tacni: t.tacni.slice(0, 5),
           brojTacnih: t.tacni.length,
+          mnozilac: t.mnozilac || 1,
         }
         : null,
-      tabela: this.tabela('ukupno', 10),
+      // na ekranu je tabela runde (posle svake runde kreće od nule)
+      tabela: this.tabela('runda', 10),
+      tabelaUkupno: this.tabela('ukupno', 10),
       tabelaRunde: this.tabela('runda', 3),
+      pobedniciVeceri: this.pobedniciRunde.slice(-4),
+      cilj: this.config.ciljCoina > 0
+        ? { skupljeno: this.coinaZaCilj, cilj: this.config.ciljCoina, dostignuto: this.dostignutoCiljeva, sledeceSuper: this.sledeceSuper }
+        : null,
       pobednikRunde: this.faza === 'krajRunde' ? this.poslednjiPobednikRunde : null,
       brojIgraca: this.igraci.size,
       topDonator: this._topDonator(),
@@ -282,6 +293,20 @@ export class Igra extends EventEmitter {
       this._postaviFazu(faza, sekundi);
     };
     this.emit('govor', { tekst, prioritet: 'visok', prekini: true, kreni });
+  }
+
+  _dodajZaCilj(coins) {
+    const cilj = this.config.ciljCoina;
+    if (!(cilj > 0)) return;
+    this.coinaZaCilj += coins;
+    if (this.coinaZaCilj < cilj) return;
+    // cilj dostignut (višak ide u sledeći cilj)
+    this.coinaZaCilj -= cilj;
+    if (this.coinaZaCilj >= cilj) this.coinaZaCilj = cilj - 1;
+    this.dostignutoCiljeva += 1;
+    this.sledeceSuper = true;
+    this.emit('obavestenje', { tip: 'cilj', cilj, broj: this.dostignutoCiljeva });
+    this.emit('govor', { tekst: R.ciljDostignut(cilj), prioritet: 'zahvalnica' });
   }
 
   _topDonator() {
@@ -352,17 +377,21 @@ export class Igra extends EventEmitter {
     const p = pr ? pr.p : this.banka.sledece();
     this.pitanjeURundi += 1;
     this.ukupnoPitanja += 1;
+    const mnozilac = this.sledeceSuper ? 3 : 1;
+    this.sledeceSuper = false;
     this.trenutno = {
       ...p,
+      mnozilac,
       pocetak: this.sat.now(),
       odgovorili: new Set(),
       brojOdgovora: p.opcije.map(() => 0),
       tacni: [],
     };
     // pripremljen tekst važi ako se broj pitanja i "poslednje u rundi" nisu promenili
-    const tekst = pr && pr.br === this.pitanjeURundi && pr.poslednje === this._poslednje(this.pitanjeURundi)
+    let tekst = pr && pr.br === this.pitanjeURundi && pr.poslednje === this._poslednje(this.pitanjeURundi)
       ? pr.tekst
       : R.pitanje(this.pitanjeURundi, p.tekst, p.opcije, this._poslednje(this.pitanjeURundi));
+    if (mnozilac === 3) tekst = `${R.superPitanje()} ${tekst}`;
     this._fazaSaGovorom(tekst, 'pitanje', this.config.vremeZaOdgovor);
   }
 

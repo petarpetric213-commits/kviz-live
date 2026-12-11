@@ -41,7 +41,7 @@ body.providno { background: transparent; }
 #poklonTraka::before { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.35) 45%, transparent 60%);
   transform: translateX(-100%); animation: odsjaj 4s ease-in-out infinite; pointer-events: none; }
 @keyframes odsjaj { 0%, 55% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
-#ptInfo, #ptNovi { position: absolute; inset: 0; display: flex; align-items: center; gap: 14px; padding: 0 22px 0 14px; transition: opacity .3s, transform .3s; }
+#ptInfo, #ptNovi { position: absolute; inset: 0 0 8px 0; display: flex; align-items: center; gap: 14px; padding: 0 22px 0 14px; transition: opacity .3s, transform .3s; }
 .ptIkona { font-style: normal; font-size: 52px; flex: none; animation: skok 1.6s ease-in-out infinite; }
 @keyframes skok { 0%, 70%, 100% { transform: translateY(0) rotate(0); } 80% { transform: translateY(-8px) rotate(-10deg); } 90% { transform: translateY(0) rotate(8deg); } }
 .ptTekst { flex: 1; min-width: 0; }
@@ -72,7 +72,7 @@ body.providno { background: transparent; }
 @keyframes pojava { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
 #kategorija { position: absolute; top: 14px; left: 24px; font-size: 22px; font-weight: 800; color: #ffe27a; opacity: .85; text-transform: uppercase; letter-spacing: 1px; }
-#pitanje { margin: 10px 0 24px; font-size: 50px; line-height: 1.18; font-weight: 800; text-align: center; }
+#pitanje { margin: 22px 0 22px; font-size: 50px; line-height: 1.18; font-weight: 800; text-align: center; }
 #opcije { display: flex; gap: 20px; }
 .opcija { position: relative; flex: 1; border: 5px dashed; border-radius: 18px; padding: 18px 8px; text-align: center; font-size: 38px; font-weight: 800;
   transition: opacity .4s, transform .4s, background .4s; min-height: 98px; display: flex; align-items: center; justify-content: center; }
@@ -176,3 +176,21 @@ body.providno { background: transparent; }
 #zvukDugme { display: none; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #c62f2f; color: #fff; font-size: 40px; font-weight: 900;
   padding: 30px 46px; border-radius: 24px; cursor: pointer; z-index: 50; box-shadow: 0 10px 0 rgba(0,0,0,.35); }
 #veza { display: none; top: 20px; left: 50%; transform: translateX(-50%); background: #c62f2f; color: #fff; font-size: 26px; font-weight: 800; padding: 10px 24px; border-radius: 12px; z-index: 50; }
+
+/* ---------------- runda, cilj, super pitanje ---------------- */
+#pobedniciVeceri { top: 1222px; left: 70px; width: 440px; min-height: 0; display: none; background: rgba(42,77,58,.92); color: #fff; border-radius: 12px;
+  padding: 8px 14px; font-size: 22px; font-weight: 800; box-shadow: 0 6px 10px rgba(0,0,0,.3); transform: rotate(-1deg); }
+#pobedniciVeceri.vidljiv { display: block; }
+#pobedniciVeceri b { color: #ffe27a; }
+#pobedniciVeceri div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 21px; }
+#ptCiljTraka { position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: rgba(62,36,16,.45); display: none; }
+#ptCiljTraka.vidljiv { display: block; }
+#ptCiljPopuna { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #7dff9b, #ffe27a); transition: width .6s; }
+#ptDesno .cilj { font-size: 18px; font-weight: 800; line-height: 1.15; }
+#ptDesno .cilj b { display: block; font-size: 24px; color: #ffe27a; }
+#mnozilac { position: absolute; top: 10px; right: 20px; display: none; background: linear-gradient(90deg, #ff4d4d, #ffb02e); color: #fff; font-size: 26px; font-weight: 900;
+  padding: 4px 16px; border-radius: 12px; box-shadow: 0 0 22px rgba(255,176,46,.9); animation: puls .7s ease-in-out infinite alternate; }
+#mnozilac.vidljiv { display: block; }
+#mnozilac.zlatno { background: linear-gradient(90deg, #d4a017, #ffe27a); color: #3e2410; }
+#tabla.super { box-shadow: inset 0 0 0 4px #6b4220, 0 0 46px rgba(255,176,46,.95), 0 14px 22px rgba(0,0,0,.4); border-color: #c98a2b; }
+#konfete { left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; z-index: 40; }

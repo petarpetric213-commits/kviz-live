@@ -284,7 +284,7 @@
       $('trenutno').textContent = s.faza === 'cekanje' ? 'Kviz još nije pokrenut.' : '–';
     }
 
-    const t = s.tabela;
+    const t = s.tabelaUkupno || s.tabela;
     $('tabela').innerHTML = t.length
       ? t.map((r, i) => `<tr><td>${i + 1}. ${esc(r.ime)}</td><td>${r.poeni}</td></tr>`).join('')
       : '<tr><td>Još nema poena</td><td></td></tr>';

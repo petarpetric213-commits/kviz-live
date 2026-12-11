@@ -92,3 +92,17 @@ export function hvalaNaPoklonimaVise(lista) {
 export function pauza() {
   return 'Kratka pauza, odmah se vraćamo!';
 }
+
+export function superPitanje() {
+  return nasumicno([
+    'Ovo je SUPER PITANJE, vredi trostruke poene!',
+    'Super pitanje! Tačan odgovor sada nosi tri puta više poena!',
+  ]);
+}
+
+export function ciljDostignut(cilj) {
+  return nasumicno([
+    `Bravo! Zajedno ste skupili ${cilj} coina! Hvala svima! Sledeće pitanje vredi TROSTRUKE poene!`,
+    `Cilj od ${cilj} coina je ispunjen! Hvala vam! Spremite se, sledeće pitanje je SUPER pitanje, tri puta više poena!`,
+  ]);
+}

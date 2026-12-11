@@ -79,14 +79,30 @@
     $('ptPravilo').textContent = ruza > 0
       ? `1 coin = ${poena(ruza)} · važi odmah, i bez tačnog odgovora!`
       : 'Hvala vam na svakom poklonu!';
+    // desno u traci: naizmenično cilj u coinima i top donator
     const td = s.topDonator;
-    const tdKljuc = td ? `${td.ime}|${td.poeni}|${td.avatar || ''}` : `ruza|${ruza}`;
-    if ($('ptDesno').dataset.k !== tdKljuc) {
-      $('ptDesno').dataset.k = tdKljuc;
-      $('ptDesno').innerHTML = td
-        ? `${avatarHtml(td.ime, td.avatar)}<span>👑 Top donator<b>${esc(td.ime)}</b></span>`
-        : (ruza > 0 ? `<span style="font-size:24px">🌹 Ruža = <b style="display:inline">+${poena(ruza)}</b></span>` : '');
+    const cilj = s.cilj;
+    const prikaziCilj = cilj && (!td || Math.floor(Date.now() / 6000) % 2 === 0);
+    let desno;
+    if (prikaziCilj) {
+      desno = cilj.sledeceSuper
+        ? '<span class="cilj">🎯 Cilj ispunjen!<b>SUPER PITANJE ×3</b></span>'
+        : `<span class="cilj">🎯 Cilj: ${cilj.skupljeno} / ${cilj.cilj} coina<b>→ super pitanje ×3</b></span>`;
+    } else if (td) {
+      desno = `${avatarHtml(td.ime, td.avatar)}<span>👑 Top donator<b>${esc(td.ime)}</b></span>`;
+    } else {
+      desno = ruza > 0 ? `<span style="font-size:24px">🌹 Ruža = <b style="display:inline">+${poena(ruza)}</b></span>` : '';
     }
+    if ($('ptDesno').dataset.k !== desno) { $('ptDesno').dataset.k = desno; $('ptDesno').innerHTML = desno; }
+    $('ptCiljTraka').classList.toggle('vidljiv', Boolean(cilj));
+    if (cilj) $('ptCiljPopuna').style.width = `${cilj.sledeceSuper ? 100 : Math.min(100, (100 * cilj.skupljeno) / cilj.cilj)}%`;
+
+    // rang lista je po rundi; pobednici prethodnih rundi ostaju zapisani
+    $('rangNaslov').textContent = s.faza === 'cekanje' || s.faza === 'uvod' ? 'Rang lista' : `Rang lista · runda ${s.runda}`;
+    const pv = s.pobedniciVeceri || [];
+    $('pobedniciVeceri').classList.toggle('vidljiv', pv.length > 0);
+    const pvHtml = pv.length ? `👑 <b>Pobednici večeri</b><div>${pv.map((x) => `R${x.runda}: ${esc(x.ime)}`).join(' · ')}</div>` : '';
+    if ($('pobedniciVeceri').dataset.k !== pvHtml) { $('pobedniciVeceri').dataset.k = pvHtml; $('pobedniciVeceri').innerHTML = pvHtml; }
 
     // brojač pitanja
     if (s.faza === 'pitanje' || s.faza === 'rezultat') {
@@ -120,7 +136,7 @@
       poslednjePitanje = q.tekst;
       $('kategorija').textContent = q.kategorija ? `✎ ${q.kategorija}` : '';
       $('pitanje').textContent = q.tekst;
-      $('pitanje').style.fontSize = q.tekst.length > 80 ? '42px' : q.tekst.length > 55 ? '46px' : '50px';
+      $('pitanje').style.fontSize = q.tekst.length > 80 ? '40px' : q.tekst.length > 55 ? '44px' : q.tekst.length > 36 ? '47px' : '50px';
       $('opcije').innerHTML = q.opcije.map((o, i) => `
         <div class="opcija o${i}" data-i="${i}" style="font-size:${o.length > 16 ? 30 : o.length > 11 ? 34 : 38}px">
           <span class="slovo">${SLOVA[i]})</span><span>${esc(o)}</span><span class="broj">0</span>
@@ -130,6 +146,11 @@
     }
     const otkriveno = q.tacan !== null && q.tacan !== undefined;
     tabla.classList.toggle('otkriveno', otkriveno);
+    const m = q.mnozilac || 1;
+    tabla.classList.toggle('super', m > 1);
+    $('mnozilac').classList.toggle('vidljiv', m > 1);
+    $('mnozilac').classList.toggle('zlatno', m === 2);
+    $('mnozilac').textContent = m === 3 ? '⭐ SUPER PITANJE ×3' : m === 2 ? '🏅 ZLATNO PITANJE ×2' : '';
     for (const el of document.querySelectorAll('.opcija')) {
       const i = Number(el.dataset.i);
       el.classList.toggle('tacna', otkriveno && i === q.tacan);
@@ -142,7 +163,8 @@
     } else {
       u.className = '';
       const drugi = Math.max(0, p.poeniZaPrvog - p.poeniKorak);
-      u.innerHTML = `Napiši <b>A</b>, <b>B</b> ili <b>C</b> u komentarima · prvi tačan <b>${p.poeniZaPrvog}</b>, drugi <b>${drugi}</b>… · odgovora: <b>${q.ukupnoOdgovora}</b>`;
+      const mm = q.mnozilac || 1;
+      u.innerHTML = `Napiši <b>A</b>, <b>B</b> ili <b>C</b> u komentarima · prvi tačan <b>${p.poeniZaPrvog * mm}</b>, drugi <b>${drugi * mm}</b>… · odgovora: <b>${q.ukupnoOdgovora}</b>`;
     }
   }
 
@@ -227,6 +249,33 @@
   $('satNapredak').style.strokeDasharray = String(OBIM);
   requestAnimationFrame(tikSata);
 
+  // ---------------------------------------------------------------- konfete
+  let konfeteDo = 0;
+  let delici = [];
+  function konfete(ms = 4000) {
+    const boje = ['#ffe27a', '#ff6b6b', '#7dff9b', '#9fdcff', '#ff9fc4', '#ffb02e'];
+    for (let i = 0; i < 220; i++) {
+      delici.push({ x: Math.random() * 1080, y: -40 - Math.random() * 600, vx: (Math.random() - .5) * 5, vy: 4 + Math.random() * 6,
+        r: Math.random() * 6.28, vr: (Math.random() - .5) * .3, w: 12 + Math.random() * 12, h: 6 + Math.random() * 8, c: boje[i % boje.length] });
+    }
+    const pocetak = !konfeteDo || konfeteDo < performance.now();
+    konfeteDo = performance.now() + ms;
+    if (pocetak) requestAnimationFrame(crtajKonfete);
+  }
+  function crtajKonfete() {
+    const cv = $('konfete'); const g = cv.getContext('2d');
+    g.clearRect(0, 0, 1080, 1920);
+    const nove = performance.now() < konfeteDo;
+    delici = delici.filter((d) => d.y < 1980);
+    for (const d of delici) {
+      d.x += d.vx; d.y += d.vy; d.r += d.vr; d.vy += 0.05;
+      g.save(); g.translate(d.x, d.y); g.rotate(d.r); g.fillStyle = d.c; g.fillRect(-d.w / 2, -d.h / 2, d.w, d.h); g.restore();
+    }
+    if (delici.length || nove) requestAnimationFrame(crtajKonfete);
+    else g.clearRect(0, 0, 1080, 1920);
+  }
+  window.__konfete = konfete;
+
   // ---------------------------------------------------------------- obaveštenja (bonusi)
   const aktivnaObav = new Map();
   // pokloni se prikazuju velikim slovima u traci pri vrhu, jedan po jedan
@@ -270,6 +319,7 @@
   function obavestenje(o) {
     if (o.tip === 'info') return;
     if (o.tip === 'poklon') return prikaziPoklon(o);
+    if (o.tip === 'cilj') return konfete(4500);
     const kljuc = `${o.tip}:${o.ime}`;
     const box = $('obavestenja');
     let st = aktivnaObav.get(kljuc);
@@ -476,4 +526,5 @@
     };
   }
   povezi();
+  setInterval(() => crtaj(), 3000); // naizmenični prikaz u poklon traci
 })();

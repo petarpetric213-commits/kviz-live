@@ -40,13 +40,14 @@ Sačuvaj (Ctrl+S) i zatvori. Ostalo već stoji kako smo se dogovorili:
 
 | Podešavanje | Sada | Šta znači |
 |---|---|---|
-| `VREME_ZA_ODGOVOR` | 20 | sekundi za odgovor |
-| `PAUZA_POSLE_ODGOVORA` | 25 | koliko dugo stoji tačan odgovor (vreme za tapkanje i poklone) |
-| `PITANJA_PO_RUNDI` | 10 | pitanja u jednoj rundi |
-| `PAUZA_POSLE_RUNDE` | 30 | pauza sa pobednikom runde |
+| `VREME_ZA_ODGOVOR` | 15 | sekundi za odgovor |
+| `PAUZA_POSLE_ODGOVORA` | 12 | koliko dugo stoji tačan odgovor (vreme za tapkanje i poklone) |
+| `PITANJA_PO_RUNDI` | 7 | pitanja u jednoj rundi |
+| `PAUZA_POSLE_RUNDE` | 20 | pauza sa pobednikom runde |
 | `POENI_ZA_PRVOG` / `POENI_KORAK` | 50 / 5 | prvi tačan 50, drugi 45, treći 40… |
 | `POENI_MINIMUM` | 10 | ni jedan tačan odgovor ne donosi manje od 10 |
-| `TAPKANJA_ZA_POEN` | 20 | 20 tapkanja = +1 poen |
+| `TAPKANJA_ZA_POEN` | 50 | 50 tapkanja = +1 poen |
+| `CILJ_COINA` | 500 | kad gledaoci zajedno pošalju 500 coina, sledeće pitanje vredi 3× (0 = isključeno) |
 | `POENA_PO_COINU` | 10 | 1 coin = 10 poena (Ruža = +10), odmah, i bez tačnog odgovora |
 | `MAKS_POENA_PO_POKLONU` | 0 | najviše poena za jedan poklon (0 = bez ograničenja) |
 | `POENA_ZA_DELJENJE` | 5 | poena kad neko podeli (share) live (0 = isključeno) |
@@ -123,7 +124,7 @@ Ovo ćemo zajedno proveriti i namestiti ujutru, zavisno od toga šta tvoj nalog 
 - Odgovor se piše u komentar: **A**, **B** ili **C** (može i ceo odgovor, npr. „Sena“).
 - Važi samo **prvi** odgovor svake osobe na jedno pitanje.
 - Prvi tačan dobija 50, drugi 45, treći 40… najmanje 5. Netačan donosi 0.
-- **1 coin iz poklona = 10 poena** (odmah, i bez tačnog odgovora; Sova pročita ko je poslao i zahvali se, a poklon se vidi velikim slovima pri vrhu ekrana), **20 tapkanja = +1 poen**, **deljenje live-a = +5 poena** (jednom u minuti po osobi). Ovo važi stalno, a posebno se ističe dok stoji tačan odgovor.
+- **1 coin iz poklona = 10 poena** (odmah, i bez tačnog odgovora; Sova pročita ko je poslao i zahvali se, a poklon se vidi velikim slovima pri vrhu ekrana), **50 tapkanja = +1 poen**, **deljenje live-a = +5 poena** (jednom u minuti po osobi). Ovo važi stalno, a posebno se ističe dok stoji tačan odgovor.
 - Na tabeli i obaveštenjima se vidi **TikTok ime (nadimak)** svakog gledaoca. Prva tri imaju medalje 🥇🥈🥉.
 
 ## 8. Glas – Edge (besplatno) i Azure (rezerva)
