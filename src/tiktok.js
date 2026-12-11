@@ -135,7 +135,14 @@ export class TikTok extends EventEmitter {
       if (offline) {
         this._zakaziPonovo(20, `@${this.korisnickoIme} trenutno nije uživo`);
       } else {
+        const detalji = (e?.errors || []).map((x) => `${x?.message || x}${x?.exception?.message ? ` (${x.exception.message})` : ''}`);
         console.error('[TIKTOK] Povezivanje nije uspelo:', poruka);
+        for (const d of detalji) console.error('[TIKTOK]   -', d);
+        if (/Room ID/i.test(poruka)) {
+          console.error('[TIKTOK] TikTok ne prikazuje live sobu za ovaj nalog. Proveri: da li je live upaljen,');
+          console.error('[TIKTOK] da li se live vidi na tiktok.com/@' + this.korisnickoIme + '/live u browseru (bez logovanja),');
+          console.error('[TIKTOK] i da li je live ograničen ("LIVE visibility restricted").');
+        }
         this._zakaziPonovo(Math.min(60, 10 * this.pokusaj), 'povezivanje nije uspelo');
       }
     }
