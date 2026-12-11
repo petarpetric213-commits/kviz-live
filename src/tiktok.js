@@ -135,7 +135,8 @@ export class TikTok extends EventEmitter {
       if (offline) {
         this._zakaziPonovo(20, `@${this.korisnickoIme} trenutno nije uživo`);
       } else {
-        const detalji = (e?.errors || []).map((x) => `${x?.message || x}${x?.exception?.message ? ` (${x.exception.message})` : ''}`);
+        const greske = e?.requestErrs || e?.config?.requestErrs || e?.errors || [];
+        const detalji = greske.map((x) => `${x?.message || x}${x?.exception?.message ? ` (${x.exception.message})` : ''}`);
         console.error('[TIKTOK] Povezivanje nije uspelo:', poruka);
         for (const d of detalji) console.error('[TIKTOK]   -', d);
         if (/Room ID/i.test(poruka)) {
