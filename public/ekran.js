@@ -2,6 +2,8 @@
 (() => {
   const params = new URLSearchParams(location.search);
   const ZVUK = params.get('zvuk') !== '0';
+  let poslednjiTik = null;
+  let poslednjaFaza = null;
   if (params.get('providno') === '1') document.body.classList.add('providno');
 
   const $ = (id) => document.getElementById(id);
@@ -125,6 +127,17 @@
     if (s.pitanje) crtajPitanje(s, p);
     if (s.faza === 'krajRunde') crtajKrajRunde(s);
 
+    // zvuci i konfete na promenu faze
+    const kljucFaze = `${s.faza}:${s.runda}:${s.pitanjeURundi}`;
+    if (kljucFaze !== poslednjaFaza) {
+      const bilo = poslednjaFaza;
+      poslednjaFaza = kljucFaze;
+      if (bilo !== null && !s.pauzirano) {
+        if (s.faza === 'rezultat') zvuk('ding');
+        else if (s.faza === 'krajRunde') { zvuk('fanfare'); if (s.pobednikRunde) konfete(5000); }
+      }
+    }
+
     crtajPrve(s);
     crtajRang(s);
   }
@@ -134,7 +147,8 @@
     const tabla = $('tabla');
     if (q.tekst !== poslednjePitanje) {
       poslednjePitanje = q.tekst;
-      $('kategorija').textContent = q.kategorija ? `✎ ${q.kategorija}` : '';
+      const tez = q.tezina === 3 ? '<span class="tez t3">🔴 TEŠKO ×2</span>' : q.tezina === 2 ? '<span class="tez t2">🟡 SREDNJE ×1,5</span>' : '<span class="tez t1">🟢 LAKO</span>';
+      $('kategorija').innerHTML = `${q.kategorija ? `✎ ${esc(q.kategorija)}` : ''} ${tez}`;
       $('pitanje').textContent = q.tekst;
       $('pitanje').style.fontSize = q.tekst.length > 80 ? '40px' : q.tekst.length > 55 ? '44px' : q.tekst.length > 36 ? '47px' : '50px';
       $('opcije').innerHTML = q.opcije.map((o, i) => `
@@ -146,7 +160,7 @@
     }
     const otkriveno = q.tacan !== null && q.tacan !== undefined;
     tabla.classList.toggle('otkriveno', otkriveno);
-    const m = q.mnozilac || 1;
+    const m = q.posebno || 1;
     tabla.classList.toggle('super', m > 1);
     $('mnozilac').classList.toggle('vidljiv', m > 1);
     $('mnozilac').classList.toggle('zlatno', m === 2);
@@ -157,14 +171,17 @@
       el.querySelector('.broj').textContent = `${q.brojOdgovora[i] || 0}`;
     }
     const u = $('uputstvo');
-    if (otkriveno) {
+    if (otkriveno && q.zanimljivost) {
+      u.className = 'zanimljivost';
+      u.textContent = `💡 Da li ste znali? ${q.zanimljivost}`;
+    } else if (otkriveno) {
       u.className = 'bonusPoruka';
       u.textContent = s.podesavanja.poenaPoCoinu > 0 ? '⏱️ Vreme za bonus! 🎁 Poklon = poeni odmah, 👆 tapkaj ekran!' : '⏱️ Vreme za bonus! Tapkaj ekran i skupljaj poene!';
     } else {
       u.className = '';
       const drugi = Math.max(0, p.poeniZaPrvog - p.poeniKorak);
       const mm = q.mnozilac || 1;
-      u.innerHTML = `Napiši <b>A</b>, <b>B</b> ili <b>C</b> u komentarima · prvi tačan <b>${p.poeniZaPrvog * mm}</b>, drugi <b>${drugi * mm}</b>… · odgovora: <b>${q.ukupnoOdgovora}</b>`;
+      u.innerHTML = `Napiši <b>A</b>, <b>B</b> ili <b>C</b> u komentarima · prvi tačan <b>${Math.round(p.poeniZaPrvog * mm)}</b>, drugi <b>${Math.round(drugi * mm)}</b>… · odgovora: <b>${q.ukupnoOdgovora}</b>`;
     }
   }
 
@@ -244,10 +261,55 @@
           : s.faza === 'krajRunde' ? 'odmor'
             : s.faza === 'uvod' ? 'počinje' : 'čekamo';
     $('satNapredak').style.strokeDashoffset = String(OBIM * (1 - (aktivan ? deo : 0)));
-    $('sat').classList.toggle('hitno', s.faza === 'pitanje' && !s.pauzirano && sek <= 5);
+    const hitno = s.faza === 'pitanje' && !s.pauzirano && sek <= 5 && ostalo > 0;
+    $('sat').classList.toggle('hitno', hitno);
+    if (hitno && sek !== poslednjiTik) zvuk('tik');
+    poslednjiTik = hitno ? sek : null;
   }
   $('satNapredak').style.strokeDasharray = String(OBIM);
   requestAnimationFrame(tikSata);
+
+  // ---------------------------------------------------------------- zvučni efekti (WebAudio, bez fajlova)
+  function ton(frek, pocetak, trajanje, jacina = 0.18, tip = 'sine') {
+    const t0 = audioCtx.currentTime + pocetak;
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = tip; o.frequency.value = frek;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(jacina, t0 + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + trajanje);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(t0); o.stop(t0 + trajanje + 0.05);
+  }
+  function aplauz(pocetak, trajanje) {
+    const n = Math.floor(audioCtx.sampleRate * trajanje);
+    const buf = audioCtx.createBuffer(1, n, audioCtx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) {
+      const pljesak = Math.random() < 0.004 ? 1 : 0;
+      d[i] = (Math.random() * 2 - 1) * (0.25 + pljesak) * Math.min(1, (n - i) / (n * 0.4));
+    }
+    const src = audioCtx.createBufferSource();
+    const f = audioCtx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1800; f.Q.value = 0.6;
+    const g = audioCtx.createGain(); g.gain.value = 0.22;
+    src.buffer = buf; src.connect(f); f.connect(g); g.connect(audioCtx.destination);
+    src.start(audioCtx.currentTime + pocetak);
+  }
+  function zvuk(vrsta) {
+    if (!ZVUK) return;
+    pripremiAudio();
+    if (!audioCtx || audioCtx.state !== 'running') return;
+    try {
+      if (vrsta === 'tik') ton(1250, 0, 0.06, 0.12, 'square');
+      else if (vrsta === 'ding') { ton(1046, 0, 0.5, 0.2); ton(1568, 0.09, 0.7, 0.16); }
+      else if (vrsta === 'niz') { ton(784, 0, 0.18, 0.14, 'triangle'); ton(988, 0.1, 0.18, 0.14, 'triangle'); ton(1175, 0.2, 0.35, 0.14, 'triangle'); }
+      else if (vrsta === 'fanfare') {
+        [[523, 0], [659, 0.14], [784, 0.28], [1046, 0.46]].forEach(([fr, t]) => ton(fr, t, t === 0.46 ? 0.9 : 0.2, 0.16, 'triangle'));
+        aplauz(0.5, 2.6);
+      }
+    } catch { /* zvuk nije presudan */ }
+  }
+  window.__zvuk = zvuk;
 
   // ---------------------------------------------------------------- konfete
   let konfeteDo = 0;
@@ -339,12 +401,13 @@
         prvi.remove();
       }
     }
-    const opis = o.tip === 'poklon' ? `🎁 ${esc(o.poklon || 'poklon')}` : o.tip === 'deljenje' ? '🔁 deljenje' : '👆 tapkanje';
+    const opis = o.tip === 'niz' ? `🔥 niz od ${o.niz} tačnih!` : o.tip === 'deljenje' ? '🔁 deljenje' : '👆 tapkanje';
     st.el.innerHTML = `${avatarHtml(o.ime, o.avatar)}<span>${esc(o.ime)} · ${opis}</span><b>+${st.poeni}</b>`;
     st.tajmer = setTimeout(() => {
       st.el.classList.add('odlazi');
       st.tajmer2 = setTimeout(() => { st.el.remove(); aktivnaObav.delete(kljuc); }, 500);
     }, o.tip === 'tapkanje' ? 3000 : 5000);
+    if (o.tip === 'niz') zvuk('niz');
   }
 
   // ---------------------------------------------------------------- govor, balon i kljun

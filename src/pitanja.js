@@ -19,6 +19,8 @@ export function proveriPitanje(p) {
   }
   if (!Number.isInteger(p.t) || p.t < 0 || p.t > 2) greske.push('"t" mora biti 0, 1 ili 2 (indeks tačnog odgovora)');
   if (typeof p.p === 'string' && p.p.length > 110) greske.push('pitanje je predugačko (max 110 znakova)');
+  if (p.n !== undefined && ![1, 2, 3].includes(p.n)) greske.push('"n" (težina) mora biti 1, 2 ili 3');
+  if (p.z !== undefined && (typeof p.z !== 'string' || p.z.length > 170)) greske.push('"z" (zanimljivost) mora biti tekst do 170 znakova');
   return greske;
 }
 
@@ -112,6 +114,8 @@ export class BankaPitanja {
       opcije: redosled.map((i) => izbor.o[i]),
       tacan: redosled.indexOf(izbor.t),
       kategorija: izbor.k,
+      tezina: izbor.n || 1,
+      zanimljivost: izbor.z || null,
     };
   }
 }

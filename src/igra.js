@@ -7,6 +7,8 @@ import { prepoznajOdgovor } from './tekst.js';
 import * as R from './recenice.js';
 
 const SLOVA = ['A', 'B', 'C', 'D'];
+// teža pitanja nose više poena
+export const TEZINA_MNOZILAC = { 1: 1, 2: 1.5, 3: 2 };
 const PRAVI_SAT = {
   now: () => Date.now(),
   setTimeout: (fn, ms) => setTimeout(fn, ms),
@@ -53,6 +55,7 @@ export class Igra extends EventEmitter {
     this.coinaZaCilj = 0; // coini skupljeni za trenutni cilj
     this.dostignutoCiljeva = 0;
     this.sledeceSuper = false; // sledeće pitanje vredi 3×
+    this.zlatnoSeme = Math.floor(Math.random() * 1000);
     this.krajFaze = 0;
     this.trajanjeFaze = 0;
     this.igraci.clear();
@@ -131,7 +134,7 @@ export class Igra extends EventEmitter {
     if (izbor !== t.tacan) { this._javi(); return true; }
 
     const mesto = t.tacni.length + 1;
-    const poeni = poeniZaMesto(mesto, this.config) * (t.mnozilac || 1);
+    const poeni = Math.round(poeniZaMesto(mesto, this.config) * (t.mnozilac || 1));
     ig.ukupno += poeni;
     ig.runda += poeni;
     ig.tacnih += 1;
@@ -228,6 +231,9 @@ export class Igra extends EventEmitter {
           tacni: t.tacni.slice(0, 5),
           brojTacnih: t.tacni.length,
           mnozilac: t.mnozilac || 1,
+          posebno: t.posebno || 1,
+          tezina: t.tezina || 1,
+          zanimljivost: prikaziTacan ? t.zanimljivost || null : null,
         }
         : null,
       // na ekranu je tabela runde (posle svake runde kreće od nule)
@@ -295,6 +301,23 @@ export class Igra extends EventEmitter {
     this.emit('govor', { tekst, prioritet: 'visok', prekini: true, kreni });
   }
 
+  /** Niz tačnih zaredom: svaki 3., 6., 9.… tačan za redom donosi bonus. Vraća najduži novi niz. */
+  _obradiNizove(t) {
+    const tacni = new Set(t.tacni.map((x) => x.kljuc));
+    const bonus = Math.max(1, Math.round(this.config.poeniZaPrvog / 2));
+    let najbolji = null;
+    for (const ig of this.igraci.values()) {
+      if (!tacni.has(ig.kljuc)) { ig.niz = 0; continue; }
+      ig.niz = (ig.niz || 0) + 1;
+      if (ig.niz % 3 !== 0) continue;
+      ig.ukupno += bonus;
+      ig.runda += bonus;
+      this.emit('obavestenje', { tip: 'niz', ime: ig.ime, avatar: ig.avatar, poeni: bonus, niz: ig.niz });
+      if (!najbolji || ig.niz > najbolji.broj) najbolji = { ime: ig.ime, broj: ig.niz, bonus };
+    }
+    return najbolji;
+  }
+
   _dodajZaCilj(coins) {
     const cilj = this.config.ciljCoina;
     if (!(cilj > 0)) return;
@@ -357,14 +380,23 @@ export class Igra extends EventEmitter {
    */
   _pripremiSledece() {
     try {
-      const br = this.faza === 'rezultat' && this.pitanjeURundi >= this.config.pitanjaPoRundi ? 1 : this.pitanjeURundi + 1;
+      const novaRunda = this.faza === 'rezultat' && this.pitanjeURundi >= this.config.pitanjaPoRundi;
+      const br = novaRunda ? 1 : this.pitanjeURundi + 1;
+      const zlatno = br === this._zlatnoBr(novaRunda ? this.runda + 1 : this.runda);
       const p = this.banka.sledece();
-      const tekst = R.pitanje(br, p.tekst, p.opcije, this._poslednje(br));
-      this.pripremljeno = { p, br, tekst, poslednje: this._poslednje(br) };
+      const tekst = R.pitanje(br, p.tekst, p.opcije, this._poslednje(br), zlatno);
+      this.pripremljeno = { p, br, tekst, poslednje: this._poslednje(br), zlatno };
       this.emit('pripremi', tekst);
     } catch {
       this.pripremljeno = null;
     }
+  }
+
+  /** Na kom mestu u rundi je zlatno pitanje (nikad prvo; 0 = nema ga u kratkim rundama). */
+  _zlatnoBr(runda) {
+    const n = this.config.pitanjaPoRundi;
+    if (n < 3) return 0;
+    return 2 + ((runda * 5 + this.zlatnoSeme) % (n - 1));
   }
 
   _poslednje(br) {
@@ -377,21 +409,26 @@ export class Igra extends EventEmitter {
     const p = pr ? pr.p : this.banka.sledece();
     this.pitanjeURundi += 1;
     this.ukupnoPitanja += 1;
-    const mnozilac = this.sledeceSuper ? 3 : 1;
+    const zlatno = this.pitanjeURundi === this._zlatnoBr(this.runda);
+    const posebno = this.sledeceSuper ? 3 : zlatno ? 2 : 1;
+    const superPit = this.sledeceSuper;
     this.sledeceSuper = false;
+    const mnozilac = posebno * (TEZINA_MNOZILAC[p.tezina] || 1);
     this.trenutno = {
       ...p,
       mnozilac,
+      posebno,
       pocetak: this.sat.now(),
       odgovorili: new Set(),
       brojOdgovora: p.opcije.map(() => 0),
       tacni: [],
     };
     // pripremljen tekst važi ako se broj pitanja i "poslednje u rundi" nisu promenili
-    let tekst = pr && pr.br === this.pitanjeURundi && pr.poslednje === this._poslednje(this.pitanjeURundi)
+    const zlatnoUGovoru = zlatno && !superPit;
+    let tekst = pr && pr.br === this.pitanjeURundi && pr.poslednje === this._poslednje(this.pitanjeURundi) && pr.zlatno === zlatnoUGovoru
       ? pr.tekst
-      : R.pitanje(this.pitanjeURundi, p.tekst, p.opcije, this._poslednje(this.pitanjeURundi));
-    if (mnozilac === 3) tekst = `${R.superPitanje()} ${tekst}`;
+      : R.pitanje(this.pitanjeURundi, p.tekst, p.opcije, this._poslednje(this.pitanjeURundi), zlatnoUGovoru);
+    if (superPit) tekst = `${R.superPitanje()} ${tekst}`;
     this._fazaSaGovorom(tekst, 'pitanje', this.config.vremeZaOdgovor);
   }
 
@@ -399,9 +436,13 @@ export class Igra extends EventEmitter {
     const t = this.trenutno;
     const prvi = t.tacni[0] || null;
     let tekst = R.rezultat(SLOVA[t.tacan], t.opcije[t.tacan], prvi, t.tacni.length, this.config.poeniZaPrvog);
-    // poziv na tapkanje ide u istu rečenicu (ne može da se izgubi u redu čekanja)
+    const najboljiNiz = this._obradiNizove(t);
+    if (najboljiNiz) tekst += ` ${R.niz(najboljiNiz.ime, najboljiNiz.broj, najboljiNiz.bonus)}`;
+    // zanimljivost ili poziv na bonus ide u istu rečenicu (ne može da se izgubi u redu čekanja)
     const imaBonus = this.config.poenaPoCoinu > 0 || (this.config.tapkanjaZaPoen > 0 && this.config.poenaZaTapkanje > 0);
-    if (imaBonus && Math.random() < 0.8) {
+    if (t.zanimljivost && !najboljiNiz && Math.random() < 0.75) {
+      tekst += ` ${R.zanimljivost(t.zanimljivost)}`;
+    } else if (imaBonus && Math.random() < (najboljiNiz ? 0.4 : 0.8)) {
       tekst += ` ${R.pozivNaBonus(this.config)}`;
     }
     this._fazaSaGovorom(tekst, 'rezultat', this.config.pauzaPosleOdgovora);

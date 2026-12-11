@@ -198,10 +198,11 @@ test('pobednik runde i rang runde', () => {
   assert.equal(igra.faza, 'krajRunde');
   const s = igra.stanje();
   assert.equal(s.pobednikRunde.ime, 'pera');
-  assert.equal(s.pobednikRunde.runda, 300);
+  // 3 pitanja po 100 + zlatno pitanje (još 100) + bonus za niz od 3 tačna (50)
+  assert.equal(s.pobednikRunde.runda, 450);
   sat.pomeri(30_000);
   assert.equal(igra.stanje().tabelaRunde.length, 0, 'poeni runde se nuluju');
-  assert.equal(igra.tabela()[0].poeni, 300, 'ukupni poeni ostaju');
+  assert.equal(igra.tabela()[0].poeni, 450, 'ukupni poeni ostaju');
 });
 
 test('deljenje: +5 poena, ista osoba najviše jednom u 60 s, 0 = isključeno', () => {
@@ -222,6 +223,7 @@ test('deljenje: +5 poena, ista osoba najviše jednom u 60 s, 0 = isključeno', (
 test('promena podešavanja uživo važi od sledećeg pitanja', () => {
   const cfg = { ...CFG };
   const { igra, sat } = novaIgra(cfg);
+  igra._zlatnoBr = () => 0; // bez zlatnog pitanja u ovom testu
   igra.start(); sat.pomeri(12_000);
   cfg.vremeZaOdgovor = 40; cfg.poeniZaPrvog = 200;
   sat.pomeri(20_000); assert.equal(igra.faza, 'rezultat', 'tekuće pitanje zadržava staro vreme');
@@ -283,4 +285,33 @@ test('tabela na ekranu je po rundi, ukupno se čuva posebno', () => {
   const st = igra.stanje();
   assert.equal(st.tabela.length, 0, 'nova runda kreće od nule');
   assert.equal(st.tabelaUkupno[0].ime, 'Ana');
+});
+
+test('zlatno pitanje: jednom u rundi, nikad prvo, dupli poeni', () => {
+  const { igra, sat } = novaIgra({ ...CFG, pitanjaPoRundi: 5, ciljCoina: 0 });
+  igra.start(); sat.pomeri(12_000);
+  const posebna = [];
+  for (let i = 0; i < 5; i++) {
+    posebna.push(igra.trenutno.posebno);
+    sat.pomeri(CFG.vremeZaOdgovor * 1000); sat.pomeri(CFG.pauzaPosleOdgovora * 1000);
+  }
+  assert.equal(posebna.filter((x) => x === 2).length, 1);
+  assert.equal(posebna[0], 1);
+});
+
+test('teža pitanja nose više poena, niz od 3 tačna daje bonus', () => {
+  const { igra, sat, govor } = novaIgra({ ...CFG, pitanjaPoRundi: 10, ciljCoina: 0 });
+  igra.zlatnoSeme = 0; // zlatno pitanje na poziciji 2 + (5 % 9) = 7
+  igra.start(); sat.pomeri(12_000);
+  igra.trenutno.tezina = 3; igra.trenutno.mnozilac = 2;
+  igra.komentar(k('Ana'), SL[igra.trenutno.tacan]);
+  assert.equal(igra.trenutno.tacni[0].poeni, 200);
+  for (let i = 0; i < 2; i++) {
+    sat.pomeri(CFG.vremeZaOdgovor * 1000); sat.pomeri(CFG.pauzaPosleOdgovora * 1000);
+    igra.komentar(k('Ana'), SL[igra.trenutno.tacan]);
+  }
+  const pre = igra.igraci.get('Ana').ukupno;
+  sat.pomeri(CFG.vremeZaOdgovor * 1000);
+  assert.equal(igra.igraci.get('Ana').ukupno - pre, 50, 'bonus za niz = pola poena za prvog');
+  assert.ok(/za redom|zaredom/.test(govor.at(-1).tekst));
 });

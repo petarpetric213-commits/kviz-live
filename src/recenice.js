@@ -10,8 +10,10 @@ export function dobrodoslica(config) {
   ]);
 }
 
-export function pitanje(br, tekstPitanja, opcije, poslednje) {
-  const uvod = poslednje
+export function pitanje(br, tekstPitanja, opcije, poslednje, zlatno = false) {
+  const uvod = zlatno
+    ? nasumicno(['Zlatno pitanje! Duplo više poena!', 'Ovo je ZLATNO pitanje, vredi dupli poene!'])
+    : poslednje
     ? nasumicno(['Poslednje pitanje u ovoj rundi!', 'I evo poslednjeg pitanja runde!'])
     : br === 1
       ? nasumicno(['Prvo pitanje!', 'Krećemo! Pitanje broj 1.', 'Pažnja, prvo pitanje!'])
@@ -21,6 +23,7 @@ export function pitanje(br, tekstPitanja, opcije, poslednje) {
 }
 
 export function rezultat(tacnoSlovo, tacnoTekst, prvi, brojTacnih, poeniZaPrvog = 100) {
+  if (prvi?.poeni) poeniZaPrvog = prvi.poeni;
   const odgovor = `Tačan odgovor je ${tacnoSlovo}, ${tacnoTekst}!`;
   if (!prvi) {
     return `${odgovor} ${nasumicno([
@@ -105,4 +108,16 @@ export function ciljDostignut(cilj) {
     `Bravo! Zajedno ste skupili ${cilj} coina! Hvala svima! Sledeće pitanje vredi TROSTRUKE poene!`,
     `Cilj od ${cilj} coina je ispunjen! Hvala vam! Spremite se, sledeće pitanje je SUPER pitanje, tri puta više poena!`,
   ]);
+}
+
+export function niz(ime, broj, bonus) {
+  const i = imeZaGovor(ime);
+  return nasumicno([
+    `${i} je u nizu, ${broj} tačna za redom! Bonus ${bonus} poena!`,
+    `Neverovatno, ${i} ima ${broj} tačna odgovora zaredom! Plus ${bonus} bonus poena!`,
+  ]);
+}
+
+export function zanimljivost(z) {
+  return `Da li ste znali? ${z}`;
 }
