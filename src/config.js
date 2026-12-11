@@ -11,6 +11,27 @@ const primer = path.join(KOREN, 'podesavanja.primer.env');
 const izvor = fs.existsSync(glavni) ? glavni : primer;
 const ucitano = dotenv.parse(fs.readFileSync(izvor, 'utf8').replace(/^\uFEFF/, ''));
 
+/**
+ * Verzija 2 bodovanja: manje poena za odgovore i tapkanje, više za poklone.
+ * Ko još ima stare podrazumevane vrednosti u podesavanja.env, dobija nove
+ * (ono što je sam menjao ostaje kako je upisao).
+ */
+const STARO_U_NOVO = {
+  POENI_ZA_PRVOG: ['100', '50'],
+  POENI_KORAK: ['10', '5'],
+  POENI_MINIMUM: ['10', '5'],
+  TAPKANJA_ZA_POEN: ['10', '20'],
+  POENA_PO_COINU: ['1', '10'],
+  MAKS_POENA_PO_POKLONU: ['100', '0'],
+};
+export const promenjenoNaV2 = [];
+if (izvor === glavni && !ucitano.VERZIJA_BODOVANJA) {
+  for (const [env, [staro, novo]] of Object.entries(STARO_U_NOVO)) {
+    if (String(ucitano[env] ?? '').trim() === staro) { ucitano[env] = novo; promenjenoNaV2.push(`${env}=${novo}`); }
+  }
+  ucitano.VERZIJA_BODOVANJA = '2';
+}
+
 
 /**
  * Podešavanja koja se mogu menjati i uživo, sa kontrolne table.
@@ -21,13 +42,13 @@ export const PODESIVO = {
   pauzaPosleOdgovora:  { env: 'PAUZA_POSLE_ODGOVORA', podr: 25, min: 3, max: 300, grupa: 'Vreme', opis: 'Bonus vreme posle tačnog odgovora (sekundi)' },
   pitanjaPoRundi:      { env: 'PITANJA_PO_RUNDI', podr: 10, min: 1, max: 100, grupa: 'Vreme', opis: 'Pitanja u jednoj rundi' },
   pauzaPosleRunde:     { env: 'PAUZA_POSLE_RUNDE', podr: 30, min: 3, max: 600, grupa: 'Vreme', opis: 'Pauza posle runde (sekundi)' },
-  poeniZaPrvog:        { env: 'POENI_ZA_PRVOG', podr: 100, min: 1, max: 100000, grupa: 'Poeni za odgovor', opis: 'Poeni za prvi tačan odgovor' },
-  poeniKorak:          { env: 'POENI_KORAK', podr: 10, min: 0, max: 100000, grupa: 'Poeni za odgovor', opis: 'Za koliko manje dobija svaki sledeći' },
-  poeniMinimum:        { env: 'POENI_MINIMUM', podr: 10, min: 0, max: 100000, grupa: 'Poeni za odgovor', opis: 'Najmanje poena za tačan odgovor' },
-  tapkanjaZaPoen:      { env: 'TAPKANJA_ZA_POEN', podr: 10, min: 1, max: 100000, grupa: 'Bonusi', opis: 'Koliko tapkanja treba' },
+  poeniZaPrvog:        { env: 'POENI_ZA_PRVOG', podr: 50, min: 1, max: 100000, grupa: 'Poeni za odgovor', opis: 'Poeni za prvi tačan odgovor' },
+  poeniKorak:          { env: 'POENI_KORAK', podr: 5, min: 0, max: 100000, grupa: 'Poeni za odgovor', opis: 'Za koliko manje dobija svaki sledeći' },
+  poeniMinimum:        { env: 'POENI_MINIMUM', podr: 5, min: 0, max: 100000, grupa: 'Poeni za odgovor', opis: 'Najmanje poena za tačan odgovor' },
+  tapkanjaZaPoen:      { env: 'TAPKANJA_ZA_POEN', podr: 20, min: 1, max: 100000, grupa: 'Bonusi', opis: 'Koliko tapkanja treba' },
   poenaZaTapkanje:     { env: 'POENA_ZA_TAPKANJE', podr: 1, min: 0, max: 100000, grupa: 'Bonusi', opis: '… za koliko poena' },
-  poenaPoCoinu:        { env: 'POENA_PO_COINU', podr: 1, min: 0, max: 1000, grupa: 'Bonusi', opis: 'Poena za 1 coin iz poklona', decimalno: true },
-  maksPoenaPoPoklonu:  { env: 'MAKS_POENA_PO_POKLONU', podr: 100, min: 0, max: 1000000, grupa: 'Bonusi', opis: 'Najviše poena po poklonu (0 = bez ograničenja)' },
+  poenaPoCoinu:        { env: 'POENA_PO_COINU', podr: 10, min: 0, max: 1000, grupa: 'Bonusi', opis: 'Poena za 1 coin iz poklona', decimalno: true },
+  maksPoenaPoPoklonu:  { env: 'MAKS_POENA_PO_POKLONU', podr: 0, min: 0, max: 1000000, grupa: 'Bonusi', opis: 'Najviše poena po poklonu (0 = bez ograničenja)' },
   poenaZaDeljenje:     { env: 'POENA_ZA_DELJENJE', podr: 5, min: 0, max: 100000, grupa: 'Bonusi', opis: 'Poena za deljenje (share) live-a (0 = isključeno)' },
   deljenjeRazmak:      { env: 'DELJENJE_RAZMAK', podr: 60, min: 0, max: 3600, grupa: 'Bonusi', opis: 'Ista osoba dobija poene za deljenje najviše jednom na svakih … sekundi' },
 };
@@ -70,6 +91,13 @@ export const config = {
   port: broj('PORT', 3000, { min: 1, max: 65535 }),
   zahvaljujNaPoklonima: daNe('ZAHVALJUJ_NA_POKLONIMA', true),
 };
+
+if (izvor === glavni && !/^VERZIJA_BODOVANJA=/m.test(fs.readFileSync(glavni, 'utf8'))) {
+  upisiRedove({
+    ...Object.fromEntries(promenjenoNaV2.map((r) => r.split('='))),
+    VERZIJA_BODOVANJA: '2',
+  });
+}
 
 /**
  * Menja podešavanja uživo (sa kontrolne table) i upisuje ih u podesavanja.env.

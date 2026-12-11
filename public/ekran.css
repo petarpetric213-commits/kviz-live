@@ -35,8 +35,36 @@ body.providno { background: transparent; }
 .satTekst small { font-size: 19px; font-weight: 800; color: #5a3a1e; margin-top: 2px; }
 @keyframes puls { from { transform: scale(1); } to { transform: scale(1.12); } }
 
+/* ---------------- pokloni (pri vrhu) ---------------- */
+#poklonTraka { top: 228px; left: 30px; width: 1020px; height: 82px; border-radius: 18px; border: 5px solid #3e2410; overflow: hidden;
+  background: linear-gradient(90deg, #b8202b, #e5532f 45%, #f2a516); box-shadow: 0 8px 14px rgba(0,0,0,.35); color: #fff; }
+#poklonTraka::before { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.35) 45%, transparent 60%);
+  transform: translateX(-100%); animation: odsjaj 4s ease-in-out infinite; pointer-events: none; }
+@keyframes odsjaj { 0%, 55% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+#ptInfo, #ptNovi { position: absolute; inset: 0; display: flex; align-items: center; gap: 14px; padding: 0 22px 0 14px; transition: opacity .3s, transform .3s; }
+.ptIkona { font-style: normal; font-size: 52px; flex: none; animation: skok 1.6s ease-in-out infinite; }
+@keyframes skok { 0%, 70%, 100% { transform: translateY(0) rotate(0); } 80% { transform: translateY(-8px) rotate(-10deg); } 90% { transform: translateY(0) rotate(8deg); } }
+.ptTekst { flex: 1; min-width: 0; }
+.ptTekst b { display: block; font-size: 34px; font-weight: 900; letter-spacing: .5px; text-shadow: 0 3px 0 rgba(62,36,16,.55); white-space: nowrap; }
+.ptTekst small { display: block; font-size: 21px; font-weight: 800; opacity: .95; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#ptDesno { flex: none; max-width: 330px; display: flex; align-items: center; gap: 10px; background: rgba(62,36,16,.35); border-radius: 14px; padding: 6px 14px 6px 8px; }
+#ptDesno:empty { display: none; }
+#ptDesno .av { width: 46px; height: 46px; font-size: 22px; border-color: #ffe27a; }
+#ptDesno span { min-width: 0; font-size: 18px; font-weight: 800; line-height: 1.15; }
+#ptDesno span b { display: block; font-size: 24px; color: #ffe27a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 250px; }
+#ptNovi { opacity: 0; transform: translateY(100%); background: linear-gradient(90deg, #f2a516, #ffd54a); color: #3e2410; }
+#poklonTraka.novi #ptNovi { opacity: 1; transform: none; }
+#poklonTraka.novi #ptInfo { opacity: 0; transform: translateY(-100%); }
+#poklonTraka.novi { animation: tresi .5s ease-in-out 2; box-shadow: 0 0 40px rgba(255,213,74,.95), 0 8px 14px rgba(0,0,0,.35); }
+@keyframes tresi { 0%, 100% { transform: none; } 25% { transform: rotate(-1deg) scale(1.02); } 75% { transform: rotate(1deg) scale(1.02); } }
+#ptNovi .av { width: 58px; height: 58px; font-size: 26px; border-color: #3e2410; }
+#ptNovi .ptIme { flex: 1; min-width: 0; }
+#ptNovi .ptIme b { display: block; font-size: 32px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#ptNovi .ptIme small { display: block; font-size: 22px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#ptNovi .ptPoeni { flex: none; font-size: 46px; font-weight: 900; color: #b8202b; text-shadow: 0 3px 0 rgba(255,255,255,.6); }
+
 /* ---------------- tabla ---------------- */
-#tabla { top: 240px; left: 30px; width: 1020px; height: 470px; border-radius: 12px;
+#tabla { top: 322px; left: 30px; width: 1020px; height: 456px; border-radius: 12px;
   border: 22px solid #8a5a2b; box-shadow: inset 0 0 0 4px #6b4220, 0 14px 22px rgba(0,0,0,.4);
   background: radial-gradient(ellipse at 40% 30%, #3f6b52, #2a4d3a 70%); color: #f4f4ec; }
 .sloj { position: absolute; inset: 0; padding: 26px 36px; display: none; flex-direction: column; justify-content: center; }
@@ -79,10 +107,10 @@ body.providno { background: transparent; }
 #kreda i.zuta { left: 76px; background: #ffe27a; }
 
 /* ---------------- oglasna tabla ---------------- */
-#pluta { top: 750px; left: 30px; width: 1020px; height: 560px; border-radius: 12px; border: 18px solid #6b4220;
+#pluta { top: 796px; left: 30px; width: 1020px; height: 528px; border-radius: 12px; border: 18px solid #6b4220;
   background: radial-gradient(circle at 20% 30%, #d9a66a 0 2px, transparent 3px) 0 0/26px 26px, #c48a4f; box-shadow: 0 14px 22px rgba(0,0,0,.4); }
 
-#ceduljice { top: 780px; left: 70px; width: 440px; }
+#ceduljice { top: 822px; left: 70px; width: 440px; }
 .cedNaslov { font-size: 32px; font-weight: 900; color: #fff; background: #2a4d3a; padding: 10px 20px; border-radius: 10px; display: inline-block; transform: rotate(-2deg); box-shadow: 0 6px 10px rgba(0,0,0,.3); }
 .ced { position: relative; background: #fff27a; margin-top: 20px; padding: 14px 18px; display: flex; align-items: center; gap: 14px; box-shadow: 0 8px 12px rgba(0,0,0,.3); color: #3a2a10; animation: zakaci .4s ease-out; }
 .ced:nth-child(2) { background: #ffd0e0; } .ced:nth-child(3) { background: #c9f0ff; }
@@ -97,11 +125,11 @@ body.providno { background: transparent; }
 .av { width: 58px; height: 58px; border-radius: 50%; flex: none; object-fit: cover; display: grid; place-items: center; font-size: 28px; font-weight: 900; color: #fff; border: 3px solid rgba(0,0,0,.15); }
 .pin { position: absolute; top: -12px; left: 50%; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff8a8a, #c41e1e); box-shadow: 0 3px 4px rgba(0,0,0,.4); z-index: 2; }
 
-#papir { top: 790px; right: 70px; width: 450px; height: 490px;
-  background: linear-gradient(90deg, transparent 58px, #f19999 58px 61px, transparent 61px), repeating-linear-gradient(#fffef8 0 41px, #b9d3ee 41px 43px);
+#papir { top: 826px; right: 70px; width: 450px; height: 476px;
+  background: linear-gradient(90deg, transparent 58px, #f19999 58px 61px, transparent 61px), repeating-linear-gradient(#fffef8 0 39px, #b9d3ee 39px 41px);
   box-shadow: 0 10px 14px rgba(0,0,0,.35); transform: rotate(1.5deg); padding: 16px 22px 0 72px; color: #22305a; }
-#papir h2 { margin: 0 0 6px; font-size: 32px; font-weight: 900; line-height: 41px; }
-.red { display: flex; font-size: 27px; font-weight: 700; line-height: 43px; transition: background .5s; }
+#papir h2 { margin: 0 0 4px; font-size: 32px; font-weight: 900; line-height: 41px; }
+.red { display: flex; font-size: 27px; font-weight: 700; line-height: 41px; transition: background .5s; }
 .red span.n { width: 46px; flex: none; }
 .red span.i { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 10px; }
 .red b { color: #c62f2f; }

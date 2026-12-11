@@ -137,16 +137,24 @@ let radi = false;
 let govoriDo = 0;
 let brojacGovora = 0;
 
-let generacija = 0; // raste sa svakim novim pitanjem/rezultatom
+let generacija = 0;
+let stigloNovo = null; // javlja redu da je stiglo novo pitanje dok se pravi zahvalnica // raste sa svakim novim pitanjem/rezultatom
 
+/**
+ * prioritet: 'visok' (pitanje, rezultat…), 'zahvalnica' (pokloni – nikad se ne preskače,
+ * ali ne prekida pitanje; izgovori se odmah posle), 'nizak' (preskače se kad je Sova zauzeta).
+ */
 function dodajGovor(tekst, prioritet = 'visok', prekini = false, kreni = null) {
   if (!tekst) return;
   if (prekini) {
-    // novo pitanje/rezultat: sve što još čeka u redu je zastarelo
-    red.length = 0;
+    // novo pitanje/rezultat: sve što još čeka u redu je zastarelo (osim zahvalnica)
+    for (let i = red.length - 1; i >= 0; i--) if (red[i].prioritet !== 'zahvalnica') red.splice(i, 1);
     generacija += 1;
     if (glas.ukljucen) zadrziStanje(kreni);
     else if (kreni) kreni();
+    red.unshift({ tekst, prioritet, prekini, generacija });
+    if (stigloNovo) stigloNovo();
+    return obradiRed();
   }
   if (prioritet === 'nizak') {
     const zauzeto = govoriDo - Date.now() > 3000 || red.some((g) => g.prioritet === 'visok');
@@ -165,9 +173,19 @@ async function obradiRed() {
   try {
     while (red.length) {
       const g = red.shift();
-      const audio = await glas.izgovori(g.tekst);
+      const gen = generacija;
+      // dok se pravi glas za zahvalnicu, novo pitanje ne sme da čeka: ono ide prvo,
+      // a zahvalnica odmah posle njega
+      const audio = g.prioritet === 'zahvalnica'
+        ? await Promise.race([glas.izgovori(g.tekst), new Promise((r) => { stigloNovo = () => r('novo'); })])
+        : await glas.izgovori(g.tekst);
+      stigloNovo = null;
+      if (audio === 'novo' || (g.prioritet === 'zahvalnica' && gen !== generacija && red[0]?.prekini)) {
+        red.splice(red[0]?.prekini ? 1 : 0, 0, g);
+        continue;
+      }
       // dok se glas pravio, već je stiglo novo pitanje/rezultat – ovo je zastarelo
-      if (g.generacija !== generacija) continue;
+      if (g.generacija !== generacija && g.prioritet !== 'zahvalnica') continue;
       const trajanje = audio ? trajanjeMp3(audio) : Math.min(12, 1.2 + g.tekst.length * 0.065);
       govoriDo = (g.prekini ? Date.now() : Math.max(govoriDo, Date.now())) + trajanje * 1000;
       svima({
@@ -197,12 +215,20 @@ function zakaziZahvalnicu(ime, poklon, poeni) {
     zahvalnicaTajmer = null;
     const lista = pokloniZaZahvalnicu;
     pokloniZaZahvalnicu = [];
-    const imena = [...new Set(lista.map((p) => p.ime))];
-    const tekst = imena.length === 1
-      ? R.hvalaNaPoklonu(imena[0], lista[lista.length - 1].poklon, lista.filter((p) => p.ime === imena[0]).reduce((s, p) => s + p.poeni, 0))
-      : R.hvalaNaPoklonimaVise(imena);
-    dodajGovor(tekst, 'nizak');
-  }, 3500);
+    // zbir po osobi (ista osoba može poslati više poklona za redom)
+    const poOsobi = new Map();
+    for (const p of lista) {
+      const x = poOsobi.get(p.ime) || { ime: p.ime, poeni: 0, poklon: p.poklon };
+      x.poeni += p.poeni;
+      x.poklon = p.poklon;
+      poOsobi.set(p.ime, x);
+    }
+    const osobe = [...poOsobi.values()].sort((a, b) => b.poeni - a.poeni);
+    const tekst = osobe.length === 1
+      ? R.hvalaNaPoklonu(osobe[0].ime, osobe[0].poklon, osobe[0].poeni)
+      : R.hvalaNaPoklonimaVise(osobe);
+    dodajGovor(tekst, 'zahvalnica');
+  }, 2500);
 }
 
 // ------------------------------------------------------------------ povezivanje delova

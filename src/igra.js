@@ -227,6 +227,7 @@ export class Igra extends EventEmitter {
       tabelaRunde: this.tabela('runda', 3),
       pobednikRunde: this.faza === 'krajRunde' ? this.poslednjiPobednikRunde : null,
       brojIgraca: this.igraci.size,
+      topDonator: this._topDonator(),
       podesavanja: {
         nazivKviza: this.config.nazivKviza,
         imeVoditelja: this.config.imeVoditelja,
@@ -279,6 +280,14 @@ export class Igra extends EventEmitter {
       this._postaviFazu(faza, sekundi);
     };
     this.emit('govor', { tekst, prioritet: 'visok', prekini: true, kreni });
+  }
+
+  _topDonator() {
+    let top = null;
+    for (const ig of this.igraci.values()) {
+      if (ig.bonusPoklon > 0 && (!top || ig.bonusPoklon > top.bonusPoklon)) top = ig;
+    }
+    return top ? { ime: top.ime, avatar: top.avatar, poeni: top.bonusPoklon } : null;
   }
 
   _postaviFazu(faza, sekundi) {
@@ -360,7 +369,8 @@ export class Igra extends EventEmitter {
     const prvi = t.tacni[0] || null;
     let tekst = R.rezultat(SLOVA[t.tacan], t.opcije[t.tacan], prvi, t.tacni.length, this.config.poeniZaPrvog);
     // poziv na tapkanje ide u istu rečenicu (ne može da se izgubi u redu čekanja)
-    if (this.config.tapkanjaZaPoen > 0 && this.config.poenaZaTapkanje > 0 && Math.random() < 0.6) {
+    const imaBonus = this.config.poenaPoCoinu > 0 || (this.config.tapkanjaZaPoen > 0 && this.config.poenaZaTapkanje > 0);
+    if (imaBonus && Math.random() < 0.8) {
       tekst += ` ${R.pozivNaBonus(this.config)}`;
     }
     this._fazaSaGovorom(tekst, 'rezultat', this.config.pauzaPosleOdgovora);

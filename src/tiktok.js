@@ -28,12 +28,22 @@ export function brojTapkanjaIz(data) {
  * gotovo=false znači da je niz (combo) još u toku – takav događaj se preskače,
  * a broji se tek kad niz završi (repeatEnd), sa konačnim brojem ponavljanja.
  */
+// najčešći TikTok pokloni na srpskom (ostali ostaju kako ih TikTok šalje)
+const PREVOD_POKLONA = {
+  rose: 'Ruža', 'finger heart': 'Srce', 'heart me': 'Srce', 'ice cream cone': 'Sladoled', doughnut: 'Krofna',
+  perfume: 'Parfem', hat: 'Šešir', 'hand hearts': 'Srce rukama', 'heart': 'Srce', 'love you': 'Volim te',
+  lion: 'Lav', universe: 'Univerzum', galaxy: 'Galaksija', 'sports car': 'Sportski auto', 'corgi': 'Kuca',
+  'cap': 'Kapa', 'sunglasses': 'Naočare', 'coffee': 'Kafa', 'cake': 'Torta', 'balloon': 'Balon',
+  'mirror': 'Ogledalo', 'butterfly': 'Leptir', 'swan': 'Labud', 'train': 'Voz', 'rocket': 'Raketa',
+};
+
 export function poklonIz(data) {
   const g = data?.giftDetails || data?.gift || data?.extendedGiftInfo || {};
   const tip = Number(g.giftType ?? g.type ?? 0);
   const cena = Number(g.diamondCount ?? data?.extendedGiftInfo?.diamond_count ?? 0) || 0;
   const kolicina = Math.max(1, Number(data?.repeatCount ?? 1) || 1);
-  const ime = g.giftName || g.name || data?.extendedGiftInfo?.name || 'poklon';
+  const engleski = g.giftName || g.name || data?.extendedGiftInfo?.name || 'poklon';
+  const ime = PREVOD_POKLONA[String(engleski).toLowerCase()] || engleski;
   const gotovo = !(tip === 1 && !data?.repeatEnd);
   return { ime, coins: cena * kolicina, gotovo };
 }

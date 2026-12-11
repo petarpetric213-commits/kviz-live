@@ -65,14 +65,28 @@
     const imaDeljenje = p.poenaZaDeljenje > 0;
     $('bTapPoeni').textContent = `+${poena(p.poenaZaTapkanje)}`;
     $('bTap').textContent = `za ${p.tapkanjaZaPoen} tapkanja`;
-    $('bCoin').textContent = `1 coin = ${poena(p.poenaPoCoinu)}`;
-    $('bMaks').textContent = p.maksPoenaPoPoklonu > 0 ? `do ${p.maksPoenaPoPoklonu} po poklonu` : 'za svaki poklon';
+    $('bCoin').textContent = `+${poena(p.poenaPoCoinu)}`;
+    $('bMaks').textContent = p.maksPoenaPoPoklonu > 0 ? `po coinu (do ${p.maksPoenaPoPoklonu})` : 'za svaki coin poklona';
     $('bDeljenje').textContent = `+${poena(p.poenaZaDeljenje)}`;
     $('bDeljenjeKutija').style.display = imaDeljenje ? '' : 'none';
     $('pravBonus').textContent = imaDeljenje
-      ? '👆 Tapkanje, 🎁 pokloni i 🔁 deljenje = bonus poeni'
-      : '👆 Tapkanje i 🎁 pokloni donose bonus poene';
+      ? '🎁 Pokloni, 👆 tapkanje i 🔁 deljenje = bonus poeni'
+      : '🎁 Pokloni i 👆 tapkanje donose bonus poene';
     $('bonus').classList.toggle('sija', s.faza === 'rezultat' && !s.pauzirano);
+
+    // poklon traka pri vrhu
+    const ruza = p.poenaPoCoinu;
+    $('ptPravilo').textContent = ruza > 0
+      ? `1 coin = ${poena(ruza)} · važi odmah, i bez tačnog odgovora!`
+      : 'Hvala vam na svakom poklonu!';
+    const td = s.topDonator;
+    const tdKljuc = td ? `${td.ime}|${td.poeni}|${td.avatar || ''}` : `ruza|${ruza}`;
+    if ($('ptDesno').dataset.k !== tdKljuc) {
+      $('ptDesno').dataset.k = tdKljuc;
+      $('ptDesno').innerHTML = td
+        ? `${avatarHtml(td.ime, td.avatar)}<span>👑 Top donator<b>${esc(td.ime)}</b></span>`
+        : (ruza > 0 ? `<span style="font-size:24px">🌹 Ruža = <b style="display:inline">+${poena(ruza)}</b></span>` : '');
+    }
 
     // brojač pitanja
     if (s.faza === 'pitanje' || s.faza === 'rezultat') {
@@ -124,7 +138,7 @@
     const u = $('uputstvo');
     if (otkriveno) {
       u.className = 'bonusPoruka';
-      u.textContent = s.podesavanja.poenaZaDeljenje > 0 ? '⏱️ Vreme za bonus! Tapkaj ekran i podeli live!' : '⏱️ Vreme za bonus! Tapkaj ekran i skupljaj poene!';
+      u.textContent = s.podesavanja.poenaPoCoinu > 0 ? '⏱️ Vreme za bonus! 🎁 Poklon = poeni odmah, 👆 tapkaj ekran!' : '⏱️ Vreme za bonus! Tapkaj ekran i skupljaj poene!';
     } else {
       u.className = '';
       const drugi = Math.max(0, p.poeniZaPrvog - p.poeniKorak);
@@ -215,8 +229,47 @@
 
   // ---------------------------------------------------------------- obaveštenja (bonusi)
   const aktivnaObav = new Map();
+  // pokloni se prikazuju velikim slovima u traci pri vrhu, jedan po jedan
+  const redPoklona = [];
+  let poklonPrikaz = null;
+  function prikaziPoklon(o) {
+    // ista osoba šalje više poklona za redom → saberi u jedan prikaz
+    const isti = (poklonPrikaz && poklonPrikaz.ime === o.ime && poklonPrikaz.poklon === o.poklon) ? poklonPrikaz
+      : redPoklona.find((x) => x.ime === o.ime && x.poklon === o.poklon);
+    if (isti) {
+      isti.poeni += o.poeni; isti.komada += 1;
+      if (isti === poklonPrikaz) { crtajPoklon(isti); produziPoklon(); }
+      return;
+    }
+    redPoklona.push({ ...o, komada: 1 });
+    if (!poklonPrikaz) sledeciPoklon();
+  }
+  function crtajPoklon(x) {
+    $('ptNovi').innerHTML = `${avatarHtml(x.ime, x.avatar)}
+      <div class="ptIme"><b>${esc(x.ime)}</b><small>🎁 poklon: ${esc(x.poklon || 'poklon')}${x.komada > 1 ? ` ×${x.komada}` : ''} · hvala! ❤️</small></div>
+      <div class="ptPoeni">+${x.poeni}</div>`;
+  }
+  let poklonTajmer = null;
+  function produziPoklon() {
+    clearTimeout(poklonTajmer);
+    poklonTajmer = setTimeout(() => {
+      $('poklonTraka').classList.remove('novi');
+      poklonPrikaz = null;
+      setTimeout(sledeciPoklon, 400);
+    }, redPoklona.length ? 3500 : 5500);
+  }
+  function sledeciPoklon() {
+    if (poklonPrikaz || !redPoklona.length) return;
+    poklonPrikaz = redPoklona.shift();
+    crtajPoklon(poklonPrikaz);
+    const t = $('poklonTraka');
+    t.classList.remove('novi'); void t.offsetWidth; t.classList.add('novi');
+    produziPoklon();
+  }
+
   function obavestenje(o) {
     if (o.tip === 'info') return;
+    if (o.tip === 'poklon') return prikaziPoklon(o);
     const kljuc = `${o.tip}:${o.ime}`;
     const box = $('obavestenja');
     let st = aktivnaObav.get(kljuc);
@@ -277,12 +330,21 @@
     debug.primljeno++;
     // novo pitanje/rezultat: Sova odmah prekida staru rečenicu i čita novo
     if (g.prekini) {
+      // zahvalnice za poklone se nikad ne gube: ponove se odmah posle pitanja
+      const zahvalnice = red.filter((x) => x.prioritet === 'zahvalnica');
+      const prekinuta = trenutniGovor?.prioritet === 'zahvalnica' ? trenutniGovor : null;
       red.length = 0;
       if (trenutniGovor && trenutniPrekid) trenutniPrekid();
+      red.push(g);
+      if (prekinuta) red.push(prekinuta);
+      red.push(...zahvalnice);
+      if (!trenutniGovor) sledeciGovor();
+      return;
     }
-    // nova važna rečenica (pitanje, rezultat…) izbacuje sve što još čeka u redu,
-    // da Sova nikad ne kasni za ekranom (npr. ne čita staro pitanje dok je već rezultat)
-    if (g.prioritet !== 'nizak') red.length = 0;
+    // nova važna rečenica izbacuje nevažne koje još čekaju, da Sova ne kasni za ekranom
+    if (g.prioritet !== 'nizak') {
+      for (let i = red.length - 1; i >= 0; i--) if (red[i].prioritet === 'nizak') red.splice(i, 1);
+    }
     red.push(g);
     if (!trenutniGovor) sledeciGovor();
   }

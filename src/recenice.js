@@ -13,7 +13,9 @@ export function dobrodoslica(config) {
 export function pitanje(br, tekstPitanja, opcije, poslednje) {
   const uvod = poslednje
     ? nasumicno(['Poslednje pitanje u ovoj rundi!', 'I evo poslednjeg pitanja runde!'])
-    : nasumicno([`Pitanje broj ${br}.`, `Pitanje ${br}.`, `Idemo dalje, pitanje ${br}.`, `Pažnja, pitanje ${br}.`]);
+    : br === 1
+      ? nasumicno(['Prvo pitanje!', 'Krećemo! Pitanje broj 1.', 'Pažnja, prvo pitanje!'])
+      : nasumicno([`Pitanje broj ${br}.`, `Pitanje ${br}.`, `Idemo dalje, pitanje ${br}.`, `Pažnja, pitanje ${br}.`]);
   const ponudjeno = opcije.map((o, i) => `${SLOVA[i]}: ${o}`).join('. ');
   return `${uvod} ${tekstPitanja} ${ponudjeno}.`;
 }
@@ -44,6 +46,15 @@ export function pozivNaBonus(config) {
     `Mala pauza! Ko tapka ekran, skuplja dodatne poene za tabelu.`,
     `Sledeće pitanje stiže uskoro. Tapkanje ekrana vam donosi bonus poene!`,
   ];
+  if (config.poenaPoCoinu > 0) {
+    const p = Math.round(config.poenaPoCoinu * 100) / 100;
+    const ruza = p === 1 ? 'jedan poen' : `${p} poena`;
+    recenice.push(
+      `Pošaljite poklon i odmah dobijate poene, i bez tačnog odgovora! Jedna ruža je ${ruza}!`,
+      `Pokloni donose najviše poena! Svaki coin je ${ruza}, odmah na vašem računu!`,
+      `Želite na vrh tabele? Pošaljite poklon! Svaki coin vredi ${ruza}!`,
+    );
+  }
   if (config.poenaZaDeljenje > 0) {
     recenice.push(
       `Podelite live sa drugarima! Deljenje vam donosi ${config.poenaZaDeljenje} poena.`,
@@ -65,15 +76,17 @@ export function krajRunde(runda, pobednik) {
 export function hvalaNaPoklonu(ime, poklon, poeni) {
   const i = imeZaGovor(ime);
   return nasumicno([
-    `Hvala ti ${i} na poklonu! Plus ${poeni} poena za tebe!`,
-    `${i}, hvala na poklonu ${poklon}! Dobijaš ${poeni} poena!`,
-    `Vau, ${i}, hvala ti! ${poeni} poena ide na tvoj račun!`,
+    `Hvala ti ${i} na poklonu ${poklon}! Plus ${poeni} poena za tebe!`,
+    `Stiže poklon ${poklon} od ${i}! Hvala ti puno! Dobijaš ${poeni} poena!`,
+    `Vau, ${i}, hvala ti na poklonu ${poklon}! ${poeni} poena ide na tvoj račun!`,
   ]);
 }
 
-export function hvalaNaPoklonimaVise(imena) {
-  const spisak = imena.slice(0, 3).map(imeZaGovor).join(', ');
-  return `Hvala na poklonima: ${spisak}! Bonus poeni su upisani!`;
+/** lista: [{ ime, poeni }] – više ljudi je poslalo poklone u isto vreme */
+export function hvalaNaPoklonimaVise(lista) {
+  const prvih = lista.slice(0, 4).map((x) => `${imeZaGovor(x.ime)}, plus ${x.poeni}`);
+  const ostali = lista.length > 4 ? ' i svima ostalima' : '';
+  return `Hvala vam na poklonima! ${prvih.join('! ')}${ostali}! Poeni su upisani!`;
 }
 
 export function pauza() {
