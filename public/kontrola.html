@@ -15,6 +15,12 @@
   h2 { margin: 0 0 12px; font-size: 18px; color: #ffe27a; }
   .status { display: grid; grid-template-columns: 150px 1fr; gap: 8px 12px; font-size: 15px; }
   .status b { font-weight: 700; }
+  .tiktokIme { margin-top: 14px; padding-top: 12px; border-top: 1px solid #ffffff22; }
+  .tiktokIme label { display: block; font-size: 14px; opacity: .8; margin-bottom: 6px; }
+  .tiktokIme div { display: flex; gap: 8px; }
+  .tiktokIme input { flex: 1; min-width: 0; font: inherit; font-size: 17px; padding: 10px 12px; border-radius: 10px; border: 2px solid #ffffff33; background: #0f2219; color: #fff; }
+  .tiktokIme input.prazno { border-color: #ffe27a; }
+  .tiktokIme small { display: block; margin-top: 6px; font-size: 13px; opacity: .75; min-height: 1em; }
   .ok { color: #7dff9b; } .lose { color: #ff8a8a; } .zuto { color: #ffe27a; }
   .dugmad { display: flex; flex-wrap: wrap; gap: 10px; }
   button { font: inherit; font-size: 16px; font-weight: 700; padding: 12px 16px; border-radius: 10px; border: none; cursor: pointer; background: #3f6b52; color: #fff; }
@@ -57,6 +63,11 @@
         <span>Igrača</span><b id="sIgraci">0</b>
         <span>Pitanja u banci</span><b id="sBanka">–</b>
         <span>Probni igrači</span><b id="sBot">isključeni</b>
+      </div>
+      <div class="tiktokIme">
+        <label for="tiktokIme">Tvoje TikTok ime (bez @)</label>
+        <div><input id="tiktokIme" placeholder="npr. balkancliip" autocomplete="off" spellcheck="false"><button id="dTikTok" class="zeleno">💾 Sačuvaj i poveži</button></div>
+        <small id="tiktokPoruka"></small>
       </div>
     </section>
 
@@ -152,6 +163,20 @@
 
   function esc(s) { return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
   function komanda(k, dodatno = {}) { if (ws?.readyState === 1) ws.send(JSON.stringify({ komanda: k, ...dodatno })); }
+  function sacuvajTikTok() {
+    const polje = $('tiktokIme');
+    const ime = polje.value.trim().replace(/^@+/, '');
+    polje.value = ime;
+    delete polje.dataset.menja;
+    komanda('tiktokIme', { ime });
+    $('tiktokPoruka').textContent = ime
+      ? `Sačuvano: @${ime}. Program se povezuje (dok nisi uživo piše da čeka live – to je u redu).`
+      : 'Ime je obrisano – radi samo probni režim.';
+    polje.blur();
+  }
+  $('dTikTok').addEventListener('click', sacuvajTikTok);
+  $('tiktokIme').addEventListener('input', (e) => { e.target.dataset.menja = '1'; });
+  $('tiktokIme').addEventListener('keydown', (e) => { if (e.key === 'Enter') sacuvajTikTok(); });
 
   document.querySelectorAll('[data-k]').forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.potvrda && !confirm(b.dataset.potvrda)) return;
@@ -202,6 +227,9 @@
   function crtaj(m) {
     if (m.podesivo) { if (!formaNapravljena) napraviFormu(m.podesivo); popuniFormu(m.podesivo); }
     const s = m.stanje, sv = m.server;
+    const polje = $('tiktokIme');
+    if (document.activeElement !== polje && !polje.dataset.menja) polje.value = sv.tiktokKorisnik || '';
+    polje.classList.toggle('prazno', !sv.tiktokKorisnik);
     const tik = sv.tiktok || '';
     $('sTikTok').textContent = tik;
     $('sTikTok').className = tik.startsWith('povezano') ? 'ok' : tik.includes('isključeno') ? 'zuto' : 'lose';

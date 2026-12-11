@@ -48,6 +48,24 @@ export class TikTok extends EventEmitter {
     this.pokusaj = 0;
   }
 
+  /** Menja TikTok ime uživo i odmah pokušava da se poveže. */
+  async promeniIme(korisnickoIme) {
+    if (this.veza || this.ponovo) {
+      this.zaustavljeno = true;
+      clearTimeout(this.ponovo);
+      this.ponovo = null;
+      const stara = this.veza;
+      this.veza = null;
+      stara?.removeAllListeners();
+      try { await stara?.disconnect(); } catch { /* ignore */ }
+    }
+    this.korisnickoIme = korisnickoIme;
+    this.pokusaj = 0;
+    if (!korisnickoIme) return this._postaviStatus('isključeno (nema TIKTOK_KORISNIK)');
+    this._postaviStatus('nije povezano');
+    return this.pokreni();
+  }
+
   _postaviStatus(s) {
     this.status = s;
     this.emit('status', s);
@@ -127,9 +145,11 @@ export class TikTok extends EventEmitter {
 
     try {
       await veza.connect();
+      if (this.veza !== veza) { try { await veza.disconnect(); } catch { /* ignore */ } return; } // ime je u međuvremenu promenjeno
       this.pokusaj = 0;
       this._postaviStatus(`povezano na @${this.korisnickoIme}`);
     } catch (e) {
+      if (this.veza !== veza) return; // stari pokušaj (ime je promenjeno)
       const poruka = String(e?.message || e);
       const offline = e instanceof UserOfflineError || /offline|not live|isn't online|LIVE has ended/i.test(poruka);
       if (offline) {

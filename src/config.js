@@ -52,6 +52,7 @@ function daNe(ime, podrazumevano) {
 
 export const config = {
   izvorPodesavanja: path.basename(izvor),
+  putanjaPodesavanja: izvor,
   tiktokKorisnik: tekst('TIKTOK_KORISNIK', '').replace(/^@/, ''),
 
   nazivKviza: tekst('NAZIV_KVIZA', 'KVIZ VEČE'),
@@ -88,18 +89,30 @@ export function promeniPodesavanja(izmene) {
   return promenjeno;
 }
 
+/** Upisuje TikTok ime (sa kontrolne table) i čuva ga u podesavanja.env. */
+export function promeniTikTokIme(ime) {
+  const novo = String(ime || '').trim().replace(/^@+/, '').replace(/[^A-Za-z0-9._]/g, '').slice(0, 40);
+  config.tiktokKorisnik = novo;
+  upisiRedove({ TIKTOK_KORISNIK: novo });
+  return novo;
+}
+
 function sacuvajUFajl(kljucevi) {
+  upisiRedove(Object.fromEntries(kljucevi.map((k) => [PODESIVO[k].env, config[k]])));
+}
+
+function upisiRedove(redovi) {
   try {
     let tekstFajla = fs.existsSync(glavni) ? fs.readFileSync(glavni, 'utf8') : fs.readFileSync(primer, 'utf8');
     tekstFajla = tekstFajla.replace(/^\uFEFF/, '');
-    for (const k of kljucevi) {
-      const { env } = PODESIVO[k];
-      const red = `${env}=${config[k]}`;
+    for (const [env, vrednost] of Object.entries(redovi)) {
+      const red = `${env}=${vrednost}`;
       const re = new RegExp(`^${env}=.*$`, 'm');
       tekstFajla = re.test(tekstFajla) ? tekstFajla.replace(re, red) : `${tekstFajla.replace(/\s*$/, '')}\n${red}\n`;
     }
     fs.writeFileSync(glavni, tekstFajla);
     config.izvorPodesavanja = path.basename(glavni);
+    config.putanjaPodesavanja = glavni;
   } catch (e) {
     console.error('[PODEŠAVANJA] Ne mogu da sačuvam podesavanja.env:', e.message);
   }

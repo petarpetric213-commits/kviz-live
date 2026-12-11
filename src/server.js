@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { WebSocketServer } from 'ws';
-import { config, KOREN, PODESIVO, promeniPodesavanja } from './config.js';
+import { config, KOREN, PODESIVO, promeniPodesavanja, promeniTikTokIme } from './config.js';
 import { BankaPitanja } from './pitanja.js';
 import { Igra } from './igra.js';
 import { Glas, trajanjeMp3 } from './glas.js';
@@ -255,6 +255,12 @@ function obradiKomandu(p) {
       if (promenjeno.length) console.log(`[PODEŠAVANJA] Promenjeno: ${promenjeno.map((k) => `${PODESIVO[k].env}=${config[k]}`).join(', ')}`);
       return javiStanje();
     }
+    case 'tiktokIme': {
+      const ime = promeniTikTokIme(p.ime);
+      console.log(`[TIKTOK] Ime promenjeno na: ${ime ? '@' + ime : '(prazno)'} – sačuvano u podesavanja.env`);
+      tiktok.promeniIme(ime).catch(() => {});
+      return javiStanje();
+    }
     case 'testPoklon': return igra.poklon(bot.nasumicanIgrac(p.ime), p.poklon || 'Ruža', Number(p.coins) || 1);
     default: return undefined;
   }
@@ -283,6 +289,7 @@ server.listen(config.port, '127.0.0.1', () => {
   console.log(`  Pitanja:          ${banka.ukupno} (još neiskorišćenih: ${banka.preostalo})`);
   console.log(`  Glas:             ${glas.nacin}${glas.nacin === 'edge' ? ' (besplatan Edge glas)' : ''}`);
   console.log(`  TikTok:           ${config.tiktokKorisnik ? '@' + config.tiktokKorisnik : 'nije upisan – radi samo probni režim'}`);
+  console.log(`  Podešavanja:      ${config.putanjaPodesavanja}`);
   console.log('  Za gašenje programa zatvori ovaj prozor (ili Ctrl+C).');
   console.log('==============================================================');
   console.log('');
