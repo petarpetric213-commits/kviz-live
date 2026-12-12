@@ -33,7 +33,7 @@ export class Razgovor {
     this.reakcije = []; // { vrsta, ime, kljuc, kada }
     this.poslednjeOsobi = new Map(); // kljuc -> vreme poslednje reakcije
     this.poslednjeReceno = 0;
-    this.razmakMs = 17_000;
+    this.razmakMs = 40_000; // Sova ćaska ređe – voditelj je glavni
   }
 
   /** Neko je ušao na live. */

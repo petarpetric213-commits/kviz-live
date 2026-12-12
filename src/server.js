@@ -108,6 +108,7 @@ function svima(poruka) {
 
 function paketStanja() {
   const stanje = igra.stanje();
+  stanje.jaPricam = jaPricam;
   stanje.nedelja = { top: nedelja.top(5).map(({ ime, avatar, poeni }) => ({ ime, avatar, poeni })), prosla: nedelja.prosla };
   return {
     tip: 'stanje',
@@ -188,8 +189,30 @@ let stigloNovo = null; // javlja redu da je stiglo novo pitanje dok se pravi zah
  * prioritet: 'visok' (pitanje, rezultat…), 'zahvalnica' (pokloni – nikad se ne preskače,
  * ali ne prekida pitanje; izgovori se odmah posle), 'nizak' (preskače se kad je Sova zauzeta).
  */
+// "Ja pričam": voditelj priča uživo – Sova ćuti, a kviz stoji dok voditelj ne pritisne ponovo
+let jaPricam = false;
+let pauziranoZbogPrice = false;
+function postaviJaPricam(v) {
+  v = Boolean(v);
+  if (v === jaPricam) return javiStanje();
+  if (v) {
+    red.length = 0;
+    generacija += 1;
+    pauziranoZbogPrice = !igra.stanje().pauzirano && igra.faza !== 'cekanje';
+    if (pauziranoZbogPrice) igra.pauziraj();
+    jaPricam = true;
+    svima({ tip: 'tisina' });
+  } else {
+    jaPricam = false;
+    if (pauziranoZbogPrice && igra.pauzirano) igra.nastavi();
+    pauziranoZbogPrice = false;
+  }
+  javiStanje();
+}
+
 function dodajGovor(tekst, prioritet = 'visok', prekini = false, kreni = null) {
   if (!tekst) return;
+  if (jaPricam) { if (kreni) kreni(); return; } // voditelj priča – Sova ćuti
   if (prekini) {
     // novo pitanje/rezultat: sve što još čeka u redu je zastarelo (osim zahvalnica)
     for (let i = red.length - 1; i >= 0; i--) if (red[i].prioritet !== 'zahvalnica') red.splice(i, 1);
@@ -267,9 +290,9 @@ setInterval(() => {
 // zahvalnice na poklonima se skupljaju par sekundi pa se izgovore zajedno
 let pokloniZaZahvalnicu = [];
 let zahvalnicaTajmer = null;
-function zakaziZahvalnicu(ime, poklon, poeni) {
+function zakaziZahvalnicu(ime, poklon, coins) {
   if (!config.zahvaljujNaPoklonima) return;
-  pokloniZaZahvalnicu.push({ ime, poklon, poeni });
+  pokloniZaZahvalnicu.push({ ime, poklon, coins });
   if (zahvalnicaTajmer) return;
   zahvalnicaTajmer = setTimeout(() => {
     zahvalnicaTajmer = null;
@@ -278,14 +301,14 @@ function zakaziZahvalnicu(ime, poklon, poeni) {
     // zbir po osobi (ista osoba može poslati više poklona za redom)
     const poOsobi = new Map();
     for (const p of lista) {
-      const x = poOsobi.get(p.ime) || { ime: p.ime, poeni: 0, poklon: p.poklon };
-      x.poeni += p.poeni;
+      const x = poOsobi.get(p.ime) || { ime: p.ime, coins: 0, poklon: p.poklon };
+      x.coins += p.coins || 0;
       x.poklon = p.poklon;
       poOsobi.set(p.ime, x);
     }
-    const osobe = [...poOsobi.values()].sort((a, b) => b.poeni - a.poeni);
+    const osobe = [...poOsobi.values()].sort((a, b) => b.coins - a.coins);
     const tekst = osobe.length === 1
-      ? R.hvalaNaPoklonu(osobe[0].ime, osobe[0].poklon, osobe[0].poeni)
+      ? R.hvalaNaPoklonu(osobe[0].ime, osobe[0].poklon)
       : R.hvalaNaPoklonimaVise(osobe);
     dodajGovor(tekst, 'zahvalnica');
   }, 2500);
@@ -299,7 +322,7 @@ igra.on('govor', ({ tekst, prioritet, prekini, kreni }) => dodajGovor(tekst, pri
 // glas za sledeće pitanje se pravi unapred (ide u keš), pa kasnije kreće bez čekanja
 igra.on('pripremi', (tekst) => { glas.izgovori(tekst).catch(() => {}); });
 igra.on('obavestenje', (o) => svima({ tip: 'obavestenje', obavestenje: o }));
-igra.on('poklon', ({ ime, poklon, poeni }) => zakaziZahvalnicu(ime, poklon, poeni));
+igra.on('poklon', ({ ime, poklon, coins }) => zakaziZahvalnicu(ime, poklon, coins));
 igra.on('krajRunde', ({ runda, tabela, pobednik }) => {
   nedelja.azuriraj(igra.igraci);
   izvestaj.pobednikRunde(runda, pobednik);
@@ -370,7 +393,8 @@ function obradiKomandu(p) {
   switch (p.komanda) {
     case 'start': clearTimeout(autoStartTajmer); autoStartTajmer = null; pauziranoZbogLiva = false; return igra.start();
     case 'pauza': pauziranoZbogLiva = false; return igra.pauziraj();
-    case 'nastavi': pauziranoZbogLiva = false; return igra.nastavi();
+    case 'nastavi': pauziranoZbogLiva = false; if (jaPricam) return postaviJaPricam(false); return igra.nastavi();
+    case 'jaPricam': return postaviJaPricam(p.v);
     case 'dalje': return igra.dalje();
     case 'preskoci': return igra.preskociPitanje();
     case 'resetPoena': nedelja.azuriraj(igra.igraci); nedelja.zaboraviPrijavljeno(); return igra.resetujPoene();
@@ -393,8 +417,6 @@ function obradiKomandu(p) {
     // probni početak/kraj live-a (proverava "sam kreni" i izveštaj bez pravog live-a)
     case 'testLiveStart': return tiktok.emit('povezano');
     case 'testLiveKraj': return tiktok.emit('krajLiva');
-    case 'testTapkanje': return igra.tapkanje(bot.nasumicanIgrac(p.ime), Number(p.broj) || 10);
-    case 'testDeljenje': return igra.deljenje(bot.nasumicanIgrac(p.ime));
     case 'podesavanja': {
       const promenjeno = promeniPodesavanja(p.izmene);
       if (promenjeno.length) console.log(`[PODEŠAVANJA] Promenjeno: ${promenjeno.map((k) => `${PODESIVO[k].env}=${config[k]}`).join(', ')}`);

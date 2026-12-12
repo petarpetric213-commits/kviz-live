@@ -4,7 +4,7 @@ Program vodi kviz na TikTok LIVE-u:
 - Profesor Sova čita pitanja naglas.
 - Gledaoci odgovaraju u komentarima.
 - Tabela se sama računa.
-- Tapkanje i pokloni donose bonus poene.
+- Poeni se dobijaju **samo za tačne odgovore** (pokloni, tapkanje i deljenje ne donose poene – tako traže pravila TikTok-a).
 
 Sve radi na tvom računaru i **besplatno je**: glas je besplatni Microsoft Edge glas, a Azure ti ne treba osim kao rezerva.
 
@@ -41,31 +41,29 @@ Sačuvaj (Ctrl+S) i zatvori. Ostalo već stoji kako smo se dogovorili:
 | Podešavanje | Sada | Šta znači |
 |---|---|---|
 | `VREME_ZA_ODGOVOR` | 15 | sekundi za odgovor |
-| `PAUZA_POSLE_ODGOVORA` | 12 | koliko dugo stoji tačan odgovor (vreme za tapkanje i poklone) |
+| `PAUZA_POSLE_ODGOVORA` | 12 | koliko dugo stoji tačan odgovor |
 | `PITANJA_PO_RUNDI` | 7 | pitanja u jednoj rundi |
 | `PAUZA_POSLE_RUNDE` | 20 | pauza sa pobednikom runde |
 | `POENI_ZA_PRVOG` / `POENI_KORAK` | 50 / 5 | prvi tačan 50, drugi 45, treći 40… |
 | `POENI_MINIMUM` | 5 | ni jedan tačan odgovor ne donosi manje od 5 |
-| `TAPKANJA_ZA_POEN` | 50 | 50 tapkanja = +1 poen |
-| `CILJ_COINA` | 500 | kad gledaoci zajedno pošalju 500 coina, sledeće pitanje vredi 3× (0 = isključeno) |
-| `POENA_PO_COINU` | 10 | 1 coin = 10 poena (Ruža = +10), odmah, i bez tačnog odgovora |
-| `MAKS_POENA_PO_POKLONU` | 0 | najviše poena za jedan poklon (0 = bez ograničenja) |
-| `POENA_ZA_DELJENJE` | 5 | poena kad neko podeli (share) live (0 = isključeno) |
-| `DELJENJE_RAZMAK` | 60 | ista osoba dobija poene za deljenje najviše jednom u 60 sekundi (da ne bi spamovali) |
+| `CILJ_COINA` | 500 | zajednički cilj u coinima – kad se skupi, na ekranu je slavlje i Sova zahvali (bez poena; 0 = isključeno) |
 | `GLAS_BRZINA` | +0% | brže priča: `+10%`, sporije: `-10%` |
 
-Sva ova pravila se vide i na ekranu (donja traka i tabla), pa gledaoci znaju koliko šta vredi.
+Pravila se vide i na ekranu (tabla), pa gledaoci znaju koliko šta vredi.
 
 **Lakše:** sva vremena i poene menjaš i **uživo, sa kontrolne table**, u kartici **⚙️ Podešavanja**: upišeš broj i klikneš **Sačuvaj**.
 - Vreme važi od sledećeg pitanja, a poeni odmah.
 - Sve se pamti i za sledeći live.
 - Ekran sam pokazuje gledaocima nova pravila.
 
-Samo TikTok ime, glas i Azure ključ menjaš u ovom fajlu. Posle toga ugasi program i ponovo pokreni `POKRENI.bat`.
+Samo TikTok ime, glas i Azure ključ menjaš u ovom fajlu. (Stari redovi `TAPKANJA_ZA_POEN`, `POENA_PO_COINU`, `POENA_ZA_DELJENJE`… ako ih imaš, više ništa ne rade – možeš ih ostaviti.) Posle toga ugasi program i ponovo pokreni `POKRENI.bat`.
 
 ## 3a. Novo u ovoj verziji (ukratko)
 
-- **Zlatno pitanje** (×2) jednom u rundi, **super pitanje** (×3) kad gledaoci napune cilj od 500 coina.
+- **Usklađeno sa pravilima TikTok-a**: poeni samo za tačne odgovore. Pokloni, tapkanje i deljenje **ne donose poene** (Sova i dalje zahvali na poklonu i poklon se vidi na ekranu). Nema više „super pitanja ×3“ za coine.
+- **🎙️ Ja pričam** (kontrolna tabla): Sova odmah ućuti i kviz stane dok ti pričaš. Kad završiš, klikni **✅ Gotovo, Sova nastavlja**. Pričaj što više – TikTok voli živog voditelja.
+- Sova ređe ćaska sama (pozdravi i reakcije najviše jednom u ~40 s).
+- **Zlatno pitanje** (×2) jednom u rundi.
 - **Težina pitanja**: 🟢 lako, 🟡 srednje (×1,5), 🔴 teško (×2) – vidi se na ekranu.
 - **Niz tačnih**: svaki 3. tačan odgovor zaredom donosi bonus 🔥.
 - **„Da li ste znali?“** zanimljivost posle mnogih pitanja, **zvuci** (otkucaji, ding, fanfare) i **konfete** za pobednika runde.
@@ -81,7 +79,7 @@ Samo TikTok ime, glas i Azure ključ menjaš u ovom fajlu. Posle toga ugasi prog
 
 1. Dva puta klikni **`POKRENI.bat`**. Otvoriće se crni prozor (ne zatvaraj ga) i **kontrolna tabla** u browseru (`http://localhost:3000/kontrola.html`).
 2. Na kontrolnoj tabli klikni **🤖 Uključi probne igrače**, pa **▶ Pokreni kviz**.
-3. Probni igrači sami odgovaraju, tapkaju i šalju poklone, pa vidiš kako sve izgleda.
+3. Probni igrači sami odgovaraju i šalju poklone, pa vidiš kako sve izgleda.
 4. Pre pravog live-a: **Isključi probne igrače**, pa **Obriši poene**.
 
 ## 5. OBS – slika i zvuk kviza
@@ -138,7 +136,7 @@ Ovo ćemo zajedno proveriti i namestiti ujutru, zavisno od toga šta tvoj nalog 
 - Odgovor se piše u komentar: **A**, **B** ili **C** (može i ceo odgovor, npr. „Sena“).
 - Važi samo **prvi** odgovor svake osobe na jedno pitanje.
 - Prvi tačan dobija 50, drugi 45, treći 40… najmanje 5. Netačan donosi 0.
-- **1 coin iz poklona = 10 poena** (odmah, i bez tačnog odgovora; Sova pročita ko je poslao i zahvali se, a poklon se vidi velikim slovima pri vrhu ekrana), **50 tapkanja = +1 poen**, **deljenje live-a = +5 poena** (jednom u minuti po osobi). Ovo važi stalno, a posebno se ističe dok stoji tačan odgovor.
+- Poeni se dobijaju **samo za tačne odgovore** (plus zlatno pitanje i niz tačnih). Pokloni, tapkanje i deljenje ne donose poene. Za poklon Sova pročita ko je poslao i zahvali se, a poklon se vidi pri vrhu ekrana.
 - Na tabeli i obaveštenjima se vidi **TikTok ime (nadimak)** svakog gledaoca. Prva tri imaju medalje 🥇🥈🥉.
 
 ## 8. Glas – Edge (besplatno) i Azure (rezerva)

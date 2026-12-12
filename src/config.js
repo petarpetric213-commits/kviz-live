@@ -47,19 +47,13 @@ if (izvor === glavni) {
  */
 export const PODESIVO = {
   vremeZaOdgovor:      { env: 'VREME_ZA_ODGOVOR', podr: 15, min: 5, max: 120, grupa: 'Vreme', opis: 'Vreme za odgovor (sekundi)' },
-  pauzaPosleOdgovora:  { env: 'PAUZA_POSLE_ODGOVORA', podr: 12, min: 3, max: 300, grupa: 'Vreme', opis: 'Bonus vreme posle tačnog odgovora (sekundi)' },
+  pauzaPosleOdgovora:  { env: 'PAUZA_POSLE_ODGOVORA', podr: 12, min: 3, max: 300, grupa: 'Vreme', opis: 'Pauza posle tačnog odgovora (sekundi)' },
   pitanjaPoRundi:      { env: 'PITANJA_PO_RUNDI', podr: 7, min: 1, max: 100, grupa: 'Vreme', opis: 'Pitanja u jednoj rundi' },
   pauzaPosleRunde:     { env: 'PAUZA_POSLE_RUNDE', podr: 20, min: 3, max: 600, grupa: 'Vreme', opis: 'Pauza posle runde (sekundi)' },
   poeniZaPrvog:        { env: 'POENI_ZA_PRVOG', podr: 50, min: 1, max: 100000, grupa: 'Poeni za odgovor', opis: 'Poeni za prvi tačan odgovor' },
   poeniKorak:          { env: 'POENI_KORAK', podr: 5, min: 0, max: 100000, grupa: 'Poeni za odgovor', opis: 'Za koliko manje dobija svaki sledeći' },
   poeniMinimum:        { env: 'POENI_MINIMUM', podr: 5, min: 0, max: 100000, grupa: 'Poeni za odgovor', opis: 'Najmanje poena za tačan odgovor' },
-  tapkanjaZaPoen:      { env: 'TAPKANJA_ZA_POEN', podr: 50, min: 1, max: 100000, grupa: 'Bonusi', opis: 'Koliko tapkanja treba' },
-  poenaZaTapkanje:     { env: 'POENA_ZA_TAPKANJE', podr: 1, min: 0, max: 100000, grupa: 'Bonusi', opis: '… za koliko poena' },
-  poenaPoCoinu:        { env: 'POENA_PO_COINU', podr: 10, min: 0, max: 1000, grupa: 'Bonusi', opis: 'Poena za 1 coin iz poklona', decimalno: true },
-  maksPoenaPoPoklonu:  { env: 'MAKS_POENA_PO_POKLONU', podr: 0, min: 0, max: 1000000, grupa: 'Bonusi', opis: 'Najviše poena po poklonu (0 = bez ograničenja)' },
-  ciljCoina:           { env: 'CILJ_COINA', podr: 500, min: 0, max: 1000000, grupa: 'Bonusi', opis: 'Cilj u coinima → super pitanje ×3 (0 = isključeno)' },
-  poenaZaDeljenje:     { env: 'POENA_ZA_DELJENJE', podr: 5, min: 0, max: 100000, grupa: 'Bonusi', opis: 'Poena za deljenje (share) live-a (0 = isključeno)' },
-  deljenjeRazmak:      { env: 'DELJENJE_RAZMAK', podr: 60, min: 0, max: 3600, grupa: 'Bonusi', opis: 'Ista osoba dobija poene za deljenje najviše jednom na svakih … sekundi' },
+  ciljCoina:           { env: 'CILJ_COINA', podr: 500, min: 0, max: 1000000, grupa: 'Pokloni', opis: 'Zajednički cilj u coinima – samo slavlje na ekranu, bez poena (0 = isključeno)' },
 };
 
 function tekst(ime, podrazumevano) {

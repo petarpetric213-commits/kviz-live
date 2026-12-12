@@ -1,7 +1,7 @@
 # KVIZ VEČE – kviz za TikTok LIVE
 
 Profesor Sova (animirana sova sa glasom) postavlja pitanja. Gledaoci odgovaraju u komentarima (A, B, C).
-Prvi tačan dobija 100 poena, drugi 90…; tapkanje i pokloni donose bonus poene. Sve ide uživo na tabli.
+Prvi tačan dobija najviše poena, drugi malo manje…; poeni se dobijaju samo za tačne odgovore. Sve ide uživo na tabli.
 
 **Kratko:** `INSTALIRAJ.bat` → `PODESAVANJA.bat` (upiši TikTok ime) → `POKRENI.bat` → u OBS dodaj Browser izvor `http://localhost:3000/ekran.html` (1080×1920).
 

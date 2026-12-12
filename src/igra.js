@@ -20,11 +20,6 @@ export function poeniZaMesto(mesto, config) {
   return Math.max(config.poeniMinimum, config.poeniZaPrvog - (mesto - 1) * config.poeniKorak);
 }
 
-export function poeniZaPoklon(coins, config) {
-  const p = Math.round(coins * config.poenaPoCoinu);
-  return config.maksPoenaPoPoklonu > 0 ? Math.min(p, config.maksPoenaPoPoklonu) : p;
-}
-
 export class Igra extends EventEmitter {
   constructor({ config, banka, sat = PRAVI_SAT }) {
     super();
@@ -55,7 +50,6 @@ export class Igra extends EventEmitter {
     this.poslednjiPobednikRunde = null;
     this.coinaZaCilj = 0; // coini skupljeni za trenutni cilj
     this.dostignutoCiljeva = 0;
-    this.sledeceSuper = false; // sledeće pitanje vredi 3×
     this.zlatnoSeme = Math.floor(Math.random() * 1000);
     this.glasanje = null; // { opcije, glasovi, glasali } dok traje glasanje za oblast
     this.oblastRunde = null; // izglasana oblast za ovu rundu
@@ -176,55 +170,30 @@ export class Igra extends EventEmitter {
     return true;
   }
 
-  /** Tapkanje (lajkovi): broj = koliko novih tapkanja je stiglo. */
+  // Poeni se dobijaju SAMO za tačne odgovore (pravila TikTok-a).
+  // Tapkanje, deljenje i pokloni ne donose poene: pokloni dobijaju samo zahvalnicu i slavlje na ekranu.
+
+  /** Tapkanje (lajkovi): samo se broji, bez poena. */
   tapkanje(korisnik, broj) {
     if (!korisnik?.kljuc || !(broj > 0)) return;
-    const ig = this._igrac(korisnik);
-    ig.tapkanja += broj;
-    const paketa = Math.floor(ig.tapkanja / this.config.tapkanjaZaPoen);
-    if (paketa > 0) {
-      ig.tapkanja -= paketa * this.config.tapkanjaZaPoen;
-      const poeni = paketa * this.config.poenaZaTapkanje;
-      if (poeni > 0) {
-        ig.ukupno += poeni;
-        ig.runda += poeni;
-        ig.bonusTapkanje += poeni;
-        this.emit('obavestenje', { tip: 'tapkanje', ime: ig.ime, avatar: ig.avatar, poeni });
-        this._javi();
-      }
-    }
+    this._igrac(korisnik).tapkanja += broj;
   }
 
-  /** Poklon: coins = ukupna vrednost (cena poklona × količina). */
+  /** Poklon: coins = ukupna vrednost (cena × količina). Bez poena – samo hvala i zajednički cilj. */
   poklon(korisnik, imePoklona, coins) {
     if (!korisnik?.kljuc || !(coins > 0)) return 0;
     const ig = this._igrac(korisnik);
-    const poeni = poeniZaPoklon(coins, this.config);
-    if (poeni <= 0) return 0;
-    ig.ukupno += poeni;
-    ig.runda += poeni;
-    ig.bonusPoklon += poeni;
-    this.emit('obavestenje', { tip: 'poklon', ime: ig.ime, avatar: ig.avatar, poeni, poklon: imePoklona, coins });
-    this.emit('poklon', { ime: ig.ime, poklon: imePoklona, poeni });
+    ig.coins = (ig.coins || 0) + coins;
+    this.emit('obavestenje', { tip: 'poklon', ime: ig.ime, avatar: ig.avatar, poklon: imePoklona, coins });
+    this.emit('poklon', { ime: ig.ime, poklon: imePoklona, coins });
     this._dodajZaCilj(coins);
     this._javi();
-    return poeni;
+    return 0;
   }
 
-  /** Deljenje (share) live-a. Ista osoba dobija poene najviše jednom na deljenjeRazmak sekundi. */
-  deljenje(korisnik) {
-    if (!korisnik?.kljuc || !(this.config.poenaZaDeljenje > 0)) return 0;
-    const ig = this._igrac(korisnik);
-    const sada = this.sat.now();
-    if (ig.poslednjeDeljenje != null && sada - ig.poslednjeDeljenje < this.config.deljenjeRazmak * 1000) return 0;
-    ig.poslednjeDeljenje = sada;
-    const poeni = this.config.poenaZaDeljenje;
-    ig.ukupno += poeni;
-    ig.runda += poeni;
-    ig.bonusDeljenje += poeni;
-    this.emit('obavestenje', { tip: 'deljenje', ime: ig.ime, avatar: ig.avatar, poeni });
-    this._javi();
-    return poeni;
+  /** Deljenje (share): bez poena. */
+  deljenje() {
+    return 0;
   }
 
   // ------------------------------------------------------------------ stanje za ekran
@@ -272,7 +241,7 @@ export class Igra extends EventEmitter {
       tabelaRunde: this.tabela('runda', 3),
       pobedniciVeceri: this.pobedniciRunde.slice(-4),
       cilj: this.config.ciljCoina > 0
-        ? { skupljeno: this.coinaZaCilj, cilj: this.config.ciljCoina, dostignuto: this.dostignutoCiljeva, sledeceSuper: this.sledeceSuper }
+        ? { skupljeno: this.coinaZaCilj, cilj: this.config.ciljCoina, dostignuto: this.dostignutoCiljeva }
         : null,
       pobednikRunde: this.faza === 'krajRunde' ? this.poslednjiPobednikRunde : null,
       glasanje: this.glasanje && this.faza === 'krajRunde'
@@ -280,17 +249,11 @@ export class Igra extends EventEmitter {
         : null,
       oblastRunde: this.oblastRunde,
       brojIgraca: this.igraci.size,
-      topDonator: this._topDonator(),
       podesavanja: {
         nazivKviza: this.config.nazivKviza,
         imeVoditelja: this.config.imeVoditelja,
         poeniZaPrvog: this.config.poeniZaPrvog,
         poeniKorak: this.config.poeniKorak,
-        tapkanjaZaPoen: this.config.tapkanjaZaPoen,
-        poenaZaTapkanje: this.config.poenaZaTapkanje,
-        poenaPoCoinu: this.config.poenaPoCoinu,
-        maksPoenaPoPoklonu: this.config.maksPoenaPoPoklonu,
-        poenaZaDeljenje: this.config.poenaZaDeljenje,
       },
       preostaloPitanjaUBanci: this.banka.preostalo,
       ukupnoPitanjaUBanci: this.banka.ukupno,
@@ -308,7 +271,6 @@ export class Igra extends EventEmitter {
       pobedniciRunde: this.pobedniciRunde,
       coinaZaCilj: this.coinaZaCilj,
       dostignutoCiljeva: this.dostignutoCiljeva,
-      sledeceSuper: this.sledeceSuper,
       igraci: [...this.igraci.values()].map((ig) => ({ ...ig, poslednjeDeljenje: null })),
     };
   }
@@ -321,7 +283,6 @@ export class Igra extends EventEmitter {
     this.pobedniciRunde = Array.isArray(d.pobedniciRunde) ? d.pobedniciRunde : [];
     this.coinaZaCilj = Number(d.coinaZaCilj) || 0;
     this.dostignutoCiljeva = Number(d.dostignutoCiljeva) || 0;
-    this.sledeceSuper = Boolean(d.sledeceSuper);
     this.igraci.clear();
     for (const ig of d.igraci) if (ig?.kljuc) this.igraci.set(ig.kljuc, ig);
     this._javi();
@@ -335,7 +296,7 @@ export class Igra extends EventEmitter {
     if (!ig) {
       ig = {
         kljuc: k.kljuc, ime: k.ime || k.kljuc, avatar: k.avatar || null,
-        ukupno: 0, runda: 0, tacnih: 0, tapkanja: 0, bonusTapkanje: 0, bonusPoklon: 0, bonusDeljenje: 0,
+        ukupno: 0, runda: 0, tacnih: 0, tapkanja: 0, coins: 0,
         poslednjeDeljenje: null,
         redosled: this.igraci.size,
       };
@@ -392,18 +353,10 @@ export class Igra extends EventEmitter {
     this.coinaZaCilj -= cilj;
     if (this.coinaZaCilj >= cilj) this.coinaZaCilj = cilj - 1;
     this.dostignutoCiljeva += 1;
-    this.sledeceSuper = true;
     this.emit('obavestenje', { tip: 'cilj', cilj, broj: this.dostignutoCiljeva });
     this.emit('govor', { tekst: R.ciljDostignut(cilj), prioritet: 'zahvalnica' });
   }
 
-  _topDonator() {
-    let top = null;
-    for (const ig of this.igraci.values()) {
-      if (ig.bonusPoklon > 0 && (!top || ig.bonusPoklon > top.bonusPoklon)) top = ig;
-    }
-    return top ? { ime: top.ime, avatar: top.avatar, poeni: top.bonusPoklon } : null;
-  }
 
   _postaviFazu(faza, sekundi) {
     this._zakaziZatvaranjeGlasanja(faza, sekundi * 1000);
@@ -517,9 +470,7 @@ export class Igra extends EventEmitter {
     this.pitanjeURundi += 1;
     this.ukupnoPitanja += 1;
     const zlatno = this.pitanjeURundi === this._zlatnoBr(this.runda);
-    const posebno = this.sledeceSuper ? 3 : zlatno ? 2 : 1;
-    const superPit = this.sledeceSuper;
-    this.sledeceSuper = false;
+    const posebno = zlatno ? 2 : 1;
     const mnozilac = posebno * (TEZINA_MNOZILAC[p.tezina] || 1);
     this.trenutno = {
       ...p,
@@ -531,11 +482,10 @@ export class Igra extends EventEmitter {
       tacni: [],
     };
     // pripremljen tekst važi ako se broj pitanja i "poslednje u rundi" nisu promenili
-    const zlatnoUGovoru = zlatno && !superPit;
+    const zlatnoUGovoru = zlatno;
     let tekst = pr && pr.br === this.pitanjeURundi && pr.poslednje === this._poslednje(this.pitanjeURundi) && pr.zlatno === zlatnoUGovoru
       ? pr.tekst
       : R.pitanje(this.pitanjeURundi, p.tekst, p.opcije, this._poslednje(this.pitanjeURundi), zlatnoUGovoru);
-    if (superPit) tekst = `${R.superPitanje()} ${tekst}`;
     if (najava) tekst = `${najava} ${tekst}`;
     this._fazaSaGovorom(tekst, 'pitanje', this.config.vremeZaOdgovor);
   }
@@ -546,12 +496,9 @@ export class Igra extends EventEmitter {
     let tekst = R.rezultat(SLOVA[t.tacan], t.opcije[t.tacan], prvi, t.tacni.length, this.config.poeniZaPrvog);
     const najboljiNiz = this._obradiNizove(t);
     if (najboljiNiz) tekst += ` ${R.niz(najboljiNiz.ime, najboljiNiz.broj, najboljiNiz.bonus)}`;
-    // zanimljivost ili poziv na bonus ide u istu rečenicu (ne može da se izgubi u redu čekanja)
-    const imaBonus = this.config.poenaPoCoinu > 0 || (this.config.tapkanjaZaPoen > 0 && this.config.poenaZaTapkanje > 0);
+    // zanimljivost ide u istu rečenicu (ne može da se izgubi u redu čekanja)
     if (t.zanimljivost && !najboljiNiz && Math.random() < 0.75) {
       tekst += ` ${R.zanimljivost(t.zanimljivost)}`;
-    } else if (imaBonus && Math.random() < (najboljiNiz ? 0.4 : 0.8)) {
-      tekst += ` ${R.pozivNaBonus(this.config)}`;
     }
     this._fazaSaGovorom(tekst, 'rezultat', this.config.pauzaPosleOdgovora);
     this._pripremiSledece();

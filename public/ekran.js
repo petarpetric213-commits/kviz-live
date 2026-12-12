@@ -57,53 +57,30 @@
     if (!s) return;
     const p = s.podesavanja;
     document.body.dataset.faza = s.pauzirano ? 'pauza' : s.faza;
+    $('pauzaNaslov').textContent = s.jaPricam ? '🎙️ Voditelj priča' : '☕ Kratka pauza';
+    $('pauzaTekst').textContent = s.jaPricam ? 'Pišite u komentarima, čitam vas! Kviz se nastavlja uskoro.' : 'Odmah se vraćamo!';
 
     $('nazivKviza').textContent = p.nazivKviza;
     $('imeVoditelja').textContent = p.imeVoditelja;
     $('pravPrvi').textContent = p.poeniZaPrvog;
     $('pravDrugi').textContent = Math.max(0, p.poeniZaPrvog - p.poeniKorak);
 
-    // bonus traka
-    const poena = (n) => (n === 1 ? '1 poen' : `${n} poena`);
-    const imaDeljenje = p.poenaZaDeljenje > 0;
-    $('bTapPoeni').textContent = `+${poena(p.poenaZaTapkanje)}`;
-    $('bTap').textContent = `za ${p.tapkanjaZaPoen} tapkanja`;
-    $('bCoin').textContent = `+${poena(p.poenaPoCoinu)}`;
-    $('bMaks').textContent = p.maksPoenaPoPoklonu > 0 ? `po coinu (do ${p.maksPoenaPoPoklonu})` : 'za svaki coin poklona';
-    $('bDeljenje').textContent = `+${poena(p.poenaZaDeljenje)}`;
-    $('bDeljenjeKutija').style.display = imaDeljenje ? '' : 'none';
-    $('pravBonus').textContent = imaDeljenje
-      ? '🎁 Pokloni, 👆 tapkanje i 🔁 deljenje = bonus poeni'
-      : '🎁 Pokloni i 👆 tapkanje donose bonus poene';
-    $('bonus').classList.toggle('sija', s.faza === 'rezultat' && !s.pauzirano);
-
-    // poklon traka pri vrhu
-    const ruza = p.poenaPoCoinu;
-    $('ptPravilo').textContent = ruza > 0
-      ? `1 coin = ${poena(ruza)} · važi odmah, i bez tačnog odgovora!`
-      : 'Hvala vam na svakom poklonu!';
-    // desno u traci: naizmenično cilj u coinima i top donator
-    const td = s.topDonator;
+    // poklon traka pri vrhu: pokloni NE donose poene – samo hvala
+    $('ptPravilo').textContent = 'Poeni se dobijaju samo za tačne odgovore 🧠';
+    // desno u traci: naizmenično zajednički cilj i šampion nedelje
     const cilj = s.cilj;
     const sn = s.nedelja?.top?.[0];
-    const izbori = [cilj && 'cilj', td && 'td', sn && 'sn'].filter(Boolean);
+    const izbori = [cilj && 'cilj', sn && 'sn'].filter(Boolean);
     const sad = izbori.length ? izbori[Math.floor(Date.now() / 6000) % izbori.length] : null;
-    const prikaziCilj = sad === 'cilj';
-    let desno;
+    let desno = '';
     if (sad === 'sn') {
       desno = `${avatarHtml(sn.ime, sn.avatar)}<span>🏆 Šampion nedelje<b>${esc(sn.ime)} · ${sn.poeni}</b></span>`;
-    } else if (prikaziCilj) {
-      desno = cilj.sledeceSuper
-        ? '<span class="cilj">🎯 Cilj ispunjen!<b>SUPER PITANJE ×3</b></span>'
-        : `<span class="cilj">🎯 Cilj: ${cilj.skupljeno} / ${cilj.cilj} coina<b>→ super pitanje ×3</b></span>`;
-    } else if (sad === 'td') {
-      desno = `${avatarHtml(td.ime, td.avatar)}<span>👑 Top donator<b>${esc(td.ime)}</b></span>`;
-    } else {
-      desno = ruza > 0 ? `<span style="font-size:24px">🌹 Ruža = <b style="display:inline">+${poena(ruza)}</b></span>` : '';
+    } else if (sad === 'cilj') {
+      desno = `<span class="cilj">🎯 Zajedno: ${cilj.skupljeno} / ${cilj.cilj}<b>hvala svima! ❤️</b></span>`;
     }
     if ($('ptDesno').dataset.k !== desno) { $('ptDesno').dataset.k = desno; $('ptDesno').innerHTML = desno; }
     $('ptCiljTraka').classList.toggle('vidljiv', Boolean(cilj));
-    if (cilj) $('ptCiljPopuna').style.width = `${cilj.sledeceSuper ? 100 : Math.min(100, (100 * cilj.skupljeno) / cilj.cilj)}%`;
+    if (cilj) $('ptCiljPopuna').style.width = `${Math.min(100, (100 * cilj.skupljeno) / cilj.cilj)}%`;
 
     // rang lista je po rundi; pobednici prethodnih rundi ostaju zapisani
     $('rangNaslov').textContent = s.faza === 'cekanje' || s.faza === 'uvod' ? 'Rang lista' : `Rang lista · runda ${s.runda}`;
@@ -181,8 +158,8 @@
       u.className = 'zanimljivost';
       u.textContent = `💡 Da li ste znali? ${q.zanimljivost}`;
     } else if (otkriveno) {
-      u.className = 'bonusPoruka';
-      u.textContent = s.podesavanja.poenaPoCoinu > 0 ? '⏱️ Vreme za bonus! 🎁 Poklon = poeni odmah, 👆 tapkaj ekran!' : '⏱️ Vreme za bonus! Tapkaj ekran i skupljaj poene!';
+      u.className = '';
+      u.textContent = 'Sledeće pitanje stiže uskoro – spremite se! ✏️';
     } else {
       u.className = '';
       const drugi = Math.max(0, p.poeniZaPrvog - p.poeniKorak);
@@ -285,7 +262,7 @@
     $('satBroj').textContent = aktivan ? (s.pauzirano ? '⏸' : String(sek)) : '–';
     $('satOpis').textContent = s.pauzirano ? 'pauza'
       : s.faza === 'pitanje' ? 'sekundi'
-        : s.faza === 'rezultat' ? 'bonus'
+        : s.faza === 'rezultat' ? 'pauza'
           : s.faza === 'krajRunde' ? 'odmor'
             : s.faza === 'uvod' ? 'počinje' : 'čekamo';
     $('satNapredak').style.strokeDashoffset = String(OBIM * (1 - (aktivan ? deo : 0)));
@@ -376,7 +353,7 @@
     const isti = (poklonPrikaz && poklonPrikaz.ime === o.ime && poklonPrikaz.poklon === o.poklon) ? poklonPrikaz
       : redPoklona.find((x) => x.ime === o.ime && x.poklon === o.poklon);
     if (isti) {
-      isti.poeni += o.poeni; isti.komada += 1;
+      isti.komada += 1;
       if (isti === poklonPrikaz) { crtajPoklon(isti); produziPoklon(); }
       return;
     }
@@ -385,8 +362,8 @@
   }
   function crtajPoklon(x) {
     $('ptNovi').innerHTML = `${avatarHtml(x.ime, x.avatar)}
-      <div class="ptIme"><b>${esc(x.ime)}</b><small>🎁 poklon: ${esc(x.poklon || 'poklon')}${x.komada > 1 ? ` ×${x.komada}` : ''} · hvala! ❤️</small></div>
-      <div class="ptPoeni">+${x.poeni}</div>`;
+      <div class="ptIme"><b>${esc(x.ime)}</b><small>🎁 poklon: ${esc(x.poklon || 'poklon')}${x.komada > 1 ? ` ×${x.komada}` : ''}</small></div>
+      <div class="ptPoeni">❤️ Hvala!</div>`;
   }
   let poklonTajmer = null;
   function produziPoklon() {
@@ -430,13 +407,14 @@
         prvi.remove();
       }
     }
-    const opis = o.tip === 'niz' ? `🔥 niz od ${o.niz} tačnih!` : o.tip === 'deljenje' ? '🔁 deljenje' : '👆 tapkanje';
+    if (o.tip !== 'niz') return;
+    const opis = `🔥 niz od ${o.niz} tačnih!`;
     st.el.innerHTML = `${avatarHtml(o.ime, o.avatar)}<span>${esc(o.ime)} · ${opis}</span><b>+${st.poeni}</b>`;
     st.tajmer = setTimeout(() => {
       st.el.classList.add('odlazi');
       st.tajmer2 = setTimeout(() => { st.el.remove(); aktivnaObav.delete(kljuc); }, 500);
-    }, o.tip === 'tapkanje' ? 3000 : 5000);
-    if (o.tip === 'niz') zvuk('niz');
+    }, 5000);
+    zvuk('niz');
   }
 
   // ---------------------------------------------------------------- govor, balon i kljun
@@ -607,6 +585,10 @@
         crtaj();
       } else if (m.tip === 'govor') {
         dodajGovor(m);
+      } else if (m.tip === 'tisina') {
+        red.length = 0;
+        if (trenutniGovor && trenutniPrekid) trenutniPrekid();
+        $('balon').classList.add('skriven');
       } else if (m.tip === 'obavestenje') {
         obavestenje(m.obavestenje || {});
       }

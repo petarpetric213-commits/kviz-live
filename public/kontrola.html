@@ -82,11 +82,13 @@
       <div class="dugmad">
         <button class="velik zeleno" data-k="start">▶ Pokreni kviz</button>
         <button class="velik zuto" id="dPauza">⏸ Pauza</button>
+        <button class="velik" id="dJaPricam">🎙️ Ja pričam</button>
         <button class="velik" data-k="dalje">⏭ Dalje odmah</button>
         <button class="velik sivo" data-k="preskoci">🔄 Zameni pitanje</button>
         <button class="velik sivo" data-k="promesaj">🔀 Promešaj pitanja</button>
       </div>
       <div class="pomoc">
+        <b>🎙️ Ja pričam</b> – Sova odmah ućuti i kviz stane dok ti pričaš uživo (pozdravi ljude, odgovori na komentare). Kad završiš, pritisni <b>✅ Gotovo, Sova nastavlja</b>.
         <b>Dalje odmah</b> završava trenutni deo ranije (npr. zatvori pitanje ili preskoči pauzu).
         <b>Zameni pitanje</b> izbacuje trenutno pitanje bez bodovanja i postavlja novo (ako je pitanje loše ili prelako).
         <b>Promešaj pitanja</b> baca već izabrano sledeće pitanje i bira drugo nasumično. Pitanja se i inače biraju nasumično, nova idu prva, a ona koja su već bila se ne ponavljaju, pa nijedan live ne počinje istim pitanjima.
@@ -142,7 +144,6 @@
         <button id="dKomentar">💬 Pošalji komentar</button>
       </div>
       <div class="red">
-        <button id="dTapkanje">👆 10 tapkanja</button>
         <select id="tPoklon">
           <option value="Ruža|1">🌹 Ruža (1 coin)</option>
           <option value="Srce|5">💗 Srce (5 coina)</option>
@@ -150,7 +151,6 @@
           <option value="Šešir|99">🎩 Šešir (99 coina)</option>
         </select>
         <button id="dPoklon">🎁 Pošalji poklon</button>
-        <button id="dDeljenje">🔁 Deljenje</button>
         <button id="dUlazak">🚪 Neko je ušao</button>
         <button data-k="testLiveStart">🔴 Probno: live počeo</button>
         <button data-k="testLiveKraj">⬛ Probno: live završen</button>
@@ -180,7 +180,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const SLOVA = ['A', 'B', 'C'];
-  const FAZE = { cekanje: 'čeka start', uvod: 'uvod', pitanje: 'pitanje (ljudi odgovaraju)', rezultat: 'tačan odgovor + bonus vreme', krajRunde: 'kraj runde' };
+  const FAZE = { cekanje: 'čeka start', uvod: 'uvod', pitanje: 'pitanje (ljudi odgovaraju)', rezultat: 'tačan odgovor', krajRunde: 'kraj runde' };
   $('adresa').textContent = `${location.origin}/ekran.html`;
   let ws, stanje = null;
 
@@ -220,18 +220,17 @@
     if (b.dataset.potvrda && !confirm(b.dataset.potvrda)) return;
     komanda(b.dataset.k);
   }));
+  $('dJaPricam').addEventListener('click', () => komanda('jaPricam', { v: !stanje?.stanje.jaPricam }));
   $('dPauza').addEventListener('click', () => komanda(stanje?.stanje.pauzirano ? 'nastavi' : 'pauza'));
   $('dReci').addEventListener('click', () => { const t = $('reci').value.trim(); if (t) { komanda('reci', { tekst: t }); $('reci').value = ''; } });
   $('reci').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('dReci').click(); });
   $('dKomentar').addEventListener('click', () => komanda('testKomentar', { ime: $('tIme').value, tekst: $('tTekst').value }));
   $('tTekst').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('dKomentar').click(); });
-  $('dTapkanje').addEventListener('click', () => komanda('testTapkanje', { ime: $('tIme').value, broj: 10 }));
   $('dPoklon').addEventListener('click', () => {
     const [poklon, coins] = $('tPoklon').value.split('|');
     komanda('testPoklon', { ime: $('tIme').value, poklon, coins: Number(coins) });
   });
 
-  $('dDeljenje').addEventListener('click', () => komanda('testDeljenje', { ime: $('tIme').value }));
   $('dUlazak').addEventListener('click', () => komanda('testUlazak', { ime: $('tIme').value }));
 
   // ---- podešavanja uživo
@@ -283,6 +282,8 @@
     $('sBot').textContent = sv.testBot ? 'UKLJUČENI' : 'isključeni';
     $('sBot').className = sv.testBot ? 'zuto' : '';
     $('dPauza').textContent = s.pauzirano ? '▶ Nastavi' : '⏸ Pauza';
+    $('dJaPricam').textContent = s.jaPricam ? '✅ Gotovo, Sova nastavlja' : '🎙️ Ja pričam';
+    $('dJaPricam').className = `velik ${s.jaPricam ? 'crveno' : ''}`;
 
     const q = s.pitanje;
     if (q) {

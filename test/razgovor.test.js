@@ -20,23 +20,23 @@ test('pozdravlja nove, više njih zajedno, istu osobu samo jednom', () => {
   assert.equal(r.sledece(), null, 'Marko je već pozdravljen');
 });
 
-test('ne priča češće od jednom u ~17 s', () => {
+test('ne priča češće od jednom u ~40 s', () => {
   const { r, pomeri } = napravi();
   r.ulazak(k('Ana'));
   assert.ok(r.sledece());
   r.ulazak(k('Vuk'));
-  pomeri(5_000); assert.equal(r.sledece(), null);
-  pomeri(13_000); assert.match(r.sledece(), /Vuk/);
+  pomeri(30_000); assert.equal(r.sledece(), null);
+  pomeri(11_000); assert.match(r.sledece(), /Vuk/);
 });
 
 test('reaguje na pozdrav, pohvalu i pitanje o pravilima; ignoriše ostalo', () => {
   const { r, pomeri } = napravi();
   assert.equal(r.komentar(k('Sara'), 'ćao svima'), 'pozdrav');
   assert.match(r.sledece(), /Sara/);
-  pomeri(20_000);
+  pomeri(41_000);
   assert.equal(r.komentar(k('Luka'), 'bravo sova!!'), 'pohvala');
   assert.match(r.sledece(), /Luka/);
-  pomeri(20_000);
+  pomeri(41_000);
   assert.equal(r.komentar(k('Iva'), 'kako se igra?'), 'pravila');
   assert.match(r.sledece(), /A, B ili C/);
   assert.equal(r.komentar(k('Pera'), 'koliko je sati'), null);

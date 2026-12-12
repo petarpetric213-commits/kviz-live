@@ -31,7 +31,7 @@
   <div id="poklonTraka">
     <div id="ptInfo">
       <i class="ptIkona">🎁</i>
-      <div class="ptTekst"><b>POKLON = POENI ODMAH!</b><small id="ptPravilo">1 coin = 10 poena · važi i bez tačnog odgovora</small></div>
+      <div class="ptTekst"><b>HVALA NA POKLONIMA!</b><small id="ptPravilo">Poeni se dobijaju samo za tačne odgovore 🧠</small></div>
       <div id="ptDesno"></div>
     </div>
     <div id="ptNovi"></div>
@@ -53,7 +53,7 @@
       <div class="pravila">
         <div>✏️ Odgovor napiši u komentarima: <b>A</b>, <b>B</b> ili <b>C</b></div>
         <div>⚡ Prvi tačan dobija <b id="pravPrvi">100</b>, drugi <b id="pravDrugi">90</b>…</div>
-        <div id="pravBonus">👆 Tapkanje, 🎁 pokloni i 🔁 deljenje donose bonus poene</div>
+        <div>🔥 Niz tačnih odgovora i ⭐ zlatno pitanje = više poena</div>
       </div>
     </div>
 
@@ -65,8 +65,8 @@
     </div>
 
     <div id="tablaPauza" class="sloj">
-      <h1 class="velikiNaslov">☕ Kratka pauza</h1>
-      <p class="rundaDalje">Odmah se vraćamo!</p>
+      <h1 class="velikiNaslov" id="pauzaNaslov">☕ Kratka pauza</h1>
+      <p class="rundaDalje" id="pauzaTekst">Odmah se vraćamo!</p>
     </div>
 
     <div id="kreda"><i></i><i class="zuta"></i></div>
@@ -154,13 +154,6 @@
   <div id="balon"><span id="balonTekst">…</span></div>
 
   <div id="obavestenja"></div>
-
-  <!-- BONUSI -->
-  <div id="bonus">
-    <div><i>👆</i><span><b id="bTapPoeni">+1 poen</b><small id="bTap">za 10 tapkanja</small></span></div>
-    <div><i>🎁</i><span><b id="bCoin">1 coin = 1 poen</b><small id="bMaks"></small></span></div>
-    <div id="bDeljenjeKutija"><i>🔁</i><span><b id="bDeljenje">+5 poena</b><small>za deljenje live-a</small></span></div>
-  </div>
 
   <canvas id="konfete" width="1080" height="1920"></canvas>
   <div id="zvukDugme">🔊 Klikni ovde da uključiš zvuk</div>

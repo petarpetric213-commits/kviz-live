@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import os from 'node:os';
 import fs from 'node:fs';
-import { Igra, poeniZaMesto, poeniZaPoklon } from '../src/igra.js';
+import { Igra, poeniZaMesto } from '../src/igra.js';
 import { prepoznajOdgovor, normalizuj, imeZaGovor } from '../src/tekst.js';
 import { BankaPitanja, ucitajSvaPitanja, proveriPitanje } from '../src/pitanja.js';
 import { KOREN } from '../src/config.js';
@@ -12,8 +12,6 @@ const CFG = {
   nazivKviza: 'KVIZ VEČE', imeVoditelja: 'Profesor Sova',
   vremeZaOdgovor: 20, pauzaPosleOdgovora: 25, pitanjaPoRundi: 3, pauzaPosleRunde: 30,
   poeniZaPrvog: 100, poeniKorak: 10, poeniMinimum: 10,
-  tapkanjaZaPoen: 10, poenaZaTapkanje: 1, poenaPoCoinu: 1, maksPoenaPoPoklonu: 100,
-  poenaZaDeljenje: 5, deljenjeRazmak: 60,
 };
 
 // Lažni sat: vreme teče samo kad mi kažemo.
@@ -49,13 +47,6 @@ const SL = ['a', 'b', 'c'];
 
 test('poeni po redosledu: 100, 90, 80 … najmanje 10', () => {
   assert.deepEqual([1, 2, 3, 9, 10, 11, 50].map((m) => poeniZaMesto(m, CFG)), [100, 90, 80, 20, 10, 10, 10]);
-});
-
-test('poklon: 1 coin = 1 poen, najviše 100', () => {
-  assert.equal(poeniZaPoklon(1, CFG), 1);
-  assert.equal(poeniZaPoklon(30, CFG), 30);
-  assert.equal(poeniZaPoklon(5000, CFG), 100);
-  assert.equal(poeniZaPoklon(5000, { ...CFG, maksPoenaPoPoklonu: 0 }), 5000);
 });
 
 test('prepoznavanje odgovora', () => {
@@ -144,24 +135,18 @@ test('bodovanje: redosled tačnih, samo prvi odgovor važi, netačan = 0', () =>
   assert.equal(igra.stanje().pitanje.brojTacnih, 2);
 });
 
-test('tapkanje: 10 tapkanja = 1 poen, ostatak se pamti', () => {
+test('poeni samo za tačne odgovore: tapkanje, poklon i deljenje ne donose poene', () => {
   const { igra } = novaIgra();
   const ob = []; igra.on('obavestenje', (o) => ob.push(o));
-  igra.tapkanje(k('mia'), 7);
-  assert.equal(igra.tabela().length, 0);
-  igra.tapkanje(k('mia'), 5);   // 12 -> 1 poen, ostaje 2
-  igra.tapkanje(k('mia'), 28);  // 30 -> 3 poena
-  assert.equal(igra.tabela()[0].poeni, 4);
-  assert.equal(ob.filter((o) => o.tip === 'tapkanje').length, 2);
-  igra.tapkanje(k('mia'), 0); igra.tapkanje(k('mia'), -5); igra.tapkanje(null, 10);
-  assert.equal(igra.tabela()[0].poeni, 4);
-});
-
-test('poklon dodaje poene i radi i između pitanja', () => {
-  const { igra } = novaIgra();
-  assert.equal(igra.poklon(k('luka'), 'Ruža', 1), 1);
-  assert.equal(igra.poklon(k('luka'), 'Lav', 29999), 100);
-  assert.equal(igra.tabela()[0].poeni, 101);
+  const hvala = []; igra.on('poklon', (x) => hvala.push(x));
+  igra.tapkanje(k('mia'), 500);
+  assert.equal(igra.poklon(k('luka'), 'Lav', 29999), 0);
+  assert.equal(igra.deljenje(k('maja')), 0);
+  assert.equal(igra.tabela().length, 0, 'niko nema poene');
+  assert.ok(!ob.some((o) => o.tip === 'tapkanje' || o.tip === 'deljenje'));
+  const p = ob.find((o) => o.tip === 'poklon');
+  assert.equal(p.ime, 'luka'); assert.equal(p.poeni, undefined, 'na ekranu nema poena za poklon');
+  assert.deepEqual(hvala, [{ ime: 'luka', poklon: 'Lav', coins: 29999 }], 'Sova i dalje zahvaljuje');
 });
 
 test('pauza čuva preostalo vreme; preskoči i reset rade', () => {
@@ -207,21 +192,6 @@ test('pobednik runde i rang runde', () => {
   assert.equal(igra.tabela()[0].poeni, 450, 'ukupni poeni ostaju');
 });
 
-test('deljenje: +5 poena, ista osoba najviše jednom u 60 s, 0 = isključeno', () => {
-  const { igra, sat } = novaIgra();
-  assert.equal(igra.deljenje(k('maja')), 5);
-  assert.equal(igra.deljenje(k('maja')), 0, 'spam deljenje se ne računa');
-  assert.equal(igra.deljenje(k('nina')), 5, 'druga osoba može');
-  sat.pomeri(59_000);
-  assert.equal(igra.deljenje(k('maja')), 0);
-  sat.pomeri(1_000);
-  assert.equal(igra.deljenje(k('maja')), 5);
-  assert.equal(igra.tabela()[0].poeni, 10);
-  const { igra: bez } = novaIgra({ ...CFG, poenaZaDeljenje: 0 });
-  assert.equal(bez.deljenje(k('maja')), 0);
-  assert.equal(bez.tabela().length, 0);
-});
-
 test('promena podešavanja uživo važi od sledećeg pitanja', () => {
   const cfg = { ...CFG };
   const { igra, sat } = novaIgra(cfg);
@@ -257,8 +227,9 @@ test('sat faze kreće tek kad je glas spreman (tekst i glas zajedno)', () => {
   igra.nastavi(); assert.equal(igra.stanje().preostaloMs, 20_000);
 });
 
-test('cilj u coinima: kad se skupi, sledeće pitanje vredi 3×', () => {
+test('cilj u coinima: samo slavlje, bez super pitanja', () => {
   const { igra, sat, govor } = novaIgra({ ...CFG, ciljCoina: 100 });
+  igra._zlatnoBr = () => 0;
   igra.start(); sat.pomeri(12_000);
   igra.poklon(k('Ana'), 'Ruža', 60);
   assert.equal(igra.stanje().cilj.skupljeno, 60);
@@ -266,14 +237,13 @@ test('cilj u coinima: kad se skupi, sledeće pitanje vredi 3×', () => {
   const st = igra.stanje();
   assert.equal(st.cilj.dostignuto, 1);
   assert.equal(st.cilj.skupljeno, 10, 'višak ide u sledeći cilj');
-  assert.ok(st.cilj.sledeceSuper);
-  assert.ok(govor.some((g) => g.prioritet === 'zahvalnica' && /coina/.test(g.tekst)));
+  const g = govor.find((x) => x.prioritet === 'zahvalnica' && /coina/.test(x.tekst));
+  assert.ok(g && !/poen|super/i.test(g.tekst));
   sat.pomeri(CFG.vremeZaOdgovor * 1000); sat.pomeri(CFG.pauzaPosleOdgovora * 1000);
   const t = igra.trenutno;
-  assert.equal(t.mnozilac, 3);
+  assert.equal(t.mnozilac, 1);
   igra.komentar(k('Pera'), 'abc'[t.tacan]);
-  assert.equal(igra.trenutno.tacni[0].poeni, CFG.poeniZaPrvog * 3);
-  assert.equal(igra.stanje().cilj.sledeceSuper, false);
+  assert.equal(igra.trenutno.tacni[0].poeni, CFG.poeniZaPrvog);
 });
 
 test('tabela na ekranu je po rundi, ukupno se čuva posebno', () => {
@@ -390,8 +360,9 @@ test('glasanje se zatvara 7 s pre kraja pauze i prvo pitanje se priprema unapred
 });
 
 test('zaštita od pada: poeni, runda i pobednici se vraćaju posle ponovnog pokretanja', () => {
-  const { igra } = novaIgra();
-  igra.poklon(k('marko'), 'Ruža', 5);
+  const { igra, sat } = novaIgra();
+  igra.start(); sat.pomeri(12_000);
+  igra.komentar(k('marko'), SL[igra.trenutno.tacan]);
   igra.runda = 3;
   igra.pobedniciRunde.push({ runda: 2, ime: 'Ana', poeni: 300 });
   const sacuvano = JSON.parse(JSON.stringify(igra.zaCuvanje()));
