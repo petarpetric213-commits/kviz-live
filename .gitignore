@@ -3,3 +3,4 @@ podesavanja.env
 podaci/*.json
 !podaci/.gitkeep
 *.log
+podaci/izvestaji/

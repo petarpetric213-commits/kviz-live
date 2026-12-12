@@ -45,7 +45,7 @@ Sačuvaj (Ctrl+S) i zatvori. Ostalo već stoji kako smo se dogovorili:
 | `PITANJA_PO_RUNDI` | 7 | pitanja u jednoj rundi |
 | `PAUZA_POSLE_RUNDE` | 20 | pauza sa pobednikom runde |
 | `POENI_ZA_PRVOG` / `POENI_KORAK` | 50 / 5 | prvi tačan 50, drugi 45, treći 40… |
-| `POENI_MINIMUM` | 10 | ni jedan tačan odgovor ne donosi manje od 10 |
+| `POENI_MINIMUM` | 5 | ni jedan tačan odgovor ne donosi manje od 5 |
 | `TAPKANJA_ZA_POEN` | 50 | 50 tapkanja = +1 poen |
 | `CILJ_COINA` | 500 | kad gledaoci zajedno pošalju 500 coina, sledeće pitanje vredi 3× (0 = isključeno) |
 | `POENA_PO_COINU` | 10 | 1 coin = 10 poena (Ruža = +10), odmah, i bez tačnog odgovora |
@@ -62,6 +62,20 @@ Sva ova pravila se vide i na ekranu (donja traka i tabla), pa gledaoci znaju kol
 - Ekran sam pokazuje gledaocima nova pravila.
 
 Samo TikTok ime, glas i Azure ključ menjaš u ovom fajlu. Posle toga ugasi program i ponovo pokreni `POKRENI.bat`.
+
+## 3a. Novo u ovoj verziji (ukratko)
+
+- **Zlatno pitanje** (×2) jednom u rundi, **super pitanje** (×3) kad gledaoci napune cilj od 500 coina.
+- **Težina pitanja**: 🟢 lako, 🟡 srednje (×1,5), 🔴 teško (×2) – vidi se na ekranu.
+- **Niz tačnih**: svaki 3. tačan odgovor zaredom donosi bonus 🔥.
+- **„Da li ste znali?“** zanimljivost posle mnogih pitanja, **zvuci** (otkucaji, ding, fanfare) i **konfete** za pobednika runde.
+- **Glasanje za oblast**: posle runde gledaoci pišu **1, 2 ili 3** i biraju oblast sledeće runde (prekidač na tabli).
+- **Tabela nedelje** i **🏆 Šampion nedelje** (pamti se cela nedelja, od ponedeljka); Sova pozdravlja one koji se vraćaju.
+- **Nova pitanja idu prva**, a dugme **🔀 Promešaj pitanja** menja sledeće pitanje ako ti se ne sviđa.
+- **Sam kreni**: kviz kreće ~20 s posle početka live-a i pauzira se kad se live završi.
+- **Zaštita od pada**: ako program padne, sam se ponovo pokrene za 3 s i poeni ostaju.
+- **Izveštaj posle live-a** u folderu `podaci\izvestaji` (ko je igrao, ko je slao poklone, pobednici runda); dugme **📊 Izveštaj** ga prikazuje odmah.
+- **Probna dugmad**: „🔴 Probno: live počeo“ i „⬛ Probno: live završen“ proveravaju automatiku bez pravog live-a.
 
 ## 4. Pokretanje i proba (bez TikTok-a)
 
@@ -117,7 +131,7 @@ Ovo ćemo zajedno proveriti i namestiti ujutru, zavisno od toga šta tvoj nalog 
   - **Ponovo sva pitanja**: program pamti koja su pitanja bila, pa ih ne ponavlja ni na sledećem live-u. Ovo ga „zaboravlja“.
 - **Sova da kaže nešto**: upišeš tekst (npr. „Pozdrav za sve iz Niša!“) i Sova ga izgovori.
 - Ako TikTok veza pukne, program se sam ponovo povezuje. Kviz za to vreme normalno radi.
-- Pitanja ima **505**. To je oko **6 sati** live-a bez ponavljanja.
+- Pitanja ima **preko 2500** (od toga 2030 novih, koja idu prva). To je više od **25 sati** live-a bez ponavljanja.
 - Rezultati svake runde se čuvaju u folderu `podaci` (`rezultati-DATUM.json`).
 
 ### Pravila za gledaoce (ovo Sova sama objašnjava)
@@ -176,3 +190,37 @@ Da Claude iz ovog chata može da radi direktno na tvom računaru:
 1. Instaliraj **Claude desktop** (https://claude.ai/download) i uloguj se istim nalogom.
 2. U aplikaciji: **Settings → Claude Code → Remote Control**. Dodaj folder `C:\kviz-live`.
 3. Javi se u chat. Claude traži dozvolu za taj folder, a ti potvrdiš.
+
+## 12. Dva lajva na jednom računaru (dva TikTok naloga)
+
+Svaki live mora da ima **svoj kviz** (svoje TikTok ime, poene i podešavanja). Zato pravimo drugu kopiju:
+
+1. U folderu `C:\kviz-live` dvoklik na **`NAPRAVI_DRUGI_KVIZ.bat`**. Napravi `C:\kviz-live2` (port **3001**).
+2. Pokreni oba: `C:\kviz-live\POKRENI.bat` i `C:\kviz-live2\POKRENI.bat` (dva crna prozora – ne zatvaraj ih).
+3. Na tabli prvog (`http://localhost:3000`) upiši prvo TikTok ime, a na tabli drugog (`http://localhost:3001`) drugo ime.
+4. **Slika i zvuk – da se dve Sove ne mešaju:**
+   - **Live 1 ide kroz OBS**: Browser izvor `http://localhost:3000/ekran.html`, ✅ *Control audio via OBS*, i u OBS-u **utišaj Desktop Audio** (da OBS ne hvata zvuk celog računara).
+   - **Live 2 ide kroz TikTok LIVE Studio**: otvori `http://localhost:3001/ekran.html` u posebnom prozoru **Edge-a** (samo taj jedan tab, klikni „Klikni ovde da se čuje glas“ ako se pojavi). U LIVE Studio dodaj **Window capture** (snimak prozora) tog Edge prozora, a za zvuk izaberi **zvuk aplikacije – samo Edge**. Ako tvoja verzija LIVE Studio nudi izvor sa web adresom (Link/Web), može i direktno adresa.
+   - **Ne** dodaji „Desktop audio“ (zvuk celog računara) ni u jedan program – tada bi se čule obe Sove na oba lajva.
+   - Ekran prvog kviza ne otvaraj u browseru (čulo bi se duplo). Ovo ćemo zajedno proveriti na tvom računaru pre prvog duplog live-a.
+5. Live 1 preko OBS-a traži **stream key** (Settings → Stream → Custom). Ključ upisuješ samo ti, nikome ga ne šalji.
+6. Računar: dva lajva troše duplo procesora i interneta – za upload je dobro bar **10 Mbit/s**.
+
+> ⚠️ TikTok može da ograniči naloge koji stalno emituju isti automatski sadržaj. Neka se dva lajva razlikuju
+> (drugo ime kviza u `NAZIV_KVIZA`, druga podešavanja) i ne puštaj ih danonoćno.
+
+Ažuriranje drugog kviza: ponovo pokreni `NAPRAVI_DRUGI_KVIZ.bat` iz prvog foldera (ili `AZURIRAJ.bat` u `C:\kviz-live2`). Poeni i nalog drugog kviza ostaju.
+
+## 13. Ažuriranje (AZURIRAJ.bat)
+
+1. Zatvori crni prozor programa.
+2. Dvoklik na **`AZURIRAJ.bat`** – skine najnoviju verziju sa GitHub-a i zameni fajlove programa.
+3. Tvoja podešavanja (`podesavanja.env`), poeni, tabela nedelje i izveštaji **ostaju**.
+
+> Radi samo ako je repozitorijum **javan**: na GitHub-u otvori **kviz-live → Settings → (dole) Danger Zone → Change visibility → Public**.
+> Isto važi i za **deda-mraz-live**. U fajlovima nema nikakvih šifri, ključeva ni ličnih podataka (ključeve upisuješ samo u `podesavanja.env`, koji se ne šalje na GitHub).
+
+## 14. Deda Mraz live (poseban program)
+
+Trka irvasa je poseban program u repozitorijumu **deda-mraz-live** (folder `C:\deda-mraz-live`, port **3002**).
+Uputstvo je u njegovom fajlu `UPUTSTVO.md`.
