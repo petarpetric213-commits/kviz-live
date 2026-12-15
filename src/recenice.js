@@ -138,6 +138,34 @@ export function ciljDostignut(cilj) {
   ]);
 }
 
+export function dobioDzoker(imena) {
+  const i = imena.slice(0, 3).map(imeZaGovor).join(', ');
+  return nasumicno([
+    `${i} ${imena.length > 1 ? 'dobijaju' : 'dobija'} DŽOKER! Napišite uzvičnik džoker na nekom pitanju i taj odgovor vredi duplo!`,
+    `Džoker za: ${i}! Kucaj uzvičnik džoker pre odgovora i poeni su duplo!`,
+  ]);
+}
+export function koristiDzoker(ime) {
+  const i = imeZaGovor(ime);
+  return nasumicno([`${i} igra na džoker! Ako pogodi – duplo poena!`, `Uuu, ${i} baca džoker na sto! Sad ili nikad!`, `Džoker! ${i} rizikuje za duple poene!`]);
+}
+export function pitanjeOdGledaoca(autor) {
+  const i = imeZaGovor(autor);
+  return nasumicno([`Ovo pitanje nam šalje ${i}!`, `Pitanje od gledaoca – hvala, ${i}!`, `Pitanje smišlja ${i} – da vidimo ko zna!`]);
+}
+export function nizDolazaka(ime, dana) {
+  const i = imeZaGovor(ime);
+  return nasumicno([`${i} je tu ${dana}. dan zaredom! Svaka čast na vernosti!`, `Pozdrav za ${i}, ${dana} dana zaredom na kvizu! Legenda!`, `${i}, ${dana}. dan zaredom! Ti si pravi stalni gost!`]);
+}
+export function novaTitula(ime, titula) {
+  const i = imeZaGovor(ime);
+  return nasumicno([`Čestitamo! ${i} dobija titulu ${titula}!`, `${i} je sada ${titula}! Aplauz!`, `Nova titula: ${i} postaje ${titula}!`]);
+}
+export function gradovi(lista) {
+  const t = lista.slice(0, 3).map((g) => `${g.grad} ${g.broj}`).join(', ');
+  return nasumicno([`Najviše vas je iz: ${t}! Pozdrav svima!`, `Gradovi večeras: ${t}! Ko će da ih prestigne?`]);
+}
+
 export function niz(ime, broj, bonus) {
   const i = imeZaGovor(ime);
   return nasumicno([

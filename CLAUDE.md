@@ -69,6 +69,14 @@
   - podsetnici „Šta da kažeš sad“;
   - prekidač REZIM_DOMACINA gasi ćaskanje Sove.
 
+- **Lojalnost i ostalo (src/lojalnost.js, src/seci.js):**
+  - dolasci zaredom (🔥N) i titule po poenima svih vremena (podaci/lojalnost.json);
+  - džoker !dzoker (zarađuje se nizom od 3 tačna, duplo poena na jednom pitanju);
+  - !pitanje od gledalaca, odobrava se na tabli;
+  - gradovi iz komentara (svakih 7 min);
+  - sečenje klipova iz OBS snimka (ffmpeg-static, opciono; oznake u podaci/klipovi/*.jsonl);
+  - izveštaj sa SVG grafikonom gledalaca i najtežim pitanjima.
+
 ## Otvorene stvari
 - Korisnik treba na svom računaru da proba:
   - upravljanje sa telefona (Windows Firewall → Allow);

@@ -151,6 +151,12 @@
     </section>
 
     <section>
+      <h2>✍️ Pitanja od gledalaca <small id="pgRed" class="pomoc"></small></h2>
+      <div id="predlozena" class="pomoc">Još niko nije poslao pitanje.</div>
+      <div class="pomoc">Gledalac piše: <code>!pitanje Glavni grad Kanade? Otava / Toronto / Vankuver</code> – <b>prvi odgovor je tačan</b>. Ti odobriš ✅ i pitanje ulazi u kviz sa imenom autora (odgovori se izmešaju). Proveri da je tačan odgovor stvarno tačan!</div>
+    </section>
+
+    <section>
       <h2>Trenutno pitanje (samo ti vidiš tačan odgovor)</h2>
       <div class="pitanje" id="trenutno">–</div>
     </section>
@@ -209,8 +215,12 @@
         <input class="siroko" id="klipOpis" maxlength="100" placeholder="opis (nije obavezno)">
         <button class="zuto" id="dKlip">📍 Označi ovaj trenutak</button>
       </div>
+      <div class="red">
+        <button id="dSeci">✂️ Iseci klipove iz OBS snimka</button>
+        <span id="seciInfo" class="pomoc"></span>
+      </div>
       <div id="klipovi" class="pomoc">Još nema oznaka.</div>
-      <div class="pomoc">Program sam označava velike poklone, nizove, duele i kraj. Sve ide u fasciklu <code>podaci/klipovi</code> sa vremenom od početka live-a – u TikTok snimku live-a samo premotaš na to vreme i isečeš klip.</div>
+      <div class="pomoc">Program sam označava velike poklone, nizove, duele i kraj. Sve ide u fasciklu <code>podaci/klipovi</code>. <b>✂️ Iseci klipove</b> (ili <code>ISECI_KLIPOVE.bat</code>) posle live-a sam iseče svaki trenutak iz OBS snimka u vertikalni klip (20 s pre i 10 s posle) u <code>podaci/klipovi/iseceni</code>. Uslov: u OBS-u pritisni <b>„Počni snimanje“</b> kad počneš live.</div>
     </section>
 
     <section>
@@ -405,6 +415,7 @@
   $('dSledeci').addEventListener('click', () => { komanda('sledeciLive', { tekst: $('sledeciLive').value }); $('sledeciLive').dataset.menja = ''; });
   $('sledeciLive').addEventListener('input', () => { $('sledeciLive').dataset.menja = '1'; });
   $('zvuci').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) komanda('zvuk', { vrsta: b.dataset.z }); });
+  $('dSeci').addEventListener('click', () => komanda('seciKlipove'));
   $('dKlip').addEventListener('click', () => { komanda('oznaciKlip', { opis: $('klipOpis').value || 'Označeno ručno' }); $('klipOpis').value = ''; });
   const MOD = { zabranjene: 'modZabranjene', blokirani: 'modBlokirani', moderatori: 'modModeratori' };
   Object.values(MOD).forEach((id) => $(id).addEventListener('input', () => { $(id).dataset.menja = '1'; }));
@@ -495,6 +506,11 @@
     return L.map((x) => `• ${x}`).join('<br>');
   }
 
+  $('predlozena').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-pid]');
+    if (b) komanda(b.dataset.akcija, { id: Number(b.dataset.pid) });
+  });
+
   function crtaj(m) {
     if (m.podesivo) { if (!formaNapravljena) napraviFormu(m.podesivo); popuniFormu(m.podesivo); }
     const s = m.stanje, sv = m.server;
@@ -518,6 +534,13 @@
       if ($('telefonLink').textContent !== sv.telefon) { $('telefonLink').textContent = sv.telefon; $('telefonQr').src = `/telefon-qr.svg?${Date.now()}`; }
     }
     crtajMuziku(sv.muzika);
+    const pp = sv.predlozenaPitanja || [];
+    const ppHtml = pp.length ? pp.map((x) => `<div style="padding:8px 0;border-bottom:1px solid #ffffff22"><b>${esc(x.ime)}:</b> ${esc(x.tekst)}<br>`
+      + `<span class="tacan">✔ ${esc(x.opcije[0])}</span> · ✘ ${esc(x.opcije[1])} · ✘ ${esc(x.opcije[2])}<br>`
+      + `<button class="zeleno" data-akcija="odobriPitanje" data-pid="${x.id}">✅ Odobri</button> <button class="crveno" data-akcija="odbijPitanje" data-pid="${x.id}">❌ Odbij</button></div>`).join('')
+      : 'Još niko nije poslao pitanje.';
+    if ($('predlozena').dataset.k !== ppHtml) { $('predlozena').dataset.k = ppHtml; $('predlozena').innerHTML = ppHtml; }
+    $('pgRed').textContent = sv.pitanjaGledalacaURedu ? `· ${sv.pitanjaGledalacaURedu} odobreno, čeka u kvizu` : '';
     const pod = podsetnici(s, sv);
     if ($('podsetnici').dataset.k !== pod) { $('podsetnici').dataset.k = pod; $('podsetnici').innerHTML = pod || '–'; }
     const popuni = (id, v) => { const el = $(id); if (document.activeElement !== el && !el.dataset.menja) el.value = v || ''; };
@@ -525,6 +548,8 @@
     if (sv.moderacija) for (const [k, id] of Object.entries(MOD)) popuni(id, sv.moderacija[k]);
     const sc = sv.scena || {};
     $('scenaInfo').textContent = sc.vrsta === 'uskoro' ? `⏳ Odbrojavanje: još ${Math.ceil((sc.preostaloMs || 0) / 1000)} s` : sc.vrsta === 'kraj' ? '🏁 Na ekranu je KRAJ' : '';
+    $('seciInfo').textContent = sv.secenje?.poruka || '';
+    $('dSeci').disabled = Boolean(sv.secenje?.radi);
     const kl = sv.klipovi || [];
     $('klipovi').innerHTML = kl.length ? kl.map((k) => `📍 <b>${esc(k.uLivu)}</b> (${esc(k.sat)}) – ${esc(k.opis)}`).join('<br>') : 'Još nema oznaka.';
     $('sBot').textContent = sv.testBot ? 'UKLJUČENI' : 'isključeni';

@@ -469,6 +469,33 @@ test('tapkanje: 20 tapkanja = 1 poen (sa granicom po rundi), cilj za sve daje du
   assert.ok(igra.stanje().pitanje.duploZaSve);
   const t = igra.trenutno.tacan;
   igra.komentar(k('ana'), SL[t]);
-  assert.equal(igra.tabela().find((r) => r.ime === 'ana').poeni, 200);
+  assert.equal(igra.tabela().find((r) => r.ime === 'ana').poeni, 200 * (igra.trenutno.posebno || 1));
   assert.ok(!igra.stanje().tapkanje.zaSve.spremno, 'duplo važi samo za jedno pitanje');
+});
+
+test('džoker: zarađuje se nizom od 3 tačna, duplira poene na jednom pitanju', () => {
+  const { igra, sat, govor } = novaIgra({ ...CFG, pitanjaPoRundi: 10 });
+  igra.start(); sat.pomeri(12_000);
+  assert.match(igra.dzoker(k('pera')) || 'nema', /nema/);
+  for (let i = 0; i < 3; i++) { igra.komentar(k('pera'), SL[igra.trenutno.tacan]); sat.pomeri(45_000); }
+  assert.equal(igra.tabela()[0].dzokera, 1);
+  assert.ok(govor.some((g) => /DŽOKER|Džoker/.test(g.tekst ?? g)));
+  const posebno = igra.trenutno.posebno || 1;
+  assert.ok(igra.dzoker(k('pera')));
+  assert.equal(igra.dzoker(k('pera')), null, 'dva puta na istom pitanju ne može');
+  const pre = igra.tabela()[0].poeni;
+  igra.komentar(k('pera'), SL[igra.trenutno.tacan]);
+  assert.equal(igra.tabela()[0].poeni - pre, 100 * posebno * 2);
+  assert.equal(igra.tabela()[0].dzokera, 0);
+});
+
+test('pitanje gledaoca: ide pre banke, sa imenom autora, tačan odgovor ostaje tačan', () => {
+  const { igra, sat, govor } = novaIgra();
+  igra.dodajPitanjeGledaoca({ tekst: 'Glavni grad Kanade?', opcije: ['Otava', 'Toronto', 'Vankuver'], tacan: 0, autor: 'mika' });
+  igra.start(); sat.pomeri(12_000);
+  assert.notEqual(igra.trenutno.tekst, 'Glavni grad Kanade?', 'prvo pitanje runde je iz banke');
+  sat.pomeri(45_000);
+  assert.equal(igra.trenutno.tekst, 'Glavni grad Kanade?');
+  assert.equal(igra.trenutno.opcije[igra.trenutno.tacan], 'Otava');
+  assert.ok(govor.some((g) => /mika/.test(g.tekst ?? g)));
 });

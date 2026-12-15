@@ -14,6 +14,7 @@ import { BankaIgara } from './igre.js';
 import { TIM } from './timovi.js';
 import { TabelaNedelje } from './nedelja.js';
 import { Izvestaj } from './izvestaj.js';
+import { Lojalnost, Gradovi } from './lojalnost.js';
 import { Igra } from './igra.js';
 import { Glas, trajanjeMp3, vrstaZvuka } from './glas.js';
 import { TikTok } from './tiktok.js';
@@ -69,8 +70,28 @@ const razgovor = new Razgovor({
     return { faza: st.faza, pauzirano: st.pauzirano, tabela: st.tabelaUkupno, timovi: st.timovi, vlasnik: config.tiktokKorisnik, finale: st.finale };
   },
 });
+// dolasci zaredom i titule (svih vremena)
+const lojalnost = new Lojalnost({ fajl: path.join(KOREN, 'podaci', 'lojalnost.json') });
+igra.oznake = (kljuc) => lojalnost.oznake(kljuc);
+const gradovi = new Gradovi();
+function azurirajLojalnost() {
+  for (const t of lojalnost.azuriraj(igra.igraci)) {
+    igra.emit('obavestenje', { tip: 'titula', ime: t.ime, avatar: t.avatar, titula: `${t.titula.ikona} ${t.titula.ime}` });
+    dodajGovor(R.novaTitula(t.ime, t.titula.ime), 'zahvalnica');
+  }
+}
 // poeni se upisuju u tabelu nedelje na svakih 15 s i na kraju svake runde
-setInterval(() => { if (nedelja.azuriraj(igra.igraci)) javiStanje(); }, 15_000).unref();
+setInterval(() => { azurirajLojalnost(); if (nedelja.azuriraj(igra.igraci)) javiStanje(); }, 15_000).unref();
+// gradovi: na svakih 7 minuta, ako se skupilo dovoljno, ekran i Sova pokažu odakle su ljudi
+setInterval(() => {
+  const top = gradovi.top(10);
+  izvestaj.gradovi = top;
+  if (top.reduce((a, g) => a + g.broj, 0) < 3 || igra.faza === 'cekanje') return;
+  igra.emit('obavestenje', { tip: 'gradovi', lista: top.slice(0, 3) });
+  dodajGovor(R.gradovi(top), 'nizak');
+}, 7 * 60_000).unref();
+// grafikon gledalaca u izveštaju: jednom u minuti
+setInterval(() => { if (gledaoci > 0 || igra.faza !== 'cekanje') izvestaj.uzorakGledalaca(gledaoci); }, 60_000).unref();
 // komentar: prvo igra (odgovor A/B/C), a ako nije odgovor – Sova možda reaguje
 // ------------------------------------------------------------------ moderacija i komande
 
@@ -92,6 +113,7 @@ function jeModerator(k) {
 /** Gledalac sa TikTok-a: null ako je blokiran; ružno ime se ne prikazuje. */
 function filtriraj(k) {
   if (!k || blokiran(k)) return null;
+  lojalnost.poseta(k);
   return imaZabranjenu(k.ime) ? { ...k, ime: 'Igrač' } : k;
 }
 
@@ -118,6 +140,13 @@ function komandaIzKomentara(k, tekst) {
     }[kom];
     if (mod) { console.log(`[MODERATOR] ${k.ime}: !${kom} ${arg}`); mod(); javiStanje(); return true; }
   }
+  // džoker (zarađen znanjem) – radi uvek, bez čekanja
+  if (kom === 'dzoker' || kom === 'joker') {
+    const t = igra.dzoker(k);
+    if (t) dodajGovor(t, 'zahvalnica');
+    return true;
+  }
+  if (kom === 'pitanje') return predloziPitanje(k, arg);
   if (!config.komandeGledalaca) return false;
   const odgovori = {
     poeni: () => {
@@ -135,7 +164,7 @@ function komandaIzKomentara(k, tekst) {
       const ig = igra.igraci.get(k.kljuc);
       return ig?.tim ? `${imeZaGovor(k.ime)}, ti igraš za tim ${TIM[ig.tim]?.ime || ig.tim}!` : `${imeZaGovor(k.ime)}, napiši ime svoje zemlje, na primer Srbija ili BiH, i igraš za taj tim!`;
     },
-    komande: () => 'Komande su: uzvičnik poeni, uzvičnik rang, uzvičnik tim i uzvičnik pravila!',
+    komande: () => 'Komande su: uzvičnik poeni, uzvičnik rang, uzvičnik tim, uzvičnik pravila, uzvičnik džoker i uzvičnik pitanje – pošalji svoje pitanje za kviz!',
   };
   odgovori.pomoc = odgovori.komande;
   const fn = odgovori[kom];
@@ -149,11 +178,45 @@ function komandaIzKomentara(k, tekst) {
   return true;
 }
 
+// ------------------------------------------------------------------ pitanja od gledalaca
+// "!pitanje Glavni grad Kanade? Otava / Toronto / Vankuver" (prvi odgovor je tačan).
+// Pitanje čeka da ga domaćin odobri na kontrolnoj tabli, pa ulazi u kviz sa imenom autora.
+const predlozena = []; // { id, kljuc, ime, tekst, opcije }
+let secenje = { radi: false, poruka: '' }; // automatsko sečenje klipova (src/seci.js)
+let brojacPredloga = 0;
+const poslednjiPredlog = new Map();
+function predloziPitanje(k, arg) {
+  const sad = Date.now();
+  const odgovor = (t) => { if (sad - (poslednjiPredlog.get(`odg:${k.kljuc}`) || 0) > 30_000) { poslednjiPredlog.set(`odg:${k.kljuc}`, sad); dodajGovor(t, 'nizak'); } };
+  const m = /^(.{8,160}\?)\s*(.+)$/.exec(arg);
+  const opcije = m ? m[2].split('/').map((x) => x.trim()).filter(Boolean) : [];
+  if (!m || opcije.length !== 3 || opcije.some((o) => o.length > 40) || new Set(opcije.map(normalizuj)).size !== 3) {
+    odgovor(`${imeZaGovor(k.ime)}, pitanje se šalje ovako: uzvičnik pitanje, pa pitanje sa upitnikom, pa tačan odgovor i dva netačna odvojena kosom crtom.`);
+    return true;
+  }
+  if (/https?:|www\.|\.com/i.test(arg) || imaZabranjenu(arg)) return true;
+  if (predlozena.some((p) => p.kljuc === k.kljuc) || sad - (poslednjiPredlog.get(k.kljuc) || 0) < 120_000 || predlozena.length >= 30) {
+    odgovor(`${imeZaGovor(k.ime)}, tvoje pitanje već čeka – strpljenja!`);
+    return true;
+  }
+  poslednjiPredlog.set(k.kljuc, sad);
+  predlozena.push({ id: ++brojacPredloga, kljuc: k.kljuc, ime: k.ime, tekst: m[1].trim(), opcije });
+  odgovor(`Hvala, ${imeZaGovor(k.ime)}! Tvoje pitanje čeka odobrenje.`);
+  javiStanje();
+  return true;
+}
+
 function komentar(k, tekst) {
   k = filtriraj(k);
   if (!k) return;
   izvestaj.komentar(k);
   if (imaZabranjenu(tekst)) return; // ružan komentar: ne čita se i ne računa
+  const dana = lojalnost.zaNajavu(k);
+  if (dana) {
+    igra.emit('obavestenje', { tip: 'dolazak', ime: k.ime, avatar: k.avatar, dani: dana });
+    dodajGovor(R.nizDolazaka(k.ime, dana), 'nizak');
+  }
+  gradovi.komentar(k, tekst);
   if (komandaIzKomentara(k, tekst)) return;
   if (!igra.komentar(k, tekst)) razgovor.komentar(k, tekst);
 }
@@ -179,6 +242,8 @@ function oznaciKlip(opis) {
     fs.mkdirSync(FOLDER_KLIPOVA, { recursive: true });
     const dan = `${d.getFullYear()}-${dva(d.getMonth() + 1)}-${dva(d.getDate())}`;
     fs.appendFileSync(path.join(FOLDER_KLIPOVA, `${dan}.txt`), `${sat}   (od početka live-a ${uLivu})   ${o.opis}\n`);
+    // tačno vreme za automatsko sečenje (ISECI_KLIPOVE.bat)
+    fs.appendFileSync(path.join(FOLDER_KLIPOVA, `${dan}.jsonl`), `${JSON.stringify({ t: sad, opis: o.opis })}\n`);
   } catch (e) { console.error('[KLIP] Ne mogu da sačuvam oznaku:', e.message); }
   console.log(`[KLIP] ${sat} (live ${uLivu}) ${o.opis}`);
   javiStanje();
@@ -293,6 +358,9 @@ function paketStanja() {
       glasGreska: glas.poslednjaGreska,
       glasProfil: config.glasProfil,
       telefon: linkZaTelefon(),
+      predlozenaPitanja: predlozena.map(({ id, ime, tekst, opcije }) => ({ id, ime, tekst, opcije })),
+      pitanjaGledalacaURedu: igra.pitanjaGledalaca.length,
+      secenje,
       domacinGovori,
       domacin: { ime: config.domacinIme || config.tiktokKorisnik || '', titula: config.domacinTitula },
       klipovi: oznake.slice(-8).reverse(),
@@ -563,6 +631,7 @@ igra.cekajGlas = glas.ukljucen;
 igra.on('govor', ({ tekst, prioritet, prekini, kreni }) => dodajGovor(tekst, prioritet, prekini, kreni));
 // glas za sledeće pitanje se pravi unapred (ide u keš), pa kasnije kreće bez čekanja
 igra.on('pripremi', (tekst) => { glas.izgovori(tekst).catch(() => {}); });
+igra.on('pitanjeGotovo', (p) => izvestaj.pitanje(p));
 igra.on('obavestenje', (o) => {
   svima({ tip: 'obavestenje', obavestenje: o });
   // samo označi dobre trenutke za klipove
@@ -688,7 +757,7 @@ function liveJeGotov() {
   const fajl = izvestaj.sacuvaj(FOLDER_IZVESTAJA, igra);
   if (fajl) {
     console.log(`[IZVEŠTAJ] Izveštaj sa live-a je sačuvan: ${fajl}`);
-    izvestaj.novi();
+    izvestaj.novi(); gradovi.novi();
   }
   sacuvajStanje();
 }
@@ -709,10 +778,37 @@ function obradiKomandu(p) {
     case 'nastavi': pauziranoZbogLiva = false; if (jaPricam) return postaviJaPricam(false); return igra.nastavi();
     case 'jaPricam': return postaviJaPricam(p.v);
     case 'domacinGlas': return postaviDomacinGlas(p.v);
+    case 'seciKlipove': {
+      if (secenje.radi) return javiStanje();
+      secenje = { radi: true, poruka: '✂️ Sečem klipove…' };
+      javiStanje();
+      const ch = spawn(process.execPath, [path.join(KOREN, 'src', 'seci.js')], { cwd: KOREN });
+      let izlaz = '';
+      ch.stdout.on('data', (d) => { izlaz += d; });
+      ch.stderr.on('data', (d) => { izlaz += d; });
+      ch.on('close', () => {
+        const redovi = izlaz.trim().split('\n').filter(Boolean);
+        secenje = { radi: false, poruka: redovi.slice(-3).join(' · ') || 'Gotovo.' };
+        console.log(`[KLIPOVI] ${secenje.poruka}`);
+        javiStanje();
+      });
+      ch.on('error', (e) => { secenje = { radi: false, poruka: `Greška: ${e.message}` }; javiStanje(); });
+      return undefined;
+    }
+    case 'odobriPitanje': case 'odbijPitanje': {
+      const i = predlozena.findIndex((x) => x.id === Number(p.id));
+      if (i < 0) return javiStanje();
+      const [pr] = predlozena.splice(i, 1);
+      if (p.komanda === 'odobriPitanje') {
+        igra.dodajPitanjeGledaoca({ tekst: pr.tekst, opcije: pr.opcije, tacan: 0, autor: pr.ime });
+        dodajGovor(`${imeZaGovor(pr.ime)}, tvoje pitanje je odobreno i stiže uskoro!`, 'nizak');
+      }
+      return javiStanje();
+    }
     case 'dalje': return igra.dalje();
     case 'preskoci': return igra.preskociPitanje();
-    case 'resetPoena': nedelja.azuriraj(igra.igraci); nedelja.zaboraviPrijavljeno(); return igra.resetujPoene();
-    case 'resetSve': bot.zaustavi(); nedelja.azuriraj(igra.igraci); nedelja.zaboraviPrijavljeno(); igra.resetujSve(); izvestaj.novi(); return sacuvajStanje();
+    case 'resetPoena': nedelja.azuriraj(igra.igraci); azurirajLojalnost(); lojalnost.zaboraviPrijavljeno(); nedelja.zaboraviPrijavljeno(); return igra.resetujPoene();
+    case 'resetSve': bot.zaustavi(); nedelja.azuriraj(igra.igraci); azurirajLojalnost(); lojalnost.zaboraviPrijavljeno(); nedelja.zaboraviPrijavljeno(); igra.resetujSve(); izvestaj.novi(); gradovi.novi(); return sacuvajStanje();
     case 'sacuvajIzvestaj': {
       const fajl = izvestaj.sacuvaj(FOLDER_IZVESTAJA, igra);
       if (fajl) console.log(`[IZVEŠTAJ] Sačuvan: ${fajl}`);
@@ -819,6 +915,6 @@ process.on('unhandledRejection', (e) => console.error('[GREŠKA]', e?.message ||
 // neočekivana greška: sačuvaj sve i izađi – POKRENI.bat odmah pokreće program ponovo, a poeni ostaju
 process.on('uncaughtException', (e) => {
   console.error('[GREŠKA] Program je naleteo na grešku:', e?.stack || e);
-  try { sacuvajStanje(); nedelja.azuriraj(igra.igraci); } catch { /* ignore */ }
+  try { sacuvajStanje(); nedelja.azuriraj(igra.igraci); lojalnost.azuriraj(igra.igraci); lojalnost.sacuvaj(); } catch { /* ignore */ }
   process.exit(1);
 });

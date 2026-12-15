@@ -3,7 +3,7 @@
 // Faze:  cekanje -> pitanje -> rezultat -> pitanje -> ... -> krajRunde -> pitanje ...
 // Svaka promena se javlja događajem "stanje"; govor događajem "govor"; kratke poruke "obavestenje".
 import { EventEmitter } from 'node:events';
-import { prepoznajOdgovor, normalizuj } from './tekst.js';
+import { prepoznajOdgovor, normalizuj, imeZaGovor } from './tekst.js';
 import { pogodioRec, otkriveno, maska, brojIzKomentara } from './igre.js';
 import { TIMOVI, TIM, timIzKomentara } from './timovi.js';
 import * as R from './recenice.js';
@@ -11,6 +11,7 @@ import * as R from './recenice.js';
 const SLOVA = ['A', 'B', 'C', 'D'];
 // igre u kojima se piše cela reč
 const POGADJANJE = new Set(['rec', 'drzava', 'emoji', 'brzi']);
+const MAX_DZOKERA = 2;
 export const VRSTE_RUNDI = ['abc', 'reci', 'zabava', 'mesano'];
 const ZABAVA = ['tn', 'broj', 'brzi', 'emoji'];
 
@@ -45,6 +46,8 @@ export class Igra extends EventEmitter {
     this.timovi = new Map(); // id -> { ukupno, runda, clanova }
     this.sat = sat;
     this.igraci = new Map();
+    this.pitanjaGledalaca = []; // odobrena pitanja gledalaca (idu pre banke)
+    this.oznake = null; // (kljuc) => { dani, titula } – dolasci zaredom i titula (lojalnost.js)
     this.cekajGlas = false; // server uključi kad je glas uključen
     this.resetujSve();
   }
@@ -206,7 +209,8 @@ export class Igra extends EventEmitter {
   /** Upisuje tačan odgovor: poeni igraču i njegovom timu. */
   _tacno(ig, t) {
     const mesto = t.tacni.length + 1;
-    const poeni = Math.round(poeniZaMesto(mesto, this.config) * (t.mnozilac || 1));
+    const dzoker = t.dzokeri?.has(ig.kljuc) ? 2 : 1;
+    const poeni = Math.round(poeniZaMesto(mesto, this.config) * (t.mnozilac || 1) * dzoker);
     ig.ukupno += poeni;
     ig.runda += poeni;
     ig.tacnih += 1;
@@ -414,7 +418,7 @@ export class Igra extends EventEmitter {
       .filter((i) => i[polje] > 0)
       .sort((a, b) => b[polje] - a[polje] || a.redosled - b.redosled)
       .slice(0, n)
-      .map((i) => ({ ime: i.ime, avatar: i.avatar, poeni: i[polje], tacnih: i.tacnih }));
+      .map((i) => ({ ime: i.ime, avatar: i.avatar, poeni: i[polje], tacnih: i.tacnih, dzokera: i.dzokera || 0, ...(this.oznake?.(i.kljuc) || {}) }));
   }
 
   stanje() {
@@ -448,6 +452,7 @@ export class Igra extends EventEmitter {
           mnozilac: t.mnozilac || 1,
           posebno: t.posebno || 1,
           duploZaSve: Boolean(t.duploZaSve),
+          autor: t.autor || null,
           tezina: t.tezina || 1,
           zanimljivost: prikaziTacan ? t.zanimljivost || null : null,
         }
@@ -578,6 +583,7 @@ export class Igra extends EventEmitter {
       if (ig.niz % 3 !== 0) continue;
       ig.ukupno += bonus;
       ig.runda += bonus;
+      if ((ig.dzokera || 0) < MAX_DZOKERA) { ig.dzokera = (ig.dzokera || 0) + 1; ig.noviDzoker = true; }
       this.emit('obavestenje', { tip: 'niz', ime: ig.ime, avatar: ig.avatar, poeni: bonus, niz: ig.niz });
       if (!najbolji || ig.niz > najbolji.broj) najbolji = { ime: ig.ime, broj: ig.niz, bonus };
     }
@@ -767,6 +773,7 @@ export class Igra extends EventEmitter {
    */
   _izaberiPitanje(br, kategorija, runda = this.runda) {
     const tip = this._tipRunde(runda);
+    if ((tip === 'abc' || tip === 'mesano') && this.pitanjaGledalaca.length && br > 1) return this.pitanjaGledalaca.shift();
     if (tip === 'reci') {
       const p = this.igre.sledece(br % 2 === 1 ? 'rec' : 'drzava');
       if (p) return p;
@@ -810,7 +817,36 @@ export class Igra extends EventEmitter {
     if (POGADJANJE.has(p.vrsta)) return R.pitanjeIgra(p.vrsta, p.tragovi[0], p.odgovor, zlatno);
     if (p.vrsta === 'tn') return R.pitanjeTN(br, p.tekst, p.predlog, zlatno);
     if (p.vrsta === 'broj') return R.pitanjeBroj(p.tekst, zlatno);
-    return R.pitanje(br, p.tekst, p.opcije, this._poslednje(br), zlatno);
+    const tekst = R.pitanje(br, p.tekst, p.opcije, this._poslednje(br), zlatno);
+    return p.autor ? `${R.pitanjeOdGledaoca(p.autor)} ${tekst}` : tekst;
+  }
+
+  /** Odobreno pitanje gledaoca ulazi u red (ide pre pitanja iz banke). */
+  dodajPitanjeGledaoca({ tekst, opcije, tacan = 0, autor }) {
+    const red = [0, 1, 2].sort(() => Math.random() - 0.5);
+    this.pitanjaGledalaca.push({
+      id: `g:${Date.now()}:${Math.random()}`, tekst, autor, opcije: red.map((i) => opcije[i]), tacan: red.indexOf(tacan),
+      kategorija: 'Pitanje gledaoca', tezina: 1, zanimljivost: null,
+    });
+    this._javi();
+  }
+
+  /** !dzoker: na ovom pitanju igrač dobija duple poene ako odgovori tačno. Vraća tekst za Sovu (ili null). */
+  dzoker(korisnik) {
+    const t = this.trenutno;
+    const ig = this.igraci.get(korisnik?.kljuc);
+    if (!ig) return null;
+    if (t?.dzokeri?.has(ig.kljuc)) return null; // već igra na džoker na ovom pitanju
+    if (!(ig.dzokera > 0)) return `${imeZaGovor(ig.ime)}, nemaš džoker. Džoker se dobija za tri tačna odgovora zaredom!`;
+    if (this.faza !== 'pitanje' || this.pauzirano || !t) return `${imeZaGovor(ig.ime)}, džoker se koristi dok traje pitanje!`;
+    t.dzokeri ||= new Set();
+    if (t.dzokeri.has(ig.kljuc)) return null;
+    if (t.odgovorili?.has(ig.kljuc) || t.tacni.some((x) => x.kljuc === ig.kljuc)) return `${imeZaGovor(ig.ime)}, džoker se koristi PRE odgovora!`;
+    ig.dzokera -= 1;
+    t.dzokeri.add(ig.kljuc);
+    this.emit('obavestenje', { tip: 'dzoker', ime: ig.ime, avatar: ig.avatar });
+    this._javi();
+    return R.koristiDzoker(ig.ime);
   }
 
   _poslednje(br) {
@@ -880,6 +916,14 @@ export class Igra extends EventEmitter {
     if (this.config.bezobraznaSova && !t.tacni.length && Math.random() < 0.7) tekst += ` ${R.zacinNiko()}`;
     const najboljiNiz = this._obradiNizove(t);
     if (najboljiNiz) tekst += ` ${R.niz(najboljiNiz.ime, najboljiNiz.broj, najboljiNiz.bonus)}`;
+    const dobiliDzoker = [...this.igraci.values()].filter((ig) => ig.noviDzoker);
+    for (const ig of dobiliDzoker) ig.noviDzoker = false;
+    if (dobiliDzoker.length) tekst += ` ${R.dobioDzoker(dobiliDzoker.map((ig) => ig.ime))}`;
+    this.emit('pitanjeGotovo', {
+      tekst: t.tekst, vrsta: t.vrsta || 'abc', kategorija: t.kategorija, autor: t.autor || null,
+      odgovora: POGADJANJE.has(t.vrsta) ? (t.pokusaja || 0) : t.odgovorili.size,
+      tacnih: t.tacni.length, vreme: this.sat.now(),
+    });
     // zanimljivost ide u istu rečenicu (ne može da se izgubi u redu čekanja)
     if (t.zanimljivost && !najboljiNiz && Math.random() < 0.75) {
       tekst += ` ${R.zanimljivost(t.zanimljivost)}`;

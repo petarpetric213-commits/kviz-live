@@ -60,7 +60,19 @@ Samo TikTok ime, glas i Azure ključ menjaš u ovom fajlu. (Stari redovi `TAPKAN
 
 ## 3a. Novo u ovoj verziji (ukratko)
 
-**🆕 Režim domaćina (najnovije) – ti vodiš, Sova pomaže:**
+**🆕 Najnovije – da se ljudi vraćaju i manje posla za tebe:**
+- **🔥 Dolasci zaredom**: kad neko dođe i napiše nešto, a bio je i juče, Sova ga pohvali („Marko je tu 5. dan zaredom!“), iskoči obaveštenje, a pored imena na tabeli stoji 🔥5.
+- **🏅 Titule** po ukupnim poenima (pamte se zauvek): 📘 Znalac (300), 🎓 Profesor (1.500), 👑 Legenda (5.000). Znak stoji pored imena, a kad neko dobije novu titulu – konfete i Sova čestita.
+- **🃏 Džoker** – zaslužuje se znanjem, ne poklonima: posle **3 tačna zaredom** igrač dobija džoker (najviše 2). Napiše **!dzoker** dok traje pitanje, **pre** odgovora, i ako pogodi – **duplo poena**. (Džoker 50/50 nismo stavili jer bi se netačan odgovor video svima na ekranu.)
+- **✍️ Pitanja od gledalaca**: gledalac napiše `!pitanje Glavni grad Kanade? Otava / Toronto / Vankuver` (prvi odgovor je tačan). Na kontrolnoj tabli (sekcija „✍️ Pitanja od gledalaca“) klikneš ✅ Odobri – pitanje ulazi u kviz, a na ekranu piše „✍️ Pitanje šalje: Marko“. **Proveri da je tačan odgovor stvarno tačan!**
+- **🗺️ Gradovi**: program prepoznaje gradove iz komentara („pozdrav iz Niša“). Na svakih 7 minuta iskoči „Najviše vas je iz: Beograd 12 · Niš 7 · Sarajevo 5“ i Sova to pročita.
+- **✂️ Automatsko sečenje klipova**: posle live-a pokreni **ISECI_KLIPOVE.bat** (ili dugme „✂️ Iseci klipove“ na tabli). Program uzme OBS snimak i iseče svaki označeni trenutak u vertikalni klip (20 s pre i 10 s posle) u `podaci\klipovi\iseceni` – spremno za TikTok.
+  - **Uslov:** u OBS-u pritisni **„Počni snimanje“** (Start Recording) kad počneš live.
+  - Snimci se traže u folderu **Video** (Videos). Ako ti OBS snima negde drugde, upiši u `podesavanja.env`: `OBS_SNIMCI=D:\Snimci` (putanja je u OBS-u: Podešavanja → Izlaz → Putanja snimanja).
+  - Koliko pre i posle: `KLIP_PRE=20`, `KLIP_POSLE=10`.
+- **📊 Izveštaj sa grafikonom**: dugme 📊 Izveštaj sada pokazuje **grafikon gledalaca** (kad ih je bilo najviše, kad su odlazili), **najteža i najlakša pitanja** i **odakle su ljudi gledali**.
+
+**🆕 Režim domaćina – ti vodiš, Sova pomaže:**
 - **🎤 Slušaj moj mikrofon** (kontrolna tabla na računaru, sekcija „🎙️ Režim domaćina“): čim progovoriš, **Sova se utiša**, ne ćaska, a zahvalnice sačeka dok ne završiš rečenicu. Kad ućutiš 1,5 s, Sova je opet normalna. Pregledač će pitati za mikrofon – klikni **Dozvoli**. Ako se Sova utišava i kad ćutiš (mikrofon čuje Sovu iz zvučnika), pomeri **Osetljivost** ulevo ili koristi slušalice. Radi samo na računaru, ne na telefonu.
 - **💡 Šta da kažeš sad**: tabla ti stalno pokazuje predloge za taj trenutak (pročitaj pitanje, čestitaj ko je prvi pogodio, proglasi pobednika runde, zahvali podržavaocu, traži tapkanje…).
 - Prekidač **„Režim domaćina (ti vodiš)“** (u „Sova i automatika“): Sova čita samo pitanja i rezultate i zahvaljuje – bez viceva, anketa i pozdrava. To ostaje tebi. TikTok mnogo više voli živog domaćina.

@@ -374,3 +374,7 @@ body.jaPricam #domacin.ima { display: block; }
 #ptTapTraka.spremno #ptTapPopuna { width: 100% !important; animation: tapSija .8s infinite alternate; }
 @keyframes tapSija { from { filter: brightness(1); } to { filter: brightness(1.6); } }
 #ptPravilo b.tap { color: #ffe27a; display: inline; font-size: inherit; }
+
+/* značke pored imena u rang listi */
+.red .zn { font-style: normal; font-size: .78em; margin-left: 2px; }
+.red .zn.vatra { color: #d9531e; font-weight: 900; }

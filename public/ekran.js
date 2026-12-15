@@ -278,7 +278,7 @@
     if (!igra && $('opcije').dataset.k !== q.tekst) {
       $('opcije').dataset.k = q.tekst;
       const tez = q.tezina === 3 ? '<span class="tez t3">🔴 TEŠKO ×2</span>' : q.tezina === 2 ? '<span class="tez t2">🟡 SREDNJE ×1,5</span>' : '<span class="tez t1">🟢 LAKO</span>';
-      const oznaka = q.vrsta === 'tn' ? '✅ Tačno ili netačno?' : q.vrsta === 'broj' ? '🔢 Pogodi broj' : `${q.kategorija ? `${s.oblastRunde === q.kategorija ? '🗳️' : '✎'} ${esc(q.kategorija)}` : ''} ${tez}`;
+      const oznaka = q.autor ? `✍️ Pitanje šalje: <b>${esc(q.autor)}</b>` : q.vrsta === 'tn' ? '✅ Tačno ili netačno?' : q.vrsta === 'broj' ? '🔢 Pogodi broj' : `${q.kategorija ? `${s.oblastRunde === q.kategorija ? '🗳️' : '✎'} ${esc(q.kategorija)}` : ''} ${tez}`;
       $('kategorija').innerHTML = oznaka;
       $('pitanje').innerHTML = esc(q.tekst) + (q.vrsta === 'tn' ? `<div class="predlog">Sova kaže: <b>${esc(q.predlog)}</b></div>` : '');
       const duz = q.tekst.length + (q.vrsta === 'tn' ? 25 : 0);
@@ -403,6 +403,14 @@
       </div>`).join('');
   }
 
+  // značke pored imena: titula, dani zaredom, džoker
+  function znacke(r) {
+    let z = '';
+    if (r.titula) z += ` <i class="zn" title="${esc(r.titula)}">${esc(r.titula.split(' ')[0])}</i>`;
+    if (r.dani >= 2) z += ` <i class="zn vatra">🔥${r.dani}</i>`;
+    if (r.dzokera > 0) z += ` <i class="zn">🃏${r.dzokera > 1 ? r.dzokera : ''}</i>`;
+    return z;
+  }
   function crtajRang(s) {
     const t = s.tabela || [];
     const nove = new Map();
@@ -412,7 +420,7 @@
       if (r) {
         const promena = prethodniPoeni.has(r.ime) && prethodniPoeni.get(r.ime) !== r.poeni;
         nove.set(r.ime, r.poeni);
-        html += `<div class="red${i < 3 ? ' z' : ''}${promena ? ' novo' : ''}"><span class="n">${MEDALJE[i] || `${i + 1}.`}</span><span class="i">${esc(r.ime)}</span><b>${r.poeni}</b></div>`;
+        html += `<div class="red${i < 3 ? ' z' : ''}${promena ? ' novo' : ''}"><span class="n">${MEDALJE[i] || `${i + 1}.`}</span><span class="i">${esc(r.ime)}${znacke(r)}</span><b>${r.poeni}</b></div>`;
       } else {
         html += `<div class="red"><span class="n">${i + 1}.</span><span class="i">…</span></div>`;
       }
@@ -641,7 +649,7 @@
     if (o.tip === 'cilj') return konfete(4500);
     if (o.tip === 'tapSvi') { konfete(3500); zvuk('tadaa'); sovaTrik('ludilo'); }
     if (o.tip === 'duel') { konfete(3500); sovaTrik('ludilo'); }
-    if (!['niz', 'tim', 'pogodio', 'podrzavalac', 'pracenje', 'duel', 'tapSvi'].includes(o.tip)) return;
+    if (!['niz', 'tim', 'pogodio', 'podrzavalac', 'pracenje', 'duel', 'tapSvi', 'dolazak', 'titula', 'dzoker', 'gradovi'].includes(o.tip)) return;
     const kljuc = `${o.tip}:${o.ime}`;
     const box = $('obavestenja');
     let st = aktivnaObav.get(kljuc);
@@ -661,7 +669,19 @@
         prvi.remove();
       }
     }
-    if (o.tip === 'tapSvi') {
+    if (o.tip === 'dolazak') {
+      st.el.classList.add('roze');
+      st.el.innerHTML = `${avatarHtml(o.ime, o.avatar)}<span>🔥 ${esc(o.ime)} · ${o.dani}. dan zaredom!</span>`;
+    } else if (o.tip === 'titula') {
+      st.el.classList.add('zlatna');
+      st.el.innerHTML = `${avatarHtml(o.ime, o.avatar)}<span>${esc(o.ime)} postaje <b>${esc(o.titula)}</b>!</span>`;
+      konfete(2500);
+    } else if (o.tip === 'dzoker') {
+      st.el.innerHTML = `${avatarHtml(o.ime, o.avatar)}<span>🃏 ${esc(o.ime)} igra na DŽOKER – duplo!</span>`;
+    } else if (o.tip === 'gradovi') {
+      st.el.classList.add('zlatna');
+      st.el.innerHTML = `<span>🗺️ Najviše vas je iz: ${o.lista.map((g) => `<b>${esc(g.grad)}</b> ${g.broj}`).join(' · ')}</span>`;
+    } else if (o.tip === 'tapSvi') {
       st.el.classList.add('zlatna');
       st.el.innerHTML = `<span>👆 ${o.cilj} tapkanja! Sledeće pitanje DUPLO za sve!</span>`;
     } else if (o.tip === 'duel') {
@@ -683,7 +703,7 @@
     st.tajmer = setTimeout(() => {
       st.el.classList.add('odlazi');
       st.tajmer2 = setTimeout(() => { st.el.remove(); aktivnaObav.delete(kljuc); }, 500);
-    }, o.tip === 'tim' || o.tip === 'pracenje' ? 4000 : o.tip === 'podrzavalac' ? 7000 : 5000);
+    }, o.tip === 'tim' || o.tip === 'pracenje' ? 4000 : o.tip === 'podrzavalac' || o.tip === 'gradovi' ? 8000 : 5000);
     if (o.tip !== 'tim' && o.tip !== 'pracenje') zvuk(o.tip === 'pogodio' ? 'ding' : 'niz');
   }
 

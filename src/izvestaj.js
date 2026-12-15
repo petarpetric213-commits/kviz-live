@@ -3,6 +3,27 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+/** SVG grafikon broja gledalaca kroz vreme (crtice dole = pitanja gde je mnogo njih pogrešilo). */
+function grafikon(tok, pitanja) {
+  if (tok.length < 2) return '<p class="prazno">Premalo podataka (grafikon se pravi od podataka sa TikTok-a, jednom u minuti).</p>';
+  const W = 860; const H = 250; const L = 44; const B = 28; const T = 28;
+  const t0 = tok[0].t; const t1 = tok[tok.length - 1].t; const max = Math.max(5, ...tok.map((x) => x.n));
+  const x = (t) => L + ((t - t0) / Math.max(1, t1 - t0)) * (W - L - 10);
+  const y = (n) => T + (1 - n / max) * (H - T - B);
+  const linija = tok.map((p, i) => `${i ? 'L' : 'M'}${x(p.t).toFixed(1)},${y(p.n).toFixed(1)}`).join(' ');
+  const povrs = `${linija} L${x(t1).toFixed(1)},${H - B} L${L},${H - B} Z`;
+  const sat = (t) => new Date(t).toLocaleTimeString('sr-RS', { hour: '2-digit', minute: '2-digit' });
+  const oznake = [0, 0.25, 0.5, 0.75, 1].map((f) => { const t = t0 + f * (t1 - t0); return `<text x="${x(t)}" y="${H - 8}" text-anchor="${f === 0 ? 'start' : f === 1 ? 'end' : 'middle'}">${sat(t)}</text>`; }).join('');
+  const yOz = [0, 0.5, 1].map((f) => `<text x="${L - 6}" y="${y(max * f) + 4}" text-anchor="end">${Math.round(max * f)}</text><line x1="${L}" x2="${W - 10}" y1="${y(max * f)}" y2="${y(max * f)}" stroke="#eee"/>`).join('');
+  const teska = pitanja.filter((p) => p.odgovora >= 3 && p.tacnih / p.odgovora < 0.25 && p.vreme >= t0 && p.vreme <= t1)
+    .map((p) => `<line x1="${x(p.vreme)}" x2="${x(p.vreme)}" y1="${H - B}" y2="${H - B - 8}" stroke="#c0392b" stroke-width="2"><title>${esc(p.tekst)}</title></line>`).join('');
+  const najvise = tok.reduce((a, b) => (b.n > a.n ? b : a));
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;font:12px Segoe UI,Arial;fill:#7a5a3a">${yOz}
+<path d="${povrs}" fill="rgba(42,77,58,.15)"/><path d="${linija}" fill="none" stroke="#2a4d3a" stroke-width="2.5"/>
+<circle cx="${x(najvise.t)}" cy="${y(najvise.n)}" r="5" fill="#c0392b"/><text x="${x(najvise.t)}" y="${y(najvise.n) - 9}" text-anchor="middle" style="fill:#c0392b;font-weight:700">${najvise.n} u ${sat(najvise.t)}</text>
+${teska}${oznake}</svg><small>Crvena tačka = najviše gledalaca. Crvene crtice dole = preteška pitanja (manje od 25% tačnih) – pogledaj da li ljudi posle njih odlaze.</small>`;
+}
+
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 export class Izvestaj {
@@ -17,7 +38,16 @@ export class Izvestaj {
     this.pobednici = []; // { runda, ime, poeni }
     this.najviseGledalaca = 0;
     this.novihPratilaca = 0;
+    this.tokGledalaca = []; // { t, n } jednom u minuti
+    this.pitanja = []; // { tekst, vrsta, kategorija, autor, odgovora, tacnih, vreme }
+    this.gradovi = [];
   }
+
+  uzorakGledalaca(n) {
+    this.tokGledalaca.push({ t: this.sat.now(), n: n || 0 });
+    if (this.tokGledalaca.length > 1000) this.tokGledalaca.splice(0, this.tokGledalaca.length - 1000);
+  }
+  pitanje(p) { if (p?.tekst) this.pitanja.push(p); if (this.pitanja.length > 1000) this.pitanja.shift(); }
 
   _covek(k) {
     if (String(k.kljuc).startsWith('test:')) return { pokloni: {} }; // probni igrači ne ulaze u izveštaj
@@ -58,11 +88,14 @@ export class Izvestaj {
       coina: sumaCoina,
       najviseGledalaca: this.najviseGledalaca,
       novihPratilaca: this.novihPratilaca,
-      pitanja: igra?.ukupnoPitanja || 0,
+      brojPitanja: igra?.ukupnoPitanja || 0,
       pobednici: this.pobednici,
       tabela: igra ? igra.tabela('ukupno', 10) : [],
       donatori: ljudi.filter((c) => c.coina > 0).sort((a, b) => b.coina - a.coina).slice(0, 15),
       aktivni: ljudi.filter((c) => c.komentara > 0).sort((a, b) => b.komentara - a.komentara).slice(0, 10),
+      tokGledalaca: this.tokGledalaca,
+      pitanja: this.pitanja,
+      gradovi: this.gradovi,
     };
   }
 
@@ -70,6 +103,10 @@ export class Izvestaj {
     const d = this.podaci(igra);
     const vreme = (t) => new Date(t).toLocaleString('sr-RS', { dateStyle: 'medium', timeStyle: 'short' });
     const min = Math.max(0, Math.round((d.kraj - d.pocetak) / 60000));
+    const procenat = (r) => Math.round((100 * r.tacnih) / Math.max(1, r.odgovora));
+    const saOdg = d.pitanja.filter((p) => p.odgovora >= 3);
+    const teska = saOdg.filter((p) => procenat(p) < 50).sort((a, b) => procenat(a) - procenat(b)).slice(0, 5);
+    const laka = saOdg.filter((p) => procenat(p) >= 50).sort((a, b) => procenat(b) - procenat(a)).slice(0, 5);
     const kartica = (br, opis) => `<div class="k"><b>${br}</b><span>${opis}</span></div>`;
     const tabela = (redovi, kolone) => redovi.length
       ? `<table>${redovi.map((r, i) => `<tr><td>${i + 1}.</td>${kolone.map((f) => `<td>${f(r)}</td>`).join('')}</tr>`).join('')}</table>`
@@ -89,9 +126,13 @@ small{color:#8a6a4a}
 <div class="pod">${vreme(d.pocetak)} – ${vreme(d.kraj)} · trajanje oko ${min} min</div>
 <div class="kartice">
 ${kartica(d.ljudi, 'ljudi je učestvovalo')}${kartica(d.coina, 'coina u poklonima')}${kartica(d.komentara, 'komentara')}
-${kartica(d.pitanja, 'postavljenih pitanja')}${kartica(d.tapkanja, 'tapkanja')}${kartica(d.najviseGledalaca, 'najviše gledalaca odjednom')}
+${kartica(d.brojPitanja, 'postavljenih pitanja')}${kartica(d.tapkanja, 'tapkanja')}${kartica(d.najviseGledalaca, 'najviše gledalaca odjednom')}
 ${kartica(d.deljenja, 'deljenja')}${kartica(d.novihPratilaca, 'novih pratilaca')}
 </div>
+<section><h2>👀 Gledaoci tokom live-a</h2>${grafikon(d.tokGledalaca, d.pitanja)}</section>
+<section><h2>🧠 Najteža pitanja</h2>${tabela(teska, [(r) => esc(r.tekst), (r) => `<small>${r.tacnih}/${r.odgovora} tačno</small>`, (r) => `<span class="p">${procenat(r)}%</span>`])}</section>
+<section><h2>😎 Najlakša pitanja</h2>${tabela(laka, [(r) => esc(r.tekst), (r) => `<small>${r.tacnih}/${r.odgovora} tačno</small>`, (r) => `<span class="p">${procenat(r)}%</span>`])}</section>
+${d.gradovi.length ? `<section><h2>🗺️ Odakle su gledali</h2>${tabela(d.gradovi, [(r) => esc(r.grad), (r) => `<span class="p">${r.broj}</span>`])}</section>` : ''}
 <section><h2>👑 Pobednici rundi</h2>${tabela(d.pobednici, [(r) => `Runda ${r.runda}`, (r) => esc(r.ime), (r) => `<span class="p">${r.poeni} p</span>`])}</section>
 <section><h2>🏆 Ukupna tabela</h2>${tabela(d.tabela, [(r) => esc(r.ime), (r) => `<small>${r.tacnih} tačnih</small>`, (r) => `<span class="p">${r.poeni} p</span>`])}</section>
 <section><h2>🎁 Pokloni (hvala!)</h2>${tabela(d.donatori, [(r) => esc(r.ime), (r) => `<small>${Object.entries(r.pokloni).map(([g, n]) => `${esc(g)}${n > 1 ? ` ×${n}` : ''}`).join(', ')}</small>`, (r) => `<span class="p">${r.coina} coina</span>`])}</section>
@@ -118,7 +159,7 @@ ${kartica(d.deljenja, 'deljenja')}${kartica(d.novihPratilaca, 'novih pratilaca')
 
   // za zaštitu od pada (čuva se zajedno sa stanjem igre)
   uJson() {
-    return { pocetak: this.pocetak, ljudi: this.ljudi, pobednici: this.pobednici, najviseGledalaca: this.najviseGledalaca, novihPratilaca: this.novihPratilaca };
+    return { pocetak: this.pocetak, ljudi: this.ljudi, pobednici: this.pobednici, najviseGledalaca: this.najviseGledalaca, novihPratilaca: this.novihPratilaca, tokGledalaca: this.tokGledalaca, pitanja: this.pitanja, gradovi: this.gradovi };
   }
 
   izJson(d) {
@@ -126,6 +167,7 @@ ${kartica(d.deljenja, 'deljenja')}${kartica(d.novihPratilaca, 'novih pratilaca')
     Object.assign(this, {
       pocetak: d.pocetak || this.pocetak, ljudi: d.ljudi || {}, pobednici: d.pobednici || [],
       najviseGledalaca: d.najviseGledalaca || 0, novihPratilaca: d.novihPratilaca || 0,
+      tokGledalaca: d.tokGledalaca || [], pitanja: d.pitanja || [], gradovi: d.gradovi || [],
     });
   }
 }
