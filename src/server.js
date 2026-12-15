@@ -449,6 +449,7 @@ function obradiKomandu(p) {
     case 'testBotStart': bot.pokreni(); return javiStanje();
     case 'testBotStop': bot.zaustavi(); return javiStanje();
     case 'testKomentar': return komentar(bot.nasumicanIgrac(p.ime), String(p.tekst || ''));
+    case 'testTapkanje': return igra.tapkanje(bot.nasumicanIgrac(p.ime), Number(p.broj) || 30);
     case 'testPracenje': return igra.pracenje(bot.nasumicanIgrac(p.ime));
     case 'testUlazak': return razgovor.ulazak(bot.nasumicanIgrac(p.ime));
     case 'prekidac':

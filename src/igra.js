@@ -322,6 +322,14 @@ export class Igra extends EventEmitter {
   tapkanje(korisnik, broj) {
     if (!korisnik?.kljuc || !(broj > 0)) return;
     this._igrac(korisnik).tapkanja += broj;
+    // ekran: Sova uradi nešto smešno na tapkanje (najviše jednom u 4 s)
+    this.tapkanjaZaEkran = (this.tapkanjaZaEkran || 0) + broj;
+    const sad = this.sat.now();
+    if (this.tapkanjaZaEkran >= 15 && sad - (this.poslednjiTapEkran || 0) >= 4000) {
+      this.emit('obavestenje', { tip: 'tap', broj: this.tapkanjaZaEkran });
+      this.tapkanjaZaEkran = 0;
+      this.poslednjiTapEkran = sad;
+    }
   }
 
   /** Poklon: coins = ukupna vrednost (cena × količina). Bez poena – samo hvala i zajednički cilj. */

@@ -481,9 +481,53 @@
     produziPoklon();
   }
 
+  // ---------------------------------------------------------------- Sova pravi ludorije
+  // praćenje = ples, poklon = ludilo (veliki poklon = disko ludilo), tapkanje = nešto smešno
+  const TRIKOVI = {
+    ples: { klasa: 'trikPles', ms: 2600, jacina: 2, emodzi: ['💃', '🕺', '💖', '🎶'] },
+    ludilo: { klasa: 'trikLudilo', ms: 3200, jacina: 3, emodzi: ['🎁', '⭐', '🤩', '🔥', '💥'] },
+    disko: { klasa: 'trikDisko', ms: 5200, jacina: 4, emodzi: ['🪩', '💎', '🔥', '🤑', '👑', '🎉'] },
+    skok: { klasa: 'trikSkok', ms: 1500, jacina: 1, emodzi: ['❤️', '👆', '💕'] },
+    zbunjen: { klasa: 'trikZbunjen', ms: 1800, jacina: 1, emodzi: ['😵‍💫', '❤️', '💫'] },
+    okret: { klasa: 'trikOkret', ms: 1300, jacina: 1, emodzi: ['❤️', '🌀', '👆'] },
+  };
+  let trikDo = 0; let trikJacina = 0; let trikTajmer = null;
+  function sovaTrik(ime) {
+    const t = TRIKOVI[ime];
+    const el = $('sova');
+    if (!t || !el) return;
+    // slabiji trik ne prekida jači
+    if (performance.now() < trikDo && t.jacina < trikJacina) return;
+    for (const x of Object.values(TRIKOVI)) el.classList.remove(x.klasa);
+    void el.getBoundingClientRect();
+    el.classList.add(t.klasa);
+    trikDo = performance.now() + t.ms; trikJacina = t.jacina;
+    clearTimeout(trikTajmer);
+    trikTajmer = setTimeout(() => el.classList.remove(t.klasa), t.ms);
+    letiEmodzi(t.emodzi, t.jacina * 6);
+  }
+  function letiEmodzi(lista, n) {
+    const scena = $('scena');
+    for (let i = 0; i < n; i++) {
+      const e = document.createElement('div');
+      e.className = 'leti';
+      e.textContent = lista[i % lista.length];
+      e.style.left = `${60 + Math.random() * 360}px`;
+      e.style.bottom = `${380 + Math.random() * 200}px`;
+      e.style.setProperty('--dx', `${(Math.random() - 0.5) * 260}px`);
+      e.style.animationDelay = `${Math.random() * 0.8}s`;
+      e.style.fontSize = `${40 + Math.random() * 40}px`;
+      scena.appendChild(e);
+      setTimeout(() => e.remove(), 3200);
+    }
+  }
+  window.__sovaTrik = sovaTrik;
+
   function obavestenje(o) {
     if (o.tip === 'info') return;
-    if (o.tip === 'poklon') return prikaziPoklon(o);
+    if (o.tip === 'tap') return sovaTrik(['skok', 'zbunjen', 'okret'][Math.floor(Math.random() * 3)]);
+    if (o.tip === 'poklon') { sovaTrik(o.coins >= 99 ? 'disko' : 'ludilo'); return prikaziPoklon(o); }
+    if (o.tip === 'pracenje') sovaTrik('ples');
     if (o.tip === 'cilj') return konfete(4500);
     if (!['niz', 'tim', 'pogodio', 'podrzavalac', 'pracenje'].includes(o.tip)) return;
     const kljuc = `${o.tip}:${o.ime}`;

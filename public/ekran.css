@@ -263,3 +263,58 @@ body.providno { background: transparent; }
 /* podržavalac večeri */
 .obav.zlatna { background: linear-gradient(90deg, #ffe27a, #ffb347); color: #3e2410; border-color: #fff; }
 .obav.roze { background: linear-gradient(90deg, #ff6fa5, #ff9ec4); color: #fff; border-color: #fff; }
+
+/* ---------------- Sova pravi ludorije (praćenje, poklon, tapkanje) ---------------- */
+#sova.trikPles { animation: ples .26s ease-in-out 10 alternate; }
+@keyframes ples {
+  0% { transform: translateX(-14px) rotate(-7deg) scaleY(.94); }
+  50% { transform: translateY(-6px) scaleY(1.04); }
+  100% { transform: translateX(14px) rotate(7deg) scaleY(.94); }
+}
+#sova.trikPles #sovaKrilo { animation: mahanje .13s ease-in-out infinite alternate; transform-origin: 400px 300px; }
+
+#sova.trikLudilo { animation: ludilo 3.2s cubic-bezier(.3,.7,.4,1); }
+@keyframes ludilo {
+  0% { transform: none; }
+  10% { transform: scaleY(.8) scaleX(1.1); }
+  30% { transform: translateY(-260px) rotate(360deg) scale(1.15); }
+  45% { transform: translateY(-260px) rotate(720deg) scale(1.15); }
+  60% { transform: translateY(0) rotate(720deg) scaleY(.82) scaleX(1.12); }
+  70% { transform: translateY(-40px) rotate(720deg); }
+  80%, 90% { transform: rotate(712deg) translateX(-10px); }
+  85%, 95% { transform: rotate(728deg) translateX(10px); }
+  100% { transform: rotate(720deg); }
+}
+#sova.trikLudilo #sovaZenice, #sova.trikZbunjen #sovaZenice { animation: zenice .35s linear infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes zenice { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+#sova.trikDisko { animation: disko 5.2s ease-in-out; }
+@keyframes disko {
+  0% { transform: none; filter: none; }
+  8% { transform: translateY(-120px) rotate(-20deg) scale(1.1); }
+  16% { transform: translateY(0) rotate(20deg) scale(1.1); filter: hue-rotate(90deg) saturate(1.6); }
+  24% { transform: translateX(-30px) rotate(-15deg) scaleY(.9); }
+  32% { transform: translateX(30px) rotate(15deg) scaleY(1.08); filter: hue-rotate(180deg) saturate(1.8); }
+  40% { transform: translateY(-300px) rotate(540deg) scale(1.25); }
+  55% { transform: translateY(-300px) rotate(1080deg) scale(1.25); filter: hue-rotate(270deg) saturate(2); }
+  68% { transform: translateY(0) rotate(1080deg) scaleY(.8) scaleX(1.15); }
+  76%, 88% { transform: rotate(1070deg) translateX(-18px) scaleY(.95); filter: hue-rotate(360deg); }
+  82%, 94% { transform: rotate(1090deg) translateX(18px) scaleY(1.05); }
+  100% { transform: rotate(1080deg); filter: none; }
+}
+#sova.trikDisko #sovaKrilo { animation: mahanje .1s ease-in-out infinite alternate; transform-origin: 400px 300px; }
+#sova.trikDisko #sovaZenice { animation: zenice .2s linear infinite; transform-box: fill-box; transform-origin: center; }
+
+#sova.trikSkok { animation: skokic .5s ease-out 3; }
+@keyframes skokic { 0%, 100% { transform: none; } 30% { transform: scaleY(.88) scaleX(1.06); } 60% { transform: translateY(-70px) scaleY(1.05); } }
+#sova.trikZbunjen { animation: zbunjen .3s ease-in-out 6 alternate; }
+@keyframes zbunjen { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+#sova.trikOkret { animation: okret 1.3s ease-in-out; }
+@keyframes okret { 0% { transform: none; } 50% { transform: scaleX(-1) translateY(-30px); } 100% { transform: none; } }
+
+.leti { position: absolute; z-index: 40; pointer-events: none; opacity: 0; animation: leti 2.2s ease-out forwards; }
+@keyframes leti {
+  0% { opacity: 0; transform: translate(0, 0) scale(.4); }
+  15% { opacity: 1; transform: translate(calc(var(--dx) * .2), -60px) scale(1.1); }
+  100% { opacity: 0; transform: translate(var(--dx), -420px) scale(.9) rotate(25deg); }
+}
