@@ -7,3 +7,5 @@ podaci/izvestaji/
 glas/venv/
 glas/model/
 moj-glas/
+muzika/*
+!muzika/PROCITAJ.txt

@@ -74,6 +74,11 @@ Samo TikTok ime, glas i Azure ključ menjaš u ovom fajlu. (Stari redovi `TAPKAN
 - **⭐ Podržavalac večeri**: ko pošalje najviše poklona te večeri, njegova slika i ime stoje gore u traci (gde ih TikTok dugmad ne pokrivaju). Kad se promeni prvo mesto, Sova mu zahvali i padnu konfete. Ne donosi poene – samo zahvalnica (po pravilima TikTok-a).
 - **💖 Hvala za praćenje**: kad neko zaprati, na ekranu iskoči „💖 Ime te prati · hvala!“, a gore u traci piše koliko je novih pratilaca večeras. Sova zahvali (više ljudi odjednom u jednoj rečenici, da ne priča stalno). Prekidač „Hvala za praćenje“ na tabli; dugme „💖 Neko je zapratio“ za probu.
 - **🦉 Sova pravi ludorije**: kad neko **zaprati** – Sova zaigra (ples i mahanje krilima). Kad stigne **poklon** – skoči uvis i zavrti se, oči se vrte. Za **veliki poklon** (99+ coina) – **disko ludilo** (šareno, triput se zavrti). Na **tapkanje** – poskakuje, okrene se ili se zbuni, a lete srca. Probaj dugmićima „💖 Neko je zapratio“, „🎁 poklon“ i „👆 Tapkanje“ na tabli.
+- **🎵 Muzika u pozadini** (podrazumevano isključena): tiho, ispod Sove. Dok Sova priča, muzika se sama još utiša. Dve mogućnosti:
+  1. ubaci svoje pesme (mp3) u folder **`muzika`** – sviraju nasumično;
+  2. ili na kontrolnoj tabli nalepi **YouTube link** (pesma, plejlista ili miks) i klikni **Sačuvaj link**.
+  Uključi prekidač **„Muzika u pozadini“**. Jačina: podešavanja, grupa **„Muzika“** (3–8 % = jedva se čuje). Dugme **⏭ Sledeća pesma**. Za YouTube treba internet, a neki snimci ne dozvoljavaju puštanje van YouTube-a – tada probaj drugi link.
+  **⚠ Pazi:** TikTok automatski prepoznaje tuđu muziku i zbog toga **utišava ili ograničava live** – i kad je tiho. Najsigurnije: muzika bez autorskih prava (npr. YouTube Audio Library, oznaka „No attribution required“).
 - **🎤 6 veselih „hajp“ glasova** – biraš ih na kontrolnoj tabli (**Glas Sove** → izaberi → odmah se čuje proba, dugme **▶ Probaj glas**): Nikola, Sofija (srpski), Goran, Vesna (bosanski), Srećko, Gabrijela (hrvatski). Stari mirni glas je „Nikola – miran“.
 - **Živahan glas** (prekidač): svaka rečenica dobija svoj ton – uzvici brže i više, pitanja podignuto. Sova manje zvuči kao robot.
 

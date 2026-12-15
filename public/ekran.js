@@ -725,6 +725,104 @@
   // ---------------------------------------------------------------- veza sa programom
   let ws = null;
   let vezaTajmer = null;
+  // ---------------------------------------------------------------- muzika u pozadini
+  // Tiho, ispod Sove. Dok Sova priča, muzika se još utiša (da se Sova jasno čuje).
+  const muz = { podesavanja: null, audio: null, red: [], sledeca: 0, yt: null, ytLink: '', ytSpreman: false };
+  function ytId(link) {
+    try {
+      const u = new URL(link);
+      const lista = u.searchParams.get('list');
+      let video = u.searchParams.get('v');
+      if (u.hostname.endsWith('youtu.be')) video = u.pathname.slice(1);
+      if (!video && u.pathname.startsWith('/live/')) video = u.pathname.split('/')[2];
+      return { video, lista };
+    } catch { return {}; }
+  }
+  function zeljenaJacina() {
+    const p = muz.podesavanja;
+    if (!p?.ukljucena || !ZVUK) return 0;
+    const j = Math.max(0, Math.min(100, Number(p.jacina) || 0));
+    return trenutniGovor ? j * 0.45 : j;
+  }
+  function sledecaPesma() {
+    const p = muz.podesavanja;
+    if (!p?.pesme?.length) return;
+    if (!muz.red.length) muz.red = [...p.pesme].sort(() => Math.random() - 0.5);
+    const pesma = muz.red.shift();
+    if (!muz.audio) {
+      muz.audio = new Audio();
+      muz.audio.addEventListener('ended', sledecaPesma);
+      muz.audio.addEventListener('error', () => setTimeout(sledecaPesma, 1500));
+    }
+    muz.audio.src = `/muzika/${encodeURIComponent(pesma)}`;
+    muz.audio.volume = zeljenaJacina() / 100;
+    muz.audio.play().catch(() => { $('zvukDugme').style.display = 'block'; });
+  }
+  function ugasiFajlove() { if (muz.audio) { muz.audio.pause(); muz.audio.removeAttribute('src'); } }
+  function ugasiYoutube() {
+    try { muz.yt?.destroy(); } catch { /* nema */ }
+    muz.yt = null; muz.ytLink = ''; muz.ytSpreman = false;
+    $('muzikaYt')?.remove();
+  }
+  function pokreniYoutube(link) {
+    ugasiYoutube();
+    muz.ytLink = link;
+    const { video, lista } = ytId(link);
+    if (!video && !lista) return;
+    const div = document.createElement('div');
+    div.id = 'muzikaYt';
+    div.style.cssText = 'position:absolute;left:-9999px;top:0;width:200px;height:200px;';
+    const unutra = document.createElement('div');
+    unutra.id = 'muzikaYtPlejer';
+    div.appendChild(unutra);
+    document.body.appendChild(div);
+    const napravi = () => {
+      muz.yt = new YT.Player('muzikaYtPlejer', {
+        width: 200, height: 200,
+        videoId: video || undefined,
+        playerVars: { autoplay: 1, loop: 1, controls: 0, ...(lista ? { listType: 'playlist', list: lista } : { playlist: video }) },
+        events: {
+          onReady: (e) => { muz.ytSpreman = true; e.target.setVolume(zeljenaJacina()); e.target.playVideo(); },
+          onError: () => { setTimeout(() => { try { muz.yt?.nextVideo(); } catch { /* */ } }, 2000); },
+        },
+      });
+    };
+    if (window.YT?.Player) napravi();
+    else {
+      window.onYouTubeIframeAPIReady = napravi;
+      if (!document.getElementById('ytApi')) {
+        const sk = document.createElement('script');
+        sk.id = 'ytApi'; sk.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(sk);
+      }
+    }
+  }
+  function podesiMuziku(p) {
+    const pre = muz.podesavanja;
+    muz.podesavanja = p;
+    const youtube = p.ukljucena && p.youtube ? p.youtube : '';
+    if (youtube) {
+      ugasiFajlove();
+      if (youtube !== muz.ytLink) pokreniYoutube(youtube);
+      else if (pre && p.sledeca !== pre.sledeca && muz.ytSpreman) { try { muz.yt.nextVideo(); } catch { /* */ } }
+      return;
+    }
+    if (muz.ytLink) ugasiYoutube();
+    if (!p.ukljucena || !p.pesme?.length || !ZVUK) { ugasiFajlove(); return; }
+    const preskoci = pre && p.sledeca !== pre.sledeca;
+    if (preskoci || !muz.audio || !muz.audio.getAttribute('src') || (muz.audio.paused && !muz.audio.ended)) {
+      if (preskoci || !muz.audio?.getAttribute('src')) sledecaPesma();
+      else muz.audio.play().catch(() => {});
+    }
+  }
+  // jačina se prati stalno (utišavanje dok Sova priča)
+  setInterval(() => {
+    const j = zeljenaJacina();
+    if (muz.audio && muz.audio.getAttribute('src')) muz.audio.volume = Math.min(1, j / 100);
+    if (muz.ytSpreman) { try { muz.yt.setVolume(Math.round(j)); } catch { /* */ } }
+  }, 250);
+  window.__muzika = muz;
+
   function povezi() {
     ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`);
     ws.onopen = () => { clearTimeout(vezaTajmer); $('veza').style.display = 'none'; };
@@ -734,6 +832,7 @@
       if (m.tip === 'stanje') {
         stanje = m.stanje;
         primljeno = performance.now();
+        if (m.server?.muzika) podesiMuziku(m.server.muzika);
         crtaj();
       } else if (m.tip === 'govor') {
         dodajGovor(m);

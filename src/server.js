@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { WebSocketServer } from 'ws';
-import { config, KOREN, PODESIVO, PREKIDACI, GLASOVI, promeniPodesavanja, promeniTikTokIme, promeniPrekidac, promeniGlasProfil } from './config.js';
+import { config, KOREN, PODESIVO, PREKIDACI, GLASOVI, promeniPodesavanja, promeniTikTokIme, promeniPrekidac, promeniGlasProfil, promeniMuzikaYoutube } from './config.js';
 import { Razgovor } from './razgovor.js';
 import { BankaPitanja } from './pitanja.js';
 import { BankaIgara } from './igre.js';
@@ -25,7 +25,21 @@ const TIPOVI = {
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.json': 'application/json; charset=utf-8',
+  '.mp3': 'audio/mpeg',
+  '.m4a': 'audio/mp4',
+  '.ogg': 'audio/ogg',
+  '.wav': 'audio/wav',
 };
+
+// ---- muzika u pozadini: pesme iz foldera "muzika" (mp3, m4a, ogg, wav)
+const MUZIKA = path.join(KOREN, 'muzika');
+const VRSTE_MUZIKE = new Set(['.mp3', '.m4a', '.ogg', '.wav']);
+let muzikaSledeca = 0; // povećava se dugmetom "Sledeća pesma"
+function listaMuzike() {
+  try {
+    return fs.readdirSync(MUZIKA).filter((f) => VRSTE_MUZIKE.has(path.extname(f).toLowerCase())).sort();
+  } catch { return []; }
+}
 
 // ------------------------------------------------------------------ delovi
 
@@ -96,11 +110,13 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
     return res.end(izvestaj.html(igra, 'Izveštaj – ovaj live'));
   }
-  const fajl = path.normalize(path.join(JAVNO, putanja));
-  if (!fajl.startsWith(JAVNO)) { res.writeHead(403); return res.end(); }
+  const izMuzike = putanja.startsWith('/muzika/');
+  const koren = izMuzike ? MUZIKA : JAVNO;
+  const fajl = path.normalize(path.join(koren, izMuzike ? putanja.slice('/muzika'.length) : putanja));
+  if (!fajl.startsWith(koren + path.sep) || (izMuzike && !VRSTE_MUZIKE.has(path.extname(fajl).toLowerCase()))) { res.writeHead(403); return res.end(); }
   fs.readFile(fajl, (err, sadrzaj) => {
     if (err) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('Nije pronađeno'); }
-    res.writeHead(200, { 'Content-Type': TIPOVI[path.extname(fajl)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+    res.writeHead(200, { 'Content-Type': TIPOVI[path.extname(fajl).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
     res.end(sadrzaj);
   });
 });
@@ -130,6 +146,13 @@ function paketStanja() {
       glas: glas.nacin,
       glasGreska: glas.poslednjaGreska,
       glasProfil: config.glasProfil,
+      muzika: {
+        ukljucena: config.muzika,
+        jacina: config.muzikaJacina,
+        youtube: config.muzikaYoutube,
+        pesme: listaMuzike(),
+        sledeca: muzikaSledeca,
+      },
       glasovi: GLASOVI.map(({ id, naziv }) => ({ id, naziv })),
       gledaoci,
       testBot: bot.radi,
@@ -462,6 +485,10 @@ function obradiKomandu(p) {
         console.log(`[GLAS] Novi glas: ${config.glasProfil}`);
         dodajGovor(R.probaGlasa(), 'visok');
       }
+      return javiStanje();
+    case 'muzikaSledeca': muzikaSledeca += 1; return javiStanje();
+    case 'muzikaYoutube':
+      if (!promeniMuzikaYoutube(p.link)) console.log('[MUZIKA] To nije YouTube link.');
       return javiStanje();
     case 'probaGlasa': return dodajGovor(R.probaGlasa(), 'visok');
     case 'testLiveStart': return tiktok.emit('povezano');

@@ -1,0 +1,9 @@
+Ovde ubaci pesme za muziku u pozadini (mp3, m4a, ogg ili wav).
+Program ih pušta nasumično, tiho, ispod Sove.
+
+Uključuje se na kontrolnoj tabli: prekidač "Muzika u pozadini".
+Jačina: podešavanja, grupa "Muzika" (3–8 % = jedva se čuje).
+
+PAZI: TikTok utišava ili ograničava live kad prepozna tuđu muziku
+(autorska prava). Najsigurnije je muzika bez autorskih prava
+(npr. YouTube Audio Library – "No attribution required").

@@ -46,6 +46,7 @@ if (izvor === glavni) {
  * env = ime u podesavanja.env, podr = podrazumevano, min/max = dozvoljeno.
  */
 export const PODESIVO = {
+  muzikaJacina:        { env: 'MUZIKA_JACINA', podr: 6, min: 0, max: 50, grupa: 'Muzika', opis: 'Jačina muzike u pozadini (%) – 3 do 8 je "jedva se čuje"' },
   vremeZaOdgovor:      { env: 'VREME_ZA_ODGOVOR', podr: 15, min: 5, max: 120, grupa: 'Vreme', opis: 'Vreme za odgovor (sekundi)' },
   kasnjenjeStreama:    { env: 'KASNJENJE_STREAMA', podr: 5, min: 0, max: 20, grupa: 'Vreme', opis: 'Kašnjenje live-a: posle isteka sata odgovori se primaju još (sekundi)' },
   pauzaPosleOdgovora:  { env: 'PAUZA_POSLE_ODGOVORA', podr: 12, min: 3, max: 300, grupa: 'Vreme', opis: 'Pauza posle tačnog odgovora (sekundi)' },
@@ -66,8 +67,9 @@ function tekst(ime, podrazumevano) {
 }
 
 function broj(ime, podrazumevano, { min = -Infinity, max = Infinity } = {}) {
-  const v = Number(tekst(ime, ''));
-  if (!Number.isFinite(v)) return podrazumevano;
+  const t = tekst(ime, '').trim();
+  const v = Number(t.replace(',', '.'));
+  if (t === '' || !Number.isFinite(v)) return podrazumevano;
   return Math.min(max, Math.max(min, v));
 }
 
@@ -105,6 +107,9 @@ export const config = {
   port: broj('PORT', 3000, { min: 1, max: 65535 }),
   zahvaljujNaPoklonima: daNe('ZAHVALJUJ_NA_POKLONIMA', true),
   zahvaljujNaPracenju: daNe('ZAHVALJUJ_NA_PRACENJU', true),
+  // muzika u pozadini: pesme iz foldera "muzika" ili YouTube link (podrazumevano isključeno)
+  muzika: daNe('MUZIKA', false),
+  muzikaYoutube: tekst('MUZIKA_YOUTUBE', ''),
   pozdravljajNove: daNe('POZDRAVLJAJ_NOVE', true),
   reagujNaKomentare: daNe('REAGUJ_NA_KOMENTARE', true),
   glasanjeZaOblast: daNe('GLASANJE_ZA_OBLAST', true),
@@ -174,6 +179,7 @@ export const PREKIDACI = {
   reagujNaKomentare: { env: 'REAGUJ_NA_KOMENTARE', opis: 'Reaguj na komentare', pomoc: 'ćao, bravo, kako se igra…' },
   samKreni: { env: 'SAM_KRENI', opis: 'Sam kreni kad upališ live', pomoc: 'kviz kreće ~20 s posle početka live-a, a staje kad se live završi' },
   timovi: { env: 'TIMOVI', opis: 'Timovi po zemljama', pomoc: 'gledalac napiše Srbija, BiH, Hrvatska… i igra za tu zemlju' },
+  muzika: { env: 'MUZIKA', opis: 'Muzika u pozadini', pomoc: 'tiho, ispod Sove (pesme iz foldera „muzika“ ili YouTube link) – pazi na autorska prava!' },
   zahvaljujNaPracenju: { env: 'ZAHVALJUJ_NA_PRACENJU', opis: 'Hvala za praćenje', pomoc: 'Sova zahvali kad neko zaprati (više ljudi odjednom u jednoj rečenici)' },
   zivahanGlas: { env: 'GLAS_ZIVAHNO', opis: 'Živahan glas', pomoc: 'Sova menja ton: uzvici glasnije i brže, pitanja podignuto – manje monotono' },
   bezobraznaSova: { env: 'BEZOBRAZNA_SOVA', opis: 'Šaljiva (bezobrazna) Sova', pomoc: 'blage šale tipa „ajde bre“, „majke mi“, „do đavola“ – bez pravih psovki' },
@@ -185,6 +191,15 @@ export function promeniPrekidac(kljuc, vrednost) {
   if (!d) return false;
   config[kljuc] = Boolean(vrednost);
   upisiRedove({ [d.env]: config[kljuc] ? 'da' : 'ne' });
+  return true;
+}
+
+/** YouTube link za muziku u pozadini (sa kontrolne table), čuva se u podesavanja.env. */
+export function promeniMuzikaYoutube(link) {
+  const novo = String(link || '').trim().slice(0, 300);
+  if (novo && !/^https:\/\/(www\.|m\.|music\.)?(youtube\.com|youtu\.be)\//i.test(novo)) return false;
+  config.muzikaYoutube = novo;
+  upisiRedove({ MUZIKA_YOUTUBE: novo });
   return true;
 }
 

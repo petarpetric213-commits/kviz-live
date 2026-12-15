@@ -108,6 +108,13 @@
         <select id="glasProfil" style="font-size:16px;padding:8px;border-radius:8px"></select>
         <button id="probaGlasa">▶ Probaj glas</button>
       </div>
+      <div class="red" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
+        <b>🎵 Muzika:</b>
+        <input id="muzikaYt" placeholder="YouTube link (prazno = pesme iz foldera „muzika“)" style="flex:1;min-width:260px;font-size:15px;padding:8px;border-radius:8px">
+        <button id="muzikaSacuvaj">Sačuvaj link</button>
+        <button id="muzikaSledeca">⏭ Sledeća pesma</button>
+        <small id="muzikaInfo" style="width:100%;opacity:.8"></small>
+      </div>
       <div id="prekidaci" class="prekidaci"></div>
       <div class="pomoc">Sova priča samo kad je slobodna (nikad ne prekida pitanje): pozdravlja, odgovara na komentare, priča viceve i zanimljivosti, pita publiku. Ne izgovara psovke i ne ponavlja iste rečenice.</div>
     </section>
@@ -222,6 +229,16 @@
   }
   $('glasProfil').addEventListener('change', (e) => { komanda('glasProfil', { id: e.target.value }); e.target.blur(); });
   $('probaGlasa').addEventListener('click', () => komanda('probaGlasa'));
+  $('muzikaSacuvaj').addEventListener('click', () => { komanda('muzikaYoutube', { link: $('muzikaYt').value.trim() }); $('muzikaYt').blur(); });
+  $('muzikaSledeca').addEventListener('click', () => komanda('muzikaSledeca'));
+  function crtajMuziku(mz) {
+    if (!mz) return;
+    if (document.activeElement !== $('muzikaYt')) $('muzikaYt').value = mz.youtube || '';
+    $('muzikaInfo').textContent = !mz.ukljucena ? 'Isključeno – uključi prekidač „Muzika u pozadini“ ispod.'
+      : mz.youtube ? `Svira YouTube link, jačina ${mz.jacina}% (menja se u podešavanjima, grupa „Muzika“).`
+        : mz.pesme.length ? `Svira ${mz.pesme.length} pesama iz foldera „muzika“ (nasumično), jačina ${mz.jacina}%.`
+          : 'Nema pesama: ubaci mp3 u folder „muzika“ ili nalepi YouTube link.';
+  }
   $('prekidaci').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-prekidac]');
     if (b) komanda('prekidac', { kljuc: b.dataset.prekidac, vrednost: b.dataset.v !== '1' });
@@ -314,6 +331,7 @@
     $('sBanka').textContent = `${s.preostaloPitanjaUBanci} neiskorišćenih od ${s.ukupnoPitanjaUBanci}` + (sv.greskePitanja ? ` (⚠ ${sv.greskePitanja} neispravnih preskočeno)` : '');
     crtajPrekidace(sv.prekidaci || []);
     crtajGlasove(sv);
+    crtajMuziku(sv.muzika);
     $('sBot').textContent = sv.testBot ? 'UKLJUČENI' : 'isključeni';
     $('sBot').className = sv.testBot ? 'zuto' : '';
     $('dPauza').textContent = s.pauzirano ? '▶ Nastavi' : '⏸ Pauza';
