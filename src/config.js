@@ -123,12 +123,12 @@ if (Object.keys(nadogradjeno).length) upisiRedove(nadogradjeno);
  * Srpski glasovi čitaju ćirilicu (program sam prebacuje), bosanski i hrvatski čitaju latinicu.
  */
 export const GLASOVI = [
-  { id: 'nikola', naziv: 'Nikola – srpski, muški (hajp)', ime: 'sr-RS-NicholasNeural', brzina: '+14%', visina: '+6%' },
-  { id: 'sofija', naziv: 'Sofija – srpski, ženski (hajp)', ime: 'sr-RS-SophieNeural', brzina: '+12%', visina: '+8%' },
-  { id: 'goran', naziv: 'Goran – bosanski, muški (hajp)', ime: 'bs-BA-GoranNeural', brzina: '+14%', visina: '+5%' },
-  { id: 'vesna', naziv: 'Vesna – bosanski, ženski (hajp)', ime: 'bs-BA-VesnaNeural', brzina: '+12%', visina: '+7%' },
-  { id: 'srecko', naziv: 'Srećko – hrvatski, muški (hajp)', ime: 'hr-HR-SreckoNeural', brzina: '+14%', visina: '+6%' },
-  { id: 'gabrijela', naziv: 'Gabrijela – hrvatski, ženski (hajp)', ime: 'hr-HR-GabrijelaNeural', brzina: '+12%', visina: '+8%' },
+  { id: 'nikola', naziv: 'Nikola – srpski, muški (hajp)', ime: 'sr-RS-NicholasNeural', brzina: '+16%', visina: '+8%' },
+  { id: 'sofija', naziv: 'Sofija – srpski, ženski (hajp)', ime: 'sr-RS-SophieNeural', brzina: '+14%', visina: '+10%' },
+  { id: 'goran', naziv: 'Goran – bosanski, muški (hajp)', ime: 'bs-BA-GoranNeural', brzina: '+16%', visina: '+7%' },
+  { id: 'vesna', naziv: 'Vesna – bosanski, ženski (hajp)', ime: 'bs-BA-VesnaNeural', brzina: '+14%', visina: '+9%' },
+  { id: 'srecko', naziv: 'Srećko – hrvatski, muški (hajp)', ime: 'hr-HR-SreckoNeural', brzina: '+16%', visina: '+8%' },
+  { id: 'gabrijela', naziv: 'Gabrijela – hrvatski, ženski (hajp)', ime: 'hr-HR-GabrijelaNeural', brzina: '+14%', visina: '+10%' },
   { id: 'nikola-miran', naziv: 'Nikola – miran (stari glas)', ime: 'sr-RS-NicholasNeural', brzina: '+0%', visina: '-4%' },
 ];
 

@@ -293,8 +293,8 @@ test('živahan glas: uzvici i pitanja dobijaju drugačiji ton', async () => {
   const { zivahneRecenice } = await import('../src/glas.js');
   const d = zivahneRecenice('Dobro veče! Ko je spreman? Počinjemo sada.', '+14%', '+6%');
   assert.deepEqual(d.map((x) => x.tekst), ['Dobro veče!', 'Ko je spreman?', 'Počinjemo sada.']);
-  assert.deepEqual(d.map((x) => x.visina), ['+14%', '+11%', '+4%']);
-  assert.deepEqual(d.map((x) => x.brzina), ['+20%', '+14%', '+12%']);
+  assert.deepEqual(d.map((x) => x.visina), ['+20%', '+16%', '+3%']);
+  assert.deepEqual(d.map((x) => x.brzina), ['+24%', '+16%', '+14%']);
 });
 
 test('praćenje: obaveštenje i brojanje, svako se računa jednom, bez poena', () => {

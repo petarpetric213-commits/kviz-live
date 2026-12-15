@@ -52,8 +52,8 @@ export function zivahneRecenice(tekst, brzina, visina) {
   return delovi.map((d, i) => {
     const uzvik = d.endsWith('!');
     const pitanje = d.endsWith('?');
-    const dodajB = uzvik ? 6 : pitanje ? 0 : -2;
-    const dodajV = uzvik ? 8 : pitanje ? 5 : (i % 2 ? 2 : -2);
+    const dodajB = uzvik ? 10 : pitanje ? 2 : 0;
+    const dodajV = uzvik ? 14 : pitanje ? 10 : (i % 2 ? 4 : -3);
     return { tekst: d, brzina: saZnakom(b + dodajB), visina: saZnakom(v + dodajV) };
   });
 }
@@ -81,7 +81,16 @@ async function edgeGovor(tekst, config) {
   return edgeJedno(tekst, config, config.glasBrzina, config.glasVisina);
 }
 
+// Edge ponekad prekine vezu – jednom se proba ponovo pre nego što se odustane
 async function edgeJedno(tekst, config, brzina, visina) {
+  try {
+    return await edgeJednom(tekst, config, brzina, visina);
+  } catch {
+    return edgeJednom(tekst, config, brzina, visina);
+  }
+}
+
+async function edgeJednom(tekst, config, brzina, visina) {
   const tts = new MsEdgeTTS({ connectionTimeoutMs: 10000, synthesisTimeoutMs: 20000 });
   try {
     await tts.setMetadata(config.glasIme, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
