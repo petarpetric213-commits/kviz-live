@@ -87,11 +87,11 @@ export class Igra extends EventEmitter {
     if (this.pauzirano) return this.nastavi();
     if (this.faza !== 'cekanje') return;
     // kratko čekanje da se dobrodošlica izgovori, pa prvo pitanje
-    this._fazaSaGovorom(R.dobrodoslica(this.config), 'uvod', 12);
+    this._fazaSaGovorom(R.dobrodoslica(this.config, this._finale()), 'uvod', 12);
     this._pripremiSledece();
   }
 
-  pauziraj() {
+  pauziraj(tiho = false) {
     if (this.pauzirano || this.faza === 'cekanje') return;
     this.pauzirano = true;
     this.preostaloPrePauze = this.cekaGlasSekundi != null
@@ -101,7 +101,7 @@ export class Igra extends EventEmitter {
     this._otkaziTajmer();
     this._otkaziTik();
     this._zakaziZatvaranjeGlasanja(null, 0);
-    this.emit('govor', { tekst: R.pauza(), prioritet: 'visok', prekini: true });
+    if (!tiho) this.emit('govor', { tekst: R.pauza(), prioritet: 'visok', prekini: true });
     this._javi();
   }
 
@@ -174,6 +174,7 @@ export class Igra extends EventEmitter {
       return true;
     }
     if (!korisnik?.kljuc) return false;
+    if (this.faza === 'duel' && this.duel && !this.pauzirano) return this._duelKomentar(korisnik, tekst);
     const t = this.trenutno;
     const pitanjeTraje = this.faza === 'pitanje' && !this.pauzirano && t;
     if (pitanjeTraje && POGADJANJE.has(t.vrsta)) {
@@ -426,6 +427,8 @@ export class Igra extends EventEmitter {
       tabelaRunde: this.tabela('runda', 3),
       pobedniciVeceri: this.pobedniciRunde.slice(-4),
       novihPratilaca: this.zapratili.size,
+      duel: this._stanjeDuela(),
+      finale: this._finale(),
       podrzavalac: (({ kljuc, ...pv } = {}) => (pv.ime ? pv : null))(this.podrzavalac() || undefined),
       cilj: this.config.ciljCoina > 0
         ? { skupljeno: this.coinaZaCilj, cilj: this.config.ciljCoina, dostignuto: this.dostignutoCiljeva }
@@ -520,7 +523,7 @@ export class Igra extends EventEmitter {
       pokrenuto = true;
       let s = this.cekaGlasSekundi ?? sekundi;
       // faza ne sme da prekine Sovu usred rečenice; posle čitanja pitanja ostaje bar 5 s za odgovor
-      if (trajanjeGlasa > 0) s = Math.max(s, Math.ceil(trajanjeGlasa) + (faza === 'pitanje' ? 5 : 1));
+      if (trajanjeGlasa > 0) s = Math.max(s, Math.ceil(trajanjeGlasa) + (faza === 'pitanje' || faza === 'duel' ? 5 : 1));
       this.cekaGlasSekundi = null;
       this._postaviFazu(faza, s);
     };
@@ -661,12 +664,12 @@ export class Igra extends EventEmitter {
         if (this.pitanjeURundi >= this.config.pitanjaPoRundi) return this._krajRunde();
         return this._novoPitanje();
       case 'krajRunde': {
-        this.runda += 1;
-        this.pitanjeURundi = 0;
-        for (const ig of this.igraci.values()) ig.runda = 0;
         const najava = this._zavrsiGlasanje();
-        return this._novoPitanje(najava);
+        if (this.duelisti) { this.najavaPosleDuela = najava; return this._pocniDuel(); }
+        return this._novaRunda(najava);
       }
+      case 'duel': return this._zavrsiDuel();
+      case 'duelRezultat': return this._novaRunda(this.najavaPosleDuela);
       default:
         return undefined;
     }
@@ -801,7 +804,7 @@ export class Igra extends EventEmitter {
     this.ukupnoPitanja += 1;
     const zlatno = this.pitanjeURundi === this._zlatnoBr(this.runda);
     const posebno = zlatno ? 2 : 1;
-    const mnozilac = posebno * (TEZINA_MNOZILAC[p.tezina] || 1);
+    const mnozilac = posebno * (TEZINA_MNOZILAC[p.tezina] || 1) * (this._finale() ? 2 : 1);
     this.trenutno = {
       ...p,
       mnozilac,
@@ -859,6 +862,11 @@ export class Igra extends EventEmitter {
     const [timR] = this.config.timovi ? this.tabelaTimova('runda').filter((x) => x.runda > 0) : [];
     this.poslednjiTimRunde = timR ? { id: timR.id, ime: timR.ime, poeni: timR.runda } : null;
     if (timR) tekst += ` ${R.timRunde(timR.ime, timR.runda)}`;
+    // duel 1 na 1: dva najbolja iz ove runde (posle pauze runde)
+    const dvojica = [...this.igraci.values()].filter((i) => i.runda > 0)
+      .sort((a, b) => b.runda - a.runda || a.redosled - b.redosled).slice(0, 2);
+    this.duelisti = this.config.duel && dvojica.length === 2 ? dvojica.map(({ kljuc, ime, avatar }) => ({ kljuc, ime, avatar })) : null;
+    if (this.duelisti) tekst += ` ${R.najavaDuela(this.duelisti[0].ime, this.duelisti[1].ime)}`;
     for (const x of this.timovi.values()) x.runda = 0;
     this.glasanje = null;
     const oblasti = this.config.glasanjeZaOblast && this._glasaSeZa(this.runda + 1) ? (this.banka.oblastiZaGlasanje?.(3, this.config.pitanjaPoRundi) || []) : [];
@@ -870,6 +878,88 @@ export class Igra extends EventEmitter {
     }
     // uz glasanje malo duža pauza, da ljudi stignu da glasaju
     this._fazaSaGovorom(tekst, 'krajRunde', this.config.pauzaPosleRunde + (this.glasanje ? 8 : 0));
+  }
+
+  // ------------------------------------------------------------------ duel 1 na 1
+
+  _finale() { return R.jeFinale(this.config, new Date(this.sat.now())); }
+
+  _novaRunda(najava) {
+    this.runda += 1;
+    this.pitanjeURundi = 0;
+    this.duel = null;
+    this.najavaPosleDuela = null;
+    for (const ig of this.igraci.values()) ig.runda = 0;
+    return this._novoPitanje(najava);
+  }
+
+  _pocniDuel() {
+    const [a, b] = this.duelisti;
+    this.duelisti = null;
+    const p = this.banka.sledece({});
+    this.duel = {
+      a: { ...a, odgovor: null }, b: { ...b, odgovor: null }, p,
+      navijaci: [0, 0], navijali: new Set(), pobednik: null, bonus: 0, pocetak: this.sat.now(),
+    };
+    const sekundi = this.config.vremeZaOdgovor + (Number(this.config.kasnjenjeStreama) || 0);
+    this._fazaSaGovorom(R.duel(a.ime, b.ime, p.tekst, p.opcije), 'duel', sekundi);
+  }
+
+  /** U duelu odgovaraju samo dvojica (važi prvi odgovor), ostali navijaju pišući 1 ili 2. */
+  _duelKomentar(korisnik, tekst) {
+    const d = this.duel;
+    const strana = korisnik.kljuc === d.a.kljuc ? 'a' : korisnik.kljuc === d.b.kljuc ? 'b' : null;
+    if (strana) {
+      const x = d[strana];
+      if (x.odgovor !== null) return true;
+      const izbor = prepoznajOdgovor(tekst, d.p.opcije);
+      if (izbor < 0) return false;
+      x.odgovor = izbor;
+      if (izbor === d.p.tacan && !d.pobednik) d.pobednik = strana;
+      // pobednik je poznat (ili su obojica odgovorila) – kraj za 2 s
+      if (d.pobednik || (d.a.odgovor !== null && d.b.odgovor !== null)) {
+        const ms = 2000;
+        if (this.krajFaze - this.sat.now() > ms) { this.krajFaze = this.sat.now() + ms; this._zakaziKrajFaze(ms); }
+      }
+      this._javi();
+      return true;
+    }
+    const m = /^\s*([12])\s*[!.]*\s*$/.exec(String(tekst ?? ''));
+    if (!m || d.navijali.has(korisnik.kljuc)) return Boolean(m);
+    d.navijali.add(korisnik.kljuc);
+    d.navijaci[Number(m[1]) - 1]++;
+    this._javi();
+    return true;
+  }
+
+  _zavrsiDuel() {
+    const d = this.duel;
+    const pob = d.pobednik ? d[d.pobednik] : null;
+    if (pob) {
+      d.bonus = Math.round(this.config.poeniZaPrvog * 2);
+      const ig = this.igraci.get(pob.kljuc);
+      if (ig) {
+        ig.ukupno += d.bonus;
+        if (ig.tim) this._tim(ig.tim).ukupno += d.bonus;
+      }
+      this.emit('obavestenje', { tip: 'duel', ime: pob.ime, avatar: pob.avatar, poeni: d.bonus, tekst: `${d.a.ime} protiv ${d.b.ime} – pobedio ${pob.ime}` });
+    }
+    const tekst = R.duelRezultat(SLOVA[d.p.tacan], d.p.opcije[d.p.tacan], pob?.ime || null, d.bonus);
+    this._fazaSaGovorom(tekst, 'duelRezultat', this.config.pauzaPosleOdgovora);
+  }
+
+  _stanjeDuela() {
+    const d = this.duel;
+    if (!d || (this.faza !== 'duel' && this.faza !== 'duelRezultat')) return null;
+    const kraj = this.faza === 'duelRezultat';
+    const igrac = (x) => ({
+      ime: x.ime, avatar: x.avatar, odgovorio: x.odgovor !== null,
+      odgovor: kraj && x.odgovor !== null ? x.odgovor : null,
+    });
+    return {
+      a: igrac(d.a), b: igrac(d.b), tekst: d.p.tekst, opcije: d.p.opcije,
+      tacan: kraj ? d.p.tacan : null, pobednik: kraj ? d.pobednik : null, bonus: d.bonus, navijaci: d.navijaci,
+    };
   }
 
   _javi() {

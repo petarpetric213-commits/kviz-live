@@ -44,9 +44,63 @@
 
   // ---------------------------------------------------------------- stanje i crtanje
   let stanje = null;
+  let serverInfo = {};
   let primljeno = 0;
   let poslednjePitanje = null;
   let prethodniPoeni = new Map();
+
+  // ---------------------------------------------------------------- duel
+  function crtajDuel(d, kraj) {
+    const igrac = (x, strana, i) => {
+      const navijaci = d.navijaci[i];
+      const status = kraj
+        ? (x.odgovor === null ? 'nije odgovorio' : `rekao ${'ABC'[x.odgovor]}${x.odgovor === d.tacan ? ' ✅' : ' ❌'}`)
+        : (x.odgovorio ? '✍️ odgovorio!' : '🤔 razmišlja…');
+      return `${avatarHtml(x.ime, x.avatar)}<div style="min-width:0"><b>${esc(x.ime)}</b><small>${status} · 📣 ${navijaci}</small></div>`;
+    };
+    const k = JSON.stringify(d) + kraj;
+    if ($('tablaDuel').dataset.k === k) return;
+    $('tablaDuel').dataset.k = k;
+    $('duelA').innerHTML = igrac(d.a, 'a', 0);
+    $('duelB').innerHTML = igrac(d.b, 'b', 1);
+    $('duelA').className = `duelIgrac${kraj && d.pobednik === 'a' ? ' pobednik' : kraj && d.pobednik ? ' gubitnik' : ''}`;
+    $('duelB').className = `duelIgrac${kraj && d.pobednik === 'b' ? ' pobednik' : kraj && d.pobednik ? ' gubitnik' : ''}`;
+    $('duelPitanje').textContent = d.tekst;
+    $('duelPitanje').style.fontSize = d.tekst.length > 70 ? '28px' : '34px';
+    $('duelOpcije').innerHTML = d.opcije.map((o, i) => `<div class="${kraj && i === d.tacan ? 'tacna' : ''}">${'ABC'[i]}) ${esc(o)}</div>`).join('');
+    const ukupno = d.navijaci[0] + d.navijaci[1];
+    const traka = `<div class="navijaci"><i style="width:${ukupno ? (100 * d.navijaci[0]) / ukupno : 50}%"></i><i style="flex:1"></i></div>`;
+    $('duelUputstvo').innerHTML = kraj
+      ? (d.pobednik ? `🏆 <b>${esc(d[d.pobednik].ime)}</b> pobeđuje! +${d.bonus} poena` : 'Nerešeno – niko nije pogodio!')
+      : `Odgovaraju samo njih dvojica · publika navija: napiši <b>1</b> (${esc(d.a.ime)}) ili <b>2</b> (${esc(d.b.ime)})${traka}`;
+  }
+
+  // ---------------------------------------------------------------- scene: počinjemo uskoro / kraj
+  let scenaKljuc = '';
+  let scenaDo = 0;
+  function crtajScenu(sc) {
+    const vrsta = sc?.vrsta || 'kviz';
+    $('scenaSloj').className = vrsta === 'kviz' ? '' : vrsta;
+    if (vrsta === 'uskoro') {
+      scenaDo = performance.now() + (sc.preostaloMs || 0);
+      $('scNaziv').textContent = stanje?.podesavanja?.nazivKviza || 'KVIZ VEČE';
+    }
+    if (vrsta === 'kraj') {
+      const k = JSON.stringify(sc);
+      if (k === scenaKljuc) return;
+      scenaKljuc = k;
+      $('scTop').innerHTML = (sc.top || []).slice(0, 3).map((r, i) => `<div class="red"><span>${['🥇', '🥈', '🥉'][i]} ${avatarHtml(r.ime, r.avatar)}</span><span>${esc(r.ime)}</span><b>${r.poeni}</b></div>`).join('')
+        || '<div class="red"><span>Večeras bez pobednika – vidimo se sledeći put!</span></div>';
+      $('scPodr').innerHTML = sc.podrzavalac ? `⭐ Podržavalac večeri: ${avatarHtml(sc.podrzavalac.ime, sc.podrzavalac.avatar)}<b>${esc(sc.podrzavalac.ime)}</b>` : '';
+      $('scSledeci').textContent = sc.sledeci || 'uskoro';
+      konfete(5000);
+    } else scenaKljuc = '';
+  }
+  setInterval(() => {
+    if ($('scenaSloj').className !== 'uskoro') return;
+    const s = Math.max(0, Math.ceil((scenaDo - performance.now()) / 1000));
+    $('scSat').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  }, 250);
 
   function prikaziSloj(id) {
     for (const s of document.querySelectorAll('.sloj')) s.classList.toggle('vidljiv', s.id === id);
@@ -107,19 +161,32 @@
     } else if (s.faza === 'krajRunde') {
       $('rundaTekst').textContent = `Runda ${s.runda}`;
       $('pitanjeTekst').textContent = 'kraj';
+    } else if (s.duel) {
+      $('rundaTekst').textContent = `Runda ${s.runda}`;
+      $('pitanjeTekst').textContent = 'DUEL';
     } else {
       $('rundaTekst').textContent = 'Kviz';
       $('pitanjeTekst').textContent = 'uskoro';
     }
 
     // tabla
+    document.body.classList.toggle('finale', Boolean(s.finale));
+    document.body.classList.toggle('jaPricam', Boolean(s.jaPricam));
+    const dom = serverInfo.domacin || {};
+    $('domacin').classList.toggle('ima', Boolean(dom.ime));
+    $('domacinIme').textContent = dom.ime ? (dom.ime.startsWith('@') || !/^[\w.]+$/.test(dom.ime) ? dom.ime : `@${dom.ime}`) : '';
+    $('domacinTitula').textContent = dom.titula || '';
+    crtajScenu(serverInfo.scena);
+
     if (s.pauzirano) prikaziSloj('tablaPauza');
+    else if (s.duel) prikaziSloj('tablaDuel');
     else if (s.faza === 'pitanje' || s.faza === 'rezultat') prikaziSloj('tablaPitanje');
     else if (s.faza === 'krajRunde') prikaziSloj('tablaRunda');
     else prikaziSloj('tablaUvod');
 
     if (s.pitanje) crtajPitanje(s, p);
     if (s.faza === 'krajRunde') crtajKrajRunde(s);
+    if (s.duel) crtajDuel(s.duel, s.faza === 'duelRezultat');
 
     // zvuci i konfete na promenu faze
     const kljucFaze = `${s.faza}:${s.runda}:${s.pitanjeURundi}`;
@@ -127,7 +194,8 @@
       const bilo = poslednjaFaza;
       poslednjaFaza = kljucFaze;
       if (bilo !== null && !s.pauzirano) {
-        if (s.faza === 'rezultat') zvuk('ding');
+        if (s.faza === 'rezultat' || s.faza === 'duelRezultat') zvuk('ding');
+        else if (s.faza === 'duel') zvuk('bubanj');
         else if (s.faza === 'krajRunde') { zvuk('fanfare'); if (s.pobednikRunde) konfete(5000); }
       }
     }
@@ -354,12 +422,13 @@
     const ostalo = Math.max(0, s.preostaloMs - proteklo);
     const sek = Math.ceil(ostalo / 1000);
     const deo = s.trajanjeMs > 0 ? Math.min(1, ostalo / s.trajanjeMs) : 0;
-    const aktivan = ['pitanje', 'rezultat', 'krajRunde', 'uvod'].includes(s.faza);
+    const aktivan = ['pitanje', 'rezultat', 'krajRunde', 'uvod', 'duel', 'duelRezultat'].includes(s.faza);
     const zatvara = s.faza === 'pitanje' && s.pitanje?.zatvara;
     $('satBroj').textContent = aktivan ? (s.pauzirano ? '⏸' : zatvara ? '⏳' : String(sek)) : '–';
     $('satOpis').textContent = s.pauzirano ? 'pauza'
       : zatvara ? 'brojim…'
-      : s.faza === 'pitanje' ? 'sekundi'
+      : s.faza === 'pitanje' || s.faza === 'duel' ? 'sekundi'
+        : s.faza === 'duelRezultat' ? 'pauza'
         : s.faza === 'rezultat' ? 'pauza'
           : s.faza === 'krajRunde' ? 'odmor'
             : s.faza === 'uvod' ? 'počinje' : 'čekamo';
@@ -384,6 +453,27 @@
     o.connect(g); g.connect(audioCtx.destination);
     o.start(t0); o.stop(t0 + trajanje + 0.05);
   }
+  // šum (bubanj, činela): kratak filtrirani šum
+  function sum(pocetak, trajanje, jacina, frek) {
+    const t0 = audioCtx.currentTime + pocetak;
+    const n = Math.floor(audioCtx.sampleRate * trajanje);
+    const buf = audioCtx.createBuffer(1, n, audioCtx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2;
+    const src = audioCtx.createBufferSource(); src.buffer = buf;
+    const f = audioCtx.createBiquadFilter(); f.type = frek > 3000 ? 'highpass' : 'lowpass'; f.frequency.value = frek;
+    const g = audioCtx.createGain(); g.gain.value = jacina;
+    src.connect(f); f.connect(g); g.connect(audioCtx.destination);
+    src.start(t0);
+  }
+  // ton koji klizi (boing, "vau", tužni trombon)
+  function klizi(od, doFrek, pocetak, trajanje, jacina = 0.15, tip = 'sine') {
+    const t0 = audioCtx.currentTime + pocetak;
+    const o = audioCtx.createOscillator(); const g = audioCtx.createGain();
+    o.type = tip; o.frequency.setValueAtTime(od, t0); o.frequency.exponentialRampToValueAtTime(doFrek, t0 + trajanje);
+    g.gain.setValueAtTime(jacina, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + trajanje);
+    o.connect(g); g.connect(audioCtx.destination); o.start(t0); o.stop(t0 + trajanje + 0.05);
+  }
   function aplauz(pocetak, trajanje) {
     const n = Math.floor(audioCtx.sampleRate * trajanje);
     const buf = audioCtx.createBuffer(1, n, audioCtx.sampleRate);
@@ -406,6 +496,12 @@
       if (vrsta === 'tik') ton(1250, 0, 0.06, 0.12, 'square');
       else if (vrsta === 'ding') { ton(1046, 0, 0.5, 0.2); ton(1568, 0.09, 0.7, 0.16); }
       else if (vrsta === 'niz') { ton(784, 0, 0.18, 0.14, 'triangle'); ton(988, 0.1, 0.18, 0.14, 'triangle'); ton(1175, 0.2, 0.35, 0.14, 'triangle'); }
+      else if (vrsta === 'aplauz') aplauz(0, 3.5);
+      else if (vrsta === 'bubanj') { for (let i = 0; i < 18; i++) sum(i * 0.055, 0.05, 0.16, 900); sum(1.0, 0.9, 0.3, 5000); ton(110, 1.0, 0.6, 0.3, 'triangle'); }
+      else if (vrsta === 'tuga') { [[392, 0], [370, 0.45], [349, 0.9]].forEach(([fr, t]) => ton(fr, t, 0.42, 0.16, 'sawtooth')); klizi(330, 250, 1.35, 1.1, 0.16); }
+      else if (vrsta === 'boing') klizi(180, 720, 0, 0.45, 0.22, 'square');
+      else if (vrsta === 'vau') { klizi(500, 1800, 0, 0.35, 0.12); klizi(1800, 700, 0.4, 0.6, 0.12); }
+      else if (vrsta === 'tadaa') { ton(784, 0, 0.12, 0.18, 'triangle'); ton(1046, 0.14, 0.9, 0.2, 'triangle'); ton(1318, 0.14, 0.9, 0.12, 'triangle'); }
       else if (vrsta === 'fanfare') {
         [[523, 0], [659, 0.14], [784, 0.28], [1046, 0.46]].forEach(([fr, t]) => ton(fr, t, t === 0.46 ? 0.9 : 0.2, 0.16, 'triangle'));
         aplauz(0.5, 2.6);
@@ -529,7 +625,8 @@
     if (o.tip === 'poklon') { sovaTrik(o.coins >= 99 ? 'disko' : 'ludilo'); return prikaziPoklon(o); }
     if (o.tip === 'pracenje') sovaTrik('ples');
     if (o.tip === 'cilj') return konfete(4500);
-    if (!['niz', 'tim', 'pogodio', 'podrzavalac', 'pracenje'].includes(o.tip)) return;
+    if (o.tip === 'duel') { konfete(3500); sovaTrik('ludilo'); }
+    if (!['niz', 'tim', 'pogodio', 'podrzavalac', 'pracenje', 'duel'].includes(o.tip)) return;
     const kljuc = `${o.tip}:${o.ime}`;
     const box = $('obavestenja');
     let st = aktivnaObav.get(kljuc);
@@ -549,7 +646,10 @@
         prvi.remove();
       }
     }
-    if (o.tip === 'pracenje') {
+    if (o.tip === 'duel') {
+      st.el.classList.add('zlatna');
+      st.el.innerHTML = `${avatarHtml(o.ime, o.avatar)}<span>⚔️ ${esc(o.ime)} dobija duel!</span><b>+${o.poeni}</b>`;
+    } else if (o.tip === 'pracenje') {
       st.el.classList.add('roze');
       st.el.innerHTML = `${avatarHtml(o.ime, o.avatar)}<span>💖 ${esc(o.ime)} te prati · hvala!</span>`;
     } else if (o.tip === 'podrzavalac') {
@@ -831,6 +931,7 @@
       try { m = JSON.parse(e.data); } catch { return; }
       if (m.tip === 'stanje') {
         stanje = m.stanje;
+        serverInfo = m.server || {};
         primljeno = performance.now();
         if (m.server?.muzika) podesiMuziku(m.server.muzika);
         crtaj();
@@ -840,6 +941,8 @@
         red.length = 0;
         if (trenutniGovor && trenutniPrekid) trenutniPrekid();
         $('balon').classList.add('skriven');
+      } else if (m.tip === 'zvuk') {
+        zvuk(m.vrsta);
       } else if (m.tip === 'obavestenje') {
         obavestenje(m.obavestenje || {});
       }

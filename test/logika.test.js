@@ -387,3 +387,65 @@ test('izveštaj: pokloni, aktivni i pobednici; probni igrači se ne broje', asyn
   assert.equal(d.aktivni[0].komentara, 2);
   assert.match(iz.html(null), /Pobednici rundi/);
 });
+
+test('duel posle runde: dvojica najboljih, važi prvi odgovor, publika navija, pobednik dobija bonus', () => {
+  const { igra, sat } = novaIgra({ ...CFG, duel: true });
+  const obavestenja = []; igra.on('obavestenje', (o) => obavestenja.push(o));
+  igra.start(); sat.pomeri(12_000);
+  for (let i = 0; i < 3; i++) {
+    const t = igra.trenutno.tacan;
+    igra.komentar(k('pera'), SL[t]);
+    igra.komentar(k('zika'), SL[t]);
+    igra.komentar(k('mika'), SL[(t + 1) % 3]);
+    sat.pomeri(45_000);
+  }
+  assert.equal(igra.faza, 'krajRunde');
+  sat.pomeri(30_000);
+  assert.equal(igra.faza, 'duel');
+  const d = igra.stanje().duel;
+  assert.deepEqual([d.a.ime, d.b.ime], ['pera', 'zika']);
+  assert.equal(d.tacan, null, 'tačan se ne vidi tokom duela');
+  const t = igra.duel.p.tacan;
+  igra.komentar(k('mika'), SL[t]);           // nije duelista – ne računa se kao odgovor
+  igra.komentar(k('mika'), '2');             // navija za drugog
+  igra.komentar(k('mika'), '1');             // samo jednom
+  igra.komentar(k('ana'), '1');
+  igra.komentar(k('zika'), SL[(t + 1) % 3]); // netačno
+  igra.komentar(k('zika'), SL[t]);           // drugi pokušaj ne važi
+  igra.komentar(k('pera'), SL[t]);
+  assert.deepEqual(igra.stanje().duel.navijaci, [1, 1]);
+  const pre = igra.tabela().find((r) => r.ime === 'pera').poeni;
+  sat.pomeri(2_000);
+  assert.equal(igra.faza, 'duelRezultat');
+  const s = igra.stanje().duel;
+  assert.equal(s.pobednik, 'a'); assert.equal(s.tacan, t);
+  assert.equal(igra.tabela().find((r) => r.ime === 'pera').poeni, pre + 200);
+  assert.ok(obavestenja.some((o) => o.tip === 'duel' && o.ime === 'pera'));
+  sat.pomeri(25_000);
+  assert.equal(igra.faza, 'pitanje'); assert.equal(igra.runda, 2);
+  assert.equal(igra.stanje().duel, null);
+});
+
+test('duel isključen ili samo jedan igrač: nema duela', () => {
+  const { igra, sat } = novaIgra({ ...CFG, duel: true });
+  igra.start(); sat.pomeri(12_000);
+  for (let i = 0; i < 3; i++) { igra.komentar(k('pera'), SL[igra.trenutno.tacan]); sat.pomeri(45_000); }
+  sat.pomeri(30_000);
+  assert.equal(igra.faza, 'pitanje'); assert.equal(igra.runda, 2);
+});
+
+test('veliko finale: na izabrani dan poeni su duplo', () => {
+  const danas = ['nedelja', 'ponedeljak', 'utorak', 'sreda', 'cetvrtak', 'petak', 'subota'][new Date(1_000_000).getDay()];
+  const { igra, sat, govor } = novaIgra({ ...CFG, finaleDan: danas });
+  igra.start();
+  assert.ok(igra.stanje().finale);
+  assert.match(govor.map((g) => g.tekst ?? g).join(' '), /FINALE/i);
+  sat.pomeri(12_000);
+  igra.komentar(k('pera'), SL[igra.trenutno.tacan]);
+  assert.equal(igra.tabela()[0].poeni, 200);
+  const drugi = novaIgra({ ...CFG, finaleDan: danas === 'nedelja' ? 'sreda' : 'nedelja' });
+  drugi.igra.start(); drugi.sat.pomeri(12_000);
+  drugi.igra.komentar(k('pera'), SL[drugi.igra.trenutno.tacan]);
+  assert.equal(drugi.igra.tabela()[0].poeni, 100);
+  assert.ok(!drugi.igra.stanje().finale);
+});

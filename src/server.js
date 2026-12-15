@@ -3,8 +3,11 @@ import http from 'node:http';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { WebSocketServer } from 'ws';
-import { config, KOREN, PODESIVO, PREKIDACI, GLASOVI, promeniPodesavanja, promeniTikTokIme, promeniPrekidac, promeniGlasProfil, promeniMuzikaYoutube } from './config.js';
+import QRCode from 'qrcode';
+import { config, KOREN, PODESIVO, PREKIDACI, GLASOVI, promeniPodesavanja, promeniTikTokIme, promeniPrekidac, promeniGlasProfil, promeniMuzikaYoutube, promeniSledeciLive, promeniModeraciju } from './config.js';
+import { normalizuj, imeZaGovor } from './tekst.js';
 import { Razgovor } from './razgovor.js';
 import { BankaPitanja } from './pitanja.js';
 import { BankaIgara } from './igre.js';
@@ -63,15 +66,122 @@ const razgovor = new Razgovor({
   nedelja,
   kontekst: () => {
     const st = igra.stanje();
-    return { faza: st.faza, pauzirano: st.pauzirano, tabela: st.tabelaUkupno, timovi: st.timovi, vlasnik: config.tiktokKorisnik };
+    return { faza: st.faza, pauzirano: st.pauzirano, tabela: st.tabelaUkupno, timovi: st.timovi, vlasnik: config.tiktokKorisnik, finale: st.finale };
   },
 });
 // poeni se upisuju u tabelu nedelje na svakih 15 s i na kraju svake runde
 setInterval(() => { if (nedelja.azuriraj(igra.igraci)) javiStanje(); }, 15_000).unref();
 // komentar: prvo igra (odgovor A/B/C), a ako nije odgovor – Sova možda reaguje
+// ------------------------------------------------------------------ moderacija i komande
+
+const listaIz = (t) => String(t || '').split(',').map((x) => normalizuj(x)).filter(Boolean);
+function blokiran(k) {
+  const b = listaIz(config.blokirani);
+  return b.includes(normalizuj(k.kljuc)) || b.includes(normalizuj(k.ime));
+}
+function imaZabranjenu(tekst) {
+  const n = ` ${normalizuj(tekst)} `;
+  return listaIz(config.zabranjeneReci).some((r) => n.includes(r));
+}
+function jeModerator(k) {
+  if (k.mod) return true;
+  // samo po korisničkom imenu (nadimak može svako da stavi); probni igrači imaju „test:“ ispred
+  const kl = normalizuj(String(k.kljuc).replace(/^test:/, ''));
+  return kl === normalizuj(config.tiktokKorisnik) || listaIz(config.moderatori).includes(kl);
+}
+/** Gledalac sa TikTok-a: null ako je blokiran; ružno ime se ne prikazuje. */
+function filtriraj(k) {
+  if (!k || blokiran(k)) return null;
+  return imaZabranjenu(k.ime) ? { ...k, ime: 'Igrač' } : k;
+}
+
+const poslednjaKomanda = new Map();
+let poslednjaKomandaSvi = 0;
+/** !komande. Vraća true ako je komentar bio komanda. */
+function komandaIzKomentara(k, tekst) {
+  const m = /^\s*[!/]([a-zčćšđž]+)\s*(.*)$/i.exec(tekst);
+  if (!m) return false;
+  const kom = normalizuj(m[1]);
+  const arg = m[2].trim();
+  // moderatorske
+  if (jeModerator(k)) {
+    const mod = {
+      preskoci: () => igra.preskociPitanje(),
+      pauza: () => igra.pauziraj(),
+      nastavi: () => igra.nastavi(),
+      blokiraj: () => { if (arg) { promeniModeraciju({ blokirani: `${config.blokirani}, ${arg.replace(/^@/, '')}` }); dodajGovor(`${imeZaGovor(arg.replace(/^@/, ''))} je blokiran.`, 'nizak'); } },
+      odblokiraj: () => {
+        const n = normalizuj(arg.replace(/^@/, ''));
+        promeniModeraciju({ blokirani: config.blokirani.split(',').filter((x) => normalizuj(x) !== n).join(',') });
+      },
+      klip: () => oznaciKlip(`Moderator ${k.ime}: ${arg || 'dobar trenutak'}`),
+    }[kom];
+    if (mod) { console.log(`[MODERATOR] ${k.ime}: !${kom} ${arg}`); mod(); javiStanje(); return true; }
+  }
+  if (!config.komandeGledalaca) return false;
+  const odgovori = {
+    poeni: () => {
+      const ig = igra.igraci.get(k.kljuc);
+      if (!ig || !ig.ukupno) return `${imeZaGovor(k.ime)}, još nemaš poena! Odgovori na sledeće pitanje i kreni!`;
+      const mesto = igra.tabela('ukupno', 1000).findIndex((r) => r.ime === ig.ime) + 1;
+      return `${imeZaGovor(k.ime)}, imaš ${ig.ukupno} poena i ${mesto}. si na tabeli!`;
+    },
+    rang: () => {
+      const t = igra.tabela('ukupno', 3);
+      return t.length ? `Prva trojka: ${t.map((r, i) => `${i + 1}. ${imeZaGovor(r.ime)}, ${r.poeni}`).join('; ')}!` : 'Tabela je još prazna, svi su na nuli!';
+    },
+    pravila: () => 'Pravila su prosta: odgovor pišeš u komentarima. Za A, B, C pitanja napiši slovo, za igre pogađanja celu reč. Ko je prvi tačan, dobija najviše poena!',
+    tim: () => {
+      const ig = igra.igraci.get(k.kljuc);
+      return ig?.tim ? `${imeZaGovor(k.ime)}, ti igraš za tim ${TIM[ig.tim]?.ime || ig.tim}!` : `${imeZaGovor(k.ime)}, napiši ime svoje zemlje, na primer Srbija ili BiH, i igraš za taj tim!`;
+    },
+    komande: () => 'Komande su: uzvičnik poeni, uzvičnik rang, uzvičnik tim i uzvičnik pravila!',
+  };
+  odgovori.pomoc = odgovori.komande;
+  const fn = odgovori[kom];
+  if (!fn) return false;
+  const sad = Date.now();
+  // svako najviše jednom u 30 s, Sova najviše jednom u 4 s
+  if (sad - (poslednjaKomanda.get(k.kljuc) || 0) < 30_000 || sad - poslednjaKomandaSvi < 4000) return true;
+  poslednjaKomanda.set(k.kljuc, sad);
+  poslednjaKomandaSvi = sad;
+  dodajGovor(fn(), 'nizak');
+  return true;
+}
+
 function komentar(k, tekst) {
+  k = filtriraj(k);
+  if (!k) return;
   izvestaj.komentar(k);
+  if (imaZabranjenu(tekst)) return; // ružan komentar: ne čita se i ne računa
+  if (komandaIzKomentara(k, tekst)) return;
   if (!igra.komentar(k, tekst)) razgovor.komentar(k, tekst);
+}
+
+// ------------------------------------------------------------------ oznake za klipove
+// Vreme dobrih trenutaka (ručno dugmetom ili samo: disko, niz, novi podržavalac…) – posle
+// live-a lako nađeš šta da isečeš za TikTok video. Čuva se u podaci/klipovi/DATUM.txt
+const FOLDER_KLIPOVA = path.join(KOREN, 'podaci', 'klipovi');
+let pocetakLiva = null;
+const oznake = [];
+function oznaciKlip(opis) {
+  const sad = Date.now();
+  if (!pocetakLiva) pocetakLiva = sad;
+  const s = Math.round((sad - pocetakLiva) / 1000);
+  const dva = (n) => String(n).padStart(2, '0');
+  const uLivu = `${dva(Math.floor(s / 3600))}:${dva(Math.floor(s / 60) % 60)}:${dva(s % 60)}`;
+  const d = new Date(sad);
+  const sat = `${dva(d.getHours())}:${dva(d.getMinutes())}:${dva(d.getSeconds())}`;
+  const o = { sat, uLivu, opis: String(opis).slice(0, 120) };
+  oznake.push(o);
+  if (oznake.length > 200) oznake.shift();
+  try {
+    fs.mkdirSync(FOLDER_KLIPOVA, { recursive: true });
+    const dan = `${d.getFullYear()}-${dva(d.getMonth() + 1)}-${dva(d.getDate())}`;
+    fs.appendFileSync(path.join(FOLDER_KLIPOVA, `${dan}.txt`), `${sat}   (od početka live-a ${uLivu})   ${o.opis}\n`);
+  } catch (e) { console.error('[KLIP] Ne mogu da sačuvam oznaku:', e.message); }
+  console.log(`[KLIP] ${sat} (live ${uLivu}) ${o.opis}`);
+  javiStanje();
 }
 const izvestaj = new Izvestaj();
 const FAJL_STANJA = path.join(KOREN, 'podaci', 'stanje.json');
@@ -103,9 +213,45 @@ let gledaoci = 0;
 
 // ------------------------------------------------------------------ web server
 
+// ---- kontrola sa telefona: sa drugih uređaja u mreži komande rade samo uz PIN
+function lokalno(req) {
+  const a = req.socket?.remoteAddress || '';
+  return a === '127.0.0.1' || a === '::1' || a === '::ffff:127.0.0.1';
+}
+function pinIzZahteva(req) {
+  try { return new URL(req.url || '/', 'http://x').searchParams.get('pin') || ''; } catch { return ''; }
+}
+function adreseUMrezi() {
+  const lista = [];
+  for (const mreza of Object.values(os.networkInterfaces())) {
+    for (const a of mreza || []) {
+      if (a.family === 'IPv4' && !a.internal && /^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(a.address)) lista.push(a.address);
+    }
+  }
+  return lista;
+}
+function linkZaTelefon() {
+  const [ip] = adreseUMrezi();
+  return config.kontrolaSaTelefona && ip ? `http://${ip}:${config.port}/kontrola.html?pin=${config.kontrolaPin}` : null;
+}
+
 const server = http.createServer((req, res) => {
   let putanja = decodeURIComponent((req.url || '/').split('?')[0]);
+  // sa telefona: kontrolna tabla samo uz tačan PIN (ekran i ostalo bez PIN-a)
+  if (!lokalno(req) && (putanja === '/' || putanja === '/kontrola.html' || putanja === '/izvestaj') && pinIzZahteva(req) !== config.kontrolaPin) {
+    res.writeHead(403, { 'Content-Type': 'text/html; charset=utf-8' });
+    return res.end('<h2 style="font-family:sans-serif">🔒 Pogrešan PIN. Otvori link koji piše na kontrolnoj tabli na računaru.</h2>');
+  }
   if (putanja === '/') putanja = '/kontrola.html';
+  if (putanja === '/telefon-qr.svg') {
+    const link = linkZaTelefon();
+    if (!link || !lokalno(req)) { res.writeHead(404); return res.end(); }
+    return QRCode.toString(link, { type: 'svg', margin: 1, width: 220 }, (err, svg) => {
+      if (err) { res.writeHead(500); return res.end(); }
+      res.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'no-store' });
+      res.end(svg);
+    });
+  }
   if (putanja === '/izvestaj') {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
     return res.end(izvestaj.html(igra, 'Izveštaj – ovaj live'));
@@ -146,6 +292,12 @@ function paketStanja() {
       glas: glas.nacin,
       glasGreska: glas.poslednjaGreska,
       glasProfil: config.glasProfil,
+      telefon: linkZaTelefon(),
+      domacin: { ime: config.domacinIme || config.tiktokKorisnik || '', titula: config.domacinTitula },
+      klipovi: oznake.slice(-8).reverse(),
+      moderacija: { zabranjene: config.zabranjeneReci, blokirani: config.blokirani, moderatori: config.moderatori },
+      scena: scenaZaEkran(),
+      sledeciLive: config.sledeciLive,
       muzika: {
         ukljucena: config.muzika,
         jacina: config.muzikaJacina,
@@ -164,7 +316,7 @@ function paketStanja() {
     podesivo: Object.fromEntries(Object.entries(PODESIVO).map(([k, d]) => [k, { ...d, vrednost: config[k] }])),
     // tačan odgovor za kontrolnu tablu (ekran ga ne prikazuje dok se ne otkrije)
     kontrola: {
-      tacan: igra.trenutno && igra.faza !== 'cekanje' ? igra.trenutno.tacan ?? null : null,
+      tacan: igra.duel ? igra.duel.p.tacan : igra.trenutno && igra.faza !== 'cekanje' ? igra.trenutno.tacan ?? null : null,
       odgovor: igra.trenutno && igra.faza !== 'cekanje' ? igra.trenutno.odgovor || null : null,
     },
   };
@@ -208,9 +360,12 @@ function javiStanje() {
   zakazanoStanje = setTimeout(() => { zakazanoStanje = null; svima(paketStanja()); }, 140);
 }
 
-wss.on('connection', (ws) => {
+wss.on('connection', (ws, req) => {
+  // komande primamo samo sa ovog računara ili uz tačan PIN (telefon)
+  const smeKomande = lokalno(req) || pinIzZahteva(req) === config.kontrolaPin;
   posalji(ws, paketStanja());
   ws.on('message', (sirovo) => {
+    if (!smeKomande) return;
     let p;
     try { p = JSON.parse(String(sirovo)); } catch { return; }
     obradiKomandu(p);
@@ -382,7 +537,15 @@ igra.cekajGlas = glas.ukljucen;
 igra.on('govor', ({ tekst, prioritet, prekini, kreni }) => dodajGovor(tekst, prioritet, prekini, kreni));
 // glas za sledeće pitanje se pravi unapred (ide u keš), pa kasnije kreće bez čekanja
 igra.on('pripremi', (tekst) => { glas.izgovori(tekst).catch(() => {}); });
-igra.on('obavestenje', (o) => svima({ tip: 'obavestenje', obavestenje: o }));
+igra.on('obavestenje', (o) => {
+  svima({ tip: 'obavestenje', obavestenje: o });
+  // samo označi dobre trenutke za klipove
+  if (o.tip === 'poklon' && o.coins >= 99) oznaciKlip(`Veliki poklon (${o.poklon}, ${o.coins} coina) od ${o.ime} – disko Sova`);
+  else if (o.tip === 'niz' && o.niz >= 6) oznaciKlip(`${o.ime} – niz od ${o.niz} tačnih`);
+  else if (o.tip === 'podrzavalac') oznaciKlip(`${o.ime} – novi podržavalac večeri`);
+  else if (o.tip === 'cilj') oznaciKlip('Ispunjen zajednički cilj – konfete');
+  else if (o.tip === 'duel') oznaciKlip(`Duel: ${o.tekst || ''}`);
+});
 igra.on('tim', ({ ime, tim }) => razgovor.uTim(ime, TIM[tim]?.ime || tim));
 igra.on('poklon', ({ ime, poklon, coins }) => zakaziZahvalnicu(ime, poklon, coins));
 igra.on('krajRunde', ({ runda, tabela, pobednik }) => {
@@ -403,24 +566,78 @@ igra.on('krajRunde', ({ runda, tabela, pobednik }) => {
 
 tiktok.on('status', (s) => { console.log(`[TIKTOK] ${s}`); javiStanje(); });
 tiktok.on('komentar', komentar);
-tiktok.on('ulazak', (k) => razgovor.ulazak(k));
-tiktok.on('tapkanje', (k, n) => { izvestaj.tapkanje(k, n); igra.tapkanje(k, n); });
-tiktok.on('poklon', (k, ime, coins) => { izvestaj.poklon(k, ime, coins); igra.poklon(k, ime, coins); });
+tiktok.on('ulazak', (k) => { k = filtriraj(k); if (k) razgovor.ulazak(k); });
+tiktok.on('tapkanje', (k, n) => { k = filtriraj(k); if (k) { izvestaj.tapkanje(k, n); igra.tapkanje(k, n); } });
+tiktok.on('poklon', (k, ime, coins) => { k = filtriraj(k); if (k) { izvestaj.poklon(k, ime, coins); igra.poklon(k, ime, coins); } });
 tiktok.on('deljenje', (k) => { izvestaj.deljenje(k); igra.deljenje(k); });
-tiktok.on('pracenje', (k) => { izvestaj.pracenje(); igra.pracenje(k); });
+tiktok.on('pracenje', (k) => { izvestaj.pracenje(); k = filtriraj(k); if (k) igra.pracenje(k); });
 tiktok.on('gledaoci', (n) => { gledaoci = n; izvestaj.gledaoci(n); javiStanje(); });
+
+// ---- scene: "Počinjemo uskoro" (odbrojavanje pre kviza) i "Kraj live-a"
+let scena = { vrsta: 'kviz' };
+let scenaTajmeri = [];
+function ocistiScenu() { scenaTajmeri.forEach(clearTimeout); scenaTajmeri = []; }
+function scenaZaEkran() {
+  return scena.vrsta === 'uskoro' ? { ...scena, preostaloMs: Math.max(0, scena.do - Date.now()) } : scena;
+}
+function scenaUskoro(minuta) {
+  ocistiScenu();
+  clearTimeout(autoStartTajmer); autoStartTajmer = null;
+  const ms = Math.max(10, Math.round(minuta * 60)) * 1000;
+  scena = { vrsta: 'uskoro', do: Date.now() + ms, sledeci: config.sledeciLive };
+  dodajGovor(R.uskoro(Math.round(minuta), config.nazivKviza), 'visok', true);
+  if (ms > 75_000) scenaTajmeri.push(setTimeout(() => dodajGovor(R.uskoroMinut(), 'visok'), ms - 60_000));
+  if (ms > 20_000) scenaTajmeri.push(setTimeout(() => dodajGovor('Deset sekundi! Spremite prste!', 'visok'), ms - 12_000));
+  scenaTajmeri.push(setTimeout(() => {
+    scena = { vrsta: 'kviz' };
+    if (igra.faza === 'cekanje') igra.start();
+    else if (igra.pauzirano) igra.nastavi();
+    javiStanje();
+  }, ms));
+  javiStanje();
+}
+function scenaKraj() {
+  ocistiScenu();
+  clearTimeout(autoStartTajmer); autoStartTajmer = null;
+  if (igra.faza !== 'cekanje' && !igra.pauzirano) igra.pauziraj(true);
+  const top = igra.tabela('ukupno', 5);
+  const podrzavalac = igra.podrzavalac();
+  scena = {
+    vrsta: 'kraj',
+    top,
+    pobednici: igra.pobedniciRunde.slice(-6),
+    podrzavalac: podrzavalac ? { ime: podrzavalac.ime, avatar: podrzavalac.avatar } : null,
+    pratilaca: igra.zapratili.size,
+    sledeci: config.sledeciLive,
+  };
+  dodajGovor(R.krajLiva(top, podrzavalac, config.sledeciLive), 'visok', true);
+  oznaciKlip('Kraj live-a – proglašenje pobednika');
+  javiStanje();
+}
+function scenaKviz() {
+  ocistiScenu();
+  scena = { vrsta: 'kviz' };
+  if (igra.faza === 'cekanje') igra.start();
+  else if (igra.pauzirano) igra.nastavi();
+  javiStanje();
+}
 
 // ---- sam kreni kad se upali live, pauziraj kad se live završi
 let autoStartTajmer = null;
 let pauziranoZbogLiva = false;
 let liveTraje = false;
 tiktok.on('povezano', () => {
+  if (!liveTraje) pocetakLiva = Date.now();
   liveTraje = true;
   if (!config.samKreni) return;
   if (igra.pauzirano && pauziranoZbogLiva) {
     pauziranoZbogLiva = false;
     console.log('[LIVE] Live je ponovo uživo – nastavljam kviz.');
     return igra.nastavi();
+  }
+  if (igra.faza === 'cekanje' && config.odbrojavanje > 0 && scena.vrsta === 'kviz') {
+    console.log(`[LIVE] Live je počeo – ekran „Počinjemo uskoro“, kviz kreće za ${config.odbrojavanje} min.`);
+    return scenaUskoro(config.odbrojavanje);
   }
   if (igra.faza === 'cekanje' && !autoStartTajmer) {
     console.log('[LIVE] Live je počeo – kviz kreće za 20 sekundi.');
@@ -453,7 +670,14 @@ tiktok.on('nijeUzivo', liveJeGotov);
 
 function obradiKomandu(p) {
   switch (p.komanda) {
-    case 'start': clearTimeout(autoStartTajmer); autoStartTajmer = null; pauziranoZbogLiva = false; return igra.start();
+    case 'start': clearTimeout(autoStartTajmer); autoStartTajmer = null; pauziranoZbogLiva = false; ocistiScenu(); scena = { vrsta: 'kviz' }; return igra.start();
+    case 'scenaUskoro': return scenaUskoro(Math.min(30, Math.max(0.2, Number(p.minuta) || 2)));
+    case 'scenaKraj': return scenaKraj();
+    case 'scenaKviz': return scenaKviz();
+    case 'oznaciKlip': return oznaciKlip(String(p.opis || 'Označeno ručno'));
+    case 'moderacija': promeniModeraciju(p); return javiStanje();
+    case 'zvuk': return svima({ tip: 'zvuk', vrsta: String(p.vrsta || '') });
+    case 'sledeciLive': promeniSledeciLive(p.tekst); return javiStanje();
     case 'pauza': pauziranoZbogLiva = false; return igra.pauziraj();
     case 'nastavi': pauziranoZbogLiva = false; if (jaPricam) return postaviJaPricam(false); return igra.nastavi();
     case 'jaPricam': return postaviJaPricam(p.v);
@@ -522,7 +746,7 @@ server.on('error', (e) => {
   process.exit(1);
 });
 
-server.listen(config.port, '127.0.0.1', () => {
+server.listen(config.port, config.kontrolaSaTelefona ? '0.0.0.0' : '127.0.0.1', () => {
   const adresa = `http://localhost:${config.port}`;
   console.log('');
   console.log('==============================================================');
@@ -530,6 +754,7 @@ server.listen(config.port, '127.0.0.1', () => {
   console.log('==============================================================');
   console.log(`  Kontrolna tabla:  ${adresa}/kontrola.html`);
   console.log(`  Ekran za OBS:     ${adresa}/ekran.html`);
+  if (linkZaTelefon()) console.log(`  Sa telefona:      ${linkZaTelefon()}  (isti WiFi)`);
   console.log(`  Pitanja:          ${banka.ukupno} (još neiskorišćenih: ${banka.preostalo})`);
   console.log(`  Igre:             ${igre.brojReci} reči i ${igre.brojDrzava} država (svako ${config.igraNaSvakih}. pitanje)`);
   console.log(`  Glas:             ${glas.nacin}${glas.nacin === 'edge' ? ' (besplatan Edge glas)' : ''}`);

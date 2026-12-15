@@ -47,6 +47,7 @@ if (izvor === glavni) {
  */
 export const PODESIVO = {
   muzikaJacina:        { env: 'MUZIKA_JACINA', podr: 6, min: 0, max: 50, grupa: 'Muzika', opis: 'Jačina muzike u pozadini (%) – 3 do 8 je "jedva se čuje"' },
+  odbrojavanje:        { env: 'ODBROJAVANJE_MINUTA', podr: 2, min: 0, max: 30, grupa: 'Vreme', opis: 'Ekran „Počinjemo uskoro“ kad upališ live (minuta, 0 = odmah kviz)' },
   vremeZaOdgovor:      { env: 'VREME_ZA_ODGOVOR', podr: 15, min: 5, max: 120, grupa: 'Vreme', opis: 'Vreme za odgovor (sekundi)' },
   kasnjenjeStreama:    { env: 'KASNJENJE_STREAMA', podr: 5, min: 0, max: 20, grupa: 'Vreme', opis: 'Kašnjenje live-a: posle isteka sata odgovori se primaju još (sekundi)' },
   pauzaPosleOdgovora:  { env: 'PAUZA_POSLE_ODGOVORA', podr: 12, min: 3, max: 300, grupa: 'Vreme', opis: 'Pauza posle tačnog odgovora (sekundi)' },
@@ -109,6 +110,21 @@ export const config = {
   zahvaljujNaPracenju: daNe('ZAHVALJUJ_NA_PRACENJU', true),
   // muzika u pozadini: pesme iz foldera "muzika" ili YouTube link (podrazumevano isključeno)
   muzika: daNe('MUZIKA', false),
+  // moderacija (zarezom odvojeno): reči zbog kojih se komentar ignoriše, blokirani gledaoci, tvoji moderatori
+  zabranjeneReci: tekst('ZABRANJENE_RECI', ''),
+  blokirani: tekst('BLOKIRANI', ''),
+  moderatori: tekst('MODERATORI', ''),
+  komandeGledalaca: daNe('KOMANDE_GLEDALACA', true),
+  duel: daNe('DUEL', true),
+  // nedeljno VELIKO FINALE: tog dana svi poeni duplo (ponedeljak…nedelja, "ne" = isključeno)
+  finaleDan: tekst('FINALE_DAN', 'nedelja').toLowerCase(),
+  // tvoje ime i titula na ekranu (kad pričaš uživo)
+  domacinIme: tekst('DOMACIN_IME', ''),
+  domacinTitula: tekst('DOMACIN_TITULA', 'domaćin'),
+  sledeciLive: tekst('SLEDECI_LIVE', 'sutra u 20h'),
+  // kontrolna tabla sa telefona (isti WiFi); PIN štiti od drugih u mreži
+  kontrolaSaTelefona: daNe('KONTROLA_SA_TELEFONA', true),
+  kontrolaPin: tekst('KONTROLA_PIN', ''),
   muzikaYoutube: tekst('MUZIKA_YOUTUBE', ''),
   pozdravljajNove: daNe('POZDRAVLJAJ_NOVE', true),
   reagujNaKomentare: daNe('REAGUJ_NA_KOMENTARE', true),
@@ -148,6 +164,12 @@ function primeniProfil(id) {
 }
 if (config.glasProfil !== 'rucno') primeniProfil(config.glasProfil);
 
+// PIN za kontrolu sa telefona: ako nije upisan, napravi se jednom i sačuva
+if (!/^\d{4,8}$/.test(config.kontrolaPin)) {
+  config.kontrolaPin = String(1000 + Math.floor(Math.random() * 9000));
+  if (izvor === glavni) upisiRedove({ KONTROLA_PIN: config.kontrolaPin });
+}
+
 /** Menja glas uživo (sa kontrolne table) i pamti ga u podesavanja.env. */
 export function promeniGlasProfil(id) {
   if (!primeniProfil(String(id || ''))) return false;
@@ -179,6 +201,8 @@ export const PREKIDACI = {
   reagujNaKomentare: { env: 'REAGUJ_NA_KOMENTARE', opis: 'Reaguj na komentare', pomoc: 'ćao, bravo, kako se igra…' },
   samKreni: { env: 'SAM_KRENI', opis: 'Sam kreni kad upališ live', pomoc: 'kviz kreće ~20 s posle početka live-a, a staje kad se live završi' },
   timovi: { env: 'TIMOVI', opis: 'Timovi po zemljama', pomoc: 'gledalac napiše Srbija, BiH, Hrvatska… i igra za tu zemlju' },
+  duel: { env: 'DUEL', opis: 'Duel 1 na 1 posle runde', pomoc: 'dva najbolja iz runde igraju jedno pitanje, publika navija (1 ili 2)' },
+  komandeGledalaca: { env: 'KOMANDE_GLEDALACA', opis: 'Komande za gledaoce', pomoc: '!poeni, !rang, !pravila, !tim, !komande – Sova odgovori' },
   muzika: { env: 'MUZIKA', opis: 'Muzika u pozadini', pomoc: 'tiho, ispod Sove (pesme iz foldera „muzika“ ili YouTube link) – pazi na autorska prava!' },
   zahvaljujNaPracenju: { env: 'ZAHVALJUJ_NA_PRACENJU', opis: 'Hvala za praćenje', pomoc: 'Sova zahvali kad neko zaprati (više ljudi odjednom u jednoj rečenici)' },
   zivahanGlas: { env: 'GLAS_ZIVAHNO', opis: 'Živahan glas', pomoc: 'Sova menja ton: uzvici glasnije i brže, pitanja podignuto – manje monotono' },
@@ -201,6 +225,21 @@ export function promeniMuzikaYoutube(link) {
   config.muzikaYoutube = novo;
   upisiRedove({ MUZIKA_YOUTUBE: novo });
   return true;
+}
+
+/** Moderacija sa kontrolne table: liste odvojene zarezom. */
+export function promeniModeraciju({ zabranjene, blokirani, moderatori } = {}) {
+  const lista = (t) => String(t ?? '').split(/[,\n]/).map((x) => x.trim()).filter(Boolean).join(', ').slice(0, 3000);
+  if (zabranjene !== undefined) config.zabranjeneReci = lista(zabranjene);
+  if (blokirani !== undefined) config.blokirani = lista(blokirani);
+  if (moderatori !== undefined) config.moderatori = lista(moderatori);
+  upisiRedove({ ZABRANJENE_RECI: config.zabranjeneReci, BLOKIRANI: config.blokirani, MODERATORI: config.moderatori });
+}
+
+/** Kad je sledeći live (piše se na ekranu za kraj). */
+export function promeniSledeciLive(t) {
+  config.sledeciLive = String(t || '').replace(/[\r\n]/g, ' ').trim().slice(0, 60);
+  upisiRedove({ SLEDECI_LIVE: config.sledeciLive });
 }
 
 /** Upisuje TikTok ime (sa kontrolne table) i čuva ga u podesavanja.env. */

@@ -60,7 +60,18 @@ Samo TikTok ime, glas i Azure ključ menjaš u ovom fajlu. (Stari redovi `TAPKAN
 
 ## 3a. Novo u ovoj verziji (ukratko)
 
-**Najnovije (runde, nove igre, tvoj glas besplatno):**
+**🆕 Profesionalni live (najnovije):**
+- **📱 Upravljanje sa telefona**: na kontrolnoj tabli (na računaru) gore je QR kod. Telefon mora biti na **istom WiFi-ju**. Skeniraj kod kamerom telefona → otvori se ista kontrolna tabla. Link ima tajni PIN (`KONTROLA_PIN`, program ga sam napravi) – bez PIN-a niko drugi iz mreže ne može da upravlja. Kad prvi put pokreneš, Windows može da pita za **Firewall → klikni „Allow / Dozvoli“** (privatna mreža), inače telefon ne može da se poveže.
+- **⏳ Počinjemo uskoro** i **🏁 Kraj live-a** (sekcija **🎬 Scena**): odbrojavanje na ekranu dok se ljudi skupljaju (Sova najavljuje, kviz kreće sam kad istekne). Na kraju Sova se zahvali, a ekran pokaže pobednike, podržavaoca večeri i **kad je sledeći live** (upiši npr. „sutra u 20h“). Kad se TikTok live poveže, odbrojavanje kreće samo (`ODBROJAVANJE_MINUTA`, 0 = isključeno).
+- **💬 Komande za gledaoce**: `!poeni` (moji poeni i mesto), `!rang` (top 3), `!pravila`, `!tim`, `!komande`. Sova odgovara glasom (svako najviše jednom u 30 s, da ne bude spama).
+- **⚔️ Duel 1 na 1** posle svake runde: dva najbolja iz runde dobiju jedno pitanje – važi samo njihov **prvi** odgovor, pobednik dobija **duple poene**. Ostali **navijaju** pišući **1** ili **2** (vidi se traka navijača). Isključuje se prekidačem „Duel“.
+- **🎬 Klipovi**: dugme **📍 Označi ovaj trenutak** (ili moderator napiše `!klip`). Program sam označi velike poklone, nizove, duele i kraj. Sve ide u `podaci\klipovi` sa vremenom od početka live-a – posle u snimku live-a samo premotaš i isečeš klip za TikTok.
+- **🛡️ Moderacija**: zabranjene reči (komentar se ignoriše, ime postaje „Igrač“), blokirani gledaoci, i moderatori. Moderatori (tvoji TikTok moderatori i oni koje upišeš) mogu: `!preskoci`, `!pauza`, `!nastavi`, `!klip`, `!blokiraj ime`, `!odblokiraj ime`.
+- **🥁 Zvuci**: aplauz, bubanj, ta-da, „uuu…“, boing, vau, fanfare – jedan klik i čuje se na live-u.
+- **🏆 Veliko finale** jednom nedeljno (`FINALE_DAN=nedelja`): tog dana **svi poeni duplo**, zlatna traka na ekranu, a Sova ostalim danima najavljuje finale. `FINALE_DAN=` (prazno) isključuje.
+- **🎙️ Ime domaćina** dole na tabli kad klikneš **Ja pričam** (`DOMACIN_IME`, `DOMACIN_TITULA`; prazno = tvoje TikTok ime).
+
+**Ranije (runde, nove igre, tvoj glas besplatno):**
 - **Runde se smenjuju** (`RUNDE=abc,reci,zabava`): 1. runda klasična **A/B/C**, 2. runda **🔤 Pogodi reč + 🌍 Pogodi državu**, 3. runda **🎉 Zabava**, pa opet ispočetka. Sova na početku svake runde najavi šta sledi. Ako hoćeš stari način, upiši `RUNDE=mesano`.
 - **Nove igre u rundi Zabava:**
   - **✅ Tačno ili netačno** – Sova tvrdi nešto („Sova kaže: …“), ljudi pišu **T** ili **N**. Pola puta Sova laže 😄.

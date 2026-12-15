@@ -91,6 +91,28 @@ export class TestBot {
     }
   }
 
+  /** Duel: dvojica odgovaraju (češće tačno), publika navija 1 ili 2. */
+  _duel(d, ms) {
+    this.poslednjiDuel = d;
+    for (const x of [d.a, d.b]) {
+      const t = setTimeout(() => {
+        this.tajmeri.delete(t);
+        if (this.igra.duel !== d) return;
+        const izbor = Math.random() < 0.6 ? d.p.tacan : (d.p.tacan + 1) % 3;
+        this.komentar({ kljuc: x.kljuc, ime: x.ime, avatar: x.avatar }, 'ABC'[izbor]);
+      }, 3000 + Math.random() * Math.max(2000, ms * 0.6));
+      this.tajmeri.add(t);
+    }
+    for (let i = 0; i < 10; i++) {
+      const t = setTimeout(() => {
+        this.tajmeri.delete(t);
+        if (this.igra.duel !== d) return;
+        this.komentar(this.nasumicanIgrac(), Math.random() < 0.55 ? '1' : '2');
+      }, 1000 + Math.random() * Math.max(2000, ms * 0.8));
+      this.tajmeri.add(t);
+    }
+  }
+
   _ponavljaj(fn, ms) {
     const t = setInterval(fn, ms);
     this.tajmeri.add(t);
@@ -99,6 +121,7 @@ export class TestBot {
   _naStanje() {
     if (!this.radi) return;
     const s = this.igra.stanje();
+    if (s.faza === 'duel' && this.igra.duel && this.poslednjiDuel !== this.igra.duel) return this._duel(this.igra.duel, s.preostaloMs);
     if (s.faza !== 'pitanje' || !s.pitanje) return;
     const kljucPitanja = `${s.runda}-${s.pitanjeURundi}-${s.pitanje.tekst}`;
     if (kljucPitanja === this.poslednjePitanje) return;

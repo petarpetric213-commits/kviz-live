@@ -3,7 +3,23 @@ import { nasumicno, imeZaGovor } from './tekst.js';
 
 const SLOVA = ['A', 'B', 'C', 'D'];
 
-export function dobrodoslica(config) {
+const DANI = ['nedelja', 'ponedeljak', 'utorak', 'sreda', 'cetvrtak', 'petak', 'subota'];
+const DANI_LEPO = { nedelja: 'nedelju', ponedeljak: 'ponedeljak', utorak: 'utorak', sreda: 'sredu', cetvrtak: 'četvrtak', petak: 'petak', subota: 'subotu' };
+/** Da li je danas veliko finale (FINALE_DAN). */
+export function jeFinale(config, datum = new Date()) {
+  const dan = String(config.finaleDan || '').replace('č', 'c');
+  return DANI.includes(dan) && DANI[datum.getDay()] === dan;
+}
+export function najavaFinala(config) {
+  const dan = String(config.finaleDan || '').replace('č', 'c');
+  if (!DANI.includes(dan)) return null;
+  return nasumicno([
+    `Ne zaboravite: u ${DANI_LEPO[dan]} je VELIKO FINALE! Svi poeni duplo! Zapratite da ne propustite!`,
+    `Najava: ${DANI_LEPO[dan]} je dan velikog finala, duplo poena za svaki tačan odgovor! Dođite sa drugarima!`,
+  ]);
+}
+
+export function dobrodoslica(config, finale = false) {
   const timovi = config.timovi ? ' Napišite i ime svoje zemlje, Srbija, BiH, Hrvatska, Crna Gora, i igrate za svoj tim!' : '';
   const runde = String(config.runde || 'mesano').split(',').map((x) => x.trim());
   const igre = runde.some((x) => x === 'reci' || x === 'zabava')
@@ -12,7 +28,7 @@ export function dobrodoslica(config) {
   return `${nasumicno([
     `Dobro veče, dragi moji! Ja sam ${config.imeVoditelja} i počinje ${config.nazivKviza.toLowerCase()}! Odgovore pišete u komentarima, slovo A, B ili C. Ko prvi tačno odgovori, dobija najviše poena!`,
     `Dobro došli na ${config.nazivKviza.toLowerCase()}! ${config.imeVoditelja} vas pozdravlja. Pravila su prosta: napišite A, B ili C u komentarima. Što brže odgovorite, to više poena!`,
-  ])}${igre}${timovi}`;
+  ])}${finale ? ' Večeras je VELIKO FINALE, svi poeni su DUPLO!' : ''}${igre}${timovi}`;
 }
 
 export function pitanje(br, tekstPitanja, opcije, poslednje, zlatno = false) {
@@ -281,4 +297,53 @@ export function probaGlasa() {
     'Dobro veče, dragi moji! Sova je tu i vrela je atmosfera! Ajmo, ajmo, ajmo!',
     'Halo, halo! Da li me čujete? Ako me čujete, napišite jedan u komentarima!',
   ]);
+}
+
+export function uskoro(minuta, naziv) {
+  const kad = minuta >= 2 ? `${minuta} minuta` : minuta === 1 ? 'jedan minut' : 'par sekundi';
+  return nasumicno([
+    `Dobro veče, ekipo! ${naziv} počinje za ${kad}! Pozovite drugare, podelite live i napišite odakle gledate!`,
+    `Ajmo ljudi, dobro došli! Za ${kad} krećemo sa kvizom! Dok čekamo, napišite iz kog ste grada!`,
+  ]);
+}
+
+export function uskoroMinut() {
+  return nasumicno([
+    'Još samo jedan minut do kviza! Zagrejte prste i pozovite drugare!',
+    'Minut do početka! Ko je spreman, neka napiše jedan!',
+  ]);
+}
+
+export function krajLiva(top, podrzavalac, sledeci) {
+  const [prvi, drugi, treci] = top;
+  let t = 'To je to za večeras, ekipo! ';
+  if (prvi) t += `Pobednik večeri je ${imeZaGovor(prvi.ime)} sa ${prvi.poeni} poena! `;
+  if (drugi) t += `Drugi je ${imeZaGovor(drugi.ime)}${treci ? `, treći ${imeZaGovor(treci.ime)}` : ''}! `;
+  if (podrzavalac) t += `Veliko hvala podržavaocu večeri, ${imeZaGovor(podrzavalac.ime)}! `;
+  t += sledeci ? `Vidimo se ${sledeci}! Zapratite da ne propustite! Laku noć!` : 'Zapratite da ne propustite sledeći kviz! Laku noć!';
+  return t;
+}
+
+export function najavaDuela(a, b) {
+  return nasumicno([
+    `A posle pauze, DUEL! ${imeZaGovor(a)} protiv ${imeZaGovor(b)}! Navijajte!`,
+    `Spremite se za duel: ${imeZaGovor(a)} protiv ${imeZaGovor(b)}! Ko će odneti duple poene?`,
+  ]);
+}
+
+export function duel(a, b, tekst, opcije) {
+  const uvod = nasumicno([
+    `DUEL! ${imeZaGovor(a)} protiv ${imeZaGovor(b)}! Samo njih dvojica odgovaraju, a vi navijajte, napišite jedan ili dva!`,
+    `Vreme je za duel! Levo ${imeZaGovor(a)}, desno ${imeZaGovor(b)}! Publika, jedan ili dva, za koga navijate?`,
+  ]);
+  return `${uvod} Pitanje: ${tekst} ${opcije.map((o, i) => `${'ABC'[i]}: ${o}.`).join(' ')}`;
+}
+
+export function duelRezultat(slovo, odgovor, pobednik, bonus) {
+  return pobednik
+    ? nasumicno([
+      `Tačan odgovor je ${slovo}, ${odgovor}! Duel dobija ${imeZaGovor(pobednik)}! Plus ${bonus} poena! Šampionski!`,
+      `${slovo}, ${odgovor}! ${imeZaGovor(pobednik)} je brži i pobeđuje u duelu! ${bonus} poena ide pravo na tabelu!`,
+    ])
+    : `Tačan odgovor je ${slovo}, ${odgovor}! Niko nije pogodio, duel je nerešen! Ajde bre, momci!`;
 }

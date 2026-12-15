@@ -318,3 +318,51 @@ body.providno { background: transparent; }
   15% { opacity: 1; transform: translate(calc(var(--dx) * .2), -60px) scale(1.1); }
   100% { opacity: 0; transform: translate(var(--dx), -420px) scale(.9) rotate(25deg); }
 }
+
+/* ---------------- duel 1 na 1 ---------------- */
+#tablaDuel { justify-content: flex-start; padding-top: 18px; }
+.duelNaslov { text-align: center; font-size: 40px; font-weight: 900; color: #ffe27a; letter-spacing: 2px; animation: puls .6s ease-in-out infinite alternate; }
+.duelLica { display: flex; align-items: center; justify-content: center; gap: 24px; margin: 10px 0 6px; }
+.duelIgrac { flex: 1; display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-radius: 16px; background: rgba(255,255,255,.08); border: 3px solid transparent; min-width: 0; }
+#duelB { flex-direction: row-reverse; text-align: right; }
+.duelIgrac .av { width: 64px; height: 64px; font-size: 30px; flex: none; }
+.duelIgrac b { display: block; font-size: 28px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.duelIgrac small { display: block; font-size: 18px; opacity: .85; }
+.duelIgrac.pobednik { border-color: #7dff9b; background: rgba(125,255,155,.18); animation: sjaj .6s ease-in-out infinite alternate; }
+.duelIgrac.gubitnik { opacity: .55; }
+.duelVs { font-size: 46px; font-weight: 900; color: #ff6b6b; text-shadow: 0 0 18px rgba(255,107,107,.7); }
+#duelPitanje { text-align: center; font-size: 34px; font-weight: 800; margin: 8px 0; }
+#duelOpcije { display: flex; gap: 14px; justify-content: center; }
+#duelOpcije div { flex: 1; text-align: center; font-size: 28px; font-weight: 800; padding: 8px; border: 3px dashed #ffffff66; border-radius: 12px; }
+#duelOpcije div.tacna { border-style: solid; border-color: #7dff9b; background: rgba(125,255,155,.2); }
+#duelUputstvo { text-align: center; font-size: 22px; margin: 10px 0 0; }
+.navijaci { display: flex; height: 14px; border-radius: 7px; overflow: hidden; margin-top: 6px; background: #ffffff22; }
+.navijaci i { background: #ff9f1c; } .navijaci i + i { background: #4fc3f7; }
+
+/* ---------------- finale, domaćin ---------------- */
+#finaleTraka { position: absolute; top: -18px; right: 24px; display: none; background: linear-gradient(90deg, #ffb02e, #ffe27a); color: #3e2410; font-weight: 900; font-size: 22px; padding: 6px 18px; border-radius: 12px; box-shadow: 0 4px 0 #8a5a2b; animation: puls .8s ease-in-out infinite alternate; }
+body.finale #finaleTraka { display: block; }
+#domacin { position: absolute; left: 24px; bottom: -26px; display: none; background: #c62f2f; color: #fff; padding: 8px 22px 8px 18px; border-radius: 10px; box-shadow: 0 5px 0 #7d1b1b; animation: pojava .4s ease-out; }
+#domacin b { font-size: 30px; margin-right: 10px; } #domacin small { font-size: 20px; opacity: .9; }
+body.jaPricam #domacin.ima { display: block; }
+
+/* ---------------- scene: počinjemo uskoro / kraj ---------------- */
+#scenaSloj { position: absolute; inset: 0; z-index: 60; display: none; background: radial-gradient(circle at 50% 30%, #3a6b50, #1c3326 70%); color: #fff; text-align: center; }
+#scenaSloj.uskoro, #scenaSloj.kraj { display: block; animation: pojava .5s ease-out; }
+#scenaUskoro, #scenaKraj { display: none; position: absolute; inset: 0; flex-direction: column; align-items: center; padding: 300px 60px 0; }
+#scenaSloj.uskoro #scenaUskoro, #scenaSloj.kraj #scenaKraj { display: flex; }
+.scNaslov { font-size: 96px; font-weight: 900; color: #ffe27a; text-shadow: 0 6px 0 #5e3719; }
+.scPodnaslov { font-size: 46px; margin: 20px 0 10px; opacity: .9; }
+.scSat { font-size: 220px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; animation: puls 1s ease-in-out infinite alternate; }
+.scPoruke { margin-top: 70px; display: flex; flex-direction: column; gap: 22px; font-size: 40px; font-weight: 700; }
+.scPoruke div { background: rgba(255,255,255,.1); border-radius: 18px; padding: 14px 30px; }
+.scAi { position: absolute; bottom: 340px; left: 50%; transform: translateX(-50%); font-size: 26px; background: rgba(0,0,0,.35); padding: 8px 22px; border-radius: 14px; white-space: nowrap; }
+#scTop { display: flex; flex-direction: column; gap: 14px; width: 860px; margin-top: 10px; }
+#scTop .red { display: flex; align-items: center; gap: 18px; font-size: 44px; font-weight: 800; background: rgba(255,255,255,.1); border-radius: 18px; padding: 12px 24px; text-align: left; }
+#scTop .red:first-child { background: linear-gradient(90deg, #ffb02e, #ffe27a); color: #3e2410; font-size: 54px; }
+#scTop .red .av { width: 72px; height: 72px; font-size: 32px; flex: none; }
+#scTop .red span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#scPodr { margin-top: 30px; font-size: 36px; display: flex; align-items: center; gap: 14px; }
+#scPodr .av { width: 60px; height: 60px; }
+.scSledeci { margin-top: 40px; font-size: 48px; } .scSledeci b { color: #ffe27a; }
+.scPrati { margin-top: 24px; font-size: 40px; font-weight: 800; color: #ff9ec4; }

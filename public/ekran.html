@@ -70,12 +70,50 @@
       <p class="rundaDalje">Nova runda počinje uskoro…</p>
     </div>
 
+    <div id="tablaDuel" class="sloj">
+      <div class="duelNaslov">⚔️ DUEL 1 NA 1 ⚔️</div>
+      <div class="duelLica">
+        <div class="duelIgrac" id="duelA"></div>
+        <div class="duelVs">VS</div>
+        <div class="duelIgrac" id="duelB"></div>
+      </div>
+      <div id="duelPitanje"></div>
+      <div id="duelOpcije"></div>
+      <p id="duelUputstvo"></p>
+    </div>
+
     <div id="tablaPauza" class="sloj">
       <h1 class="velikiNaslov" id="pauzaNaslov">☕ Kratka pauza</h1>
       <p class="rundaDalje" id="pauzaTekst">Odmah se vraćamo!</p>
     </div>
 
     <div id="kreda"><i></i><i class="zuta"></i></div>
+    <div id="finaleTraka">🏆 VELIKO FINALE · DUPLI POENI</div>
+    <div id="domacin"><b id="domacinIme"></b><small id="domacinTitula"></small></div>
+  </div>
+
+  <!-- SCENE: Počinjemo uskoro / Kraj live-a (preko celog ekrana) -->
+  <div id="scenaSloj">
+    <div id="scenaUskoro">
+      <div class="scNaslov" id="scNaziv">KVIZ VEČE</div>
+      <div class="scPodnaslov">počinje za</div>
+      <div class="scSat" id="scSat">3:00</div>
+      <div class="scPoruke">
+        <div>📣 Pozovi drugare i podeli live!</div>
+        <div>💬 Napiši iz kog grada gledaš</div>
+        <div>🏳️ Napiši svoju zemlju i igraj za tim</div>
+      </div>
+      <div class="scAi">🤖 AI voditelj · live vodi čovek iza kamere</div>
+    </div>
+    <div id="scenaKraj">
+      <div class="scNaslov">HVALA NA DRUŽENJU! ❤️</div>
+      <div class="scPodnaslov">Pobednici večeri</div>
+      <div id="scTop"></div>
+      <div id="scPodr"></div>
+      <div class="scSledeci">Sledeći kviz: <b id="scSledeci"></b></div>
+      <div class="scPrati">💖 Zaprati da ne propustiš!</div>
+      <div class="scAi">🤖 AI voditelj · live vodi čovek iza kamere</div>
+    </div>
   </div>
 
   <!-- OGLASNA TABLA -->

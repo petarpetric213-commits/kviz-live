@@ -5,6 +5,7 @@
 // i javi koliko vremena ima (slobodnoMs) – bira se samo ono što stane.
 import { normalizuj, imeZaGovor } from './tekst.js';
 import { VICEVI, VICEVI_SALJIVI, ZANIMLJIVOSTI, ANKETE } from './caskanje.js';
+import { najavaFinala } from './recenice.js';
 
 const PRAVI_SAT = { now: () => Date.now() };
 
@@ -211,7 +212,7 @@ export class Razgovor {
     const k = this.kontekst() || {};
     // usred pitanja nema viceva – ljudi razmišljaju; pre starta kviza Sova ćuti
     if ((k.faza === 'pitanje' && !k.pauzirano) || k.faza === 'cekanje') return null;
-    const vrste = ['vic', 'zanimljivost', 'anketa', 'tabela', 'vic', 'zanimljivost', 'timovi', 'poziv'];
+    const vrste = ['vic', 'zanimljivost', 'anketa', 'tabela', 'vic', 'zanimljivost', 'timovi', 'poziv', 'finale'];
     for (let i = 0; i < vrste.length; i++) {
       const v = vrste[(this.redPopune + i) % vrste.length];
       let t = null;
@@ -221,6 +222,7 @@ export class Razgovor {
       else if (v === 'tabela') t = this._oTabeli(k.tabela);
       else if (v === 'timovi') t = this._oTimovima(k.timovi);
       else if (v === 'poziv') t = this._poziv();
+      else if (v === 'finale') t = k.finale ? null : najavaFinala(this.config);
       if (t && this.skorasnjaPopuna.includes(t)) t = null; // isto je skoro rečeno
       if (t && trajanjeGovora(t) * 1000 <= slobodnoMs) {
         this.skorasnjaPopuna.push(t);

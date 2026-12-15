@@ -117,7 +117,12 @@ export class TikTok extends EventEmitter {
 
     veza.on(WebcastEvent.CHAT, (data) => {
       const k = korisnikIz(data.user);
-      if (k) this.emit('komentar', k, komentarIz(data));
+      if (k) {
+        // moderator tvog live-a (značka moderatora) – sme da koristi !preskoci, !pauza…
+        k.mod = Boolean(data.userIdentity?.isModeratorOfAnchor
+          || (data.user?.badgeList || []).some((b) => b?.sceneType === 1 || b?.badgeSceneType === 1));
+        this.emit('komentar', k, komentarIz(data));
+      }
     });
     veza.on(WebcastEvent.LIKE, (data) => {
       const k = korisnikIz(data.user);

@@ -49,6 +49,21 @@
   .podesavanja label { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
   .podesavanja input { width: 130px; text-align: right; }
   .podesavanja input.izmenjeno { outline: 2px solid #ffe27a; }
+  #telefon { display: none; gap: 14px; align-items: center; }
+  #telefon img { width: 150px; height: 150px; background: #fff; border-radius: 10px; padding: 4px; }
+  #telefon code { word-break: break-all; font-size: 13px; }
+  /* telefon: jedna kolona, veća dugmad */
+  @media (max-width: 820px) {
+    main { grid-template-columns: minmax(0, 1fr); padding: 10px; gap: 10px; }
+    main > *, section { min-width: 0; }
+    .status span, .status b, code { overflow-wrap: anywhere; }
+    .prekidac button { min-width: 110px; }
+    input.siroko { min-width: 0; }
+    header .vazno, .pregled, #telefon { display: none !important; }
+    button { padding: 14px 16px; font-size: 17px; }
+    .dugmad button { flex: 1 1 45%; }
+    .status { grid-template-columns: 110px 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -58,6 +73,11 @@
 </header>
 <main>
   <div>
+    <section id="telefon">
+      <img id="telefonQr" alt="QR">
+      <div><h2>📱 Upravljaj sa telefona</h2>Telefon mora biti na <b>istom WiFi-ju</b> kao računar. Skeniraj kod kamerom telefona ili otvori:<br><code id="telefonLink"></code>
+      <div class="pomoc">Link sadrži tvoj PIN – nikome ga ne šalji. Ako Windows pita za dozvolu (Firewall), klikni „Allow / Dozvoli“ za privatnu mrežu.</div></div>
+    </section>
     <section>
       <h2>Stanje</h2>
       <div class="status">
@@ -136,6 +156,55 @@
     </section>
 
     <section>
+      <h2>🎬 Scena</h2>
+      <div class="dugmad">
+        <button class="velik" id="dUskoro">⏳ Počinjemo uskoro</button>
+        <select id="uskoroMin"><option value="1">1 min</option><option value="2" selected>2 min</option><option value="3">3 min</option><option value="5">5 min</option><option value="10">10 min</option></select>
+        <button class="velik zeleno" data-k="scenaKviz">▶ Kviz (skloni scenu)</button>
+        <button class="velik crveno" id="dKraj">🏁 Kraj live-a</button>
+      </div>
+      <div class="red">
+        <b>Sledeći live:</b>
+        <input class="siroko" id="sledeciLive" maxlength="60" placeholder="npr. sutra u 20h">
+        <button id="dSledeci">Sačuvaj</button>
+        <span id="scenaInfo" class="pomoc"></span>
+      </div>
+      <div class="pomoc"><b>Počinjemo uskoro</b> – na ekranu odbrojavanje, Sova najavljuje, a kad istekne kviz kreće sam. <b>Kraj live-a</b> – Sova se zahvali, ekran pokaže pobednike, podržavaoca večeri i kad je sledeći live.</div>
+    </section>
+
+    <section>
+      <h2>🥁 Zvuci (čuju se na live-u)</h2>
+      <div class="dugmad" id="zvuci">
+        <button data-z="aplauz">👏 Aplauz</button>
+        <button data-z="bubanj">🥁 Bubanj</button>
+        <button data-z="tadaa">🎉 Ta-da!</button>
+        <button data-z="tuga">😢 Uuu…</button>
+        <button data-z="boing">🤪 Boing</button>
+        <button data-z="vau">😮 Vau</button>
+        <button data-z="fanfare">🎺 Fanfare</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>🎬 Klipovi (zanimljivi trenuci za TikTok klip)</h2>
+      <div class="red">
+        <input class="siroko" id="klipOpis" maxlength="100" placeholder="opis (nije obavezno)">
+        <button class="zuto" id="dKlip">📍 Označi ovaj trenutak</button>
+      </div>
+      <div id="klipovi" class="pomoc">Još nema oznaka.</div>
+      <div class="pomoc">Program sam označava velike poklone, nizove, duele i kraj. Sve ide u fasciklu <code>podaci/klipovi</code> sa vremenom od početka live-a – u TikTok snimku live-a samo premotaš na to vreme i isečeš klip.</div>
+    </section>
+
+    <section>
+      <h2>🛡️ Moderacija</h2>
+      <div class="pomoc">Reči odvoji zarezom. Komentar sa zabranjenom reči se ignoriše, a ime sa njom piše kao „Igrač“. Blokirani ne mogu da igraju. Moderatori (i TikTok moderatori tvog live-a) mogu da kucaju <code>!preskoci !pauza !nastavi !klip !blokiraj ime !odblokiraj ime</code>.</div>
+      <div class="red"><b style="width:140px">Zabranjene reči:</b><input class="siroko" id="modZabranjene"></div>
+      <div class="red"><b style="width:140px">Blokirani:</b><input class="siroko" id="modBlokirani" placeholder="korisnička imena"></div>
+      <div class="red"><b style="width:140px">Moderatori:</b><input class="siroko" id="modModeratori" placeholder="korisnička imena"></div>
+      <div class="red"><button class="zeleno" id="dModeracija">💾 Sačuvaj moderaciju</button><span id="modPoruka" class="pomoc"></span></div>
+    </section>
+
+    <section>
       <h2>Sova da kaže nešto</h2>
       <div class="red">
         <input class="siroko" id="reci" placeholder="npr. Pozdrav za sve iz Niša!" maxlength="300">
@@ -202,7 +271,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const SLOVA = ['A', 'B', 'C'];
-  const FAZE = { cekanje: 'čeka start', uvod: 'uvod', pitanje: 'pitanje (ljudi odgovaraju)', rezultat: 'tačan odgovor', krajRunde: 'kraj runde' };
+  const FAZE = { cekanje: 'čeka start', uvod: 'uvod', pitanje: 'pitanje (ljudi odgovaraju)', rezultat: 'tačan odgovor', krajRunde: 'kraj runde', duel: '⚔️ DUEL', duelRezultat: 'rezultat duela' };
   $('adresa').textContent = `${location.origin}/ekran.html`;
   let ws, stanje = null;
 
@@ -313,6 +382,19 @@
   });
   $('dPonisti').addEventListener('click', () => { if (stanje) popuniFormu(stanje.podesivo, true); });
 
+  $('dUskoro').addEventListener('click', () => komanda('scenaUskoro', { minuta: Number($('uskoroMin').value) }));
+  $('dKraj').addEventListener('click', () => { if (confirm('Završiti live? Kviz staje, a ekran pokazuje pobednike.')) komanda('scenaKraj'); });
+  $('dSledeci').addEventListener('click', () => { komanda('sledeciLive', { tekst: $('sledeciLive').value }); $('sledeciLive').dataset.menja = ''; });
+  $('sledeciLive').addEventListener('input', () => { $('sledeciLive').dataset.menja = '1'; });
+  $('zvuci').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) komanda('zvuk', { vrsta: b.dataset.z }); });
+  $('dKlip').addEventListener('click', () => { komanda('oznaciKlip', { opis: $('klipOpis').value || 'Označeno ručno' }); $('klipOpis').value = ''; });
+  const MOD = { zabranjene: 'modZabranjene', blokirani: 'modBlokirani', moderatori: 'modModeratori' };
+  Object.values(MOD).forEach((id) => $(id).addEventListener('input', () => { $(id).dataset.menja = '1'; }));
+  $('dModeracija').addEventListener('click', () => {
+    const p = {}; for (const [k, id] of Object.entries(MOD)) { p[k] = $(id).value; $(id).dataset.menja = ''; }
+    komanda('moderacija', p); $('modPoruka').textContent = 'Sačuvano ✔'; setTimeout(() => { $('modPoruka').textContent = ''; }, 2500);
+  });
+
   function crtaj(m) {
     if (m.podesivo) { if (!formaNapravljena) napraviFormu(m.podesivo); popuniFormu(m.podesivo); }
     const s = m.stanje, sv = m.server;
@@ -331,7 +413,18 @@
     $('sBanka').textContent = `${s.preostaloPitanjaUBanci} neiskorišćenih od ${s.ukupnoPitanjaUBanci}` + (sv.greskePitanja ? ` (⚠ ${sv.greskePitanja} neispravnih preskočeno)` : '');
     crtajPrekidace(sv.prekidaci || []);
     crtajGlasove(sv);
+    if (sv.telefon && ['localhost', '127.0.0.1'].includes(location.hostname)) {
+      $('telefon').style.display = 'flex';
+      if ($('telefonLink').textContent !== sv.telefon) { $('telefonLink').textContent = sv.telefon; $('telefonQr').src = `/telefon-qr.svg?${Date.now()}`; }
+    }
     crtajMuziku(sv.muzika);
+    const popuni = (id, v) => { const el = $(id); if (document.activeElement !== el && !el.dataset.menja) el.value = v || ''; };
+    popuni('sledeciLive', sv.sledeciLive);
+    if (sv.moderacija) for (const [k, id] of Object.entries(MOD)) popuni(id, sv.moderacija[k]);
+    const sc = sv.scena || {};
+    $('scenaInfo').textContent = sc.vrsta === 'uskoro' ? `⏳ Odbrojavanje: još ${Math.ceil((sc.preostaloMs || 0) / 1000)} s` : sc.vrsta === 'kraj' ? '🏁 Na ekranu je KRAJ' : '';
+    const kl = sv.klipovi || [];
+    $('klipovi').innerHTML = kl.length ? kl.map((k) => `📍 <b>${esc(k.uLivu)}</b> (${esc(k.sat)}) – ${esc(k.opis)}`).join('<br>') : 'Još nema oznaka.';
     $('sBot').textContent = sv.testBot ? 'UKLJUČENI' : 'isključeni';
     $('sBot').className = sv.testBot ? 'zuto' : '';
     $('dPauza').textContent = s.pauzirano ? '▶ Nastavi' : '⏸ Pauza';
@@ -359,6 +452,12 @@
     } else {
       $('trenutno').textContent = s.faza === 'cekanje' ? 'Kviz još nije pokrenut.' : '–';
     }
+    if (s.duel) {
+      const d = s.duel, odg = (x) => x.odgovor === null || x.odgovor === undefined ? (x.odgovorio ? 'odgovorio' : '…') : SLOVA[x.odgovor];
+      $('trenutno').innerHTML = `<b>⚔️ DUEL: ${esc(d.a.ime)} vs ${esc(d.b.ime)}</b><br>${esc(d.tekst)}<br>`
+        + d.opcije.map((o, i) => `<span class="${i === m.kontrola?.tacan ? 'tacan' : ''}">${SLOVA[i]}) ${esc(o)}</span>`).join('<br>')
+        + `<br><small>${esc(d.a.ime)}: ${odg(d.a)} · ${esc(d.b.ime)}: ${odg(d.b)} · navijači ${d.navijaci[0]} : ${d.navijaci[1]}</small>`;
+    }
     if (s.glasanje) {
       $('trenutno').innerHTML += '<br><b>🗳️ Glasanje za oblast:</b><br>' + s.glasanje.opcije.map((o, i) => `${i + 1}) ${esc(o)} · ${s.glasanje.glasovi[i]} glasova`).join('<br>');
     } else if (s.oblastRunde) {
@@ -380,7 +479,8 @@
   }
 
   function povezi() {
-    ws = new WebSocket(`ws://${location.host}/ws`);
+    const pin = new URLSearchParams(location.search).get('pin');
+    ws = new WebSocket(`ws://${location.host}/ws${pin ? `?pin=${encodeURIComponent(pin)}` : ''}`);
     ws.onopen = () => { $('sVeza').textContent = 'radi'; $('sVeza').className = 'ok'; };
     ws.onmessage = (e) => {
       const m = JSON.parse(e.data);
