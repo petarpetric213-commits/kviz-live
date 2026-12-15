@@ -71,6 +71,10 @@ Samo TikTok ime, glas i Azure ključ menjaš u ovom fajlu. (Stari redovi `TAPKAN
 - **😈 Bezobrazna Sova** (prekidač na tabli ili `BEZOBRAZNA_SOVA=da`): šaljive fore tipa „ajde bre“, „majke mi“, „sto mu gromova“, „bruka i sramota“. **Prave psovke nisu ubačene namerno** – TikTok automatski kažnjava psovke u glasu (ograničenja, manji domet), a to ti ne treba.
 - **🎤 Tvoj glas besplatno** – vidi poglavlje 8b.
 
+- **⭐ Podržavalac večeri**: ko pošalje najviše poklona te večeri, njegova slika i ime stoje gore u traci (gde ih TikTok dugmad ne pokrivaju). Kad se promeni prvo mesto, Sova mu zahvali i padnu konfete. Ne donosi poene – samo zahvalnica (po pravilima TikTok-a).
+- **🎤 6 veselih „hajp“ glasova** – biraš ih na kontrolnoj tabli (**Glas Sove** → izaberi → odmah se čuje proba, dugme **▶ Probaj glas**): Nikola, Sofija (srpski), Goran, Vesna (bosanski), Srećko, Gabrijela (hrvatski). Stari mirni glas je „Nikola – miran“.
+- **Živahan glas** (prekidač): svaka rečenica dobija svoj ton – uzvici brže i više, pitanja podignuto. Sova manje zvuči kao robot.
+
 **Ranije:**
 - **🔤 Pogodi reč** i **🌍 Pogodi državu**: svako 3. pitanje u rundi (`IGRA_NA_SVAKIH`). Na tabli su prazna polja za slova, a Sova čita tragove. Slova i tragovi se otkrivaju polako. Gledaoci pišu **celu reč** u komentar i mogu da pokušavaju više puta. Kad neko pogodi, ostali imaju još 8 s. Ima 250 reči i 97 država (folder `igre`, možeš dodati svoje).
 - **🏳️ Timovi po zemljama**: gledalac napiše „Srbija“, „BiH“, „Hrvatska“, „Crna Gora“, „Makedonija“, „Slovenija“ ili „Dijaspora“ i igra za taj tim. Svaki tačan odgovor donosi poene i timu. Timovi se vide u traci pri vrhu ekrana. Posle runde Sova proglasi najbolji tim. Tim se može promeniti najranije posle 10 minuta.

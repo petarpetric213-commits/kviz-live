@@ -270,3 +270,29 @@ test('kašnjenje streama: posle sata odgovori se primaju još nekoliko sekundi',
   sat.pomeri(5_000);
   assert.equal(igra.stanje().faza, 'rezultat');
 });
+
+test('podržavalac večeri: najviše coina, Sova zahvali samo kad se promeni prvi', () => {
+  const { igra, govor } = novaIgra();
+  assert.equal(igra.podrzavalac(), null);
+  igra.poklon(k('ana'), 'Ruža', 5);
+  assert.equal(igra.podrzavalac().ime, 'ana');
+  assert.equal(govor.filter((g) => /podržavaoca|podržavalac/.test(g.tekst)).length, 1);
+  igra.poklon(k('ana'), 'Ruža', 5);
+  igra.poklon(k('bojan'), 'Srce', 8);
+  assert.equal(igra.podrzavalac().ime, 'ana');
+  assert.equal(govor.filter((g) => /podržavaoca|podržavalac/.test(g.tekst)).length, 1);
+  igra.poklon(k('bojan'), 'Srce', 8);
+  assert.equal(igra.podrzavalac().ime, 'bojan');
+  assert.equal(igra.stanje().podrzavalac.coins, 16);
+  assert.equal(igra.stanje().podrzavalac.kljuc, undefined);
+  assert.equal(govor.filter((g) => /podržavaoca|podržavalac/.test(g.tekst)).length, 2);
+  assert.equal(igra.igraci.get('bojan').ukupno, 0, 'poklon ne daje poene');
+});
+
+test('živahan glas: uzvici i pitanja dobijaju drugačiji ton', async () => {
+  const { zivahneRecenice } = await import('../src/glas.js');
+  const d = zivahneRecenice('Dobro veče! Ko je spreman? Počinjemo sada.', '+14%', '+6%');
+  assert.deepEqual(d.map((x) => x.tekst), ['Dobro veče!', 'Ko je spreman?', 'Počinjemo sada.']);
+  assert.deepEqual(d.map((x) => x.visina), ['+14%', '+11%', '+4%']);
+  assert.deepEqual(d.map((x) => x.brzina), ['+20%', '+14%', '+12%']);
+});

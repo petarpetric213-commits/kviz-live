@@ -103,6 +103,11 @@
 
     <section>
       <h2>💬 Sova i automatika</h2>
+      <div class="red" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
+        <b>🎤 Glas Sove:</b>
+        <select id="glasProfil" style="font-size:16px;padding:8px;border-radius:8px"></select>
+        <button id="probaGlasa">▶ Probaj glas</button>
+      </div>
       <div id="prekidaci" class="prekidaci"></div>
       <div class="pomoc">Sova priča samo kad je slobodna (nikad ne prekida pitanje): pozdravlja, odgovara na komentare, priča viceve i zanimljivosti, pita publiku. Ne izgovara psovke i ne ponavlja iste rečenice.</div>
     </section>
@@ -205,6 +210,16 @@
         <span>${p.opis}<small>${p.pomoc}</small></span>
       </div>`).join('');
   }
+  function crtajGlasove(sv) {
+    const sel = $('glasProfil');
+    const k = JSON.stringify([sv.glasovi, sv.glasProfil]);
+    if (!sv.glasovi || sel.dataset.k === k || document.activeElement === sel) return;
+    sel.dataset.k = k;
+    sel.innerHTML = sv.glasovi.map((g) => `<option value="${g.id}"${g.id === sv.glasProfil ? ' selected' : ''}>${esc(g.naziv)}</option>`).join('')
+      + (sv.glasovi.some((g) => g.id === sv.glasProfil) ? '' : '<option selected disabled>ručno (GLAS_IME u podesavanja.env)</option>');
+  }
+  $('glasProfil').addEventListener('change', (e) => { komanda('glasProfil', { id: e.target.value }); e.target.blur(); });
+  $('probaGlasa').addEventListener('click', () => komanda('probaGlasa'));
   $('prekidaci').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-prekidac]');
     if (b) komanda('prekidac', { kljuc: b.dataset.prekidac, vrednost: b.dataset.v !== '1' });
@@ -294,6 +309,7 @@
     $('sIgraci').textContent = s.brojIgraca;
     $('sBanka').textContent = `${s.preostaloPitanjaUBanci} neiskorišćenih od ${s.ukupnoPitanjaUBanci}` + (sv.greskePitanja ? ` (⚠ ${sv.greskePitanja} neispravnih preskočeno)` : '');
     crtajPrekidace(sv.prekidaci || []);
+    crtajGlasove(sv);
     $('sBot').textContent = sv.testBot ? 'UKLJUČENI' : 'isključeni';
     $('sBot').className = sv.testBot ? 'zuto' : '';
     $('dPauza').textContent = s.pauzirano ? '▶ Nastavi' : '⏸ Pauza';

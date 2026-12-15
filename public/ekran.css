@@ -259,3 +259,6 @@ body.providno { background: transparent; }
 .brojKutija { margin: 0 auto; min-width: 360px; padding: 14px 40px; border: 5px dashed #ffe27a; border-radius: 18px; text-align: center; font-size: 64px; font-weight: 900; color: #ffe27a; }
 #tabla.otkriveno .brojKutija { border-style: solid; border-color: #7dff9b; color: #fff; background: rgba(125,255,155,.18); animation: pojava .4s ease-out; }
 .emodzi { font-size: 96px; text-align: center; line-height: 1.1; letter-spacing: 10px; animation: pojava .4s ease-out; }
+
+/* podržavalac večeri */
+.obav.zlatna { background: linear-gradient(90deg, #ffe27a, #ffb347); color: #3e2410; border-color: #fff; }

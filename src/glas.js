@@ -38,11 +38,54 @@ export function tekstZaGlas(tekst, glasIme) {
   return /^sr-/i.test(glasIme || '') ? uCirilicu(tekst) : String(tekst);
 }
 
+function procenat(v) { return Number(String(v).replace('%', '')) || 0; }
+function saZnakom(n) { return `${n >= 0 ? '+' : ''}${Math.round(n)}%`; }
+
+/**
+ * Živahan glas: tekst se deli na rečenice i svaka dobija svoj ton – uzvici brže i više,
+ * pitanja podignuto, obične rečenice malo menjaju visinu. Tako Sova ne zvuči monotono.
+ */
+export function zivahneRecenice(tekst, brzina, visina) {
+  const delovi = String(tekst).match(/[^.!?…]+[.!?…]*\s*/g)?.map((x) => x.trim()).filter(Boolean) || [String(tekst)];
+  const b = procenat(brzina);
+  const v = procenat(visina);
+  return delovi.map((d, i) => {
+    const uzvik = d.endsWith('!');
+    const pitanje = d.endsWith('?');
+    const dodajB = uzvik ? 6 : pitanje ? 0 : -2;
+    const dodajV = uzvik ? 8 : pitanje ? 5 : (i % 2 ? 2 : -2);
+    return { tekst: d, brzina: saZnakom(b + dodajB), visina: saZnakom(v + dodajV) };
+  });
+}
+
 async function edgeGovor(tekst, config) {
+  if (config.zivahanGlas) {
+    const delovi = zivahneRecenice(tekst, config.glasBrzina, config.glasVisina);
+    if (delovi.length > 1 && delovi.length <= 12) {
+      try {
+        // najviše 4 rečenice istovremeno, pa se mp3 delovi spoje redom
+        const rez = new Array(delovi.length);
+        let sledeci = 0;
+        const radnik = async () => {
+          while (sledeci < delovi.length) {
+            const i = sledeci++;
+            rez[i] = await edgeJedno(delovi[i].tekst, config, delovi[i].brzina, delovi[i].visina);
+            if (!rez[i] || rez[i].length < 200) throw new Error('prazan deo');
+          }
+        };
+        await Promise.all([radnik(), radnik(), radnik(), radnik()]);
+        return Buffer.concat(rez);
+      } catch { /* ako deo ne uspe, cela rečenica jednim tonom */ }
+    }
+  }
+  return edgeJedno(tekst, config, config.glasBrzina, config.glasVisina);
+}
+
+async function edgeJedno(tekst, config, brzina, visina) {
   const tts = new MsEdgeTTS({ connectionTimeoutMs: 10000, synthesisTimeoutMs: 20000 });
   try {
     await tts.setMetadata(config.glasIme, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
-    const { audioStream } = tts.toStream(xml(tekstZaGlas(tekst, config.glasIme)), { rate: config.glasBrzina, pitch: config.glasVisina });
+    const { audioStream } = tts.toStream(xml(tekstZaGlas(tekst, config.glasIme)), { rate: brzina, pitch: visina });
     return await new Promise((resolve, reject) => {
       const delovi = [];
       audioStream.on('data', (d) => delovi.push(d));

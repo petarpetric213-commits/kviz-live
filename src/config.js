@@ -89,6 +89,9 @@ export const config = {
   ...Object.fromEntries(Object.entries(PODESIVO).map(([k, d]) => [k, broj(d.env, d.podr, d)])),
 
   glas: tekst('GLAS', 'edge').toLowerCase(),
+  // profil glasa (bira se i uživo na kontrolnoj tabli); "rucno" = koriste se GLAS_IME/BRZINA/VISINA
+  glasProfil: tekst('GLAS_PROFIL', 'nikola').toLowerCase(),
+  zivahanGlas: daNe('GLAS_ZIVAHNO', true),
   glasIme: tekst('GLAS_IME', 'sr-RS-NicholasNeural'),
   glasBrzina: tekst('GLAS_BRZINA', '+0%'),
   glasVisina: tekst('GLAS_VISINA', '-4%'),
@@ -115,6 +118,38 @@ export const config = {
 if (Object.keys(nadogradjeno).length) upisiRedove(nadogradjeno);
 
 /**
+ * Gotovi glasovi Sove (besplatni Edge). Brži i viši od podrazumevanog = veseliji, "hajp" voditelj.
+ * Srpski glasovi čitaju ćirilicu (program sam prebacuje), bosanski i hrvatski čitaju latinicu.
+ */
+export const GLASOVI = [
+  { id: 'nikola', naziv: 'Nikola – srpski, muški (hajp)', ime: 'sr-RS-NicholasNeural', brzina: '+14%', visina: '+6%' },
+  { id: 'sofija', naziv: 'Sofija – srpski, ženski (hajp)', ime: 'sr-RS-SophieNeural', brzina: '+12%', visina: '+8%' },
+  { id: 'goran', naziv: 'Goran – bosanski, muški (hajp)', ime: 'bs-BA-GoranNeural', brzina: '+14%', visina: '+5%' },
+  { id: 'vesna', naziv: 'Vesna – bosanski, ženski (hajp)', ime: 'bs-BA-VesnaNeural', brzina: '+12%', visina: '+7%' },
+  { id: 'srecko', naziv: 'Srećko – hrvatski, muški (hajp)', ime: 'hr-HR-SreckoNeural', brzina: '+14%', visina: '+6%' },
+  { id: 'gabrijela', naziv: 'Gabrijela – hrvatski, ženski (hajp)', ime: 'hr-HR-GabrijelaNeural', brzina: '+12%', visina: '+8%' },
+  { id: 'nikola-miran', naziv: 'Nikola – miran (stari glas)', ime: 'sr-RS-NicholasNeural', brzina: '+0%', visina: '-4%' },
+];
+
+function primeniProfil(id) {
+  const g = GLASOVI.find((x) => x.id === id);
+  if (!g) return false;
+  config.glasProfil = g.id;
+  config.glasIme = g.ime;
+  config.glasBrzina = g.brzina;
+  config.glasVisina = g.visina;
+  return true;
+}
+if (config.glasProfil !== 'rucno') primeniProfil(config.glasProfil);
+
+/** Menja glas uživo (sa kontrolne table) i pamti ga u podesavanja.env. */
+export function promeniGlasProfil(id) {
+  if (!primeniProfil(String(id || ''))) return false;
+  upisiRedove({ GLAS_PROFIL: config.glasProfil });
+  return true;
+}
+
+/**
  * Menja podešavanja uživo (sa kontrolne table) i upisuje ih u podesavanja.env.
  * izmene: { vremeZaOdgovor: 30, ... }. Vraća spisak promenjenih ključeva.
  */
@@ -138,6 +173,7 @@ export const PREKIDACI = {
   reagujNaKomentare: { env: 'REAGUJ_NA_KOMENTARE', opis: 'Reaguj na komentare', pomoc: 'ćao, bravo, kako se igra…' },
   samKreni: { env: 'SAM_KRENI', opis: 'Sam kreni kad upališ live', pomoc: 'kviz kreće ~20 s posle početka live-a, a staje kad se live završi' },
   timovi: { env: 'TIMOVI', opis: 'Timovi po zemljama', pomoc: 'gledalac napiše Srbija, BiH, Hrvatska… i igra za tu zemlju' },
+  zivahanGlas: { env: 'GLAS_ZIVAHNO', opis: 'Živahan glas', pomoc: 'Sova menja ton: uzvici glasnije i brže, pitanja podignuto – manje monotono' },
   bezobraznaSova: { env: 'BEZOBRAZNA_SOVA', opis: 'Šaljiva (bezobrazna) Sova', pomoc: 'blage šale tipa „ajde bre“, „majke mi“, „do đavola“ – bez pravih psovki' },
   glasanjeZaOblast: { env: 'GLASANJE_ZA_OBLAST', opis: 'Glasanje za oblast', pomoc: 'posle runde ljudi pišu 1, 2 ili 3' },
 };

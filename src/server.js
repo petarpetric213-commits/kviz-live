@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { WebSocketServer } from 'ws';
-import { config, KOREN, PODESIVO, PREKIDACI, promeniPodesavanja, promeniTikTokIme, promeniPrekidac } from './config.js';
+import { config, KOREN, PODESIVO, PREKIDACI, GLASOVI, promeniPodesavanja, promeniTikTokIme, promeniPrekidac, promeniGlasProfil } from './config.js';
 import { Razgovor } from './razgovor.js';
 import { BankaPitanja } from './pitanja.js';
 import { BankaIgara } from './igre.js';
@@ -129,6 +129,8 @@ function paketStanja() {
       tiktokKorisnik: config.tiktokKorisnik,
       glas: glas.nacin,
       glasGreska: glas.poslednjaGreska,
+      glasProfil: config.glasProfil,
+      glasovi: GLASOVI.map(({ id, naziv }) => ({ id, naziv })),
       gledaoci,
       testBot: bot.radi,
       prekidaci: Object.entries(PREKIDACI).map(([kljuc, d]) => ({ kljuc, opis: d.opis, pomoc: d.pomoc, vrednost: Boolean(config[kljuc]) })),
@@ -436,6 +438,14 @@ function obradiKomandu(p) {
       if (promeniPrekidac(p.kljuc, p.vrednost)) console.log(`[PODEŠAVANJA] ${PREKIDACI[p.kljuc].opis}: ${config[p.kljuc] ? 'uključeno' : 'isključeno'}`);
       return javiStanje();
     // probni početak/kraj live-a (proverava "sam kreni" i izveštaj bez pravog live-a)
+    case 'glasProfil':
+      if (promeniGlasProfil(p.id)) {
+        glas.kes.clear();
+        console.log(`[GLAS] Novi glas: ${config.glasProfil}`);
+        dodajGovor(R.probaGlasa(), 'visok');
+      }
+      return javiStanje();
+    case 'probaGlasa': return dodajGovor(R.probaGlasa(), 'visok');
     case 'testLiveStart': return tiktok.emit('povezano');
     case 'testLiveKraj': return tiktok.emit('krajLiva');
     case 'podesavanja': {

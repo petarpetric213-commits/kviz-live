@@ -74,10 +74,14 @@
     // desno u traci: naizmenično zajednički cilj i šampion nedelje
     const cilj = s.cilj;
     const sn = s.nedelja?.top?.[0];
-    const izbori = [cilj && 'cilj', sn && 'sn'].filter(Boolean);
+    const podr = s.podrzavalac;
+    // podržavalac večeri se vidi duplo češće
+    const izbori = [podr && 'pv', cilj && 'cilj', podr && 'pv', sn && 'sn'].filter(Boolean);
     const sad = izbori.length ? izbori[Math.floor(Date.now() / 6000) % izbori.length] : null;
     let desno = '';
-    if (sad === 'sn') {
+    if (sad === 'pv') {
+      desno = `${avatarHtml(podr.ime, podr.avatar)}<span>⭐ Podržavalac večeri<b>${esc(podr.ime)}</b></span>`;
+    } else if (sad === 'sn') {
       desno = `${avatarHtml(sn.ime, sn.avatar)}<span>🏆 Šampion nedelje<b>${esc(sn.ime)} · ${sn.poeni}</b></span>`;
     } else if (sad === 'cilj') {
       desno = `<span class="cilj">🎯 Zajedno: ${cilj.skupljeno} / ${cilj.cilj}<b>hvala svima! ❤️</b></span>`;
@@ -478,7 +482,7 @@
     if (o.tip === 'info') return;
     if (o.tip === 'poklon') return prikaziPoklon(o);
     if (o.tip === 'cilj') return konfete(4500);
-    if (!['niz', 'tim', 'pogodio'].includes(o.tip)) return;
+    if (!['niz', 'tim', 'pogodio', 'podrzavalac'].includes(o.tip)) return;
     const kljuc = `${o.tip}:${o.ime}`;
     const box = $('obavestenja');
     let st = aktivnaObav.get(kljuc);
@@ -498,7 +502,11 @@
         prvi.remove();
       }
     }
-    if (o.tip === 'tim') {
+    if (o.tip === 'podrzavalac') {
+      st.el.classList.add('zlatna');
+      st.el.innerHTML = `${avatarHtml(o.ime, o.avatar)}<span>⭐ ${esc(o.ime)} · podržavalac večeri!</span>`;
+      konfete(2500);
+    } else if (o.tip === 'tim') {
       st.el.innerHTML = `${avatarHtml(o.ime, o.avatar)}<span>${esc(o.ime)} igra za tim <b>${esc(o.timIme)}</b></span>`;
     } else {
       const opis = o.tip === 'pogodio' ? '🎯 pogodio prvi!' : `🔥 niz od ${o.niz} tačnih!`;
@@ -507,7 +515,7 @@
     st.tajmer = setTimeout(() => {
       st.el.classList.add('odlazi');
       st.tajmer2 = setTimeout(() => { st.el.remove(); aktivnaObav.delete(kljuc); }, 500);
-    }, o.tip === 'tim' ? 3500 : 5000);
+    }, o.tip === 'tim' ? 3500 : o.tip === 'podrzavalac' ? 7000 : 5000);
     if (o.tip !== 'tim') zvuk(o.tip === 'pogodio' ? 'ding' : 'niz');
   }
 

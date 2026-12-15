@@ -327,12 +327,28 @@ export class Igra extends EventEmitter {
   poklon(korisnik, imePoklona, coins) {
     if (!korisnik?.kljuc || !(coins > 0)) return 0;
     const ig = this._igrac(korisnik);
+    const pre = this.podrzavalac();
     ig.coins = (ig.coins || 0) + coins;
+    const posle = this.podrzavalac();
+    // novi podržavalac večeri (najviše coina): slika gore na ekranu i Sova mu zahvali
+    if (posle && posle.kljuc === ig.kljuc && pre?.kljuc !== ig.kljuc) {
+      this.emit('obavestenje', { tip: 'podrzavalac', ime: ig.ime, avatar: ig.avatar, coins: ig.coins });
+      this.emit('govor', { tekst: R.noviPodrzavalac(ig.ime, Boolean(pre)), prioritet: 'zahvalnica' });
+    }
     this.emit('obavestenje', { tip: 'poklon', ime: ig.ime, avatar: ig.avatar, poklon: imePoklona, coins });
     this.emit('poklon', { ime: ig.ime, poklon: imePoklona, coins });
     this._dodajZaCilj(coins);
     this._javi();
     return 0;
+  }
+
+  /** Podržavalac večeri: ko je ove večeri poslao najviše coina (samo zahvalnica, bez poena). */
+  podrzavalac() {
+    let naj = null;
+    for (const i of this.igraci.values()) {
+      if ((i.coins || 0) > 0 && (!naj || i.coins > naj.coins)) naj = i;
+    }
+    return naj ? { kljuc: naj.kljuc, ime: naj.ime, avatar: naj.avatar, coins: naj.coins } : null;
   }
 
   /** Deljenje (share): bez poena. */
@@ -389,6 +405,7 @@ export class Igra extends EventEmitter {
       tabelaUkupno: this.tabela('ukupno', 10),
       tabelaRunde: this.tabela('runda', 3),
       pobedniciVeceri: this.pobedniciRunde.slice(-4),
+      podrzavalac: (({ kljuc, ...pv } = {}) => (pv.ime ? pv : null))(this.podrzavalac() || undefined),
       cilj: this.config.ciljCoina > 0
         ? { skupljeno: this.coinaZaCilj, cilj: this.config.ciljCoina, dostignuto: this.dostignutoCiljeva }
         : null,

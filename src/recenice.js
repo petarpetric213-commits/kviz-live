@@ -77,6 +77,20 @@ export function pauza() {
   return 'Kratka pauza, odmah se vraćamo!';
 }
 
+export function noviPodrzavalac(ime, bioJe) {
+  const ko = imeZaGovor(ime);
+  return bioJe
+    ? nasumicno([
+      `Uuu, imamo novog podržavaoca večeri! ${ko} je preuzeo prvo mesto! Hvala ti, legendo!`,
+      `${ko} je sada podržavalac večeri, slika ti je gore na ekranu! Hvala ti od srca!`,
+      `Promena na vrhu! Novi podržavalac večeri je ${ko}! Ajmo aplauz!`,
+    ])
+    : nasumicno([
+      `${ko} je prvi podržavalac večeri, slika ti je gore na ekranu! Hvala ti puno!`,
+      `Imamo podržavaoca večeri, to je ${ko}! Hvala ti, ti si car!`,
+    ]);
+}
+
 export function ciljDostignut(cilj) {
   return nasumicno([
     `Bravo! Zajedno ste skupili ${cilj} coina! Hvala svima od srca!`,
@@ -242,5 +256,13 @@ export function zacinPogodak(ime) {
     `Ma, ${i}, sigurno si guglao! Šalim se, svaka čast!`,
     `${i}, majke mi, ti si genije!`,
     `Ej, ${i}, polako, ostavi nešto i drugima!`,
+  ]);
+}
+
+export function probaGlasa() {
+  return nasumicno([
+    'Ajmo ljudi, evo me! Ovako sad zvučim! Ko je spreman za kviz? Pišite u komentarima!',
+    'Dobro veče, dragi moji! Sova je tu i vrela je atmosfera! Ajmo, ajmo, ajmo!',
+    'Halo, halo! Da li me čujete? Ako me čujete, napišite jedan u komentarima!',
   ]);
 }
