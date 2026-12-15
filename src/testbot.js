@@ -45,7 +45,9 @@ export class TestBot {
     this._ponavljaj(() => {
       if (Math.random() < 0.6) this.ulazak(this.nasumicanIgrac());
       if (Math.random() < 0.35) {
-        const t = ['ćao svima', 'pozdrav iz Niša', 'bravo sova', '❤️❤️', 'kako se igra?', 'super kviz', 'zdravo'];
+        const t = ['ćao svima', 'pozdrav iz Niša', 'bravo sova', '❤️❤️', 'kako se igra?', 'super kviz', 'zdravo',
+          'jesi li ti bot?', 'ispričaj vic', 'pozdrav za Milana', 'kako si sova', 'Srbija', 'BiH', 'Hrvatska', 'Crna Gora',
+          'burek', 'pica', 'kafa', 'Beograd', 'laku noć'];
         this.komentar(this.nasumicanIgrac(), t[Math.floor(Math.random() * t.length)]);
       }
     }, 7000);
@@ -57,6 +59,22 @@ export class TestBot {
     this.igra.off('stanje', this.onStanje);
     for (const t of this.tajmeri) { clearTimeout(t); clearInterval(t); }
     this.tajmeri.clear();
+  }
+
+  /** Pogodi reč / državu: probni igrači pišu pogrešne reči, a neko na kraju pogodi. */
+  _pogadjaj(igraci, ms) {
+    const t0 = this.igra.trenutno;
+    const POGRESNO = ['kuca', 'macka', 'auto', 'sunce', 'Francuska', 'Italija', 'jabuka', 'more', 'skola'];
+    for (const ime of igraci) {
+      const kasnjenje = 2000 + Math.random() * Math.max(1000, ms * 0.8);
+      const t = setTimeout(() => {
+        this.tajmeri.delete(t);
+        if (this.igra.trenutno !== t0) return;
+        const pogodi = Math.random() < 0.45 && this.igra.trenutno.otkriveno?.slova > 0;
+        this.komentar(this.nasumicanIgrac(ime), pogodi ? t0.odgovor.toLowerCase() : POGRESNO[Math.floor(Math.random() * POGRESNO.length)]);
+      }, kasnjenje);
+      this.tajmeri.add(t);
+    }
   }
 
   _ponavljaj(fn, ms) {
@@ -74,6 +92,7 @@ export class TestBot {
     const tacan = this.igra.trenutno.tacan;
     const slova = ['A', 'B', 'C'];
     const igraci = [...IMENA].sort(() => Math.random() - 0.5).slice(0, 5 + Math.floor(Math.random() * 8));
+    if (this.igra.trenutno.vrsta) return this._pogadjaj(igraci, s.preostaloMs);
     for (const ime of igraci) {
       const kasnjenje = 1500 + Math.random() * (s.preostaloMs - 2000);
       const t = setTimeout(() => {

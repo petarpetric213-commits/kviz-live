@@ -212,3 +212,41 @@ body.providno { background: transparent; }
 .glas b { color: #c0392b; }
 .glas.pobeda { box-shadow: 0 0 0 4px #ffb02e, 0 0 26px rgba(255,176,46,.9); }
 .glas.gubi { opacity: .55; }
+
+/* ---------------- AI oznaka (TikTok traži da se vidi da je voditelj AI) ---------------- */
+#aiOznaka { top: 180px; left: 50%; transform: translateX(-50%); background: rgba(30,20,10,.72); color: #fff; font-size: 22px; font-weight: 800;
+  padding: 5px 18px; border-radius: 14px; white-space: nowrap; }
+#aiOznaka b { color: #ffe27a; }
+
+/* ---------------- Pogodi reč / državu ---------------- */
+#igra { display: none; flex-direction: column; align-items: center; gap: 18px; }
+#tabla.igra #igra { display: flex; }
+#tabla.igra #pitanje { display: none; }
+#tabla.igra #opcije { display: none; }
+#slova { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+.pl { display: grid; place-items: center; border-radius: 10px; background: rgba(255,255,255,.08); border: 4px solid #f4f4ec; color: #fff; font-weight: 900; }
+.pl.prazno { border-color: rgba(244,244,236,.55); }
+.pl.otkriveno { background: #ffe27a; border-color: #ffe27a; color: #2a4d3a; animation: okreni .45s ease-out; }
+.pl.razmak { border: none; background: none; }
+#tabla.otkriveno .pl { background: #7dff9b; border-color: #7dff9b; color: #1e3a2a; }
+@keyframes okreni { from { transform: rotateY(90deg); } to { transform: none; } }
+#tragovi { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.trag { font-size: 30px; font-weight: 700; text-align: center; line-height: 1.2; animation: pojava .4s ease-out; }
+.trag i { font-style: normal; color: #ffe27a; font-weight: 900; margin-right: 8px; }
+.trag.star { opacity: .6; font-size: 25px; }
+
+/* ---------------- timovi (u traci pri vrhu) ---------------- */
+#ptTimovi { position: absolute; inset: 0 0 8px 0; display: none; align-items: center; gap: 10px; padding: 0 16px; background: linear-gradient(90deg, #1f3b2c, #2a4d3a); }
+#poklonTraka.timovi #ptTimovi { display: flex; }
+#poklonTraka.timovi #ptInfo { opacity: 0; }
+#poklonTraka.timovi { background: #2a4d3a; }
+#poklonTraka.novi #ptTimovi { opacity: 0; }
+#ptTimovi .tNaslov { flex: none; font-size: 26px; font-weight: 900; color: #ffe27a; line-height: 1.05; }
+#ptTimovi .tNaslov small { display: block; font-size: 16px; color: #fff; opacity: .85; font-weight: 700; }
+#ptTimovi .tim { flex: none; display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.1); border-radius: 12px; padding: 5px 12px 5px 6px; font-size: 24px; font-weight: 900; }
+#ptTimovi .tim .oz { padding: 4px 8px; border-radius: 8px; color: #fff; font-size: 20px; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+#ptTimovi .tim b { color: #ffe27a; }
+#ptTimovi .tim small { font-size: 16px; opacity: .8; }
+#ptTimovi .tim.prvi { box-shadow: 0 0 0 3px #ffe27a, 0 0 16px rgba(255,226,122,.7); }
+#ptTimovi .tPoziv { flex: 1; min-width: 0; font-size: 24px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#ptTimovi .tPoziv b { color: #ffe27a; }

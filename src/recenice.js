@@ -4,10 +4,12 @@ import { nasumicno, imeZaGovor } from './tekst.js';
 const SLOVA = ['A', 'B', 'C', 'D'];
 
 export function dobrodoslica(config) {
-  return nasumicno([
+  const timovi = config.timovi ? ' Napišite i ime svoje zemlje, Srbija, BiH, Hrvatska, Crna Gora, i igrate za svoj tim!' : '';
+  const igre = config.igraNaSvakih > 0 ? ' Između pitanja pogađamo i reči i države!' : '';
+  return `${nasumicno([
     `Dobro veče, dragi moji! Ja sam ${config.imeVoditelja} i počinje ${config.nazivKviza.toLowerCase()}! Odgovore pišete u komentarima, slovo A, B ili C. Ko prvi tačno odgovori, dobija najviše poena!`,
     `Dobro došli na ${config.nazivKviza.toLowerCase()}! ${config.imeVoditelja} vas pozdravlja. Pravila su prosta: napišite A, B ili C u komentarima. Što brže odgovorite, to više poena!`,
-  ]);
+  ])}${igre}${timovi}`;
 }
 
 export function pitanje(br, tekstPitanja, opcije, poslednje, zlatno = false) {
@@ -104,5 +106,63 @@ export function pobedilaOblast(oblast, glasova) {
   return nasumicno([
     `Izglasali ste: ${oblast}!`,
     `Pobedila je oblast ${oblast}! Idemo!`,
+  ]);
+}
+
+// ---------------------------------------------------------------- Pogodi reč / Pogodi državu
+
+export function pitanjeIgra(vrsta, prviTrag, odgovor, zlatno = false) {
+  const slova = [...odgovor].filter((c) => c !== ' ').length;
+  const zl = zlatno ? 'I to zlatna, duplo poena! ' : '';
+  if (vrsta === 'drzava') {
+    return `${nasumicno([
+      'Igra: pogodi državu!',
+      'A sad malo geografije! Pogodi državu!',
+      'Pažnja, putujemo! Koja je ovo država?',
+      'Pogađamo državu! Pišite ime države u komentarima!',
+    ])} ${zl}Prvi trag: ${prviTrag}`;
+  }
+  return `${nasumicno([
+    `Igra: pogodi reč! Ima ${slova} slova.`,
+    `Pogodi reč! Reč ima ${slova} slova, pišite celu reč u komentarima!`,
+    `Vreme je za reč! ${slova} slova. Ko će prvi?`,
+    `Ajmo, pogađamo reč od ${slova} slova!`,
+  ])} ${zl}Trag: ${prviTrag}`;
+}
+
+export function noviTrag(trag, broj) {
+  return `${nasumicno([`Novi trag:`, `Trag broj ${broj}:`, `Pomažem vam:`, `Evo još jednog traga:`])} ${trag}`;
+}
+
+export function pogodioPrvi(ime, poeni, sekundi) {
+  const i = imeZaGovor(ime);
+  return nasumicno([
+    `${i} je pogodio! ${poeni} poena! Ostali imaju još ${sekundi} sekundi!`,
+    `Bravo, ${i}! Imamo prvi pogodak! Još ${sekundi} sekundi za ostale!`,
+    `Pogodak od ${i}! Brzo, ostalo je ${sekundi} sekundi!`,
+  ]);
+}
+
+export function rezultatIgra(vrsta, odgovor, prvi, brojTacnih) {
+  const sta = vrsta === 'drzava' ? 'Tražena država je' : 'Tražena reč je';
+  const rec = odgovor.charAt(0) + odgovor.slice(1).toLowerCase();
+  if (!prvi) {
+    return `${sta} ${rec}! ${nasumicno([
+      'Niko nije pogodio, ova je bila zeznuta!',
+      'Ovog puta niste uspeli, sledeća je vaša!',
+      'Hmm, bila je teška. Idemo dalje!',
+    ])}`;
+  }
+  const ostali = brojTacnih > 1 ? ` Pogodilo vas je ukupno ${brojTacnih}.` : '';
+  return `${sta} ${rec}! Prvi je pogodio ${imeZaGovor(prvi.ime)}.${ostali}`;
+}
+
+// ---------------------------------------------------------------- timovi
+
+export function timRunde(ime, poeni) {
+  return nasumicno([
+    `Najbolji tim runde je ${ime} sa ${poeni} poena!`,
+    `Među timovima ovu rundu je dobio tim ${ime}, ${poeni} poena!`,
+    `A od timova, rundu nosi ${ime}! Svaka čast!`,
   ]);
 }

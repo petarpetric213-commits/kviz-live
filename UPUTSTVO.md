@@ -60,9 +60,15 @@ Samo TikTok ime, glas i Azure ključ menjaš u ovom fajlu. (Stari redovi `TAPKAN
 
 ## 3a. Novo u ovoj verziji (ukratko)
 
+**Najnovije:**
+- **🔤 Pogodi reč** i **🌍 Pogodi državu**: svako 3. pitanje u rundi (`IGRA_NA_SVAKIH`). Na tabli su prazna polja za slova, a Sova čita tragove. Slova i tragovi se otkrivaju polako. Gledaoci pišu **celu reč** u komentar i mogu da pokušavaju više puta. Kad neko pogodi, ostali imaju još 8 s. Ima 250 reči i 97 država (folder `igre`, možeš dodati svoje).
+- **🏳️ Timovi po zemljama**: gledalac napiše „Srbija“, „BiH“, „Hrvatska“, „Crna Gora“, „Makedonija“, „Slovenija“ ili „Dijaspora“ i igra za taj tim. Svaki tačan odgovor donosi poene i timu. Timovi se vide u traci pri vrhu ekrana. Posle runde Sova proglasi najbolji tim. Tim se može promeniti najranije posle 10 minuta.
+- **Sova mnogo više priča** (ali nikad dok ljudi razmišljaju o pitanju i nikad preko pitanja). Kad je tišina, sama priča **viceve**, **zanimljivosti**, komentariše **tabelu i timove** i pravi **ankete** („Burek ili pica?“ – prebroji glasove; „Iz kog grada gledate?“ – pročita neke odgovore). Odgovara i na komentare: „ko si ti / jesi li bot“ (iskreno kaže da je AI sova i ko vodi live), „ispričaj vic“, „pozdrav za Marka“, „pozdrav iz Niša“, „kako si“, „dosadno“, „laku noć“, „hvala“. Ne ponavlja iste rečenice i ne čita psovke ni linkove.
+- **🤖 Oznaka „AI voditelj · live vodi @tvoje_ime“** stalno se vidi na ekranu. TikTok traži da se jasno vidi da je glas/voditelj AI – ovo smanjuje šansu za ograničenja.
+- **Tvoj glas** (ElevenLabs) – vidi poglavlje 8a.
+
 - **Usklađeno sa pravilima TikTok-a**: poeni samo za tačne odgovore. Pokloni, tapkanje i deljenje **ne donose poene** (Sova i dalje zahvali na poklonu i poklon se vidi na ekranu). Nema više „super pitanja ×3“ za coine.
 - **🎙️ Ja pričam** (kontrolna tabla): Sova odmah ućuti i kviz stane dok ti pričaš. Kad završiš, klikni **✅ Gotovo, Sova nastavlja**. Pričaj što više – TikTok voli živog voditelja.
-- Sova ređe ćaska sama (pozdravi i reakcije najviše jednom u ~40 s).
 - **Zlatno pitanje** (×2) jednom u rundi.
 - **Težina pitanja**: 🟢 lako, 🟡 srednje (×1,5), 🔴 teško (×2) – vidi se na ekranu.
 - **Niz tačnih**: svaki 3. tačan odgovor zaredom donosi bonus 🔥.
@@ -134,6 +140,8 @@ Ovo ćemo zajedno proveriti i namestiti ujutru, zavisno od toga šta tvoj nalog 
 
 ### Pravila za gledaoce (ovo Sova sama objašnjava)
 - Odgovor se piše u komentar: **A**, **B** ili **C** (može i ceo odgovor, npr. „Sena“).
+- Kod **Pogodi reč / državu** piše se cela reč (kvačice nisu bitne: „sargarepa“ = „šargarepa“). Može više pokušaja.
+- Ime zemlje (Srbija, BiH…) u komentaru = ulazak u tim te zemlje.
 - Važi samo **prvi** odgovor svake osobe na jedno pitanje.
 - Prvi tačan dobija 50, drugi 45, treći 40… najmanje 5. Netačan donosi 0.
 - Poeni se dobijaju **samo za tačne odgovore** (plus zlatno pitanje i niz tačnih). Pokloni, tapkanje i deljenje ne donose poene. Za poklon Sova pročita ko je poslao i zahvali se, a poklon se vidi pri vrhu ekrana.
@@ -149,6 +157,30 @@ Ovo ćemo zajedno proveriti i namestiti ujutru, zavisno od toga šta tvoj nalog 
   4. U `podesavanja.env` upiši `AZURE_KLJUC=tvoj_ključ` i `AZURE_REGION=westeurope`.
 - Free F0 = 500.000 znakova mesečno besplatno. To je otprilike 25–30 sati kviza.
 - **Ključ nikome ne šalji, ni u chat.** Upiši ga samo u `podesavanja.env` (taj fajl se nigde ne šalje).
+
+## 8a. Tvoj sopstveni glas (ElevenLabs)
+
+Sova može da priča **tvojim glasom**. To se radi na sajtu ElevenLabs („kloniranje glasa“). **To se plaća**, a besplatan plan nema kloniranje.
+
+1. Otvori **https://elevenlabs.io**, napravi nalog i uzmi plan koji ima **Instant Voice Cloning** (najjeftiniji je „Starter“).
+2. Levo klikni **Voices → Add a new voice → Instant Voice Clone**.
+3. Snimi ili ubaci **1–3 minuta svog čistog glasa** (bez muzike i buke; pričaj normalno, kao na live-u). Potvrdi da je to tvoj glas.
+4. Kad je glas napravljen, otvori ga i kopiraj **Voice ID** (niz slova i brojeva).
+5. Gore desno klikni na svoj profil → **API Keys → Create API key** i kopiraj ključ.
+6. Otvori `podesavanja.env` (ili **PODESAVANJA.bat**) i upiši:
+   ```
+   GLAS=elevenlabs
+   ELEVENLABS_KLJUC=tvoj_ključ
+   ELEVENLABS_GLAS=tvoj_voice_id
+   ```
+7. Ponovo pokreni program. Na kontrolnoj tabli kod „Glas“ piše **Tvoj glas (ElevenLabs)**.
+
+Važno:
+- **Ključ nikome ne šalji, ni meni u chat.** Upiši ga samo u `podesavanja.env`.
+- ElevenLabs naplaćuje po broju **slova** koja Sova izgovori. Sova sada mnogo priča, pa se krediti brzo troše. Prati potrošnju na sajtu. Ako krediti nestanu, Sova **sama pređe na besplatan Edge glas** i live ide dalje.
+- Ako želiš da štediš, smanji priču: isključi „Reaguj na komentare“ ili „Pozdravljaj nove“ na tabli.
+- I sa tvojim glasom ostaje oznaka **„AI voditelj“** na ekranu – TikTok traži da se zna kad je glas napravljen veštačkom inteligencijom.
+- Ako izgovor nije dobar, probaj `ELEVENLABS_MODEL=eleven_v3` (novi model, bolje zna srpski).
 
 ## 9. Dodavanje svojih pitanja
 
@@ -168,6 +200,14 @@ Pitanja su u folderu `pitanja`. Svaki fajl je jedna kategorija:
 - `t` = koji je tačan: 0 = prvi, 1 = drugi, 2 = treći.
 - Redosled odgovora se svaki put meša sam, pa tačan ne mora da bude uvek prvi.
 - Neispravno pitanje se preskače, a kontrolna tabla javlja da postoji greška.
+
+**Svoje reči i države** dodaješ u `igre\reci.json` i `igre\drzave.json`:
+```json
+{ "r": "HOBOTNICA", "tr": ["Živi u moru i ima osam krakova"], "k": "Životinje" }
+```
+- `r` = reč (velikim slovima), `tr` = tragovi (za države 3 traga, od težeg ka lakšem), `k` = kategorija.
+- Trag ne sme da sadrži samu reč.
+- Vicevi, zanimljivosti i ankete su u `src\caskanje.js`.
 
 ## 10. Kad nešto ne radi
 

@@ -1,0 +1,1184 @@
+{
+ "opis": "Pogodi državu: r = država, alt = drugi tačni odgovori, tr = tragovi (od težeg ka lakšem)",
+ "drzave": [
+  {
+   "r": "FRANCUSKA",
+   "alt": [
+    "francuska"
+   ],
+   "tr": [
+    "Nalazi se na zapadu Evrope",
+    "Poznata je po vinu, siru i modi",
+    "Glavni grad je Pariz"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "ITALIJA",
+   "alt": [
+    "italija"
+   ],
+   "tr": [
+    "Na mapi liči na čizmu",
+    "Domovina pice i paste",
+    "Glavni grad je Rim"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "ŠPANIJA",
+   "alt": [
+    "spanija"
+   ],
+   "tr": [
+    "Poznata po flamenku i borbi s bikovima",
+    "Fudbalski klubovi Real i Barselona su odatle",
+    "Glavni grad je Madrid"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "NEMAČKA",
+   "alt": [
+    "nemacka"
+   ],
+   "tr": [
+    "Najmnogoljudnija zemlja Evropske unije",
+    "Poznata po automobilima i pivu",
+    "Glavni grad je Berlin"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "PORTUGAL",
+   "alt": [
+    "portugalija"
+   ],
+   "tr": [
+    "Nalazi se na krajnjem zapadu Evrope",
+    "Kristijano Ronaldo je odatle",
+    "Glavni grad je Lisabon"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "GRČKA",
+   "alt": [
+    "grcka"
+   ],
+   "tr": [
+    "Kolevka Olimpijskih igara",
+    "Mnogi ljudi sa Balkana tu letuju",
+    "Glavni grad je Atina"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "TURSKA",
+   "alt": [
+    "turska"
+   ],
+   "tr": [
+    "Leži i u Evropi i u Aziji",
+    "Poznata po kebabu i baklavi",
+    "Glavni grad je Ankara"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "AUSTRIJA",
+   "alt": [
+    "austrija"
+   ],
+   "tr": [
+    "Mocart je odatle",
+    "Alpska zemlja gde ima mnogo naših ljudi",
+    "Glavni grad je Beč"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "ŠVAJCARSKA",
+   "alt": [
+    "svajcarska"
+   ],
+   "tr": [
+    "Poznata po satovima i čokoladi",
+    "Ima četiri službena jezika",
+    "Glavni grad je Bern"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "ENGLESKA",
+   "alt": [
+    "engleska",
+    "velika britanija",
+    "britanija"
+   ],
+   "tr": [
+    "Ima kraljevsku porodicu",
+    "Odatle su Bitlsi",
+    "Glavni grad je London"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "IRSKA",
+   "alt": [
+    "irska"
+   ],
+   "tr": [
+    "Zelena ostrvska zemlja, simbol joj je detelina",
+    "Slavi Dan svetog Patrika",
+    "Glavni grad je Dablin"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "HOLANDIJA",
+   "alt": [
+    "holandija",
+    "nizozemska"
+   ],
+   "tr": [
+    "Zemlja lala i vetrenjača",
+    "Mnogo ljudi vozi bicikl, deo zemlje je ispod nivoa mora",
+    "Glavni grad je Amsterdam"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "BELGIJA",
+   "alt": [
+    "belgija"
+   ],
+   "tr": [
+    "Poznata po pomfritu i čokoladi",
+    "U njoj je sedište Evropske unije",
+    "Glavni grad je Brisel"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "ŠVEDSKA",
+   "alt": [
+    "svedska"
+   ],
+   "tr": [
+    "Skandinavska zemlja, odatle je IKEA",
+    "Grupa ABBA je odatle",
+    "Glavni grad je Stokholm"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "NORVEŠKA",
+   "alt": [
+    "norveska"
+   ],
+   "tr": [
+    "Poznata po fjordovima",
+    "Zemlja ponoćnog sunca",
+    "Glavni grad je Oslo"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "FINSKA",
+   "alt": [
+    "finska"
+   ],
+   "tr": [
+    "Zemlja hiljadu jezera i sauna",
+    "Tamo navodno živi Deda Mraz, u Laponiji",
+    "Glavni grad je Helsinki"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "DANSKA",
+   "alt": [
+    "danska"
+   ],
+   "tr": [
+    "Odatle su LEGO kocke",
+    "Mala sirena je njen simbol",
+    "Glavni grad je Kopenhagen"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "ISLAND",
+   "alt": [
+    "island"
+   ],
+   "tr": [
+    "Ostrvo vulkana i gejzira na severu",
+    "Ima manje stanovnika od Novog Sada",
+    "Glavni grad je Rejkjavik"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "POLJSKA",
+   "alt": [
+    "poljska"
+   ],
+   "tr": [
+    "Odatle je Šopen",
+    "Slovenska zemlja severno od Češke",
+    "Glavni grad je Varšava"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "ČEŠKA",
+   "alt": [
+    "ceska"
+   ],
+   "tr": [
+    "Poznata po pivu i Karlovom mostu",
+    "Nekada je bila u državi sa Slovačkom",
+    "Glavni grad je Prag"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "SLOVAČKA",
+   "alt": [
+    "slovacka"
+   ],
+   "tr": [
+    "Mala zemlja između Češke i Mađarske",
+    "Planine Tatre su tu",
+    "Glavni grad je Bratislava"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "MAĐARSKA",
+   "alt": [
+    "madjarska",
+    "madarska"
+   ],
+   "tr": [
+    "Poznata po gulašu i paprici",
+    "Kroz glavni grad teče Dunav",
+    "Glavni grad je Budimpešta"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "RUMUNIJA",
+   "alt": [
+    "rumunija"
+   ],
+   "tr": [
+    "Odatle je legenda o Drakuli",
+    "Ima izlaz na Crno more",
+    "Glavni grad je Bukurešt"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "BUGARSKA",
+   "alt": [
+    "bugarska"
+   ],
+   "tr": [
+    "Naša istočna komšinica",
+    "Poznata po jogurtu i ružinom ulju",
+    "Glavni grad je Sofija"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "ALBANIJA",
+   "alt": [
+    "albanija"
+   ],
+   "tr": [
+    "Ima izlaz na Jadransko i Jonsko more",
+    "Zastava joj je crvena sa crnim orlom",
+    "Glavni grad je Tirana"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "UKRAJINA",
+   "alt": [
+    "ukrajina"
+   ],
+   "tr": [
+    "Najveća zemlja koja je cela u Evropi",
+    "Zastava joj je plavo-žuta",
+    "Glavni grad je Kijev"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "RUSIJA",
+   "alt": [
+    "rusija"
+   ],
+   "tr": [
+    "Najveća zemlja na svetu",
+    "Poznata po babuškama",
+    "Glavni grad je Moskva"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "SRBIJA",
+   "alt": [
+    "srbija"
+   ],
+   "tr": [
+    "Kroz nju teku Dunav i Sava",
+    "Odatle je Novak Đoković",
+    "Glavni grad je Beograd"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "HRVATSKA",
+   "alt": [
+    "hrvatska"
+   ],
+   "tr": [
+    "Ima preko hiljadu ostrva",
+    "Luka Modrić je odatle",
+    "Glavni grad je Zagreb"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "SLOVENIJA",
+   "alt": [
+    "slovenija"
+   ],
+   "tr": [
+    "Bled sa ostrvom na jezeru je tu",
+    "Luka Dončić je odatle",
+    "Glavni grad je Ljubljana"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "CRNA GORA",
+   "alt": [
+    "crna gora",
+    "cg"
+   ],
+   "tr": [
+    "Mala zemlja sa Bokom kotorskom",
+    "Ima Durmitor i Budvu",
+    "Glavni grad je Podgorica"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "BOSNA I HERCEGOVINA",
+   "alt": [
+    "bih",
+    "bosna",
+    "bosna i hercegovina"
+   ],
+   "tr": [
+    "Ima Stari most u Mostaru",
+    "Poznata po ćevapima i pitama",
+    "Glavni grad je Sarajevo"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "SEVERNA MAKEDONIJA",
+   "alt": [
+    "makedonija",
+    "severna makedonija"
+   ],
+   "tr": [
+    "Ima Ohridsko jezero",
+    "Majka Tereza je rođena tu",
+    "Glavni grad je Skoplje"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "LITVANIJA",
+   "alt": [
+    "litvanija"
+   ],
+   "tr": [
+    "Baltička zemlja koja obožava košarku",
+    "Najjužnija od tri baltičke zemlje",
+    "Glavni grad je Vilnjus"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "MALTA",
+   "alt": [
+    "malta"
+   ],
+   "tr": [
+    "Malo ostrvo u Sredozemnom moru",
+    "Govore malteški i engleski",
+    "Glavni grad je Valeta"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "KIPAR",
+   "alt": [
+    "kipar"
+   ],
+   "tr": [
+    "Ostrvo gde je po legendi rođena Afrodita",
+    "Podeljeno je na grčki i turski deo",
+    "Glavni grad je Nikozija"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "MONAKO",
+   "alt": [
+    "monako"
+   ],
+   "tr": [
+    "Druga najmanja država na svetu",
+    "Poznata po kazinu i trci Formule 1",
+    "Glavni grad nosi isto ime kao država"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "VATIKAN",
+   "alt": [
+    "vatikan"
+   ],
+   "tr": [
+    "Najmanja država na svetu",
+    "Tu živi papa",
+    "Nalazi se usred Rima"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "SAD",
+   "alt": [
+    "sad",
+    "amerika",
+    "sjedinjene americke drzave",
+    "usa"
+   ],
+   "tr": [
+    "Ima 50 saveznih država",
+    "Kip slobode je tu",
+    "Glavni grad je Vašington"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "KANADA",
+   "alt": [
+    "kanada"
+   ],
+   "tr": [
+    "Na zastavi ima javorov list",
+    "Druga najveća zemlja na svetu",
+    "Glavni grad je Otava"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "MEKSIKO",
+   "alt": [
+    "meksiko"
+   ],
+   "tr": [
+    "Poznata po sombrerima i takosu",
+    "Granici se sa SAD na jugu",
+    "Glavni grad nosi isto ime kao država"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "BRAZIL",
+   "alt": [
+    "brazil"
+   ],
+   "tr": [
+    "Najveća zemlja Južne Amerike",
+    "Pet puta svetski prvak u fudbalu, poznat po karnevalu",
+    "Glavni grad je na visoravni, a najveći grad je Sao Paulo"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "ARGENTINA",
+   "alt": [
+    "argentina"
+   ],
+   "tr": [
+    "Poznata po tangu i odrescima",
+    "Mesi je odatle",
+    "Glavni grad je Buenos Ajres"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "ČILE",
+   "alt": [
+    "cile"
+   ],
+   "tr": [
+    "Najduža i najuža zemlja na svetu",
+    "Prostire se duž Anda i Pacifika",
+    "Glavni grad je Santjago"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "PERU",
+   "alt": [
+    "peru"
+   ],
+   "tr": [
+    "Tu je Maču Pikču",
+    "Zemlja drevnih Inka",
+    "Glavni grad je Lima"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "KOLUMBIJA",
+   "alt": [
+    "kolumbija"
+   ],
+   "tr": [
+    "Poznata po kafi",
+    "Šakira je odatle",
+    "Glavni grad je Bogota"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "KUBA",
+   "alt": [
+    "kuba"
+   ],
+   "tr": [
+    "Ostrvo poznato po cigarama i starim automobilima",
+    "Fidel Kastro ju je vodio",
+    "Glavni grad je Havana"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "JAMAJKA",
+   "alt": [
+    "jamajka"
+   ],
+   "tr": [
+    "Ostrvo regea i Boba Marlija",
+    "Jusein Bolt je odatle",
+    "Glavni grad je Kingston"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "KINA",
+   "alt": [
+    "kina"
+   ],
+   "tr": [
+    "Najmnogoljudnija zemlja dugo vremena",
+    "Ima Kineski zid",
+    "Glavni grad je Peking"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "JAPAN",
+   "alt": [
+    "japan"
+   ],
+   "tr": [
+    "Zemlja izlazećeg sunca",
+    "Poznata po sušiju i samurajima",
+    "Glavni grad je Tokio"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "INDIJA",
+   "alt": [
+    "indija"
+   ],
+   "tr": [
+    "Tu je Tadž Mahal",
+    "Poznata po Bolivudu i začinima",
+    "Glavni grad je Nju Delhi"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "TAJLAND",
+   "alt": [
+    "tajland"
+   ],
+   "tr": [
+    "Nekada se zvala Sijam",
+    "Poznata po plažama i slonovima",
+    "Glavni grad je Bangkok"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "VIJETNAM",
+   "alt": [
+    "vijetnam"
+   ],
+   "tr": [
+    "Zemlja u jugoistočnoj Aziji, poznata po supi fo",
+    "Dugo je ratovala sa SAD",
+    "Glavni grad je Hanoj"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "JUŽNA KOREJA",
+   "alt": [
+    "juzna koreja",
+    "koreja"
+   ],
+   "tr": [
+    "Odatle su K-pop i Samsung",
+    "Granici se sa Severnom Korejom",
+    "Glavni grad je Seul"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "INDONEZIJA",
+   "alt": [
+    "indonezija"
+   ],
+   "tr": [
+    "Ima više od 17 hiljada ostrva",
+    "Bali je jedno od njenih ostrva",
+    "Glavni grad je Džakarta"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "FILIPINI",
+   "alt": [
+    "filipini"
+   ],
+   "tr": [
+    "Ostrvska zemlja u Aziji, ime je dobila po španskom kralju",
+    "Govore tagaloški i engleski",
+    "Glavni grad je Manila"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "SAUDIJSKA ARABIJA",
+   "alt": [
+    "saudijska arabija"
+   ],
+   "tr": [
+    "Ima ogromne zalihe nafte",
+    "Tu su Meka i Medina",
+    "Glavni grad je Rijad"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "IRAN",
+   "alt": [
+    "iran"
+   ],
+   "tr": [
+    "Nekada se zvala Persija",
+    "Poznata po tepisima",
+    "Glavni grad je Teheran"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "IRAK",
+   "alt": [
+    "irak"
+   ],
+   "tr": [
+    "Kroz nju teku Tigar i Eufrat",
+    "Drevna Mesopotamija je tu",
+    "Glavni grad je Bagdad"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "AVGANISTAN",
+   "alt": [
+    "avganistan"
+   ],
+   "tr": [
+    "Zemlja u planinama Hindukuša",
+    "Nema izlaz na more, a granici se sa Pakistanom",
+    "Glavni grad je Kabul"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "PAKISTAN",
+   "alt": [
+    "pakistan"
+   ],
+   "tr": [
+    "Komšija Indije, voli kriket",
+    "Tu je drugi najviši vrh sveta, K2",
+    "Glavni grad je Islamabad"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "KAZAHSTAN",
+   "alt": [
+    "kazahstan"
+   ],
+   "tr": [
+    "Najveća zemlja bez izlaza na more",
+    "Odatle su poletali prvi kosmonauti, sa Bajkonura",
+    "Glavni grad je Astana"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "MONGOLIJA",
+   "alt": [
+    "mongolija"
+   ],
+   "tr": [
+    "Zemlja Džingis-kana",
+    "Ljudi žive u šatorima jurtama",
+    "Glavni grad je Ulan Bator"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "NEPAL",
+   "alt": [
+    "nepal"
+   ],
+   "tr": [
+    "Tu je Mont Everest",
+    "Jedina zemlja čija zastava nije pravougaona",
+    "Glavni grad je Katmandu"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "EGIPAT",
+   "alt": [
+    "egipat"
+   ],
+   "tr": [
+    "Tu su piramide i Sfinga",
+    "Kroz nju teče Nil",
+    "Glavni grad je Kairo"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "MAROKO",
+   "alt": [
+    "maroko"
+   ],
+   "tr": [
+    "Afrička zemlja preko puta Španije",
+    "Poznat po Kazablanki i Marakešu",
+    "Glavni grad je Rabat"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "TUNIS",
+   "alt": [
+    "tunis"
+   ],
+   "tr": [
+    "Severnoafrička zemlja, mnogi naši tu letuju",
+    "Kartagina je bila tu",
+    "Glavni grad nosi isto ime kao država"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "ALŽIR",
+   "alt": [
+    "alzir"
+   ],
+   "tr": [
+    "Najveća zemlja u Africi",
+    "Veliki deo je pustinja Sahara",
+    "Glavni grad nosi isto ime kao država"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "NIGERIJA",
+   "alt": [
+    "nigerija"
+   ],
+   "tr": [
+    "Najmnogoljudnija zemlja Afrike",
+    "Poznata po filmskoj industriji Nolivud",
+    "Glavni grad je Abudža"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "KENIJA",
+   "alt": [
+    "kenija"
+   ],
+   "tr": [
+    "Poznata po safariju i trkačima maratona",
+    "Leži na ekvatoru u istočnoj Africi",
+    "Glavni grad je Najrobi"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "ETIOPIJA",
+   "alt": [
+    "etiopija"
+   ],
+   "tr": [
+    "Smatra se domovinom kafe",
+    "Nikada nije bila kolonija",
+    "Glavni grad je Adis Abeba"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "JUŽNA AFRIKA",
+   "alt": [
+    "juzna afrika",
+    "juznoafricka republika"
+   ],
+   "tr": [
+    "Najjužnija zemlja Afrike",
+    "Nelson Mandela je odatle",
+    "Ima tri glavna grada, jedan je Pretorija"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "GANA",
+   "alt": [
+    "gana"
+   ],
+   "tr": [
+    "Afrička zemlja poznata po kakaou",
+    "Bila je Zlatna obala",
+    "Glavni grad je Akra"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "SENEGAL",
+   "alt": [
+    "senegal"
+   ],
+   "tr": [
+    "Najzapadnija zemlja kontinentalne Afrike",
+    "Ovde se završavao reli Pariz Dakar",
+    "Glavni grad je Dakar"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "MADAGASKAR",
+   "alt": [
+    "madagaskar"
+   ],
+   "tr": [
+    "Veliko ostrvo kod Afrike",
+    "Tu žive lemuri",
+    "Glavni grad je Antananarivo"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "KAMERUN",
+   "alt": [
+    "kamerun"
+   ],
+   "tr": [
+    "Zovu je Afrika u malom",
+    "Fudbaler Samuel Eto je odatle",
+    "Glavni grad je Jaunde"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "AUSTRALIJA",
+   "alt": [
+    "australija"
+   ],
+   "tr": [
+    "Zemlja koja je ujedno i kontinent",
+    "Tu žive kenguri i koale",
+    "Glavni grad je Kanbera"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "NOVI ZELAND",
+   "alt": [
+    "novi zeland"
+   ],
+   "tr": [
+    "Tu je sniman Gospodar prstenova",
+    "Simbol joj je ptica kivi",
+    "Glavni grad je Velington"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "FIDŽI",
+   "alt": [
+    "fidzi"
+   ],
+   "tr": [
+    "Ostrvska zemlja u Pacifiku, odlični u ragbiju",
+    "Ima preko 300 ostrva",
+    "Glavni grad je Suva"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "EKVADOR",
+   "alt": [
+    "ekvador"
+   ],
+   "tr": [
+    "Ime je dobila po liniji koja deli Zemlju",
+    "Galapagos ostrva su njena",
+    "Glavni grad je Kito"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "URUGVAJ",
+   "alt": [
+    "urugvaj"
+   ],
+   "tr": [
+    "Prvi svetski prvak u fudbalu, 1930.",
+    "Mala zemlja između Brazila i Argentine",
+    "Glavni grad je Montevideo"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "VENECUELA",
+   "alt": [
+    "venecuela"
+   ],
+   "tr": [
+    "Tu je najviši vodopad na svetu, Anđeoski",
+    "Ima ogromne zalihe nafte",
+    "Glavni grad je Karakas"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "BOLIVIJA",
+   "alt": [
+    "bolivija"
+   ],
+   "tr": [
+    "Ima najveće slano jezero na svetu",
+    "Ima jezero Titikaka sa Peruom",
+    "Upravno sedište joj je La Paz"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "PARAGVAJ",
+   "alt": [
+    "paragvaj"
+   ],
+   "tr": [
+    "Južnoamerička zemlja bez mora, između Brazila i Argentine",
+    "Govore španski i gvarani",
+    "Glavni grad je Asunsion"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "GRUZIJA",
+   "alt": [
+    "gruzija"
+   ],
+   "tr": [
+    "Zemlja na Kavkazu, smatra se kolevkom vina",
+    "Staljin je rođen tu",
+    "Glavni grad je Tbilisi"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "JERMENIJA",
+   "alt": [
+    "jermenija"
+   ],
+   "tr": [
+    "Prva zemlja koja je primila hrišćanstvo",
+    "Planina Ararat se vidi odatle",
+    "Glavni grad je Jerevan"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "AZERBEJDŽAN",
+   "alt": [
+    "azerbejdzan"
+   ],
+   "tr": [
+    "Zemlja vatre na Kaspijskom moru",
+    "Tu se vozi trka Formule 1 u Bakuu",
+    "Glavni grad je Baku"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "KATAR",
+   "alt": [
+    "katar"
+   ],
+   "tr": [
+    "Mala bogata zemlja u Persijskom zalivu",
+    "Domaćin Svetskog prvenstva u fudbalu 2022.",
+    "Glavni grad je Doha"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "UJEDINJENI ARAPSKI EMIRATI",
+   "alt": [
+    "emirati",
+    "uae",
+    "ujedinjeni arapski emirati"
+   ],
+   "tr": [
+    "Tu je najviša zgrada na svetu",
+    "Dubai je tu",
+    "Glavni grad je Abu Dabi"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "SINGAPUR",
+   "alt": [
+    "singapur"
+   ],
+   "tr": [
+    "Grad-država u jugoistočnoj Aziji",
+    "Poznat po čistoći i strogim zakonima",
+    "Glavni grad nosi isto ime kao država"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "MALEZIJA",
+   "alt": [
+    "malezija"
+   ],
+   "tr": [
+    "Tu su Petronas kule bliznakinje",
+    "Deo je na poluostrvu, deo na ostrvu Borneo",
+    "Glavni grad je Kuala Lumpur"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "ŠRI LANKA",
+   "alt": [
+    "sri lanka"
+   ],
+   "tr": [
+    "Ostrvo pored Indije, poznato po čaju",
+    "Nekada se zvala Cejlon",
+    "Najveći grad je Kolombo"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "LUKSEMBURG",
+   "alt": [
+    "luksemburg"
+   ],
+   "tr": [
+    "Jedna od najbogatijih zemalja Evrope",
+    "Mala zemlja između Belgije, Francuske i Nemačke",
+    "Glavni grad nosi isto ime kao država"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "ESTONIJA",
+   "alt": [
+    "estonija"
+   ],
+   "tr": [
+    "Najsevernija baltička zemlja",
+    "Skajp je izmišljen tu",
+    "Glavni grad je Talin"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "LETONIJA",
+   "alt": [
+    "letonija"
+   ],
+   "tr": [
+    "Baltička zemlja između Estonije i Litvanije",
+    "Dugo je bila deo SSSR-a",
+    "Glavni grad je Riga"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "BELORUSIJA",
+   "alt": [
+    "belorusija"
+   ],
+   "tr": [
+    "Komšija Rusije i Poljske, nema more",
+    "Zemlja mnogih jezera i šuma",
+    "Glavni grad je Minsk"
+   ],
+   "k": "Pogodi državu"
+  },
+  {
+   "r": "MOLDAVIJA",
+   "alt": [
+    "moldavija"
+   ],
+   "tr": [
+    "Mala zemlja između Rumunije i Ukrajine",
+    "Poznata po vinskim podrumima",
+    "Glavni grad je Kišinjev"
+   ],
+   "k": "Pogodi državu"
+  }
+ ]
+}

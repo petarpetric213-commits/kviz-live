@@ -61,6 +61,10 @@
     $('pauzaTekst').textContent = s.jaPricam ? 'Pišite u komentarima, čitam vas! Kviz se nastavlja uskoro.' : 'Odmah se vraćamo!';
 
     $('nazivKviza').textContent = p.nazivKviza;
+    $('aiVlasnik').textContent = p.vlasnik ? `@${p.vlasnik}` : 'čovek iza kamere';
+    $('pravIgre').style.display = p.igre ? '' : 'none';
+    $('pravTimovi').style.display = s.timovi ? '' : 'none';
+    crtajTimove(s);
     $('imeVoditelja').textContent = p.imeVoditelja;
     $('pravPrvi').textContent = p.poeniZaPrvog;
     $('pravDrugi').textContent = Math.max(0, p.poeniZaPrvog - p.poeniKorak);
@@ -125,11 +129,60 @@
     crtajRang(s);
   }
 
+  const BOJE_TIMOVA = {};
+  function crtajTimove(s) {
+    const traka = $('poklonTraka');
+    traka.classList.toggle('timovi', Boolean(s.timovi));
+    if (!s.timovi) return;
+    const t = s.timovi.slice(0, 4);
+    const html = t.length
+      ? `<div class="tNaslov">TIMOVI<small>napiši svoju zemlju</small></div>` + t.map((x, i) =>
+        `<div class="tim${i === 0 && x.ukupno > 0 ? ' prvi' : ''}"><span class="oz" style="background:${x.boja}">${esc(x.kratko)}</span><b>${x.ukupno}</b><small>${x.clanova}👤</small></div>`).join('')
+      : `<div class="tNaslov">TIMOVI</div><div class="tPoziv">Napiši ime svoje zemlje: <b>Srbija</b>, <b>BiH</b>, <b>Hrvatska</b>, <b>Crna Gora</b>…</div>`;
+    const el = $('ptTimovi');
+    if (el.dataset.k !== html) { el.dataset.k = html; el.innerHTML = html; }
+    for (const x of s.timovi) BOJE_TIMOVA[x.id] = x.boja;
+  }
+
+  function crtajIgru(q) {
+    const slova = [...q.maska];
+    const zn = slova.filter((c) => c !== ' ').length;
+    const vel = Math.max(40, Math.min(84, Math.floor(920 / Math.max(1, slova.length)) - 8));
+    const html = slova.map((c) => c === ' '
+      ? `<div class="pl razmak" style="width:${Math.round(vel / 2)}px;height:${vel}px"></div>`
+      : `<div class="pl ${c === '_' ? 'prazno' : 'otkriveno'}" style="width:${vel}px;height:${Math.round(vel * 1.12)}px;font-size:${Math.round(vel * 0.62)}px">${c === '_' ? '' : esc(c)}</div>`).join('');
+    const el = $('slova');
+    if (el.dataset.k !== q.maska) {
+      // animiraju se samo nova slova
+      const staro = el.dataset.k || '';
+      el.dataset.k = q.maska;
+      el.innerHTML = html;
+      if (staro.length === q.maska.length) {
+        [...el.children].forEach((d, i) => { if (staro[i] === q.maska[i]) d.style.animation = 'none'; });
+      }
+    }
+    const tr = q.tragovi || [];
+    const thtml = tr.map((t, i) => `<div class="trag${i < tr.length - 1 && tr.length > 1 ? ' star' : ''}"><i>${q.vrsta === 'drzava' ? `Trag ${i + 1}:` : '💡'}</i>${esc(t)}</div>`).join('');
+    if ($('tragovi').dataset.k !== thtml) { $('tragovi').dataset.k = thtml; $('tragovi').innerHTML = thtml; }
+    $('kategorija').innerHTML = `${q.vrsta === 'drzava' ? '🌍 Pogodi državu' : `🔤 Pogodi reč · ${esc(q.kategorija)}`} · ${zn} slova`;
+  }
+
   function crtajPitanje(s, p) {
     const q = s.pitanje;
     const tabla = $('tabla');
-    if (q.tekst !== poslednjePitanje) {
-      poslednjePitanje = q.tekst;
+    const igra = q.vrsta === 'rec' || q.vrsta === 'drzava';
+    tabla.classList.toggle('igra', igra);
+    const kljucPitanja = igra ? `${q.vrsta}:${q.kategorija}:${q.tragovi?.[0]}:${q.maska.length}` : q.tekst;
+    if (igra) crtajIgru(q);
+    if (kljucPitanja !== poslednjePitanje) {
+      poslednjePitanje = kljucPitanja;
+      if (igra) {
+        const sloj = $('tablaPitanje');
+        sloj.classList.remove('vidljiv'); void sloj.offsetWidth; sloj.classList.add('vidljiv');
+      }
+    }
+    if (!igra && $('opcije').dataset.k !== q.tekst) {
+      $('opcije').dataset.k = q.tekst;
       const tez = q.tezina === 3 ? '<span class="tez t3">🔴 TEŠKO ×2</span>' : q.tezina === 2 ? '<span class="tez t2">🟡 SREDNJE ×1,5</span>' : '<span class="tez t1">🟢 LAKO</span>';
       $('kategorija').innerHTML = `${q.kategorija ? `${s.oblastRunde === q.kategorija ? '🗳️' : '✎'} ${esc(q.kategorija)}` : ''} ${tez}`;
       $('pitanje').textContent = q.tekst;
@@ -141,7 +194,7 @@
       const sloj = $('tablaPitanje');
       sloj.classList.remove('vidljiv'); void sloj.offsetWidth; sloj.classList.add('vidljiv');
     }
-    const otkriveno = q.tacan !== null && q.tacan !== undefined;
+    const otkriveno = igra ? Boolean(q.odgovor) : q.tacan !== null && q.tacan !== undefined;
     tabla.classList.toggle('otkriveno', otkriveno);
     const m = q.posebno || 1;
     tabla.classList.toggle('super', m > 1);
@@ -154,7 +207,12 @@
       el.querySelector('.broj').textContent = `${q.brojOdgovora[i] || 0}`;
     }
     const u = $('uputstvo');
-    if (otkriveno && q.zanimljivost) {
+    if (igra) {
+      u.className = '';
+      if (otkriveno) u.innerHTML = q.brojTacnih ? `Pogodilo vas je <b>${q.brojTacnih}</b>! Sledeće stiže uskoro ✏️` : 'Ovog puta niko nije pogodio 😮';
+      else if (q.brojTacnih) u.innerHTML = `⚡ Prvi je pogodio! Brzo, još malo vremena · pogodilo: <b>${q.brojTacnih}</b>`;
+      else u.innerHTML = `Napiši <b>celu ${q.vrsta === 'drzava' ? 'državu' : 'reč'}</b> u komentarima · prvi tačan <b>${Math.round(p.poeniZaPrvog * (q.mnozilac || 1))}</b> poena · pokušaja: <b>${q.ukupnoOdgovora}</b>`;
+    } else if (otkriveno && q.zanimljivost) {
       u.className = 'zanimljivost';
       u.textContent = `💡 Da li ste znali? ${q.zanimljivost}`;
     } else if (otkriveno) {
@@ -387,17 +445,17 @@
     if (o.tip === 'info') return;
     if (o.tip === 'poklon') return prikaziPoklon(o);
     if (o.tip === 'cilj') return konfete(4500);
-    if (o.tip === 'oblast') return;
+    if (!['niz', 'tim', 'pogodio'].includes(o.tip)) return;
     const kljuc = `${o.tip}:${o.ime}`;
     const box = $('obavestenja');
     let st = aktivnaObav.get(kljuc);
     if (st) {
-      st.poeni += o.poeni;
+      st.poeni += o.poeni || 0;
       clearTimeout(st.tajmer);
       clearTimeout(st.tajmer2);
       st.el.classList.remove('odlazi');
     } else {
-      st = { poeni: o.poeni, el: document.createElement('div') };
+      st = { poeni: o.poeni || 0, el: document.createElement('div') };
       st.el.className = 'obav';
       box.appendChild(st.el);
       aktivnaObav.set(kljuc, st);
@@ -407,14 +465,17 @@
         prvi.remove();
       }
     }
-    if (o.tip !== 'niz') return;
-    const opis = `🔥 niz od ${o.niz} tačnih!`;
-    st.el.innerHTML = `${avatarHtml(o.ime, o.avatar)}<span>${esc(o.ime)} · ${opis}</span><b>+${st.poeni}</b>`;
+    if (o.tip === 'tim') {
+      st.el.innerHTML = `${avatarHtml(o.ime, o.avatar)}<span>${esc(o.ime)} igra za tim <b>${esc(o.timIme)}</b></span>`;
+    } else {
+      const opis = o.tip === 'pogodio' ? '🎯 pogodio prvi!' : `🔥 niz od ${o.niz} tačnih!`;
+      st.el.innerHTML = `${avatarHtml(o.ime, o.avatar)}<span>${esc(o.ime)} · ${opis}</span><b>+${st.poeni}</b>`;
+    }
     st.tajmer = setTimeout(() => {
       st.el.classList.add('odlazi');
       st.tajmer2 = setTimeout(() => { st.el.remove(); aktivnaObav.delete(kljuc); }, 500);
-    }, 5000);
-    zvuk('niz');
+    }, o.tip === 'tim' ? 3500 : 5000);
+    if (o.tip !== 'tim') zvuk(o.tip === 'pogodio' ? 'ding' : 'niz');
   }
 
   // ---------------------------------------------------------------- govor, balon i kljun

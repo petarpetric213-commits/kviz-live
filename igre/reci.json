@@ -1,0 +1,1755 @@
+{
+ "opis": "Pogodi reč: r = reč (velika slova), tr = trag, k = oblast",
+ "reci": [
+  {
+   "r": "HOBOTNICA",
+   "tr": [
+    "Živi u moru i ima osam krakova"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "ŽIRAFA",
+   "tr": [
+    "Životinja sa najdužim vratom"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "KROKODIL",
+   "tr": [
+    "Veliki gmizavac sa oštrim zubima, živi u rekama"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "PINGVIN",
+   "tr": [
+    "Ptica koja ne leti, a odlično pliva"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "LEPTIR",
+   "tr": [
+    "Nastaje od gusenice"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "KORNJAČA",
+   "tr": [
+    "Nosi svoju kuću na leđima"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "VEVERICA",
+   "tr": [
+    "Skače po drveću i skuplja lešnike"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "DELFIN",
+   "tr": [
+    "Pametan morski sisar koji skače iz vode"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "KAMILA",
+   "tr": [
+    "Pustinjska životinja sa grbama"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "ZEBRA",
+   "tr": [
+    "Konj sa crno-belim prugama"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "SLON",
+   "tr": [
+    "Najveća kopnena životinja, ima surlu"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "KENGUR",
+   "tr": [
+    "Nosi mladunče u torbi na stomaku"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "PAPAGAJ",
+   "tr": [
+    "Šarena ptica koja ume da ponavlja reči"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "JEŽ",
+   "tr": [
+    "Mala životinja prekrivena bodljama"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "SOVA",
+   "tr": [
+    "Noćna ptica velikih očiju (kao ja!)"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "LISICA",
+   "tr": [
+    "Lukava riđa životinja iz bajki"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "MEDVED",
+   "tr": [
+    "Velika životinja koja zimi spava"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "VUK",
+   "tr": [
+    "Zavija na mesec"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "ORAO",
+   "tr": [
+    "Kralj ptica, ima oštar vid"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "ZEC",
+   "tr": [
+    "Ima duge uši i voli šargarepu"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "PČELA",
+   "tr": [
+    "Pravi med"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "MRAV",
+   "tr": [
+    "Mali, ali nosi mnogo više od svoje težine"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "KIT",
+   "tr": [
+    "Najveća životinja na svetu"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "AJKULA",
+   "tr": [
+    "Opasna morska riba sa peraja na leđima"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "PUŽ",
+   "tr": [
+    "Sporo mili i nosi kućicu na leđima"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "ŽABA",
+   "tr": [
+    "Kreketa u bari"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "GORILA",
+   "tr": [
+    "Najveći majmun"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "TIGAR",
+   "tr": [
+    "Velika mačka sa prugama"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "LAV",
+   "tr": [
+    "Kralj životinja"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "PAUK",
+   "tr": [
+    "Plete mrežu i ima osam nogu"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "LABUD",
+   "tr": [
+    "Bela ptica dugog vrata na jezeru"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "MAGARAC",
+   "tr": [
+    "Rođak konja, poznat po tvrdoglavosti"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "PATKA",
+   "tr": [
+    "Kaže kva-kva"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "ĆURKA",
+   "tr": [
+    "Velika domaća ptica, jede se za praznike"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "KOMARAC",
+   "tr": [
+    "Mali insekt koji bocka leti"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "FLAMINGO",
+   "tr": [
+    "Ružičasta ptica koja stoji na jednoj nozi"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "NOJ",
+   "tr": [
+    "Najveća ptica, trči brzo ali ne leti"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "JELEN",
+   "tr": [
+    "Ima velike rogove i živi u šumi"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "PANDA",
+   "tr": [
+    "Crno-beli medved koji jede bambus"
+   ],
+   "k": "Životinje"
+  },
+  {
+   "r": "SLADOLED",
+   "tr": [
+    "Hladna poslastica u kornetu"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "PALAČINKA",
+   "tr": [
+    "Tanka, peče se u tiganju i puni nutelom"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "ĆEVAPI",
+   "tr": [
+    "Roštilj koji se služi u lepinji sa lukom"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "SARMA",
+   "tr": [
+    "Mleveno meso umotano u kiseli kupus"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "BUREK",
+   "tr": [
+    "Pita od kore sa mesom ili sirom"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "PICA",
+   "tr": [
+    "Italijansko jelo sa kečapom i sirom"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "KAJMAK",
+   "tr": [
+    "Mlečni namaz, ide uz pljeskavicu"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "AJVAR",
+   "tr": [
+    "Namaz od pečenih paprika"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "BAKLAVA",
+   "tr": [
+    "Slatka pita natopljena šerbetom"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "KROMPIR",
+   "tr": [
+    "Od njega se prave pomfrit i pire"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "LUBENICA",
+   "tr": [
+    "Velika, zelena spolja, crvena iznutra"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "JAGODA",
+   "tr": [
+    "Crveno voće sa semenkama spolja"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "BANANA",
+   "tr": [
+    "Žuto voće koje majmuni vole"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "LIMUN",
+   "tr": [
+    "Kiselo žuto voće"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "ČOKOLADA",
+   "tr": [
+    "Slatkiš od kakaa"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "TORTA",
+   "tr": [
+    "Peče se za rođendan"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "MED",
+   "tr": [
+    "Pčele ga prave"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "HLEB",
+   "tr": [
+    "Svakodnevno se kupuje u pekari"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "SIR",
+   "tr": [
+    "Pravi se od mleka, ima rupe ili ne"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "PASULJ",
+   "tr": [
+    "Čorba od zrnevlja, često petkom"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "GIBANICA",
+   "tr": [
+    "Pita sa sirom i jajima"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "KIFLA",
+   "tr": [
+    "Pecivo u obliku polumeseca"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "ŠLJIVA",
+   "tr": [
+    "Od nje se pravi rakija i pekmez"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "PARADAJZ",
+   "tr": [
+    "Crveno povrće za salatu"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "KUKURUZ",
+   "tr": [
+    "Žuta zrna, kuva se ili peče"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "PLJESKAVICA",
+   "tr": [
+    "Velika okrugla pljeskana od mlevenog mesa"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "KROFNA",
+   "tr": [
+    "Pržena okrugla poslastica sa pekmezom"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "JOGURT",
+   "tr": [
+    "Pije se uz burek"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "ORAH",
+   "tr": [
+    "Ima tvrdu ljusku, unutra liči na mozak"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "GROŽĐE",
+   "tr": [
+    "Od njega se pravi vino"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "ANANAS",
+   "tr": [
+    "Tropsko voće sa krunom od listova"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "MANDARINA",
+   "tr": [
+    "Malo narandžasto voće, lako se ljušti"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "SPANAĆ",
+   "tr": [
+    "Zeleno povrće koje voli Popaj"
+   ],
+   "k": "Hrana"
+  },
+  {
+   "r": "TELEFON",
+   "tr": [
+    "Njime zovemo i pišemo poruke"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "KIŠOBRAN",
+   "tr": [
+    "Štiti nas od kiše"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "OGLEDALO",
+   "tr": [
+    "U njemu vidiš sebe"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "ČETKICA",
+   "tr": [
+    "Njome peremo zube"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "FRIŽIDER",
+   "tr": [
+    "U njemu hrana ostaje hladna"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "TELEVIZOR",
+   "tr": [
+    "Na njemu gledamo filmove i vesti"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "NAOČARE",
+   "tr": [
+    "Nosimo ih da bolje vidimo"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "JASTUK",
+   "tr": [
+    "Na njemu nam je glava kad spavamo"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "MAKAZE",
+   "tr": [
+    "Njima sečemo papir"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "SVEĆA",
+   "tr": [
+    "Gori i daje svetlost"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "SAT",
+   "tr": [
+    "Visi na zidu ili stoji na ruci i otkucava vreme"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "KLJUČ",
+   "tr": [
+    "Bez njega ne možemo da uđemo u stan"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "OLOVKA",
+   "tr": [
+    "Njome pišemo i crtamo"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "GUMICA",
+   "tr": [
+    "Briše ono što je napisano olovkom"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "NOVČANIK",
+   "tr": [
+    "U njemu držimo pare"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "STOLICA",
+   "tr": [
+    "Na njoj sedimo"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "KREVET",
+   "tr": [
+    "Na njemu spavamo"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "LAMPA",
+   "tr": [
+    "Daje svetlo noću"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "TANJIR",
+   "tr": [
+    "Iz njega jedemo"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "VILJUŠKA",
+   "tr": [
+    "Pribor za jelo sa zupcima"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "KAŠIKA",
+   "tr": [
+    "Njome jedemo supu"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "LONAC",
+   "tr": [
+    "U njemu kuvamo čorbu"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "PEGLA",
+   "tr": [
+    "Vruća je i uklanja nabore sa košulje"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "ČEKIĆ",
+   "tr": [
+    "Njime zakucavamo eksere"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "MERDEVINE",
+   "tr": [
+    "Penjemo se uz njih"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "RANAC",
+   "tr": [
+    "Nosimo ga na leđima u školu"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "DALJINSKI",
+   "tr": [
+    "Njime menjamo kanale"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "PUNJAČ",
+   "tr": [
+    "Bez njega se baterija na telefonu isprazni"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "SLUŠALICE",
+   "tr": [
+    "Stavljamo ih na uši da slušamo muziku"
+   ],
+   "k": "Predmeti"
+  },
+  {
+   "r": "ČARAPE",
+   "tr": [
+    "Nose se na nogama u cipelama"
+   ],
+   "k": "Odeća"
+  },
+  {
+   "r": "RUKAVICE",
+   "tr": [
+    "Greju ruke zimi"
+   ],
+   "k": "Odeća"
+  },
+  {
+   "r": "ŠAL",
+   "tr": [
+    "Nosi se oko vrata kad je hladno"
+   ],
+   "k": "Odeća"
+  },
+  {
+   "r": "KAPA",
+   "tr": [
+    "Nosi se na glavi"
+   ],
+   "k": "Odeća"
+  },
+  {
+   "r": "JAKNA",
+   "tr": [
+    "Oblačimo je kad izlazimo napolje zimi"
+   ],
+   "k": "Odeća"
+  },
+  {
+   "r": "PIDŽAMA",
+   "tr": [
+    "Oblačimo je pred spavanje"
+   ],
+   "k": "Odeća"
+  },
+  {
+   "r": "KRAVATA",
+   "tr": [
+    "Nosi se uz odelo oko vrata"
+   ],
+   "k": "Odeća"
+  },
+  {
+   "r": "PATIKE",
+   "tr": [
+    "Sportska obuća"
+   ],
+   "k": "Odeća"
+  },
+  {
+   "r": "HALJINA",
+   "tr": [
+    "Ženska odeća iz jednog dela"
+   ],
+   "k": "Odeća"
+  },
+  {
+   "r": "DUKS",
+   "tr": [
+    "Topla majica sa kapuljačom"
+   ],
+   "k": "Odeća"
+  },
+  {
+   "r": "FUDBAL",
+   "tr": [
+    "Najpopularniji sport na svetu"
+   ],
+   "k": "Sport"
+  },
+  {
+   "r": "KOŠARKA",
+   "tr": [
+    "Sport u kome se lopta ubacuje u koš"
+   ],
+   "k": "Sport"
+  },
+  {
+   "r": "TENIS",
+   "tr": [
+    "Sport sa reketom i mrežom, igra ga Đoković"
+   ],
+   "k": "Sport"
+  },
+  {
+   "r": "ODBOJKA",
+   "tr": [
+    "Lopta se prebacuje preko mreže rukama"
+   ],
+   "k": "Sport"
+  },
+  {
+   "r": "PLIVANJE",
+   "tr": [
+    "Sport u bazenu"
+   ],
+   "k": "Sport"
+  },
+  {
+   "r": "RUKOMET",
+   "tr": [
+    "Igra se rukama na gol, sedam igrača"
+   ],
+   "k": "Sport"
+  },
+  {
+   "r": "ŠAH",
+   "tr": [
+    "Igra sa kraljem, kraljicom i pešacima"
+   ],
+   "k": "Sport"
+  },
+  {
+   "r": "SKIJANJE",
+   "tr": [
+    "Spuštanje niz sneg sa dve daske"
+   ],
+   "k": "Sport"
+  },
+  {
+   "r": "BOKS",
+   "tr": [
+    "Borba u ringu sa rukavicama"
+   ],
+   "k": "Sport"
+  },
+  {
+   "r": "VATERPOLO",
+   "tr": [
+    "Igra loptom u vodi"
+   ],
+   "k": "Sport"
+  },
+  {
+   "r": "GOLMAN",
+   "tr": [
+    "Brani gol"
+   ],
+   "k": "Sport"
+  },
+  {
+   "r": "SUDIJA",
+   "tr": [
+    "Deli kartone i svira faul"
+   ],
+   "k": "Sport"
+  },
+  {
+   "r": "PENAL",
+   "tr": [
+    "Udarac sa jedanaest metara"
+   ],
+   "k": "Sport"
+  },
+  {
+   "r": "MEDALJA",
+   "tr": [
+    "Dobija se za prvo, drugo ili treće mesto"
+   ],
+   "k": "Sport"
+  },
+  {
+   "r": "BICIKL",
+   "tr": [
+    "Vozi se pedalama, ima dva točka"
+   ],
+   "k": "Prevoz"
+  },
+  {
+   "r": "AVION",
+   "tr": [
+    "Leti iznad oblaka"
+   ],
+   "k": "Prevoz"
+  },
+  {
+   "r": "BROD",
+   "tr": [
+    "Plovi po moru"
+   ],
+   "k": "Prevoz"
+  },
+  {
+   "r": "VOZ",
+   "tr": [
+    "Ide po šinama"
+   ],
+   "k": "Prevoz"
+  },
+  {
+   "r": "AUTOBUS",
+   "tr": [
+    "Gradski prevoz sa mnogo sedišta"
+   ],
+   "k": "Prevoz"
+  },
+  {
+   "r": "HELIKOPTER",
+   "tr": [
+    "Leti pomoću elisa iznad krova"
+   ],
+   "k": "Prevoz"
+  },
+  {
+   "r": "TRAKTOR",
+   "tr": [
+    "Vozilo na njivi"
+   ],
+   "k": "Prevoz"
+  },
+  {
+   "r": "ROLERI",
+   "tr": [
+    "Vozimo ih na nogama, imaju točkiće"
+   ],
+   "k": "Prevoz"
+  },
+  {
+   "r": "TAKSI",
+   "tr": [
+    "Plaćamo vožnju po kilometru"
+   ],
+   "k": "Prevoz"
+  },
+  {
+   "r": "PODMORNICA",
+   "tr": [
+    "Plovi ispod vode"
+   ],
+   "k": "Prevoz"
+  },
+  {
+   "r": "RAKETA",
+   "tr": [
+    "Leti u svemir"
+   ],
+   "k": "Prevoz"
+  },
+  {
+   "r": "ŠKOLA",
+   "tr": [
+    "Tu učimo"
+   ],
+   "k": "Mesta"
+  },
+  {
+   "r": "BOLNICA",
+   "tr": [
+    "Tu se leče bolesni"
+   ],
+   "k": "Mesta"
+  },
+  {
+   "r": "APOTEKA",
+   "tr": [
+    "Tu kupujemo lekove"
+   ],
+   "k": "Mesta"
+  },
+  {
+   "r": "PEKARA",
+   "tr": [
+    "Tu kupujemo hleb i burek"
+   ],
+   "k": "Mesta"
+  },
+  {
+   "r": "BIOSKOP",
+   "tr": [
+    "Tu gledamo filmove na velikom platnu"
+   ],
+   "k": "Mesta"
+  },
+  {
+   "r": "STADION",
+   "tr": [
+    "Tu se igraju utakmice"
+   ],
+   "k": "Mesta"
+  },
+  {
+   "r": "PLAŽA",
+   "tr": [
+    "Pesak i more"
+   ],
+   "k": "Mesta"
+  },
+  {
+   "r": "AERODROM",
+   "tr": [
+    "Odavde poleću avioni"
+   ],
+   "k": "Mesta"
+  },
+  {
+   "r": "BIBLIOTEKA",
+   "tr": [
+    "Tu pozajmljujemo knjige"
+   ],
+   "k": "Mesta"
+  },
+  {
+   "r": "KAFANA",
+   "tr": [
+    "Tu se pije, jede i peva uz muziku"
+   ],
+   "k": "Mesta"
+  },
+  {
+   "r": "PIJACA",
+   "tr": [
+    "Tu kupujemo voće i povrće od seljaka"
+   ],
+   "k": "Mesta"
+  },
+  {
+   "r": "POŠTA",
+   "tr": [
+    "Tu šaljemo pisma i pakete"
+   ],
+   "k": "Mesta"
+  },
+  {
+   "r": "CRKVA",
+   "tr": [
+    "Ima zvonik i krst"
+   ],
+   "k": "Mesta"
+  },
+  {
+   "r": "MOST",
+   "tr": [
+    "Prelazi se preko reke"
+   ],
+   "k": "Mesta"
+  },
+  {
+   "r": "SUNCE",
+   "tr": [
+    "Greje nas danju"
+   ],
+   "k": "Priroda"
+  },
+  {
+   "r": "MESEC",
+   "tr": [
+    "Sija noću na nebu"
+   ],
+   "k": "Priroda"
+  },
+  {
+   "r": "ZVEZDA",
+   "tr": [
+    "Svetluca na noćnom nebu"
+   ],
+   "k": "Priroda"
+  },
+  {
+   "r": "DUGA",
+   "tr": [
+    "Šarena je posle kiše"
+   ],
+   "k": "Priroda"
+  },
+  {
+   "r": "OBLAK",
+   "tr": [
+    "Beo je i plovi nebom"
+   ],
+   "k": "Priroda"
+  },
+  {
+   "r": "MUNJA",
+   "tr": [
+    "Sevne za vreme oluje"
+   ],
+   "k": "Priroda"
+  },
+  {
+   "r": "GROM",
+   "tr": [
+    "Grmi posle munje"
+   ],
+   "k": "Priroda"
+  },
+  {
+   "r": "VULKAN",
+   "tr": [
+    "Planina iz koje izlazi lava"
+   ],
+   "k": "Priroda"
+  },
+  {
+   "r": "PUSTINJA",
+   "tr": [
+    "Ima mnogo peska i malo vode"
+   ],
+   "k": "Priroda"
+  },
+  {
+   "r": "VODOPAD",
+   "tr": [
+    "Voda pada sa stene"
+   ],
+   "k": "Priroda"
+  },
+  {
+   "r": "OKEAN",
+   "tr": [
+    "Najveća voda na planeti"
+   ],
+   "k": "Priroda"
+  },
+  {
+   "r": "PEĆINA",
+   "tr": [
+    "Rupa u steni gde žive slepi miševi"
+   ],
+   "k": "Priroda"
+  },
+  {
+   "r": "SNEG",
+   "tr": [
+    "Pada zimi, beo je"
+   ],
+   "k": "Priroda"
+  },
+  {
+   "r": "LED",
+   "tr": [
+    "Smrznuta voda"
+   ],
+   "k": "Priroda"
+  },
+  {
+   "r": "MAGLA",
+   "tr": [
+    "Kad je ima, ništa se ne vidi"
+   ],
+   "k": "Priroda"
+  },
+  {
+   "r": "JESEN",
+   "tr": [
+    "Godišnje doba kad opada lišće"
+   ],
+   "k": "Priroda"
+  },
+  {
+   "r": "PROLEĆE",
+   "tr": [
+    "Godišnje doba kad sve cveta"
+   ],
+   "k": "Priroda"
+  },
+  {
+   "r": "RUŽA",
+   "tr": [
+    "Cvet sa trnjem"
+   ],
+   "k": "Priroda"
+  },
+  {
+   "r": "SUNCOKRET",
+   "tr": [
+    "Žuti cvet okrenut ka suncu"
+   ],
+   "k": "Priroda"
+  },
+  {
+   "r": "KAKTUS",
+   "tr": [
+    "Biljka sa bodljama u pustinji"
+   ],
+   "k": "Priroda"
+  },
+  {
+   "r": "HRAST",
+   "tr": [
+    "Jako drvo sa žirom"
+   ],
+   "k": "Priroda"
+  },
+  {
+   "r": "LEKAR",
+   "tr": [
+    "Leči bolesne"
+   ],
+   "k": "Zanimanja"
+  },
+  {
+   "r": "POLICAJAC",
+   "tr": [
+    "Čuva red i mir"
+   ],
+   "k": "Zanimanja"
+  },
+  {
+   "r": "VATROGASAC",
+   "tr": [
+    "Gasi požare"
+   ],
+   "k": "Zanimanja"
+  },
+  {
+   "r": "KUVAR",
+   "tr": [
+    "Sprema hranu u restoranu"
+   ],
+   "k": "Zanimanja"
+  },
+  {
+   "r": "PILOT",
+   "tr": [
+    "Upravlja avionom"
+   ],
+   "k": "Zanimanja"
+  },
+  {
+   "r": "UČITELJ",
+   "tr": [
+    "Uči decu u školi"
+   ],
+   "k": "Zanimanja"
+  },
+  {
+   "r": "FRIZER",
+   "tr": [
+    "Šiša i češlja kosu"
+   ],
+   "k": "Zanimanja"
+  },
+  {
+   "r": "ZUBAR",
+   "tr": [
+    "Popravlja zube"
+   ],
+   "k": "Zanimanja"
+  },
+  {
+   "r": "PEKAR",
+   "tr": [
+    "Ustaje rano i peče hleb"
+   ],
+   "k": "Zanimanja"
+  },
+  {
+   "r": "POŠTAR",
+   "tr": [
+    "Nosi pisma"
+   ],
+   "k": "Zanimanja"
+  },
+  {
+   "r": "KONOBAR",
+   "tr": [
+    "Donosi piće u kafani"
+   ],
+   "k": "Zanimanja"
+  },
+  {
+   "r": "GLUMAC",
+   "tr": [
+    "Igra u filmu ili pozorištu"
+   ],
+   "k": "Zanimanja"
+  },
+  {
+   "r": "PEVAČ",
+   "tr": [
+    "Peva na koncertu"
+   ],
+   "k": "Zanimanja"
+  },
+  {
+   "r": "STOLAR",
+   "tr": [
+    "Pravi nameštaj od drveta"
+   ],
+   "k": "Zanimanja"
+  },
+  {
+   "r": "ASTRONAUT",
+   "tr": [
+    "Leti u svemir"
+   ],
+   "k": "Zanimanja"
+  },
+  {
+   "r": "GITARA",
+   "tr": [
+    "Instrument sa šest žica"
+   ],
+   "k": "Muzika"
+  },
+  {
+   "r": "HARMONIKA",
+   "tr": [
+    "Svira se na svadbama, ima mehove"
+   ],
+   "k": "Muzika"
+  },
+  {
+   "r": "BUBANJ",
+   "tr": [
+    "Udaraljka koja daje ritam"
+   ],
+   "k": "Muzika"
+  },
+  {
+   "r": "TRUBA",
+   "tr": [
+    "Duvački instrument, Guča je poznata po njoj"
+   ],
+   "k": "Muzika"
+  },
+  {
+   "r": "KLAVIR",
+   "tr": [
+    "Ima crne i bele dirke"
+   ],
+   "k": "Muzika"
+  },
+  {
+   "r": "VIOLINA",
+   "tr": [
+    "Svira se gudalom"
+   ],
+   "k": "Muzika"
+  },
+  {
+   "r": "MIKROFON",
+   "tr": [
+    "U njega peva pevač"
+   ],
+   "k": "Muzika"
+  },
+  {
+   "r": "PESMA",
+   "tr": [
+    "Ima strofe i refren"
+   ],
+   "k": "Muzika"
+  },
+  {
+   "r": "BOŽIĆ",
+   "tr": [
+    "Praznik sa jelkom i poklonima"
+   ],
+   "k": "Praznici"
+  },
+  {
+   "r": "JELKA",
+   "tr": [
+    "Kitimo je za Novu godinu"
+   ],
+   "k": "Praznici"
+  },
+  {
+   "r": "VATROMET",
+   "tr": [
+    "Šareni pucnji na nebu u ponoć"
+   ],
+   "k": "Praznici"
+  },
+  {
+   "r": "POKLON",
+   "tr": [
+    "Dobijamo ga za rođendan"
+   ],
+   "k": "Praznici"
+  },
+  {
+   "r": "SVADBA",
+   "tr": [
+    "Slavlje kad se mladenci venčaju"
+   ],
+   "k": "Praznici"
+  },
+  {
+   "r": "SLAVA",
+   "tr": [
+    "Srpski porodični praznik sa kolačem"
+   ],
+   "k": "Praznici"
+  },
+  {
+   "r": "USKRS",
+   "tr": [
+    "Praznik kad se farbaju jaja"
+   ],
+   "k": "Praznici"
+  },
+  {
+   "r": "ROĐENDAN",
+   "tr": [
+    "Slavi se jednom godišnje uz tortu"
+   ],
+   "k": "Praznici"
+  },
+  {
+   "r": "SNEŠKO",
+   "tr": [
+    "Pravi se od snega sa šargarepom umesto nosa"
+   ],
+   "k": "Praznici"
+  },
+  {
+   "r": "SANKE",
+   "tr": [
+    "Njima se spuštamo niz sneg"
+   ],
+   "k": "Praznici"
+  },
+  {
+   "r": "INTERNET",
+   "tr": [
+    "Bez njega nema ni TikToka"
+   ],
+   "k": "Tehnologija"
+  },
+  {
+   "r": "RAČUNAR",
+   "tr": [
+    "Na njemu radiš i igraš igrice"
+   ],
+   "k": "Tehnologija"
+  },
+  {
+   "r": "ROBOT",
+   "tr": [
+    "Mašina koja radi kao čovek"
+   ],
+   "k": "Tehnologija"
+  },
+  {
+   "r": "KAMERA",
+   "tr": [
+    "Njome snimamo video"
+   ],
+   "k": "Tehnologija"
+  },
+  {
+   "r": "BATERIJA",
+   "tr": [
+    "Daje struju telefonu"
+   ],
+   "k": "Tehnologija"
+  },
+  {
+   "r": "LOZINKA",
+   "tr": [
+    "Tajna reč za ulaz u nalog"
+   ],
+   "k": "Tehnologija"
+  },
+  {
+   "r": "PORUKA",
+   "tr": [
+    "Šaljemo je prijateljima na telefonu"
+   ],
+   "k": "Tehnologija"
+  },
+  {
+   "r": "IGRICA",
+   "tr": [
+    "Igra se na računaru ili telefonu"
+   ],
+   "k": "Tehnologija"
+  },
+  {
+   "r": "SATELIT",
+   "tr": [
+    "Kruži oko Zemlje"
+   ],
+   "k": "Tehnologija"
+  },
+  {
+   "r": "DRUGAR",
+   "tr": [
+    "Najbolji prijatelj iz detinjstva"
+   ],
+   "k": "Ljudi"
+  },
+  {
+   "r": "KOMŠIJA",
+   "tr": [
+    "Živi u stanu do tebe"
+   ],
+   "k": "Ljudi"
+  },
+  {
+   "r": "BABA",
+   "tr": [
+    "Majka od mame ili tate"
+   ],
+   "k": "Ljudi"
+  },
+  {
+   "r": "DEDA",
+   "tr": [
+    "Otac od mame ili tate"
+   ],
+   "k": "Ljudi"
+  },
+  {
+   "r": "BLIZANCI",
+   "tr": [
+    "Braća rođena isti dan"
+   ],
+   "k": "Ljudi"
+  },
+  {
+   "r": "KUMA",
+   "tr": [
+    "Bitna osoba na krštenju i venčanju"
+   ],
+   "k": "Ljudi"
+  },
+  {
+   "r": "MLADOŽENJA",
+   "tr": [
+    "Ženi se na svadbi"
+   ],
+   "k": "Ljudi"
+  },
+  {
+   "r": "SRCE",
+   "tr": [
+    "Kuca u grudima"
+   ],
+   "k": "Telo"
+  },
+  {
+   "r": "MOZAK",
+   "tr": [
+    "Njime razmišljamo"
+   ],
+   "k": "Telo"
+  },
+  {
+   "r": "ZUBI",
+   "tr": [
+    "Peremo ih dva puta dnevno"
+   ],
+   "k": "Telo"
+  },
+  {
+   "r": "KOSA",
+   "tr": [
+    "Raste na glavi, šišamo je"
+   ],
+   "k": "Telo"
+  },
+  {
+   "r": "LAKAT",
+   "tr": [
+    "Zglob na sredini ruke"
+   ],
+   "k": "Telo"
+  },
+  {
+   "r": "KOLENO",
+   "tr": [
+    "Zglob na sredini noge"
+   ],
+   "k": "Telo"
+  },
+  {
+   "r": "OBRVE",
+   "tr": [
+    "Dlake iznad očiju"
+   ],
+   "k": "Telo"
+  },
+  {
+   "r": "TREPAVICE",
+   "tr": [
+    "Dlačice na kapcima"
+   ],
+   "k": "Telo"
+  },
+  {
+   "r": "PALAC",
+   "tr": [
+    "Najdeblji prst na ruci"
+   ],
+   "k": "Telo"
+  },
+  {
+   "r": "KNJIGA",
+   "tr": [
+    "Ima korice i stranice"
+   ],
+   "k": "Škola"
+  },
+  {
+   "r": "SVESKA",
+   "tr": [
+    "U nju pišemo domaći"
+   ],
+   "k": "Škola"
+  },
+  {
+   "r": "TABLA",
+   "tr": [
+    "Na njoj nastavnik piše kredom"
+   ],
+   "k": "Škola"
+  },
+  {
+   "r": "LENJIR",
+   "tr": [
+    "Njime crtamo prave linije"
+   ],
+   "k": "Škola"
+  },
+  {
+   "r": "ODMOR",
+   "tr": [
+    "Pauza između časova"
+   ],
+   "k": "Škola"
+  },
+  {
+   "r": "PETICA",
+   "tr": [
+    "Najbolja ocena u školi"
+   ],
+   "k": "Škola"
+  },
+  {
+   "r": "JEDINICA",
+   "tr": [
+    "Najgora ocena u školi"
+   ],
+   "k": "Škola"
+  },
+  {
+   "r": "ZADATAK",
+   "tr": [
+    "Rešava se u matematici"
+   ],
+   "k": "Škola"
+  },
+  {
+   "r": "KALENDAR",
+   "tr": [
+    "Pokazuje dane i mesece"
+   ],
+   "k": "Razno"
+  },
+  {
+   "r": "MAPA",
+   "tr": [
+    "Pokazuje put i gradove"
+   ],
+   "k": "Razno"
+  },
+  {
+   "r": "KOFER",
+   "tr": [
+    "Nosimo ga na putovanje"
+   ],
+   "k": "Razno"
+  },
+  {
+   "r": "BALON",
+   "tr": [
+    "Naduvava se za rođendan"
+   ],
+   "k": "Razno"
+  },
+  {
+   "r": "ZMAJ",
+   "tr": [
+    "Leti na vetru na kanapu"
+   ],
+   "k": "Razno"
+  },
+  {
+   "r": "LUTKA",
+   "tr": [
+    "Igračka koja liči na čoveka"
+   ],
+   "k": "Razno"
+  },
+  {
+   "r": "LOPTA",
+   "tr": [
+    "Okrugla je i šutira se"
+   ],
+   "k": "Razno"
+  },
+  {
+   "r": "SLAGALICA",
+   "tr": [
+    "Slaže se od mnogo delića"
+   ],
+   "k": "Razno"
+  },
+  {
+   "r": "TAJNA",
+   "tr": [
+    "Ne sme se nikome reći"
+   ],
+   "k": "Razno"
+  },
+  {
+   "r": "SREĆA",
+   "tr": [
+    "Želimo je jedni drugima za Novu godinu"
+   ],
+   "k": "Razno"
+  },
+  {
+   "r": "OSMEH",
+   "tr": [
+    "Pojavi se na licu kad si srećan"
+   ],
+   "k": "Razno"
+  },
+  {
+   "r": "SAN",
+   "tr": [
+    "Ono što vidimo kad spavamo"
+   ],
+   "k": "Razno"
+  },
+  {
+   "r": "VIC",
+   "tr": [
+    "Priča posle koje se smejemo"
+   ],
+   "k": "Razno"
+  }
+ ]
+}

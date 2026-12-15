@@ -1,6 +1,7 @@
 // Pretvaranje teksta u govor (mp3).
 //   edge  – besplatan Microsoft Edge glas (bez naloga)
 //   azure – zvanični Azure Speech (ključ u podešavanjima)
+//   elevenlabs – tvoj sopstveni (klonirani) glas sa ElevenLabs-a (ključ i ID glasa u podešavanjima)
 //   bez   – bez zvuka
 import { MsEdgeTTS, OUTPUT_FORMAT } from 'msedge-tts';
 
@@ -76,10 +77,34 @@ async function azureGovor(tekst, config) {
   return Buffer.from(await odgovor.arrayBuffer());
 }
 
+async function elevenGovor(tekst, config) {
+  if (!config.elevenKljuc || !config.elevenGlas) throw new Error('ELEVENLABS_KLJUC ili ELEVENLABS_GLAS nije upisan u podesavanja.env');
+  const url = `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(config.elevenGlas)}?output_format=mp3_44100_64`;
+  const odgovor = await fetch(url, {
+    method: 'POST',
+    headers: { 'xi-api-key': config.elevenKljuc, 'Content-Type': 'application/json', Accept: 'audio/mpeg' },
+    // ElevenLabs čita latinicu (bez prebacivanja u ćirilicu)
+    body: JSON.stringify({
+      text: String(tekst),
+      model_id: config.elevenModel || 'eleven_multilingual_v2',
+      voice_settings: { stability: 0.5, similarity_boost: 0.8 },
+    }),
+    signal: AbortSignal.timeout(25000),
+  });
+  if (!odgovor.ok) {
+    const opis = odgovor.status === 401 ? 'pogrešan ELEVENLABS_KLJUC'
+      : odgovor.status === 404 ? 'pogrešan ELEVENLABS_GLAS (ID glasa)'
+        : odgovor.status === 402 || odgovor.status === 429 ? 'potrošeni krediti ili previše zahteva'
+          : `greška ${odgovor.status}`;
+    throw new Error(`ElevenLabs: ${opis}`);
+  }
+  return Buffer.from(await odgovor.arrayBuffer());
+}
+
 export class Glas {
   constructor(config) {
     this.config = config;
-    this.nacin = ['edge', 'azure', 'bez'].includes(config.glas) ? config.glas : 'edge';
+    this.nacin = ['edge', 'azure', 'elevenlabs', 'bez'].includes(config.glas) ? config.glas : 'edge';
     this.kes = new Map();
     this.uToku = new Map();
     this.uzastopneGreske = 0;
@@ -104,6 +129,17 @@ export class Glas {
       let audio;
       if (this.nacin === 'azure') {
         audio = await azureGovor(tekst, this.config);
+      } else if (this.nacin === 'elevenlabs') {
+        try {
+          audio = await elevenGovor(tekst, this.config);
+          if (!audio || audio.length < 500) throw new Error('prazan zvuk');
+        } catch (e) {
+          // rezerva: ako tvoj glas ne radi (npr. potrošeni krediti), live ide dalje sa Edge glasom
+          console.error(`[GLAS] ${e?.message || e} – ovaj put koristim besplatan Edge glas.`);
+          this.poslednjaGreska = e?.message || String(e);
+          audio = await edgeGovor(tekst, this.config);
+          if (audio && audio.length >= 500) return audio; // rezervni glas se ne pamti – sledeći put se opet proba tvoj glas
+        }
       } else {
         try {
           audio = await edgeGovor(tekst, this.config);
@@ -133,7 +169,37 @@ export class Glas {
   }
 }
 
-/** Procena trajanja mp3 (48 kbit/s) u sekundama. */
+// MPEG audio tabele (Layer III)
+const BITRATE_V1 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320];
+const BITRATE_V2 = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160];
+const FREKVENCIJE = { 3: [44100, 48000, 32000], 2: [22050, 24000, 16000], 0: [11025, 12000, 8000] };
+
+/** Trajanje mp3 u sekundama: broji mp3 okvire (radi za Edge, Azure i ElevenLabs). */
 export function trajanjeMp3(buffer) {
-  return buffer ? (buffer.length * 8) / 48000 : 0;
+  if (!buffer || !buffer.length) return 0;
+  let i = 0;
+  // ID3 oznaka na početku
+  if (buffer.length > 10 && buffer.toString('latin1', 0, 3) === 'ID3') {
+    i = 10 + ((buffer[6] & 0x7f) << 21 | (buffer[7] & 0x7f) << 14 | (buffer[8] & 0x7f) << 7 | (buffer[9] & 0x7f));
+  }
+  let sekundi = 0;
+  let okvira = 0;
+  while (i + 4 <= buffer.length) {
+    if (buffer[i] !== 0xff || (buffer[i + 1] & 0xe0) !== 0xe0) { i += 1; continue; }
+    const verzija = (buffer[i + 1] >> 3) & 3; // 3 = MPEG1, 2 = MPEG2, 0 = MPEG2.5
+    const sloj = (buffer[i + 1] >> 1) & 3; // 1 = Layer III
+    const bIndeks = (buffer[i + 2] >> 4) & 15;
+    const fIndeks = (buffer[i + 2] >> 2) & 3;
+    const dopuna = (buffer[i + 2] >> 1) & 1;
+    if (verzija === 1 || sloj !== 1 || bIndeks === 0 || bIndeks === 15 || fIndeks === 3) { i += 1; continue; }
+    const bitrate = (verzija === 3 ? BITRATE_V1 : BITRATE_V2)[bIndeks] * 1000;
+    const frekv = FREKVENCIJE[verzija][fIndeks];
+    const uzoraka = verzija === 3 ? 1152 : 576;
+    const duzina = Math.floor(((uzoraka / 8) * bitrate) / frekv) + dopuna;
+    if (duzina < 4) { i += 1; continue; }
+    sekundi += uzoraka / frekv;
+    okvira += 1;
+    i += duzina;
+  }
+  return okvira > 0 ? sekundi : (buffer.length * 8) / 48000;
 }

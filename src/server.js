@@ -7,6 +7,8 @@ import { WebSocketServer } from 'ws';
 import { config, KOREN, PODESIVO, PREKIDACI, promeniPodesavanja, promeniTikTokIme, promeniPrekidac } from './config.js';
 import { Razgovor } from './razgovor.js';
 import { BankaPitanja } from './pitanja.js';
+import { BankaIgara } from './igre.js';
+import { TIM } from './timovi.js';
 import { TabelaNedelje } from './nedelja.js';
 import { Izvestaj } from './izvestaj.js';
 import { Igra } from './igra.js';
@@ -36,11 +38,20 @@ if (banka.greske.length) {
   banka.greske.slice(0, 10).forEach((g) => console.warn('   ', g));
 }
 
-const igra = new Igra({ config, banka });
+const igre = new BankaIgara({ folder: path.join(KOREN, 'igre') });
+if (igre.greske.length) console.warn(`[IGRE] ${igre.greske.length} neispravnih reči/država je preskočeno.`);
+const igra = new Igra({ config, banka, igre });
 const glas = new Glas(config);
 const tiktok = new TikTok(config.tiktokKorisnik);
 const nedelja = new TabelaNedelje({ fajl: path.join(KOREN, 'podaci', 'nedelja.json') });
-const razgovor = new Razgovor({ config, nedelja });
+const razgovor = new Razgovor({
+  config,
+  nedelja,
+  kontekst: () => {
+    const st = igra.stanje();
+    return { faza: st.faza, pauzirano: st.pauzirano, tabela: st.tabelaUkupno, timovi: st.timovi, vlasnik: config.tiktokKorisnik };
+  },
+});
 // poeni se upisuju u tabelu nedelje na svakih 15 s i na kraju svake runde
 setInterval(() => { if (nedelja.azuriraj(igra.igraci)) javiStanje(); }, 15_000).unref();
 // komentar: prvo igra (odgovor A/B/C), a ako nije odgovor – Sova možda reaguje
@@ -127,7 +138,10 @@ function paketStanja() {
     // podešavanja koja kontrolna tabla može da menja uživo
     podesivo: Object.fromEntries(Object.entries(PODESIVO).map(([k, d]) => [k, { ...d, vrednost: config[k] }])),
     // tačan odgovor za kontrolnu tablu (ekran ga ne prikazuje dok se ne otkrije)
-    kontrola: { tacan: igra.trenutno && igra.faza !== 'cekanje' ? igra.trenutno.tacan : null },
+    kontrola: {
+      tacan: igra.trenutno && igra.faza !== 'cekanje' ? igra.trenutno.tacan ?? null : null,
+      odgovor: igra.trenutno && igra.faza !== 'cekanje' ? igra.trenutno.odgovor || null : null,
+    },
   };
 }
 
@@ -271,21 +285,23 @@ async function obradiRed() {
   }
 }
 
-// Sova ćaska (pozdravi, reakcije) samo kad je potpuno slobodna i igra nije u ključnom trenutku
-function sovaJeSlobodna() {
-  if (radi || red.length || zadrzanoDo || govoriDo > Date.now() - 800) return false;
+// Sova ćaska (pozdravi, reakcije, vicevi…) samo kad je potpuno slobodna i igra nije u ključnom
+// trenutku. Vraća koliko ms sme da priča (0 = ne sme), da rečenica ne bi bila prekinuta novim pitanjem.
+function slobodnoZaPricu() {
+  if (jaPricam || radi || red.length || zadrzanoDo || govoriDo > Date.now() - 800) return 0;
   const st = igra.stanje();
-  if (st.pauzirano) return true;
+  if (st.pauzirano || st.faza === 'cekanje') return Infinity;
   // ne priča u poslednjih 6 s pitanja ni dok se otkriva rezultat
-  if (st.faza === 'pitanje' && st.preostaloMs < 6000) return false;
-  if (st.faza === 'rezultat' && st.trajanjeMs - st.preostaloMs < 1500) return false;
-  return true;
+  if (st.faza === 'rezultat' && st.trajanjeMs - st.preostaloMs < 1500) return 0;
+  const rezerva = st.faza === 'pitanje' ? 6000 : 1500;
+  return Math.max(0, st.preostaloMs - rezerva);
 }
 setInterval(() => {
-  if (!sovaJeSlobodna()) return;
-  const tekst = razgovor.sledece();
+  const slobodno = slobodnoZaPricu();
+  if (slobodno < 2500) return;
+  const tekst = razgovor.sledece(slobodno);
   if (tekst) dodajGovor(tekst, 'nizak');
-}, 1500).unref();
+}, 1000).unref();
 
 // zahvalnice na poklonima se skupljaju par sekundi pa se izgovore zajedno
 let pokloniZaZahvalnicu = [];
@@ -322,6 +338,7 @@ igra.on('govor', ({ tekst, prioritet, prekini, kreni }) => dodajGovor(tekst, pri
 // glas za sledeće pitanje se pravi unapred (ide u keš), pa kasnije kreće bez čekanja
 igra.on('pripremi', (tekst) => { glas.izgovori(tekst).catch(() => {}); });
 igra.on('obavestenje', (o) => svima({ tip: 'obavestenje', obavestenje: o }));
+igra.on('tim', ({ ime, tim }) => razgovor.uTim(ime, TIM[tim]?.ime || tim));
 igra.on('poklon', ({ ime, poklon, coins }) => zakaziZahvalnicu(ime, poklon, coins));
 igra.on('krajRunde', ({ runda, tabela, pobednik }) => {
   nedelja.azuriraj(igra.igraci);
@@ -455,6 +472,7 @@ server.listen(config.port, '127.0.0.1', () => {
   console.log(`  Kontrolna tabla:  ${adresa}/kontrola.html`);
   console.log(`  Ekran za OBS:     ${adresa}/ekran.html`);
   console.log(`  Pitanja:          ${banka.ukupno} (još neiskorišćenih: ${banka.preostalo})`);
+  console.log(`  Igre:             ${igre.brojReci} reči i ${igre.brojDrzava} država (svako ${config.igraNaSvakih}. pitanje)`);
   console.log(`  Glas:             ${glas.nacin}${glas.nacin === 'edge' ? ' (besplatan Edge glas)' : ''}`);
   console.log(`  TikTok:           ${config.tiktokKorisnik ? '@' + config.tiktokKorisnik : 'nije upisan – radi samo probni režim'}`);
   console.log(`  Podešavanja:      ${config.putanjaPodesavanja}`);

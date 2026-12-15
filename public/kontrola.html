@@ -104,7 +104,7 @@
     <section>
       <h2>💬 Sova i automatika</h2>
       <div id="prekidaci" class="prekidaci"></div>
-      <div class="pomoc">Sova priča samo kad je slobodna (nikad ne prekida pitanje), najviše jednom na ~17 sekundi, i ne izgovara psovke.</div>
+      <div class="pomoc">Sova priča samo kad je slobodna (nikad ne prekida pitanje): pozdravlja, odgovara na komentare, priča viceve i zanimljivosti, pita publiku. Ne izgovara psovke i ne ponavlja iste rečenice.</div>
     </section>
 
     <section>
@@ -142,7 +142,10 @@
         <input id="tIme" placeholder="ime (npr. Sara)" style="width:160px">
         <input id="tTekst" placeholder="komentar (npr. B)" style="width:150px">
         <button id="dKomentar">💬 Pošalji komentar</button>
+        <button id="dPogodi" title="probni igrač napiše tačnu reč/državu">🎯 Pogodi reč</button>
+        <button id="dTim" title="probni igrač napiše ime zemlje">🏳️ Uđi u tim</button>
       </div>
+      <div class="pomoc">Probaj i komentare: „ko si ti“, „ispričaj vic“, „pozdrav za Marka“, „odakle si“, „dosadno je“…</div>
       <div class="red">
         <select id="tPoklon">
           <option value="Ruža|1">🌹 Ruža (1 coin)</option>
@@ -163,6 +166,11 @@
       <h2>Pregled ekrana (bez zvuka)</h2>
       <div class="pregled"><iframe src="ekran.html?zvuk=0" title="pregled"></iframe></div>
       <div class="pomoc">Za OBS koristi adresu <code id="adresa"></code> (veličina 1080 × 1920).</div>
+    </section>
+    <section>
+      <h2>🏳️ Timovi</h2>
+      <table id="timovi"><tr><td>Još niko nije u timu</td><td></td></tr></table>
+      <div class="pomoc">Gledalac napiše ime svoje zemlje (Srbija, BiH, Hrvatska, Crna Gora, Makedonija, Slovenija, Dijaspora) i igra za taj tim.</div>
     </section>
     <section>
       <h2>Tabela (ukupno)</h2>
@@ -231,6 +239,13 @@
     komanda('testPoklon', { ime: $('tIme').value, poklon, coins: Number(coins) });
   });
 
+  $('dPogodi').addEventListener('click', () => {
+    const o = stanje?.kontrola?.odgovor;
+    if (o) komanda('testKomentar', { ime: $('tIme').value, tekst: o.toLowerCase() });
+    else alert('Trenutno nije pitanje „Pogodi reč“ ni „Pogodi državu“.');
+  });
+  const TIMOVI_PROBA = ['Srbija', 'BiH', 'Hrvatska', 'Crna Gora', 'Makedonija', 'Slovenija', 'Dijaspora'];
+  $('dTim').addEventListener('click', () => komanda('testKomentar', { ime: $('tIme').value, tekst: TIMOVI_PROBA[Math.floor(Math.random() * TIMOVI_PROBA.length)] }));
   $('dUlazak').addEventListener('click', () => komanda('testUlazak', { ime: $('tIme').value }));
 
   // ---- podešavanja uživo
@@ -272,7 +287,7 @@
     $('sTikTok').textContent = tik;
     $('sTikTok').className = tik.startsWith('povezano') ? 'ok' : tik.includes('isključeno') ? 'zuto' : 'lose';
     $('sGledaoci').textContent = sv.gledaoci || '–';
-    $('sGlas').textContent = sv.glas === 'edge' ? 'Edge (besplatan)' : sv.glas === 'azure' ? 'Azure' : 'isključen';
+    $('sGlas').textContent = sv.glas === 'edge' ? 'Edge (besplatan)' : sv.glas === 'azure' ? 'Azure' : sv.glas === 'elevenlabs' ? 'Tvoj glas (ElevenLabs)' : 'isključen';
     $('sGlas').className = sv.glasGreska ? 'lose' : 'ok';
     if (sv.glasGreska) $('sGlas').textContent += ` – greška: ${sv.glasGreska}`;
     $('sFaza').textContent = (s.pauzirano ? '⏸ PAUZA · ' : '') + (FAZE[s.faza] || s.faza) + (s.faza !== 'cekanje' ? ` · runda ${s.runda}, pitanje ${s.pitanjeURundi}/${s.pitanjaPoRundi}` : '');
@@ -286,7 +301,13 @@
     $('dJaPricam').className = `velik ${s.jaPricam ? 'crveno' : ''}`;
 
     const q = s.pitanje;
-    if (q) {
+    if (q && q.vrsta && q.vrsta !== 'abc') {
+      $('trenutno').innerHTML = `<b>${q.vrsta === 'drzava' ? '🌍 Pogodi državu' : '🔤 Pogodi reč'}</b> · ${esc(q.kategorija)}<br>`
+        + `Odgovor: <span class="tacan">${esc(m.kontrola?.odgovor || '')}</span><br>`
+        + `Na ekranu: <code>${esc(q.maska)}</code><br>`
+        + q.tragovi.map((t, i) => `Trag ${i + 1}: ${esc(t)}`).join('<br>')
+        + `<br><small>Pokušaja: ${q.ukupnoOdgovora} · pogodilo: ${q.brojTacnih}</small>`;
+    } else if (q) {
       const tacan = m.kontrola?.tacan;
       $('trenutno').innerHTML = `<b>${esc(q.tekst)}</b><br>` + q.opcije.map((o, i) =>
         `<span class="${i === tacan ? 'tacan' : ''}">${SLOVA[i]}) ${esc(o)} ${i === tacan ? '✔' : ''} · ${q.brojOdgovora[i]} odg.</span>`).join('<br>')
@@ -304,6 +325,10 @@
       ? ned.map((r, i) => `<tr><td>${i + 1}. ${esc(r.ime)}</td><td>${r.poeni}</td></tr>`).join('')
       : '<tr><td>Još nema poena ove nedelje</td><td></td></tr>';
 
+    const tim = s.timovi || [];
+    $('timovi').innerHTML = tim.length
+      ? tim.map((r, i) => `<tr><td>${i + 1}. ${esc(r.ime)} <small>(${r.clanova} igrača)</small></td><td>${r.ukupno}</td></tr>`).join('')
+      : `<tr><td>${s.timovi ? 'Još niko nije u timu' : 'Timovi su isključeni'}</td><td></td></tr>`;
     const t = s.tabelaUkupno || s.tabela;
     $('tabela').innerHTML = t.length
       ? t.map((r, i) => `<tr><td>${i + 1}. ${esc(r.ime)}</td><td>${r.poeni}</td></tr>`).join('')

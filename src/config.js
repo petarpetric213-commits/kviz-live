@@ -53,6 +53,9 @@ export const PODESIVO = {
   poeniZaPrvog:        { env: 'POENI_ZA_PRVOG', podr: 50, min: 1, max: 100000, grupa: 'Poeni za odgovor', opis: 'Poeni za prvi tačan odgovor' },
   poeniKorak:          { env: 'POENI_KORAK', podr: 5, min: 0, max: 100000, grupa: 'Poeni za odgovor', opis: 'Za koliko manje dobija svaki sledeći' },
   poeniMinimum:        { env: 'POENI_MINIMUM', podr: 5, min: 0, max: 100000, grupa: 'Poeni za odgovor', opis: 'Najmanje poena za tačan odgovor' },
+  igraNaSvakih:        { env: 'IGRA_NA_SVAKIH', podr: 3, min: 0, max: 20, grupa: 'Igre', opis: 'Svako koje pitanje je Pogodi reč / državu (0 = bez igara)' },
+  vremeZaRec:          { env: 'VREME_ZA_REC', podr: 35, min: 10, max: 180, grupa: 'Igre', opis: 'Vreme za pogađanje reči i države (sekundi)' },
+  vremePosleTacnog:    { env: 'VREME_POSLE_TACNOG', podr: 8, min: 3, max: 60, grupa: 'Igre', opis: 'Posle prvog pogotka ostali imaju još (sekundi)' },
   ciljCoina:           { env: 'CILJ_COINA', podr: 500, min: 0, max: 1000000, grupa: 'Pokloni', opis: 'Zajednički cilj u coinima – samo slavlje na ekranu, bez poena (0 = isključeno)' },
 };
 
@@ -90,6 +93,9 @@ export const config = {
   glasVisina: tekst('GLAS_VISINA', '-4%'),
   azureKljuc: tekst('AZURE_KLJUC', ''),
   azureRegion: tekst('AZURE_REGION', 'westeurope'),
+  elevenKljuc: tekst('ELEVENLABS_KLJUC', ''),
+  elevenGlas: tekst('ELEVENLABS_GLAS', ''),
+  elevenModel: tekst('ELEVENLABS_MODEL', 'eleven_multilingual_v2'),
 
   port: broj('PORT', 3000, { min: 1, max: 65535 }),
   zahvaljujNaPoklonima: daNe('ZAHVALJUJ_NA_POKLONIMA', true),
@@ -97,6 +103,7 @@ export const config = {
   reagujNaKomentare: daNe('REAGUJ_NA_KOMENTARE', true),
   glasanjeZaOblast: daNe('GLASANJE_ZA_OBLAST', true),
   samKreni: daNe('SAM_KRENI', true),
+  timovi: daNe('TIMOVI', true),
 };
 
 if (Object.keys(nadogradjeno).length) upisiRedove(nadogradjeno);
@@ -124,6 +131,7 @@ export const PREKIDACI = {
   pozdravljajNove: { env: 'POZDRAVLJAJ_NOVE', opis: 'Pozdravljaj nove', pomoc: 'kad neko uđe na live' },
   reagujNaKomentare: { env: 'REAGUJ_NA_KOMENTARE', opis: 'Reaguj na komentare', pomoc: 'ćao, bravo, kako se igra…' },
   samKreni: { env: 'SAM_KRENI', opis: 'Sam kreni kad upališ live', pomoc: 'kviz kreće ~20 s posle početka live-a, a staje kad se live završi' },
+  timovi: { env: 'TIMOVI', opis: 'Timovi po zemljama', pomoc: 'gledalac napiše Srbija, BiH, Hrvatska… i igra za tu zemlju' },
   glasanjeZaOblast: { env: 'GLASANJE_ZA_OBLAST', opis: 'Glasanje za oblast', pomoc: 'posle runde ljudi pišu 1, 2 ili 3' },
 };
 
