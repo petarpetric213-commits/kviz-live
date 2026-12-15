@@ -60,7 +60,12 @@ Samo TikTok ime, glas i Azure ključ menjaš u ovom fajlu. (Stari redovi `TAPKAN
 
 ## 3a. Novo u ovoj verziji (ukratko)
 
-**🆕 Tapkanje (najnovije):**
+**🆕 Režim domaćina (najnovije) – ti vodiš, Sova pomaže:**
+- **🎤 Slušaj moj mikrofon** (kontrolna tabla na računaru, sekcija „🎙️ Režim domaćina“): čim progovoriš, **Sova se utiša**, ne ćaska, a zahvalnice sačeka dok ne završiš rečenicu. Kad ućutiš 1,5 s, Sova je opet normalna. Pregledač će pitati za mikrofon – klikni **Dozvoli**. Ako se Sova utišava i kad ćutiš (mikrofon čuje Sovu iz zvučnika), pomeri **Osetljivost** ulevo ili koristi slušalice. Radi samo na računaru, ne na telefonu.
+- **💡 Šta da kažeš sad**: tabla ti stalno pokazuje predloge za taj trenutak (pročitaj pitanje, čestitaj ko je prvi pogodio, proglasi pobednika runde, zahvali podržavaocu, traži tapkanje…).
+- Prekidač **„Režim domaćina (ti vodiš)“** (u „Sova i automatika“): Sova čita samo pitanja i rezultate i zahvaljuje – bez viceva, anketa i pozdrava. To ostaje tebi. TikTok mnogo više voli živog domaćina.
+
+**🆕 Tapkanje:**
 - **👆 20 tapkanja = 1 poen** (`TAPKANJA_ZA_POEN`), najviše **25 poena po rundi** po igraču (`TAPKANJE_POENA_PO_RUNDI`), da ne pobedi onaj ko samo tapka nego ko zna. Važi samo dok kviz traje.
 - **👆 Tapkajte za sve** (`TAPKANJE_ZA_SVE=5000`): roze traka na vrhu ekrana se puni. Kad publika zajedno istapka 5.000 puta, **sledeće pitanje je DUPLO za sve** – konfete, Sova poludi i najavi. Sve se menja uživo u podešavanjima, grupa **„Tapkanje“** (0 = isključeno).
 - ⚠ Nagrada za tapkanje je malo rizičnija po pravilima TikTok-a nego „samo tačni odgovori“. Ako dobiješ upozorenje zbog toga, stavi `TAPKANJA_ZA_POEN=0`.

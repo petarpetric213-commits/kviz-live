@@ -63,6 +63,11 @@
   - duel 1 na 1 posle runde (publika navija pišući 1/2);
   - oznake za klipove (podaci/klipovi), moderacija i komande moderatora;
   - tabla zvukova, veliko finale (FINALE_DAN), ime domaćina na ekranu.
+- **Tapkanje (commit a7efbac):** 20 tapkanja = 1 poen (granica 25 po rundi) i „tapkajte za sve“ (5000 → duplo pitanje za sve).
+- **Režim domaćina:**
+  - kontrola sluša mikrofon (domacinGlas): Sova se utiša na ekranu, ne ćaska, zahvalnice čekaju;
+  - podsetnici „Šta da kažeš sad“;
+  - prekidač REZIM_DOMACINA gasi ćaskanje Sove.
 
 ## Otvorene stvari
 - Korisnik treba na svom računaru da proba:

@@ -138,6 +138,7 @@ export const config = {
   // mesano (A/B/C sa igrom na svakih IGRA_NA_SVAKIH pitanja)
   runde: tekst('RUNDE', 'abc,reci,zabava'),
   bezobraznaSova: daNe('BEZOBRAZNA_SOVA', false),
+  rezimDomacina: daNe('REZIM_DOMACINA', false),
 };
 
 if (Object.keys(nadogradjeno).length) upisiRedove(nadogradjeno);
@@ -209,6 +210,7 @@ export const PREKIDACI = {
   muzika: { env: 'MUZIKA', opis: 'Muzika u pozadini', pomoc: 'tiho, ispod Sove (pesme iz foldera „muzika“ ili YouTube link) – pazi na autorska prava!' },
   zahvaljujNaPracenju: { env: 'ZAHVALJUJ_NA_PRACENJU', opis: 'Hvala za praćenje', pomoc: 'Sova zahvali kad neko zaprati (više ljudi odjednom u jednoj rečenici)' },
   zivahanGlas: { env: 'GLAS_ZIVAHNO', opis: 'Živahan glas', pomoc: 'Sova menja ton: uzvici glasnije i brže, pitanja podignuto – manje monotono' },
+  rezimDomacina: { env: 'REZIM_DOMACINA', opis: 'Režim domaćina (ti vodiš)', pomoc: 'Sova čita samo pitanja i rezultate i zahvaljuje – bez ćaskanja, viceva i pozdrava; ostalo pričaš ti' },
   bezobraznaSova: { env: 'BEZOBRAZNA_SOVA', opis: 'Šaljiva (bezobrazna) Sova', pomoc: 'blage šale tipa „ajde bre“, „majke mi“, „do đavola“ – bez pravih psovki' },
   glasanjeZaOblast: { env: 'GLASANJE_ZA_OBLAST', opis: 'Glasanje za oblast', pomoc: 'posle runde ljudi pišu 1, 2 ili 3' },
 };

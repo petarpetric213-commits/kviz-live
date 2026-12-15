@@ -156,6 +156,24 @@
     </section>
 
     <section>
+      <h2>🎙️ Režim domaćina – ti vodiš, Sova pomaže</h2>
+      <div class="red">
+        <button class="velik" id="dMik">🎤 Slušaj moj mikrofon</button>
+        <span id="mikStanje" class="pomoc">isključeno</span>
+      </div>
+      <div class="red" id="mikRed" style="display:none">
+        <div style="flex:1;min-width:160px;height:14px;background:#1f2a24;border-radius:7px;overflow:hidden;position:relative">
+          <i id="mikNivo" style="display:block;height:100%;width:0;background:#7dff9b;transition:width .06s"></i>
+          <i id="mikPragCrta" style="position:absolute;top:0;bottom:0;width:3px;background:#ffe27a"></i>
+        </div>
+        <label class="pomoc">Osetljivost <input type="range" id="mikPrag" min="20" max="60" value="40" style="width:130px;vertical-align:middle"></label>
+      </div>
+      <div class="pomoc">Dok pričaš u mikrofon, <b>Sova se utiša</b>, ne ćaska i sačeka sa zahvalnicama dok ne završiš. Ako se Sova utišava i kad ćutiš (čuje Sovu iz zvučnika), pomeri <b>Osetljivost</b> ulevo ili koristi slušalice. Radi samo na računaru (ne na telefonu). Prekidač <b>„Režim domaćina“</b> (u „Sova i automatika“) potpuno gasi ćaskanje Sove – ona onda čita samo pitanja i rezultate.</div>
+      <h2 style="margin-top:14px">💡 Šta da kažeš sad</h2>
+      <div id="podsetnici" class="pitanje">–</div>
+    </section>
+
+    <section>
       <h2>🎬 Scena</h2>
       <div class="dugmad">
         <button class="velik" id="dUskoro">⏳ Počinjemo uskoro</button>
@@ -395,6 +413,88 @@
     komanda('moderacija', p); $('modPoruka').textContent = 'Sačuvano ✔'; setTimeout(() => { $('modPoruka').textContent = ''; }, 2500);
   });
 
+  // ---- mikrofon domaćina: kad pričaš, Sova se utiša
+  let mik = null;
+  function crtajPrag() { $('mikPragCrta').style.left = `${Math.max(0, Math.min(100, ((70 - Number($('mikPrag').value)) / 60) * 100))}%`; }
+  $('mikPrag').addEventListener('input', () => { localStorage.setItem('mikPrag', $('mikPrag').value); crtajPrag(); });
+  if (localStorage.getItem('mikPrag')) $('mikPrag').value = localStorage.getItem('mikPrag');
+  crtajPrag();
+  async function ukljuciMik() {
+    if (!navigator.mediaDevices?.getUserMedia) { $('mikStanje').textContent = '⚠ Mikrofon radi samo na računaru (http://localhost:3000/kontrola.html)'; return; }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false } });
+      const ctx = new AudioContext();
+      const an = ctx.createAnalyser(); an.fftSize = 1024;
+      ctx.createMediaStreamSource(stream).connect(an);
+      const buf = new Float32Array(an.fftSize);
+      let glasOd = 0; let tisinaOd = 0; let prica = false;
+      const javi = (v) => { prica = v; komanda('domacinGlas', { v }); $('mikStanje').textContent = v ? '🗣 PRIČAŠ – Sova je utišana' : '🤫 tišina – Sova normalno'; };
+      const interval = setInterval(() => {
+        an.getFloatTimeDomainData(buf);
+        let zbir = 0; for (const x of buf) zbir += x * x;
+        const db = 20 * Math.log10(Math.sqrt(zbir / buf.length) + 1e-8);
+        $('mikNivo').style.width = `${Math.max(0, Math.min(100, ((db + 70) / 60) * 100))}%`;
+        const prag = -Number($('mikPrag').value);
+        const sad = performance.now();
+        if (db > prag) {
+          tisinaOd = 0; if (!glasOd) glasOd = sad;
+          if (!prica && sad - glasOd > 300) javi(true);
+          else if (prica && sad - (mik.poslednjeJavljeno || 0) > 20000) { mik.poslednjeJavljeno = sad; komanda('domacinGlas', { v: true }); }
+        } else {
+          glasOd = 0; if (!tisinaOd) tisinaOd = sad;
+          if (prica && sad - tisinaOd > 1500) javi(false);
+        }
+      }, 60);
+      mik = { stream, ctx, interval, javi: () => prica };
+      $('mikRed').style.display = 'flex';
+      $('dMik').textContent = '⏹ Prestani da slušaš mikrofon';
+      $('dMik').classList.add('zeleno');
+      $('mikStanje').textContent = '🤫 tišina – Sova normalno';
+    } catch (e) {
+      $('mikStanje').textContent = `⚠ Nema pristupa mikrofonu (${e.name}). Dozvoli mikrofon u pregledaču.`;
+    }
+  }
+  function iskljuciMik() {
+    if (!mik) return;
+    clearInterval(mik.interval); mik.stream.getTracks().forEach((t) => t.stop()); mik.ctx.close();
+    if (mik.javi()) komanda('domacinGlas', { v: false });
+    mik = null;
+    $('mikRed').style.display = 'none';
+    $('dMik').textContent = '🎤 Slušaj moj mikrofon'; $('dMik').classList.remove('zeleno');
+    $('mikStanje').textContent = 'isključeno';
+  }
+  $('dMik').addEventListener('click', () => (mik ? iskljuciMik() : ukljuciMik()));
+
+  // ---- podsetnici: šta domaćin može da kaže u ovom trenutku
+  function podsetnici(s, sv) {
+    const L = [];
+    const q = s.pitanje;
+    if (s.pauzirano) L.push('Pozdravi ljude po imenu i pitaj ih odakle gledaju.', 'Kad budeš spreman, pritisni <b>Nastavi</b>.');
+    else if (s.faza === 'cekanje') L.push('Pozdravi sve: „Dobro veče, dobrodošli na kviz!“', 'Objasni: odgovor se piše u komentarima – slovo A, B ili C.', 'Zamoli da zaprate i podele live drugarima.');
+    else if (s.faza === 'uvod') L.push('„Krećemo! Ko je spreman? Napišite JA u komentarima!“');
+    else if (s.faza === 'pitanje' && q) {
+      L.push('Pročitaj pitanje naglas, polako i sa uzbuđenjem.');
+      if (q.opcije?.length) L.push(`„Ko misli A? Ko B? Ko C? Pišite!“ – do sada odgovora: <b>${q.ukupnoOdgovora}</b>`);
+      else L.push(`„Pišite celu reč!“ – pokušaja: <b>${q.ukupnoOdgovora}</b>`);
+      if (q.duploZaSve) L.push('Naglasi: <b>ovo pitanje je DUPLO za sve</b> – zahvaljujući tapkanju!');
+    } else if (s.faza === 'rezultat' && q) {
+      if (q.tacni?.[0]) L.push(`Čestitaj <b>${esc(q.tacni[0].ime)}</b> na prvom tačnom odgovoru!`);
+      else L.push('Niko nije pogodio – zezni ih malo: „Ajde bre, pa to se zna!“ 😄');
+      L.push('Ispričaj nešto kratko o tačnom odgovoru ako znaš.');
+    } else if (s.faza === 'krajRunde') {
+      if (s.pobednikRunde) L.push(`Proglasi pobednika runde: <b>${esc(s.pobednikRunde.ime)}</b>! Traži aplauz (🥁 Zvuci → Aplauz).`);
+      L.push('Pozdravi one koji su tek ušli i objasni im kako se igra.');
+    } else if (s.duel) {
+      L.push(`Navijaj! „Ko je za <b>${esc(s.duel.a.ime)}</b> piše 1, za <b>${esc(s.duel.b.ime)}</b> piše 2!“`);
+    }
+    const zs = s.tapkanje?.zaSve;
+    if (zs && !zs.spremno) L.push(`Traži tapkanje: „Još <b>${Math.max(0, zs.cilj - zs.skupljeno)}</b> tapkanja do DUPLOG pitanja za sve!“`);
+    if (s.podrzavalac) L.push(`Zahvali <b>${esc(s.podrzavalac.ime)}</b> – podržavalac večeri ⭐`);
+    if (s.novihPratilaca > 0) L.push(`Hvala novim pratiocima (<b>${s.novihPratilaca}</b>) – zamoli i ostale da zaprate 💖`);
+    if (s.finale) L.push('Podseti: <b>danas je VELIKO FINALE</b> – svi poeni duplo!');
+    return L.map((x) => `• ${x}`).join('<br>');
+  }
+
   function crtaj(m) {
     if (m.podesivo) { if (!formaNapravljena) napraviFormu(m.podesivo); popuniFormu(m.podesivo); }
     const s = m.stanje, sv = m.server;
@@ -418,6 +518,8 @@
       if ($('telefonLink').textContent !== sv.telefon) { $('telefonLink').textContent = sv.telefon; $('telefonQr').src = `/telefon-qr.svg?${Date.now()}`; }
     }
     crtajMuziku(sv.muzika);
+    const pod = podsetnici(s, sv);
+    if ($('podsetnici').dataset.k !== pod) { $('podsetnici').dataset.k = pod; $('podsetnici').innerHTML = pod || '–'; }
     const popuni = (id, v) => { const el = $(id); if (document.activeElement !== el && !el.dataset.menja) el.value = v || ''; };
     popuni('sledeciLive', sv.sledeciLive);
     if (sv.moderacija) for (const [k, id] of Object.entries(MOD)) popuni(id, sv.moderacija[k]);

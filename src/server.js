@@ -293,6 +293,7 @@ function paketStanja() {
       glasGreska: glas.poslednjaGreska,
       glasProfil: config.glasProfil,
       telefon: linkZaTelefon(),
+      domacinGovori,
       domacin: { ime: config.domacinIme || config.tiktokKorisnik || '', titula: config.domacinTitula },
       klipovi: oznake.slice(-8).reverse(),
       moderacija: { zabranjene: config.zabranjeneReci, blokirani: config.blokirani, moderatori: config.moderatori },
@@ -407,9 +408,32 @@ function postaviJaPricam(v) {
   javiStanje();
 }
 
+// Mikrofon domaćina (kontrolna tabla sluša mikrofon): dok domaćin priča, Sova se utiša na ekranu,
+// ne ćaska, a zahvalnice sačekaju (najviše 8 s) da domaćin završi rečenicu.
+let domacinGovori = false;
+let domacinTajmer = null;
+function postaviDomacinGlas(v) {
+  v = Boolean(v);
+  clearTimeout(domacinTajmer);
+  // osigurač: ako tabla nestane usred priče, ne ostaje zauvek „priča“
+  if (v) domacinTajmer = setTimeout(() => postaviDomacinGlas(false), 60_000);
+  if (v === domacinGovori) return;
+  domacinGovori = v;
+  svima({ tip: 'domacinGlas', v });
+  javiStanje();
+}
+function cekajDomacina(maxMs) {
+  if (!domacinGovori) return Promise.resolve();
+  const do_ = Date.now() + maxMs;
+  return new Promise((r) => {
+    const t = setInterval(() => { if (!domacinGovori || Date.now() > do_) { clearInterval(t); r(); } }, 150);
+  });
+}
+
 function dodajGovor(tekst, prioritet = 'visok', prekini = false, kreni = null) {
   if (!tekst) return;
   if (jaPricam) { if (kreni) kreni(); return; } // voditelj priča – Sova ćuti
+  if (prioritet === 'nizak' && (config.rezimDomacina || domacinGovori)) return; // ćaskanje vodi domaćin
   if (prekini) {
     // novo pitanje/rezultat: sve što još čeka u redu je zastarelo (osim zahvalnica)
     for (let i = red.length - 1; i >= 0; i--) if (red[i].prioritet !== 'zahvalnica') red.splice(i, 1);
@@ -436,6 +460,8 @@ async function obradiRed() {
   radi = true;
   try {
     while (red.length) {
+      if (!red[0].prekini) await cekajDomacina(8000);
+      if (!red.length) break;
       const g = red.shift();
       const gen = generacija;
       // dok se pravi glas za zahvalnicu, novo pitanje ne sme da čeka: ono ide prvo,
@@ -472,7 +498,7 @@ async function obradiRed() {
 // Sova ćaska (pozdravi, reakcije, vicevi…) samo kad je potpuno slobodna i igra nije u ključnom
 // trenutku. Vraća koliko ms sme da priča (0 = ne sme), da rečenica ne bi bila prekinuta novim pitanjem.
 function slobodnoZaPricu() {
-  if (jaPricam || radi || red.length || zadrzanoDo || govoriDo > Date.now() - 800) return 0;
+  if (jaPricam || config.rezimDomacina || domacinGovori || radi || red.length || zadrzanoDo || govoriDo > Date.now() - 800) return 0;
   const st = igra.stanje();
   if (st.pauzirano || st.faza === 'cekanje') return Infinity;
   // ne priča u poslednjih 6 s pitanja ni dok se otkriva rezultat
@@ -682,6 +708,7 @@ function obradiKomandu(p) {
     case 'pauza': pauziranoZbogLiva = false; return igra.pauziraj();
     case 'nastavi': pauziranoZbogLiva = false; if (jaPricam) return postaviJaPricam(false); return igra.nastavi();
     case 'jaPricam': return postaviJaPricam(p.v);
+    case 'domacinGlas': return postaviDomacinGlas(p.v);
     case 'dalje': return igra.dalje();
     case 'preskoci': return igra.preskociPitanje();
     case 'resetPoena': nedelja.azuriraj(igra.igraci); nedelja.zaboraviPrijavljeno(); return igra.resetujPoene();

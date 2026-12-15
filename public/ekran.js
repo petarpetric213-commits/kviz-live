@@ -45,6 +45,8 @@
   // ---------------------------------------------------------------- stanje i crtanje
   let stanje = null;
   let serverInfo = {};
+  let domacinGovori = false;
+  let trenutniAudio = null;
   let primljeno = 0;
   let poslednjePitanje = null;
   let prethodniPoeni = new Map();
@@ -772,6 +774,8 @@
     }
     pripremiAudio();
     const audio = new Audio(`data:${g.vrsta || 'audio/mpeg'};base64,${g.audio}`);
+    audio.volume = domacinGovori ? 0.25 : 1;
+    trenutniAudio = audio;
     let gotovo = false;
     let osigurac = null;
     const kraj = () => {
@@ -953,6 +957,10 @@
         crtaj();
       } else if (m.tip === 'govor') {
         dodajGovor(m);
+      } else if (m.tip === 'domacinGlas') {
+        // domaćin priča u mikrofon – Sova se utiša (ne prekida se)
+        domacinGovori = Boolean(m.v);
+        if (trenutniAudio) trenutniAudio.volume = domacinGovori ? 0.25 : 1;
       } else if (m.tip === 'tisina') {
         red.length = 0;
         if (trenutniGovor && trenutniPrekid) trenutniPrekid();
