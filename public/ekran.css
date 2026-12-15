@@ -262,3 +262,4 @@ body.providno { background: transparent; }
 
 /* podržavalac večeri */
 .obav.zlatna { background: linear-gradient(90deg, #ffe27a, #ffb347); color: #3e2410; border-color: #fff; }
+.obav.roze { background: linear-gradient(90deg, #ff6fa5, #ff9ec4); color: #fff; border-color: #fff; }

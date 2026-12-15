@@ -76,10 +76,13 @@
     const sn = s.nedelja?.top?.[0];
     const podr = s.podrzavalac;
     // podržavalac večeri se vidi duplo češće
-    const izbori = [podr && 'pv', cilj && 'cilj', podr && 'pv', sn && 'sn'].filter(Boolean);
+    const prat = s.novihPratilaca || 0;
+    const izbori = [podr && 'pv', cilj && 'cilj', prat > 0 && 'prat', podr && 'pv', sn && 'sn'].filter(Boolean);
     const sad = izbori.length ? izbori[Math.floor(Date.now() / 6000) % izbori.length] : null;
     let desno = '';
-    if (sad === 'pv') {
+    if (sad === 'prat') {
+      desno = `<span class="cilj">💖 Novi pratioci: ${prat}<b>hvala što pratite!</b></span>`;
+    } else if (sad === 'pv') {
       desno = `${avatarHtml(podr.ime, podr.avatar)}<span>⭐ Podržavalac večeri<b>${esc(podr.ime)}</b></span>`;
     } else if (sad === 'sn') {
       desno = `${avatarHtml(sn.ime, sn.avatar)}<span>🏆 Šampion nedelje<b>${esc(sn.ime)} · ${sn.poeni}</b></span>`;
@@ -482,7 +485,7 @@
     if (o.tip === 'info') return;
     if (o.tip === 'poklon') return prikaziPoklon(o);
     if (o.tip === 'cilj') return konfete(4500);
-    if (!['niz', 'tim', 'pogodio', 'podrzavalac'].includes(o.tip)) return;
+    if (!['niz', 'tim', 'pogodio', 'podrzavalac', 'pracenje'].includes(o.tip)) return;
     const kljuc = `${o.tip}:${o.ime}`;
     const box = $('obavestenja');
     let st = aktivnaObav.get(kljuc);
@@ -502,7 +505,10 @@
         prvi.remove();
       }
     }
-    if (o.tip === 'podrzavalac') {
+    if (o.tip === 'pracenje') {
+      st.el.classList.add('roze');
+      st.el.innerHTML = `${avatarHtml(o.ime, o.avatar)}<span>💖 ${esc(o.ime)} te prati · hvala!</span>`;
+    } else if (o.tip === 'podrzavalac') {
       st.el.classList.add('zlatna');
       st.el.innerHTML = `${avatarHtml(o.ime, o.avatar)}<span>⭐ ${esc(o.ime)} · podržavalac večeri!</span>`;
       konfete(2500);
@@ -515,8 +521,8 @@
     st.tajmer = setTimeout(() => {
       st.el.classList.add('odlazi');
       st.tajmer2 = setTimeout(() => { st.el.remove(); aktivnaObav.delete(kljuc); }, 500);
-    }, o.tip === 'tim' ? 3500 : o.tip === 'podrzavalac' ? 7000 : 5000);
-    if (o.tip !== 'tim') zvuk(o.tip === 'pogodio' ? 'ding' : 'niz');
+    }, o.tip === 'tim' || o.tip === 'pracenje' ? 4000 : o.tip === 'podrzavalac' ? 7000 : 5000);
+    if (o.tip !== 'tim' && o.tip !== 'pracenje') zvuk(o.tip === 'pogodio' ? 'ding' : 'niz');
   }
 
   // ---------------------------------------------------------------- govor, balon i kljun

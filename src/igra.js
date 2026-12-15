@@ -67,6 +67,7 @@ export class Igra extends EventEmitter {
     this.pobedniciRunde = [];
     this.poslednjiPobednikRunde = null;
     this.coinaZaCilj = 0; // coini skupljeni za trenutni cilj
+    this.zapratili = new Set(); // ko je zapratio ove večeri (svako se broji jednom)
     this.dostignutoCiljeva = 0;
     this.zlatnoSeme = Math.floor(Math.random() * 1000);
     this.glasanje = null; // { opcije, glasovi, glasali } dok traje glasanje za oblast
@@ -351,6 +352,17 @@ export class Igra extends EventEmitter {
     return naj ? { kljuc: naj.kljuc, ime: naj.ime, avatar: naj.avatar, coins: naj.coins } : null;
   }
 
+  /** Praćenje (follow): obaveštenje na ekranu i hvala (bez poena). Vraća true ako je nov pratilac. */
+  pracenje(korisnik) {
+    if (!korisnik?.kljuc || this.zapratili.has(korisnik.kljuc)) return false;
+    this.zapratili.add(korisnik.kljuc);
+    const ig = this._igrac(korisnik);
+    this.emit('obavestenje', { tip: 'pracenje', ime: ig.ime, avatar: ig.avatar });
+    this.emit('pracenje', { ime: ig.ime });
+    this._javi();
+    return true;
+  }
+
   /** Deljenje (share): bez poena. */
   deljenje() {
     return 0;
@@ -405,6 +417,7 @@ export class Igra extends EventEmitter {
       tabelaUkupno: this.tabela('ukupno', 10),
       tabelaRunde: this.tabela('runda', 3),
       pobedniciVeceri: this.pobedniciRunde.slice(-4),
+      novihPratilaca: this.zapratili.size,
       podrzavalac: (({ kljuc, ...pv } = {}) => (pv.ime ? pv : null))(this.podrzavalac() || undefined),
       cilj: this.config.ciljCoina > 0
         ? { skupljeno: this.coinaZaCilj, cilj: this.config.ciljCoina, dostignuto: this.dostignutoCiljeva }

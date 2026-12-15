@@ -72,6 +72,7 @@ Samo TikTok ime, glas i Azure ključ menjaš u ovom fajlu. (Stari redovi `TAPKAN
 - **🎤 Tvoj glas besplatno** – vidi poglavlje 8b.
 
 - **⭐ Podržavalac večeri**: ko pošalje najviše poklona te večeri, njegova slika i ime stoje gore u traci (gde ih TikTok dugmad ne pokrivaju). Kad se promeni prvo mesto, Sova mu zahvali i padnu konfete. Ne donosi poene – samo zahvalnica (po pravilima TikTok-a).
+- **💖 Hvala za praćenje**: kad neko zaprati, na ekranu iskoči „💖 Ime te prati · hvala!“, a gore u traci piše koliko je novih pratilaca večeras. Sova zahvali (više ljudi odjednom u jednoj rečenici, da ne priča stalno). Prekidač „Hvala za praćenje“ na tabli; dugme „💖 Neko je zapratio“ za probu.
 - **🎤 6 veselih „hajp“ glasova** – biraš ih na kontrolnoj tabli (**Glas Sove** → izaberi → odmah se čuje proba, dugme **▶ Probaj glas**): Nikola, Sofija (srpski), Goran, Vesna (bosanski), Srećko, Gabrijela (hrvatski). Stari mirni glas je „Nikola – miran“.
 - **Živahan glas** (prekidač): svaka rečenica dobija svoj ton – uzvici brže i više, pitanja podignuto. Sova manje zvuči kao robot.
 

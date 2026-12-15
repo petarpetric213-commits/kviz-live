@@ -73,6 +73,22 @@ export function hvalaNaPoklonimaVise(lista) {
   return `Hvala vam na poklonima, ${prvih.join(', ')}${ostali}! Vi ste najbolja publika!`;
 }
 
+export function hvalaNaPracenju(imena) {
+  const ko = imena.slice(0, 3).map(imeZaGovor);
+  const ostali = imena.length > 3 ? ' i svima ostalima' : '';
+  if (ko.length === 1) {
+    return nasumicno([
+      `${ko[0]}, hvala ti što si zapratio! Dobrodošao u ekipu!`,
+      `Hvala na praćenju, ${ko[0]}! Sad si naš, nema nazad!`,
+      `${ko[0]} je zapratio! Hvala ti, legendo!`,
+    ]);
+  }
+  return nasumicno([
+    `Hvala na praćenju, ${ko.join(', ')}${ostali}! Ekipa raste!`,
+    `${ko.join(', ')}${ostali}, hvala što ste zapratili! Dobrodošli!`,
+  ]);
+}
+
 export function pauza() {
   return 'Kratka pauza, odmah se vraćamo!';
 }

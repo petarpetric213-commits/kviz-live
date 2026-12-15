@@ -336,9 +336,25 @@ function zakaziZahvalnicu(ime, poklon, coins) {
   }, 2500);
 }
 
+// hvala za praćenje: skupi sve koji zaprate u ~8 s i zahvali im jednom rečenicom
+let pratiociZaHvalu = [];
+let pracenjeTajmer = null;
+function zakaziHvaluZaPracenje(ime) {
+  if (!config.zahvaljujNaPracenju) return;
+  pratiociZaHvalu.push(ime);
+  if (pracenjeTajmer) return;
+  pracenjeTajmer = setTimeout(() => {
+    pracenjeTajmer = null;
+    const imena = [...new Set(pratiociZaHvalu)];
+    pratiociZaHvalu = [];
+    if (imena.length) dodajGovor(R.hvalaNaPracenju(imena), 'zahvalnica');
+  }, 8000);
+}
+
 // ------------------------------------------------------------------ povezivanje delova
 
 igra.on('stanje', javiStanje);
+igra.on('pracenje', ({ ime }) => zakaziHvaluZaPracenje(ime));
 igra.cekajGlas = glas.ukljucen;
 igra.on('govor', ({ tekst, prioritet, prekini, kreni }) => dodajGovor(tekst, prioritet, prekini, kreni));
 // glas za sledeće pitanje se pravi unapred (ide u keš), pa kasnije kreće bez čekanja
@@ -368,7 +384,7 @@ tiktok.on('ulazak', (k) => razgovor.ulazak(k));
 tiktok.on('tapkanje', (k, n) => { izvestaj.tapkanje(k, n); igra.tapkanje(k, n); });
 tiktok.on('poklon', (k, ime, coins) => { izvestaj.poklon(k, ime, coins); igra.poklon(k, ime, coins); });
 tiktok.on('deljenje', (k) => { izvestaj.deljenje(k); igra.deljenje(k); });
-tiktok.on('pracenje', () => izvestaj.pracenje());
+tiktok.on('pracenje', (k) => { izvestaj.pracenje(); igra.pracenje(k); });
 tiktok.on('gledaoci', (n) => { gledaoci = n; izvestaj.gledaoci(n); javiStanje(); });
 
 // ---- sam kreni kad se upali live, pauziraj kad se live završi
@@ -433,6 +449,7 @@ function obradiKomandu(p) {
     case 'testBotStart': bot.pokreni(); return javiStanje();
     case 'testBotStop': bot.zaustavi(); return javiStanje();
     case 'testKomentar': return komentar(bot.nasumicanIgrac(p.ime), String(p.tekst || ''));
+    case 'testPracenje': return igra.pracenje(bot.nasumicanIgrac(p.ime));
     case 'testUlazak': return razgovor.ulazak(bot.nasumicanIgrac(p.ime));
     case 'prekidac':
       if (promeniPrekidac(p.kljuc, p.vrednost)) console.log(`[PODEŠAVANJA] ${PREKIDACI[p.kljuc].opis}: ${config[p.kljuc] ? 'uključeno' : 'isključeno'}`);

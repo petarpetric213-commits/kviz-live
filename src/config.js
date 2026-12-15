@@ -104,6 +104,7 @@ export const config = {
 
   port: broj('PORT', 3000, { min: 1, max: 65535 }),
   zahvaljujNaPoklonima: daNe('ZAHVALJUJ_NA_POKLONIMA', true),
+  zahvaljujNaPracenju: daNe('ZAHVALJUJ_NA_PRACENJU', true),
   pozdravljajNove: daNe('POZDRAVLJAJ_NOVE', true),
   reagujNaKomentare: daNe('REAGUJ_NA_KOMENTARE', true),
   glasanjeZaOblast: daNe('GLASANJE_ZA_OBLAST', true),
@@ -173,6 +174,7 @@ export const PREKIDACI = {
   reagujNaKomentare: { env: 'REAGUJ_NA_KOMENTARE', opis: 'Reaguj na komentare', pomoc: 'ćao, bravo, kako se igra…' },
   samKreni: { env: 'SAM_KRENI', opis: 'Sam kreni kad upališ live', pomoc: 'kviz kreće ~20 s posle početka live-a, a staje kad se live završi' },
   timovi: { env: 'TIMOVI', opis: 'Timovi po zemljama', pomoc: 'gledalac napiše Srbija, BiH, Hrvatska… i igra za tu zemlju' },
+  zahvaljujNaPracenju: { env: 'ZAHVALJUJ_NA_PRACENJU', opis: 'Hvala za praćenje', pomoc: 'Sova zahvali kad neko zaprati (više ljudi odjednom u jednoj rečenici)' },
   zivahanGlas: { env: 'GLAS_ZIVAHNO', opis: 'Živahan glas', pomoc: 'Sova menja ton: uzvici glasnije i brže, pitanja podignuto – manje monotono' },
   bezobraznaSova: { env: 'BEZOBRAZNA_SOVA', opis: 'Šaljiva (bezobrazna) Sova', pomoc: 'blage šale tipa „ajde bre“, „majke mi“, „do đavola“ – bez pravih psovki' },
   glasanjeZaOblast: { env: 'GLASANJE_ZA_OBLAST', opis: 'Glasanje za oblast', pomoc: 'posle runde ljudi pišu 1, 2 ili 3' },

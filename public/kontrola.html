@@ -160,6 +160,7 @@
         </select>
         <button id="dPoklon">🎁 Pošalji poklon</button>
         <button id="dUlazak">🚪 Neko je ušao</button>
+        <button id="dPracenje">💖 Neko je zapratio</button>
         <button data-k="testLiveStart">🔴 Probno: live počeo</button>
         <button data-k="testLiveKraj">⬛ Probno: live završen</button>
       </div>
@@ -262,6 +263,7 @@
   const TIMOVI_PROBA = ['Srbija', 'BiH', 'Hrvatska', 'Crna Gora', 'Makedonija', 'Slovenija', 'Dijaspora'];
   $('dTim').addEventListener('click', () => komanda('testKomentar', { ime: $('tIme').value, tekst: TIMOVI_PROBA[Math.floor(Math.random() * TIMOVI_PROBA.length)] }));
   $('dUlazak').addEventListener('click', () => komanda('testUlazak', { ime: $('tIme').value }));
+  $('dPracenje').addEventListener('click', () => komanda('testPracenje', { ime: $('tIme').value }));
 
   // ---- podešavanja uživo
   let formaNapravljena = false;

@@ -296,3 +296,16 @@ test('živahan glas: uzvici i pitanja dobijaju drugačiji ton', async () => {
   assert.deepEqual(d.map((x) => x.visina), ['+14%', '+11%', '+4%']);
   assert.deepEqual(d.map((x) => x.brzina), ['+20%', '+14%', '+12%']);
 });
+
+test('praćenje: obaveštenje i brojanje, svako se računa jednom, bez poena', () => {
+  const { igra } = novaIgra();
+  const obav = []; igra.on('obavestenje', (o) => obav.push(o));
+  const prat = []; igra.on('pracenje', (p) => prat.push(p.ime));
+  assert.equal(igra.pracenje(k('ana')), true);
+  assert.equal(igra.pracenje(k('ana')), false);
+  igra.pracenje(k('bojan'));
+  assert.deepEqual(prat, ['ana', 'bojan']);
+  assert.equal(obav.filter((o) => o.tip === 'pracenje').length, 2);
+  assert.equal(igra.stanje().novihPratilaca, 2);
+  assert.equal(igra.igraci.get('ana').ukupno, 0);
+});
