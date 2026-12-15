@@ -4,11 +4,25 @@
 // Svaka promena se javlja događajem "stanje"; govor događajem "govor"; kratke poruke "obavestenje".
 import { EventEmitter } from 'node:events';
 import { prepoznajOdgovor, normalizuj } from './tekst.js';
-import { pogodioRec, otkriveno, maska } from './igre.js';
+import { pogodioRec, otkriveno, maska, brojIzKomentara } from './igre.js';
 import { TIMOVI, TIM, timIzKomentara } from './timovi.js';
 import * as R from './recenice.js';
 
 const SLOVA = ['A', 'B', 'C', 'D'];
+// igre u kojima se piše cela reč
+const POGADJANJE = new Set(['rec', 'drzava', 'emoji', 'brzi']);
+export const VRSTE_RUNDI = ['abc', 'reci', 'zabava', 'mesano'];
+const ZABAVA = ['tn', 'broj', 'brzi', 'emoji'];
+
+/** Tačno ili netačno: vraća 0 (tačno), 1 (netačno) ili -1. */
+export function prepoznajTN(tekst) {
+  const n = normalizuj(tekst);
+  if (!n || n.split(' ').length > 2) return -1;
+  const prva = n.split(' ')[0];
+  if (/^(t|tacno|tacan|da|istina|true|yes|tacnooo+)$/.test(prva)) return 0;
+  if (/^(n|netacno|netacan|ne|laz|false|no|neee+)$/.test(prva)) return 1;
+  return -1;
+}
 // teža pitanja nose više poena
 export const TEZINA_MNOZILAC = { 1: 1, 2: 1.5, 3: 2 };
 const PRAVI_SAT = {
@@ -105,6 +119,7 @@ export class Igra extends EventEmitter {
     if (this.faza === 'cekanje') return this.start();
     if (this.pauzirano) { this.pauzirano = false; }
     this._otkaziTajmer();
+    if (this.faza === 'pitanje' && this.trenutno) this.trenutno.zatvara = true; // bez čekanja zakasnelih
     this._zavrsiFazu();
   }
 
@@ -122,7 +137,7 @@ export class Igra extends EventEmitter {
   /** Novo pitanje umesto već izabranog (pripremljenog) – dugme "Promešaj pitanja". */
   promesajPitanja() {
     if (this.pripremljeno) {
-      if (!this.pripremljeno.p.vrsta) this.banka.vrati(this.pripremljeno.p.id);
+      this._vratiUBanku(this.pripremljeno.p);
       this.pripremljeno = null;
       if (this.faza === 'uvod' || this.faza === 'rezultat') this._pripremiSledece();
     }
@@ -160,16 +175,19 @@ export class Igra extends EventEmitter {
     if (!korisnik?.kljuc) return false;
     const t = this.trenutno;
     const pitanjeTraje = this.faza === 'pitanje' && !this.pauzirano && t;
-    if (pitanjeTraje && t.vrsta) {
+    if (pitanjeTraje && POGADJANJE.has(t.vrsta)) {
       if (this._pogadjanje(korisnik, tekst)) return true;
+    }
+    if (pitanjeTraje && t.vrsta === 'broj') {
+      if (this._procena(korisnik, tekst)) return true;
     }
     // ulazak u tim (ne dok se pogađa država – tada je ime zemlje odgovor)
     if (this.config.timovi && !(pitanjeTraje && t.vrsta === 'drzava')) {
       const tim = timIzKomentara(tekst);
       if (tim) { this._uTim(korisnik, tim); return true; }
     }
-    if (!pitanjeTraje || t.vrsta) return false;
-    const izbor = prepoznajOdgovor(tekst, t.opcije);
+    if (!pitanjeTraje || (t.vrsta && t.vrsta !== 'tn')) return false;
+    const izbor = t.vrsta === 'tn' ? prepoznajTN(tekst) : prepoznajOdgovor(tekst, t.opcije);
     if (izbor < 0) return false;
     if (t.odgovorili.has(korisnik.kljuc)) return true; // važi samo prvi odgovor
 
@@ -202,6 +220,34 @@ export class Igra extends EventEmitter {
     return poeni;
   }
 
+  /** Pogodi broj: važi prva procena svake osobe; poeni se dele na kraju (najbliži dobija najviše). */
+  _procena(korisnik, tekst) {
+    const t = this.trenutno;
+    const n = brojIzKomentara(tekst);
+    if (n === null) return false;
+    if (t.odgovorili.has(korisnik.kljuc)) return true;
+    t.odgovorili.add(korisnik.kljuc);
+    const ig = this._igrac(korisnik);
+    (t.procene ||= []).push({ kljuc: ig.kljuc, broj: n, vreme: this.sat.now() });
+    if (t.odgovorili.size % 3 === 1) this._javi();
+    return true;
+  }
+
+  /** Pogodi broj – kraj: rang po udaljenosti od tačnog broja, prvih 5 dobija poene. */
+  _bodujProcene(t) {
+    const lista = (t.procene || [])
+      .map((x) => ({ ...x, razlika: Math.abs(x.broj - t.odgovor) }))
+      .sort((a, b) => a.razlika - b.razlika || a.vreme - b.vreme)
+      .slice(0, 5);
+    for (const x of lista) {
+      const ig = this.igraci.get(x.kljuc);
+      if (!ig) continue;
+      this._tacno(ig, t);
+      t.tacni[t.tacni.length - 1].procena = x.broj;
+    }
+    return lista;
+  }
+
   /** Pogodi reč / državu: piše se cela reč, može više puta dok ne pogodi. */
   _pogadjanje(korisnik, tekst) {
     const t = this.trenutno;
@@ -230,7 +276,9 @@ export class Igra extends EventEmitter {
         this.trajanjeFaze = ostaje;
         this._zakaziKrajFaze(ostaje * 1000);
       }
-      this.emit('govor', { tekst: R.pogodioPrvi(ig.ime, poeni, ostaje), prioritet: 'visok' });
+      let rec = R.pogodioPrvi(ig.ime, poeni, ostaje);
+      if (this.config.bezobraznaSova && Math.random() < 0.4) rec = `${R.zacinPogodak(ig.ime)} ${rec}`;
+      this.emit('govor', { tekst: rec, prioritet: 'visok' });
       this.emit('obavestenje', { tip: 'pogodio', ime: ig.ime, avatar: ig.avatar, poeni });
     }
     this._javi();
@@ -318,13 +366,16 @@ export class Igra extends EventEmitter {
       pitanje: t && this.faza !== 'cekanje' && this.faza !== 'uvod'
         ? {
           vrsta: t.vrsta || 'abc',
-          ...(t.vrsta ? this._prikazIgre(t, prikaziTacan) : {}),
+          zatvara: Boolean(t.zatvara) && this.faza === 'pitanje',
+          ...(POGADJANJE.has(t.vrsta) ? this._prikazIgre(t, prikaziTacan) : {}),
+          ...(t.vrsta === 'tn' ? { predlog: t.predlog, pravi: prikaziTacan ? t.pravi : null } : {}),
+          ...(t.vrsta === 'broj' ? { odgovor: prikaziTacan ? t.odgovor : null, jedinica: t.jedinica } : {}),
           tekst: t.tekst,
           opcije: t.opcije,
           kategorija: t.kategorija,
           tacan: prikaziTacan ? t.tacan : null,
           brojOdgovora: t.brojOdgovora,
-          ukupnoOdgovora: t.vrsta ? (t.pokusaja || 0) : t.odgovorili.size,
+          ukupnoOdgovora: POGADJANJE.has(t.vrsta) ? (t.pokusaja || 0) : t.odgovorili.size,
           tacni: t.tacni.slice(0, 5),
           brojTacnih: t.tacni.length,
           mnozilac: t.mnozilac || 1,
@@ -346,6 +397,7 @@ export class Igra extends EventEmitter {
         ? { opcije: this.glasanje.opcije, glasovi: this.glasanje.glasovi, ukupno: this.glasanje.glasali.size, pobednik: this.glasanje.pobednik || null }
         : null,
       oblastRunde: this.oblastRunde,
+      tipRunde: this._tipRunde(this.runda),
       timovi: this.config.timovi ? this.tabelaTimova('ukupno') : null,
       timRunde: this.faza === 'krajRunde' ? this.poslednjiTimRunde : null,
       brojIgraca: this.igraci.size,
@@ -425,10 +477,12 @@ export class Igra extends EventEmitter {
     this._postaviFazu(faza, this.cekajGlas ? sekundi + 10 : sekundi);
     let pokrenuto = !this.cekajGlas;
     this.cekaGlasSekundi = pokrenuto ? null : sekundi;
-    const kreni = () => {
+    const kreni = (trajanjeGlasa = 0) => {
       if (pokrenuto || token !== this.brojacFaza || this.pauzirano || this.faza !== faza) return;
       pokrenuto = true;
-      const s = this.cekaGlasSekundi ?? sekundi;
+      let s = this.cekaGlasSekundi ?? sekundi;
+      // faza ne sme da prekine Sovu usred rečenice; posle čitanja pitanja ostaje bar 5 s za odgovor
+      if (trajanjeGlasa > 0) s = Math.max(s, Math.ceil(trajanjeGlasa) + (faza === 'pitanje' ? 5 : 1));
       this.cekaGlasSekundi = null;
       this._postaviFazu(faza, s);
     };
@@ -480,7 +534,7 @@ export class Igra extends EventEmitter {
 
   _zakaziTik() {
     this._otkaziTik();
-    if (this.faza !== 'pitanje' || this.pauzirano || !this.trenutno?.vrsta) return;
+    if (this.faza !== 'pitanje' || this.pauzirano || !POGADJANJE.has(this.trenutno?.vrsta)) return;
     this._tikTajmer = this.sat.setTimeout(() => { this._tikTajmer = null; this._tik(); }, 1000);
   }
 
@@ -490,7 +544,7 @@ export class Igra extends EventEmitter {
 
   _tik() {
     const t = this.trenutno;
-    if (this.faza !== 'pitanje' || this.pauzirano || !t?.vrsta) return;
+    if (this.faza !== 'pitanje' || this.pauzirano || !POGADJANJE.has(t?.vrsta)) return;
     if (!t.zamrznuto && this.cekaGlasSekundi == null && this.trajanjeFaze > 0) {
       const napredak = 1 - (this.krajFaze - this.sat.now()) / (this.trajanjeFaze * 1000);
       const o = otkriveno(t, napredak);
@@ -551,7 +605,20 @@ export class Igra extends EventEmitter {
   _zavrsiFazu() {
     switch (this.faza) {
       case 'uvod': return this._novoPitanje();
-      case 'pitanje': return this._otkrijOdgovor();
+      case 'pitanje': {
+        // TikTok live kasni nekoliko sekundi: gledaoci vide pitanje kasnije, pa im se
+        // posle isteka sata odgovori primaju još malo ("brojim poslednje odgovore")
+        const k = Number(this.config.kasnjenjeStreama) || 0;
+        const t = this.trenutno;
+        if (t && !t.zatvara && k > 0) {
+          t.zatvara = true;
+          this.krajFaze = this.sat.now() + k * 1000;
+          this._zakaziKrajFaze(k * 1000);
+          this._javi();
+          return undefined;
+        }
+        return this._otkrijOdgovor();
+      }
       case 'rezultat':
         if (this.pitanjeURundi >= this.config.pitanjaPoRundi) return this._krajRunde();
         return this._novoPitanje();
@@ -575,10 +642,11 @@ export class Igra extends EventEmitter {
     try {
       const novaRunda = this.faza === 'rezultat' && this.pitanjeURundi >= this.config.pitanjaPoRundi;
       // posle runde se glasa za oblast – prvo pitanje nove runde se bira tek posle glasanja
-      if (novaRunda && this.config.glasanjeZaOblast) { this.pripremljeno = null; return; }
+      if (novaRunda && this.config.glasanjeZaOblast && this._glasaSeZa(this.runda + 1)) { this.pripremljeno = null; return; }
       const br = novaRunda ? 1 : this.pitanjeURundi + 1;
-      const zlatno = br === this._zlatnoBr(novaRunda ? this.runda + 1 : this.runda);
-      const p = this._izaberiPitanje(br, novaRunda ? null : this.oblastRunde);
+      const runda = novaRunda ? this.runda + 1 : this.runda;
+      const zlatno = br === this._zlatnoBr(runda);
+      const p = this._izaberiPitanje(br, novaRunda ? null : this.oblastRunde, runda);
       const tekst = this._tekstPitanja(p, br, zlatno);
       this.pripremljeno = { p, br, tekst, poslednje: this._poslednje(br), zlatno };
       this.emit('pripremi', tekst);
@@ -594,18 +662,76 @@ export class Igra extends EventEmitter {
     return 2 + ((runda * 5 + this.zlatnoSeme) % (n - 1));
   }
 
-  /** Svako N-to pitanje u rundi je igra (naizmenično Pogodi reč i Pogodi državu). */
-  _izaberiPitanje(br, kategorija) {
-    const n = Number(this.config.igraNaSvakih) || 0;
-    if (this.igre && n > 0 && br > 1 && br % n === 0) {
-      const p = this.igre.sledece();
+  /** Redosled rundi iz podešavanja (RUNDE=abc,reci,zabava). */
+  _rundeRedom() {
+    const lista = String(this.config.runde || 'mesano').split(',').map((x) => x.trim().toLowerCase()).filter((x) => VRSTE_RUNDI.includes(x));
+    return lista.length ? lista : ['mesano'];
+  }
+
+  _tipRunde(runda) {
+    const l = this._rundeRedom();
+    const tip = l[(Math.max(1, runda) - 1) % l.length];
+    // bez banke igara reči i zabava ne mogu – ide klasika
+    return !this.igre && tip !== 'abc' ? 'mesano' : tip;
+  }
+
+  /** Glasanje za oblast ima smisla samo pred rundom sa A/B/C pitanjima. */
+  _glasaSeZa(runda) {
+    const tip = this._tipRunde(runda);
+    return tip === 'abc' || tip === 'mesano';
+  }
+
+  /**
+   * Bira pitanje po vrsti runde:
+   *  abc – samo A/B/C; reci – Pogodi reč i Pogodi državu naizmenično;
+   *  zabava – Tačno/netačno, Pogodi broj, Brzi prsti, Pogodi iz emodžija;
+   *  mesano – A/B/C, a svako N-to pitanje je igra (IGRA_NA_SVAKIH).
+   */
+  _izaberiPitanje(br, kategorija, runda = this.runda) {
+    const tip = this._tipRunde(runda);
+    if (tip === 'reci') {
+      const p = this.igre.sledece(br % 2 === 1 ? 'rec' : 'drzava');
       if (p) return p;
+    } else if (tip === 'zabava') {
+      const v = ZABAVA[(br - 1) % ZABAVA.length];
+      if (v === 'tn') return this._tnPitanje(kategorija);
+      const p = this.igre.sledece(v);
+      if (p) return p;
+    } else if (tip === 'mesano') {
+      const n = Number(this.config.igraNaSvakih) || 0;
+      if (this.igre && n > 0 && br > 1 && br % n === 0) {
+        const p = this.igre.sledece();
+        if (p) return p;
+      }
     }
     return this.banka.sledece({ kategorija });
   }
 
+  /** Tačno ili netačno: A/B/C pitanje + odgovor koji "Sova tvrdi" (pola puta tačan). */
+  _tnPitanje(kategorija) {
+    const p = this.banka.sledece({ kategorija });
+    const tacno = Math.random() < 0.5;
+    const pogresni = p.opcije.filter((_, i) => i !== p.tacan);
+    const predlog = tacno ? p.opcije[p.tacan] : pogresni[Math.floor(Math.random() * pogresni.length)];
+    return {
+      ...p, vrsta: 'tn', predlog, pravi: p.opcije[p.tacan], opcije: ['TAČNO', 'NETAČNO'], tacan: tacno ? 0 : 1,
+    };
+  }
+
+  _vratiUBanku(p) {
+    if (p && (!p.vrsta || p.vrsta === 'tn')) this.banka.vrati(p.id);
+  }
+
+  _trajanje(p) {
+    if (POGADJANJE.has(p.vrsta)) return p.vrsta === 'brzi' ? Math.min(20, this.config.vremeZaRec) : this.config.vremeZaRec;
+    if (p.vrsta === 'broj') return this.config.vremeZaOdgovor + 5;
+    return this.config.vremeZaOdgovor;
+  }
+
   _tekstPitanja(p, br, zlatno) {
-    if (p.vrsta) return R.pitanjeIgra(p.vrsta, p.tragovi[0], p.odgovor, zlatno);
+    if (POGADJANJE.has(p.vrsta)) return R.pitanjeIgra(p.vrsta, p.tragovi[0], p.odgovor, zlatno);
+    if (p.vrsta === 'tn') return R.pitanjeTN(br, p.tekst, p.predlog, zlatno);
+    if (p.vrsta === 'broj') return R.pitanjeBroj(p.tekst, zlatno);
     return R.pitanje(br, p.tekst, p.opcije, this._poslednje(br), zlatno);
   }
 
@@ -630,6 +756,10 @@ export class Igra extends EventEmitter {
     this.pripremljeno = null;
     this.pitanjeURundi += 1;
     const p = pr ? pr.p : this._izaberiPitanje(this.pitanjeURundi, this.oblastRunde);
+    // nova runda druge vrste – Sova je najavi
+    if (this.pitanjeURundi === 1 && this._rundeRedom().length > 1) {
+      najava = `${najava ? `${najava} ` : ''}${R.najavaRunde(this._tipRunde(this.runda), this.runda)}`;
+    }
     this.ukupnoPitanja += 1;
     const zlatno = this.pitanjeURundi === this._zlatnoBr(this.runda);
     const posebno = zlatno ? 2 : 1;
@@ -643,7 +773,7 @@ export class Igra extends EventEmitter {
       brojOdgovora: p.opcije.map(() => 0),
       tacni: [],
       pokusaja: 0,
-      otkriveno: { tragova: p.vrsta ? 1 : 0, slova: 0 },
+      otkriveno: POGADJANJE.has(p.vrsta) ? otkriveno(p, 0) : { tragova: 0, slova: 0 },
       zamrznuto: false,
     };
     // pripremljen tekst važi ako se broj pitanja i "poslednje u rundi" nisu promenili
@@ -652,16 +782,21 @@ export class Igra extends EventEmitter {
       ? pr.tekst
       : this._tekstPitanja(p, this.pitanjeURundi, zlatnoUGovoru);
     if (najava) tekst = `${najava} ${tekst}`;
-    this._fazaSaGovorom(tekst, 'pitanje', p.vrsta ? this.config.vremeZaRec : this.config.vremeZaOdgovor);
+    this._fazaSaGovorom(tekst, 'pitanje', this._trajanje(p));
   }
 
   _otkrijOdgovor() {
     const t = this.trenutno;
     this._otkaziTik();
     const prvi = t.tacni[0] || null;
-    let tekst = t.vrsta
-      ? R.rezultatIgra(t.vrsta, t.odgovor, prvi, t.tacni.length)
-      : R.rezultat(SLOVA[t.tacan], t.opcije[t.tacan], prvi, t.tacni.length, this.config.poeniZaPrvog);
+    let tekst;
+    if (POGADJANJE.has(t.vrsta)) tekst = R.rezultatIgra(t.vrsta, t.odgovor, prvi, t.tacni.length);
+    else if (t.vrsta === 'tn') tekst = R.rezultatTN(t.tacan === 0, t.pravi, prvi, t.tacni.length);
+    else if (t.vrsta === 'broj') {
+      const rang = this._bodujProcene(t);
+      tekst = R.rezultatBroj(t.odgovor, t.jedinica, rang[0] ? { ime: this.igraci.get(rang[0].kljuc)?.ime, broj: rang[0].broj, poeni: t.tacni[0]?.poeni } : null, t.odgovorili.size);
+    } else tekst = R.rezultat(SLOVA[t.tacan], t.opcije[t.tacan], prvi, t.tacni.length, this.config.poeniZaPrvog);
+    if (this.config.bezobraznaSova && !t.tacni.length && Math.random() < 0.7) tekst += ` ${R.zacinNiko()}`;
     const najboljiNiz = this._obradiNizove(t);
     if (najboljiNiz) tekst += ` ${R.niz(najboljiNiz.ime, najboljiNiz.broj, najboljiNiz.bonus)}`;
     // zanimljivost ide u istu rečenicu (ne može da se izgubi u redu čekanja)
@@ -688,11 +823,11 @@ export class Igra extends EventEmitter {
     if (timR) tekst += ` ${R.timRunde(timR.ime, timR.runda)}`;
     for (const x of this.timovi.values()) x.runda = 0;
     this.glasanje = null;
-    const oblasti = this.config.glasanjeZaOblast ? (this.banka.oblastiZaGlasanje?.(3, this.config.pitanjaPoRundi) || []) : [];
+    const oblasti = this.config.glasanjeZaOblast && this._glasaSeZa(this.runda + 1) ? (this.banka.oblastiZaGlasanje?.(3, this.config.pitanjaPoRundi) || []) : [];
     if (oblasti.length === 3) {
       this.glasanje = { opcije: oblasti, glasovi: [0, 0, 0], glasali: new Map() };
       // pitanje izabrano pre glasanja se vraća u banku – nova runda kreće iz izglasane oblasti
-      if (this.pripremljeno) { if (!this.pripremljeno.p.vrsta) this.banka.vrati(this.pripremljeno.p.id); this.pripremljeno = null; }
+      if (this.pripremljeno) { this._vratiUBanku(this.pripremljeno.p); this.pripremljeno = null; }
       tekst += ` ${R.glasanje(oblasti)}`;
     }
     // uz glasanje malo duža pauza, da ljudi stignu da glasaju

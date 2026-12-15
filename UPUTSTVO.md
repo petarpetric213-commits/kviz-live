@@ -60,7 +60,18 @@ Samo TikTok ime, glas i Azure ključ menjaš u ovom fajlu. (Stari redovi `TAPKAN
 
 ## 3a. Novo u ovoj verziji (ukratko)
 
-**Najnovije:**
+**Najnovije (runde, nove igre, tvoj glas besplatno):**
+- **Runde se smenjuju** (`RUNDE=abc,reci,zabava`): 1. runda klasična **A/B/C**, 2. runda **🔤 Pogodi reč + 🌍 Pogodi državu**, 3. runda **🎉 Zabava**, pa opet ispočetka. Sova na početku svake runde najavi šta sledi. Ako hoćeš stari način, upiši `RUNDE=mesano`.
+- **Nove igre u rundi Zabava:**
+  - **✅ Tačno ili netačno** – Sova tvrdi nešto („Sova kaže: …“), ljudi pišu **T** ili **N**. Pola puta Sova laže 😄.
+  - **🔢 Pogodi broj** – npr. „Koliko je visoka Ajfelova kula?“ Ljudi pišu broj, **5 najbližih** dobija poene.
+  - **⚡ Brzi prsti** – reč je odmah cela na ekranu, ko je **prvi prepiše** u komentar, pobeđuje.
+  - **😀 Pogodi iz emodžija** – na ekranu su emodžiji (npr. 🐝🍯), ljudi pogađaju reč.
+- **⏳ Manje kašnjenje** (`KASNJENJE_STREAMA=5`): TikTok gledaoci vide sliku nekoliko sekundi kasnije. Zato se, kad sat istekne, odgovori primaju još 5 s („brojim poslednje odgovore“). Tako se odgovori ljudi više ne gube. Ako ti ljudi i dalje kasne, povećaj na 7–8 (menja se i uživo na tabli, grupa „Vreme“).
+- **😈 Bezobrazna Sova** (prekidač na tabli ili `BEZOBRAZNA_SOVA=da`): šaljive fore tipa „ajde bre“, „majke mi“, „sto mu gromova“, „bruka i sramota“. **Prave psovke nisu ubačene namerno** – TikTok automatski kažnjava psovke u glasu (ograničenja, manji domet), a to ti ne treba.
+- **🎤 Tvoj glas besplatno** – vidi poglavlje 8b.
+
+**Ranije:**
 - **🔤 Pogodi reč** i **🌍 Pogodi državu**: svako 3. pitanje u rundi (`IGRA_NA_SVAKIH`). Na tabli su prazna polja za slova, a Sova čita tragove. Slova i tragovi se otkrivaju polako. Gledaoci pišu **celu reč** u komentar i mogu da pokušavaju više puta. Kad neko pogodi, ostali imaju još 8 s. Ima 250 reči i 97 država (folder `igre`, možeš dodati svoje).
 - **🏳️ Timovi po zemljama**: gledalac napiše „Srbija“, „BiH“, „Hrvatska“, „Crna Gora“, „Makedonija“, „Slovenija“ ili „Dijaspora“ i igra za taj tim. Svaki tačan odgovor donosi poene i timu. Timovi se vide u traci pri vrhu ekrana. Posle runde Sova proglasi najbolji tim. Tim se može promeniti najranije posle 10 minuta.
 - **Sova mnogo više priča** (ali nikad dok ljudi razmišljaju o pitanju i nikad preko pitanja). Kad je tišina, sama priča **viceve**, **zanimljivosti**, komentariše **tabelu i timove** i pravi **ankete** („Burek ili pica?“ – prebroji glasove; „Iz kog grada gledate?“ – pročita neke odgovore). Odgovara i na komentare: „ko si ti / jesi li bot“ (iskreno kaže da je AI sova i ko vodi live), „ispričaj vic“, „pozdrav za Marka“, „pozdrav iz Niša“, „kako si“, „dosadno“, „laku noć“, „hvala“. Ne ponavlja iste rečenice i ne čita psovke ni linkove.
@@ -181,6 +192,21 @@ Važno:
 - Ako želiš da štediš, smanji priču: isključi „Reaguj na komentare“ ili „Pozdravljaj nove“ na tabli.
 - I sa tvojim glasom ostaje oznaka **„AI voditelj“** na ekranu – TikTok traži da se zna kad je glas napravljen veštačkom inteligencijom.
 - Ako izgovor nije dobar, probaj `ELEVENLABS_MODEL=eleven_v3` (novi model, bolje zna srpski).
+
+## 8b. Tvoj glas BESPLATNO (na tvom računaru)
+Ovo ne košta ništa: Sova i dalje pravi rečenicu besplatnim Edge glasom, a mali program na tvom računaru je **prepravi da zvuči kao ti** (boja glasa). Koristi besplatan model OpenVoice (licenca MIT).
+
+1. Dvaput klikni **`INSTALIRAJ_MOJ_GLAS.bat`** (u folderu kviza). Sam instalira Python i sve što treba i preuzme model (~1 GB ukupno, traje 10–20 min). Ovo se radi **samo jednom**.
+2. Snimi **sebe** na telefonu: 1–3 minuta, mirno pričaj (pročitaj bilo šta naglas), u tihoj sobi, bez muzike. Prebaci snimak (mp3, wav, m4a pretvori u mp3) u folder **`moj-glas`** u folderu kviza. Može i više snimaka.
+3. U `podesavanja.env` upiši: **`GLAS=mojglas`**
+4. Pokreni **POKRENI.bat** kao i uvek. Otvoriće se i mali prozor **„Pretvarač glasa – ne zatvaraj“**. Neka ostane otvoren (može minimizovan).
+
+Važno:
+- Koristi **samo svoj glas** (ne tuđi bez dozvole).
+- Na običnom računaru pretvaranje traje oko 1–3 sekunde po rečenici. Program to sam sačeka, pitanje se pokaže kad je glas spreman.
+- Ako pretvarač ne radi ili je prozor zatvoren, Sova **sama pređe na običan Edge glas** – live ide dalje.
+- Sličnost zavisi od snimka: što čistiji snimak, to bolje. Naglasak ostaje Edge-ov (srpski), menja se boja glasa.
+- Oznaka **„AI voditelj“** ostaje na ekranu.
 
 ## 9. Dodavanje svojih pitanja
 

@@ -44,6 +44,11 @@ export class BankaIgara {
     const drzave = this._ucitaj(path.join(folder, 'drzave.json'), 'drzave');
     this.reci = new Spil(reci.filter((x) => this._ispravno(x)));
     this.drzave = new Spil(drzave.filter((x) => this._ispravno(x)));
+    this.emoji = new Spil(this._ucitaj(path.join(folder, 'emoji.json'), 'emoji').filter((x) => this._ispravno(x)));
+    this.brojevi = new Spil(this._ucitaj(path.join(folder, 'brojevi.json'), 'brojevi')
+      .filter((x) => x && typeof x.p === 'string' && Number.isFinite(x.n)));
+    // brzi prsti: kratke reči iz banke reči
+    this.brzeReci = new Spil(this.reci.lista.filter((x) => x.r.length >= 5 && x.r.length <= 12));
     this.brojac = 0;
   }
 
@@ -67,8 +72,21 @@ export class BankaIgara {
     return ok;
   }
 
-  /** Naizmenično reč pa država. Vraća pitanje za igru ili null ako nema ničega. */
-  sledece() {
+  /** Pitanje tražene vrste: rec, drzava, emoji, broj, brzi. Bez vrste: naizmenično reč i država. */
+  sledece(vrsta = null) {
+    if (vrsta === 'emoji') { const x = this.emoji.sledeci(); if (x) return napraviPitanje('emoji', x); }
+    if (vrsta === 'brzi') { const x = this.brzeReci.sledeci(); if (x) return napraviPitanje('brzi', x); }
+    if (vrsta === 'broj') {
+      const x = this.brojevi.sledeci();
+      if (x) {
+        return {
+          id: `broj:${x.n}:${x.p.length}`, vrsta: 'broj', tekst: x.p, odgovor: x.n, jedinica: x.j || '',
+          kategorija: 'Pogodi broj', tezina: 1, opcije: [], tragovi: [], redOtkrivanja: [],
+        };
+      }
+    }
+    if (vrsta === 'rec') { const x = this.reci.sledeci(); if (x) return napraviPitanje('rec', x); }
+    if (vrsta === 'drzava') { const x = this.drzave.sledeci(); if (x) return napraviPitanje('drzava', x); }
     const redom = this.brojac++ % 2 === 0 ? ['rec', 'drzava'] : ['drzava', 'rec'];
     for (const vrsta of redom) {
       const x = vrsta === 'rec' ? this.reci.sledeci() : this.drzave.sledeci();
@@ -85,11 +103,11 @@ export function napraviPitanje(vrsta, x) {
   return {
     id: `${vrsta}:${kljucOdgovora(odgovor)}`,
     vrsta,
-    tekst: vrsta === 'rec' ? 'Pogodi reč!' : 'Pogodi državu!',
+    tekst: { rec: 'Pogodi reč!', drzava: 'Pogodi državu!', emoji: 'Pogodi iz emodžija!', brzi: 'Brzi prsti!' }[vrsta],
     odgovor,
     odgovori: [odgovor, ...(x.alt || [])],
-    tragovi: x.tr.slice(0, 4),
-    kategorija: vrsta === 'rec' ? (x.k || 'Pogodi reč') : 'Pogodi državu',
+    tragovi: vrsta === 'brzi' ? [] : x.tr.slice(0, 4),
+    kategorija: { rec: x.k || 'Pogodi reč', drzava: 'Pogodi državu', emoji: 'Pogodi iz emodžija', brzi: 'Brzi prsti' }[vrsta],
     tezina: 1,
     // slova se otkrivaju ovim redom (nasumično)
     redOtkrivanja: promesaj(pozicije),
@@ -105,14 +123,29 @@ export function napraviPitanje(vrsta, x) {
  */
 export function otkriveno(p, napredak) {
   const n = Math.max(0, Math.min(1, napredak));
+  if (p.vrsta === 'brzi') return { tragova: 0, slova: p.redOtkrivanja.length };
   const tr = p.tragovi.length;
   const tragova = tr <= 1 ? tr : Math.min(tr, 1 + Math.floor((n * (tr - 1)) / 0.7 + 1e-9));
   const ukupnoSlova = p.redOtkrivanja.length;
-  const [od, doKraja, deo] = p.vrsta === 'rec' ? [0.25, 0.9, 0.55] : [0.6, 0.92, 0.35];
+  const [od, doKraja, deo] = p.vrsta === 'drzava' ? [0.6, 0.92, 0.35] : [0.25, 0.9, 0.55];
   const max = Math.max(0, Math.min(ukupnoSlova - 2, Math.floor(ukupnoSlova * deo)));
   let slova = 0;
   if (n >= od && max > 0) slova = Math.min(max, 1 + Math.floor(((n - od) / (doKraja - od)) * max));
   return { tragova, slova };
+}
+
+/** Broj iz komentara ("1.000", "oko 330m", "8 849"). Vraća broj ili null. */
+export function brojIzKomentara(tekst) {
+  const s = String(tekst ?? '').trim();
+  if (s.length > 30) return null;
+  const m = /(\d[\d .,]*)/.exec(s);
+  if (!m) return null;
+  let d = m[1].trim().replace(/\s+/g, '');
+  // 1.000 i 1,000 su hiljade; 42,5 je decimalni
+  if (/^\d{1,3}([.,]\d{3})+$/.test(d)) d = d.replace(/[.,]/g, '');
+  else d = d.replace(',', '.');
+  const n = Number(d);
+  return Number.isFinite(n) ? n : null;
 }
 
 /** Prikaz reči: otkrivena slova, "_" za skrivena, razmak ostaje razmak. */

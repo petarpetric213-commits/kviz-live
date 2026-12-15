@@ -1,0 +1,205 @@
+{
+ "opis": "Pogodi broj: najbliži odgovor pobeđuje.",
+ "brojevi": [
+  {
+   "p": "Koliko je visoka Ajfelova kula, u metrima?",
+   "n": 330,
+   "j": "metara"
+  },
+  {
+   "p": "Koliko dana ima prestupna godina?",
+   "n": 366,
+   "j": "dana"
+  },
+  {
+   "p": "Koliko kostiju ima odrastao čovek?",
+   "n": 206,
+   "j": "kostiju"
+  },
+  {
+   "p": "Koliko država ima Evropska unija?",
+   "n": 27,
+   "j": "država"
+  },
+  {
+   "p": "Koje godine je Kolumbo stigao do Amerike?",
+   "n": 1492,
+   "j": ""
+  },
+  {
+   "p": "Koliko je visok Mont Everest, u metrima?",
+   "n": 8849,
+   "j": "metara"
+  },
+  {
+   "p": "Koliko minuta ima jedan dan?",
+   "n": 1440,
+   "j": "minuta"
+  },
+  {
+   "p": "Koliko sekundi ima jedan sat?",
+   "n": 3600,
+   "j": "sekundi"
+  },
+  {
+   "p": "Koliko dirki ima klavir?",
+   "n": 88,
+   "j": "dirki"
+  },
+  {
+   "p": "Koliko je dug Dunav, u kilometrima?",
+   "n": 2850,
+   "j": "kilometara"
+  },
+  {
+   "p": "Koje godine je počeo Prvi svetski rat?",
+   "n": 1914,
+   "j": ""
+  },
+  {
+   "p": "Koje godine je čovek prvi put hodao po Mesecu?",
+   "n": 1969,
+   "j": ""
+  },
+  {
+   "p": "Koliko planeta ima Sunčev sistem?",
+   "n": 8,
+   "j": "planeta"
+  },
+  {
+   "p": "Koliko država su članice Ujedinjenih nacija?",
+   "n": 193,
+   "j": "država"
+  },
+  {
+   "p": "Koliko zuba ima odrastao čovek, sa umnjacima?",
+   "n": 32,
+   "j": "zuba"
+  },
+  {
+   "p": "Koliko je, u kilometrima, Mesec prosečno udaljen od Zemlje?",
+   "n": 384400,
+   "j": "kilometara"
+  },
+  {
+   "p": "Koliko polja ima šahovska tabla?",
+   "n": 64,
+   "j": "polja"
+  },
+  {
+   "p": "Koliko godina je trajao Stogodišnji rat?",
+   "n": 116,
+   "j": "godina"
+  },
+  {
+   "p": "Koliko je visoka Burdž Kalifa u Dubaiju, u metrima?",
+   "n": 828,
+   "j": "metara"
+  },
+  {
+   "p": "Koje godine je rođen Nikola Tesla?",
+   "n": 1856,
+   "j": ""
+  },
+  {
+   "p": "Koliki je zbir svih tačkica na jednoj kockici za igru?",
+   "n": 21,
+   "j": ""
+  },
+  {
+   "p": "Koliko kilometara je dug maraton?",
+   "n": 42,
+   "j": "kilometra"
+  },
+  {
+   "p": "Koliko karata ima špil, bez džokera?",
+   "n": 52,
+   "j": "karte"
+  },
+  {
+   "p": "Koliko je visoka Statua slobode sa postoljem, u metrima?",
+   "n": 93,
+   "j": "metra"
+  },
+  {
+   "p": "Koliko očiju ima pčela?",
+   "n": 5,
+   "j": "očiju"
+  },
+  {
+   "p": "Koje godine je patentiran telefon?",
+   "n": 1876,
+   "j": ""
+  },
+  {
+   "p": "Koliko kilometara je obim Zemlje oko ekvatora?",
+   "n": 40075,
+   "j": "kilometara"
+  },
+  {
+   "p": "Koje godine je pao Berlinski zid?",
+   "n": 1989,
+   "j": ""
+  },
+  {
+   "p": "Koliko slova ima srpska azbuka?",
+   "n": 30,
+   "j": "slova"
+  },
+  {
+   "p": "Koliko meseci u godini ima 31 dan?",
+   "n": 7,
+   "j": "meseci"
+  },
+  {
+   "p": "Koliko srca ima hobotnica?",
+   "n": 3,
+   "j": "srca"
+  },
+  {
+   "p": "Koliko je dugačak Kineski zid, u kilometrima, otprilike?",
+   "n": 21196,
+   "j": "kilometara"
+  },
+  {
+   "p": "Koliko vremenskih zona ima Rusija?",
+   "n": 11,
+   "j": ""
+  },
+  {
+   "p": "Koje godine je potonuo Titanik?",
+   "n": 1912,
+   "j": ""
+  },
+  {
+   "p": "Koliko igrača jednog tima je na terenu u košarci?",
+   "n": 5,
+   "j": "igrača"
+  },
+  {
+   "p": "Na koliko stepeni Celzijusa voda ključa?",
+   "n": 100,
+   "j": "stepeni"
+  },
+  {
+   "p": "Koliko nogu ima stonoga, najviše ikad izbrojano kod jedne vrste?",
+   "n": 1306,
+   "j": "nogu"
+  },
+  {
+   "p": "Koliko kilograma može da teži odrasli afrički slon mužjak, otprilike?",
+   "n": 6000,
+   "j": "kilograma"
+  },
+  {
+   "p": "Koje godine je održana prva moderna Olimpijada?",
+   "n": 1896,
+   "j": ""
+  },
+  {
+   "p": "Koliko je visok Avalski toranj, u metrima?",
+   "n": 205,
+   "j": "metara"
+  }
+ ]
+}

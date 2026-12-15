@@ -5,7 +5,10 @@ const SLOVA = ['A', 'B', 'C', 'D'];
 
 export function dobrodoslica(config) {
   const timovi = config.timovi ? ' Napišite i ime svoje zemlje, Srbija, BiH, Hrvatska, Crna Gora, i igrate za svoj tim!' : '';
-  const igre = config.igraNaSvakih > 0 ? ' Između pitanja pogađamo i reči i države!' : '';
+  const runde = String(config.runde || 'mesano').split(',').map((x) => x.trim());
+  const igre = runde.some((x) => x === 'reci' || x === 'zabava')
+    ? ' Runde se smenjuju: klasična pitanja, pogađanje reči i država, pa zabavne igre, tačno ili netačno, pogodi broj, brzi prsti i emodži!'
+    : config.igraNaSvakih > 0 ? ' Između pitanja pogađamo i reči i države!' : '';
   return `${nasumicno([
     `Dobro veče, dragi moji! Ja sam ${config.imeVoditelja} i počinje ${config.nazivKviza.toLowerCase()}! Odgovore pišete u komentarima, slovo A, B ili C. Ko prvi tačno odgovori, dobija najviše poena!`,
     `Dobro došli na ${config.nazivKviza.toLowerCase()}! ${config.imeVoditelja} vas pozdravlja. Pravila su prosta: napišite A, B ili C u komentarima. Što brže odgovorite, to više poena!`,
@@ -114,6 +117,16 @@ export function pobedilaOblast(oblast, glasova) {
 export function pitanjeIgra(vrsta, prviTrag, odgovor, zlatno = false) {
   const slova = [...odgovor].filter((c) => c !== ' ').length;
   const zl = zlatno ? 'I to zlatna, duplo poena! ' : '';
+  if (vrsta === 'emoji') {
+    return `${nasumicno([
+      'Pogodi reč iz emodžija! Pogledajte tablu!',
+      'Emodži zagonetka! Šta znače ove sličice na tabli?',
+      'Gledajte tablu! Koju reč kriju ovi emodžiji?',
+    ])} ${zl}Reč ima ${slova} slova.`;
+  }
+  if (vrsta === 'brzi') {
+    return `${nasumicno(['Brzi prsti!', 'Ko je najbrži na tastaturi?', 'Brzi prsti, spremni?'])} ${zl}Ko prvi napiše reč: ${odgovor.toLowerCase()}!`;
+  }
   if (vrsta === 'drzava') {
     return `${nasumicno([
       'Igra: pogodi državu!',
@@ -144,6 +157,10 @@ export function pogodioPrvi(ime, poeni, sekundi) {
 }
 
 export function rezultatIgra(vrsta, odgovor, prvi, brojTacnih) {
+  if (vrsta === 'brzi') {
+    if (!prvi) return 'Niko nije stigao da napiše? Pa šta radite, ljudi!';
+    return `Najbrži prsti na Balkanu: ${imeZaGovor(prvi.ime)}!${brojTacnih > 1 ? ` Stiglo vas je ${brojTacnih}.` : ''}`;
+  }
   const sta = vrsta === 'drzava' ? 'Tražena država je' : 'Tražena reč je';
   const rec = odgovor.charAt(0) + odgovor.slice(1).toLowerCase();
   if (!prvi) {
@@ -164,5 +181,66 @@ export function timRunde(ime, poeni) {
     `Najbolji tim runde je ${ime} sa ${poeni} poena!`,
     `Među timovima ovu rundu je dobio tim ${ime}, ${poeni} poena!`,
     `A od timova, rundu nosi ${ime}! Svaka čast!`,
+  ]);
+}
+
+// ---------------------------------------------------------------- nove igre i runde
+
+export function pitanjeTN(br, tekstPitanja, predlog, zlatno = false) {
+  const uvod = zlatno ? 'Zlatno pitanje, duplo poena!' : nasumicno(['Tačno ili netačno?', 'Da vidimo da li me hvatate u laži!', 'Pažnja, Sova tvrdi nešto!', 'Tačno ili netačno, pišite T ili N!']);
+  return `${uvod} ${tekstPitanja} Sova kaže: ${predlog}! Tačno ili netačno?`;
+}
+
+export function rezultatTN(bilaTacno, pravi, prvi, brojTacnih) {
+  const sta = bilaTacno
+    ? `Tačno! ${pravi} je pravi odgovor!`
+    : `Netačno! Lagao sam vas, ${nasumicno(['hehe', 'izvinite', 'priznajem'])}! Pravi odgovor je ${pravi}.`;
+  if (!prvi) return `${sta} Niko nije pogodio!`;
+  return `${sta} Prvi je bio ${imeZaGovor(prvi.ime)}!${brojTacnih > 1 ? ` Tačnih: ${brojTacnih}.` : ''}`;
+}
+
+export function pitanjeBroj(tekstPitanja, zlatno = false) {
+  const uvod = nasumicno(['Pogodi broj!', 'Procena! Napišite broj!', 'Ko je najbliži, pobeđuje!']);
+  return `${uvod} ${zlatno ? 'Zlatno, duplo poena! ' : ''}${tekstPitanja} Napišite broj u komentarima, najbliži dobija najviše poena!`;
+}
+
+export function rezultatBroj(odgovor, jedinica, najblizi, brojProcena) {
+  const broj = `${odgovor}${jedinica ? ` ${jedinica}` : ''}`;
+  if (!najblizi) return `Tačan odgovor je ${broj}! Niko nije ni probao, ajde bre!`;
+  const tacno = najblizi.broj === odgovor;
+  const ko = imeZaGovor(najblizi.ime);
+  return tacno
+    ? `Tačan odgovor je ${broj}! ${ko} je pogodio u dlaku! Neverovatno! ${najblizi.poeni} poena!`
+    : `Tačan odgovor je ${broj}! Najbliži je bio ${ko}, rekao je ${najblizi.broj}! ${brojProcena > 4 ? `Stiglo je ${brojProcena} procena, top pet dobija poene!` : ''}`;
+}
+
+export function najavaRunde(tip, runda) {
+  const r = `Runda ${runda}:`;
+  if (tip === 'reci') return `${r} ${nasumicno(['pogađamo reči i države! Pišite cele reči!', 'reči i države! Pazite na tragove!'])}`;
+  if (tip === 'zabava') return `${r} ${nasumicno(['zabavna runda! Tačno ili netačno, pogodi broj, brzi prsti i emodži zagonetke!', 'mešamo sve! Biće svega i svačega!'])}`;
+  if (tip === 'abc') return `${r} ${nasumicno(['klasika, A, B ili C!', 'pitanja sa tri odgovora, A, B ili C!'])}`;
+  return `${r} idemo!`;
+}
+
+// Šaljiva (malo bezobrazna) Sova – samo blage šale, bez pravih psovki
+export function zacinNiko() {
+  return nasumicno([
+    'Ajde bre, ljudi, pa to zna i moja baba!',
+    'Majke mi, ovo je bilo lako!',
+    'Do đavola, nijedan! Sramota!',
+    'Kog vraga radite, gledate telefon umesto kviza? A, da, gledate telefon!',
+    'Sto mu gromova, pa nemojte me bruke!',
+    'Jao, bre, idem da plačem u ćošak.',
+    'E, ovo ću da zapamtim. Bruka i sramota!',
+  ]);
+}
+
+export function zacinPogodak(ime) {
+  const i = imeZaGovor(ime);
+  return nasumicno([
+    `${i}, pa ti si mašina, bre!`,
+    `Ma, ${i}, sigurno si guglao! Šalim se, svaka čast!`,
+    `${i}, majke mi, ti si genije!`,
+    `Ej, ${i}, polako, ostavi nešto i drugima!`,
   ]);
 }

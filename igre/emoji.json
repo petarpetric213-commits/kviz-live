@@ -1,0 +1,405 @@
+{
+ "opis": "Pogodi reč iz emodžija: prvi trag su emodžiji, drugi je pomoć rečima.",
+ "emoji": [
+  {
+   "r": "SUNCOKRET",
+   "tr": [
+    "☀️🌻",
+    "Biljka čije seme grickamo"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "KIŠOBRAN",
+   "tr": [
+    "🌧️☂️",
+    "Otvaramo ga kad pada"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "VATROGASAC",
+   "tr": [
+    "🔥🚒",
+    "Gasi požare"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "SLADOLED",
+   "tr": [
+    "🍦❄️",
+    "Hladna poslastica u kornetu"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "ROĐENDAN",
+   "tr": [
+    "🎂🕯️",
+    "Slavi se jednom godišnje uz tortu"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "DEDA MRAZ",
+   "tr": [
+    "🎅🎁",
+    "Donosi poklone za Novu godinu"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "SNEŠKO BELIĆ",
+   "tr": [
+    "⛄🥕",
+    "Pravimo ga od snega, nos mu je šargarepa"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "DUGA",
+   "tr": [
+    "🌧️☀️🌈",
+    "Šarena je i pojavi se posle kiše"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "AERODROM",
+   "tr": [
+    "✈️🧳",
+    "Odatle polećemo na put"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "MLEKO",
+   "tr": [
+    "🐄🥛",
+    "Belo piće od krave"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "ŠPAGETE",
+   "tr": [
+    "🍝🍅",
+    "Duge testenine sa sosom"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "GOL",
+   "tr": [
+    "⚽🥅",
+    "Kad lopta uđe u mrežu"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "JELKA",
+   "tr": [
+    "🎄⭐",
+    "Kitimo je za praznike"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "JAJE",
+   "tr": [
+    "🐔🍳",
+    "Kokoška ga snese"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "ŠKOLA",
+   "tr": [
+    "📚🏫",
+    "Tu idemo kao deca da učimo"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "BIOSKOP",
+   "tr": [
+    "🍿🎬",
+    "Gledamo filmove na velikom platnu"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "POLARNI MEDVED",
+   "tr": [
+    "🐻❄️",
+    "Beli medved sa severa"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "PLAŽA",
+   "tr": [
+    "🌊🏖️",
+    "Pesak pored mora"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "KONCERT",
+   "tr": [
+    "🎸🎤",
+    "Muzika uživo pred publikom"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "VENČANJE",
+   "tr": [
+    "💍👰",
+    "Mladenci kažu da"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "PČELA",
+   "tr": [
+    "🐝🌸",
+    "Leti sa cveta na cvet i pravi med"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "PAUK",
+   "tr": [
+    "🕷️🕸️",
+    "Plete mrežu i ima osam nogu"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "BUDILNIK",
+   "tr": [
+    "⏰😴",
+    "Zvoni ujutru"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "KLJUČ",
+   "tr": [
+    "🔑🚪",
+    "Okreneš ga u bravi"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "PUNJAČ",
+   "tr": [
+    "📱🔌",
+    "Kad se isprazni baterija"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "LIMUN",
+   "tr": [
+    "🍋😖",
+    "Žut i kiseo"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "JESEN",
+   "tr": [
+    "🍂🍁",
+    "Godišnje doba kad opada lišće"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "PROLEĆE",
+   "tr": [
+    "🌷🐣",
+    "Godišnje doba kad sve cveta"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "RAKETA",
+   "tr": [
+    "🚀🌕",
+    "Leti u svemir"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "PECANJE",
+   "tr": [
+    "🐟🎣",
+    "Sediš na obali sa štapom"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "ŽURKA",
+   "tr": [
+    "🎉🎈",
+    "Muzika, ples i prijatelji"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "OLOVKA",
+   "tr": [
+    "✏️📄",
+    "Pišemo njom i brišemo gumicom"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "PRINCEZA",
+   "tr": [
+    "👑👸",
+    "Kraljeva ćerka"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "VULKAN",
+   "tr": [
+    "🌋🔥",
+    "Planina koja izbacuje lavu"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "ZMAJ",
+   "tr": [
+    "🏰🐉",
+    "Bljuje vatru u bajkama"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "VOZ",
+   "tr": [
+    "🚂🛤️",
+    "Ide po šinama"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "KEKS",
+   "tr": [
+    "🥛🍪",
+    "Umače se u mleko"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "SPAVANJE",
+   "tr": [
+    "🛏️💤",
+    "Radimo to svake noći"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "ČETKICA",
+   "tr": [
+    "🦷🪥",
+    "Peremo njom zube"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "MIŠ",
+   "tr": [
+    "🧀🐭",
+    "Mali je, siv i voli sir"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "NOĆ",
+   "tr": [
+    "🌙⭐",
+    "Kad zađe sunce"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "HLEB",
+   "tr": [
+    "🍞🧈",
+    "Mažemo ga puterom"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "ZMIJA",
+   "tr": [
+    "🐍🌿",
+    "Gmiže i nema noge"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "KLAVIR",
+   "tr": [
+    "🎹🎵",
+    "Instrument sa crnim i belim dirkama"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "LED",
+   "tr": [
+    "🧊🥤",
+    "Stavljamo ga u piće da bude hladno"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "PUTOVANJE",
+   "tr": [
+    "🌍🧭",
+    "Kad ideš da vidiš svet"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "PAS",
+   "tr": [
+    "🐶🦴",
+    "Najbolji prijatelj čoveka"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "TORTA",
+   "tr": [
+    "🍓🎂",
+    "Seče se na rođendanu"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "GROM",
+   "tr": [
+    "⚡☁️",
+    "Tutnji za vreme oluje"
+   ],
+   "k": "Pogodi iz emodžija"
+  },
+  {
+   "r": "VIDEO IGRA",
+   "tr": [
+    "🎮🕹️",
+    "Igraš je na konzoli"
+   ],
+   "k": "Pogodi iz emodžija"
+  }
+ ]
+}

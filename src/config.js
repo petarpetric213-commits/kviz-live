@@ -47,6 +47,7 @@ if (izvor === glavni) {
  */
 export const PODESIVO = {
   vremeZaOdgovor:      { env: 'VREME_ZA_ODGOVOR', podr: 15, min: 5, max: 120, grupa: 'Vreme', opis: 'Vreme za odgovor (sekundi)' },
+  kasnjenjeStreama:    { env: 'KASNJENJE_STREAMA', podr: 5, min: 0, max: 20, grupa: 'Vreme', opis: 'Kašnjenje live-a: posle isteka sata odgovori se primaju još (sekundi)' },
   pauzaPosleOdgovora:  { env: 'PAUZA_POSLE_ODGOVORA', podr: 12, min: 3, max: 300, grupa: 'Vreme', opis: 'Pauza posle tačnog odgovora (sekundi)' },
   pitanjaPoRundi:      { env: 'PITANJA_PO_RUNDI', podr: 7, min: 1, max: 100, grupa: 'Vreme', opis: 'Pitanja u jednoj rundi' },
   pauzaPosleRunde:     { env: 'PAUZA_POSLE_RUNDE', podr: 20, min: 3, max: 600, grupa: 'Vreme', opis: 'Pauza posle runde (sekundi)' },
@@ -96,6 +97,7 @@ export const config = {
   elevenKljuc: tekst('ELEVENLABS_KLJUC', ''),
   elevenGlas: tekst('ELEVENLABS_GLAS', ''),
   elevenModel: tekst('ELEVENLABS_MODEL', 'eleven_multilingual_v2'),
+  pretvaracPort: broj('PRETVARAC_PORT', 3005, { min: 1, max: 65535 }),
 
   port: broj('PORT', 3000, { min: 1, max: 65535 }),
   zahvaljujNaPoklonima: daNe('ZAHVALJUJ_NA_POKLONIMA', true),
@@ -104,6 +106,10 @@ export const config = {
   glasanjeZaOblast: daNe('GLASANJE_ZA_OBLAST', true),
   samKreni: daNe('SAM_KRENI', true),
   timovi: daNe('TIMOVI', true),
+  // redosled rundi: abc (A/B/C), reci (Pogodi reč i državu), zabava (tačno/netačno, broj, brzi prsti, emodži),
+  // mesano (A/B/C sa igrom na svakih IGRA_NA_SVAKIH pitanja)
+  runde: tekst('RUNDE', 'abc,reci,zabava'),
+  bezobraznaSova: daNe('BEZOBRAZNA_SOVA', false),
 };
 
 if (Object.keys(nadogradjeno).length) upisiRedove(nadogradjeno);
@@ -132,6 +138,7 @@ export const PREKIDACI = {
   reagujNaKomentare: { env: 'REAGUJ_NA_KOMENTARE', opis: 'Reaguj na komentare', pomoc: 'ćao, bravo, kako se igra…' },
   samKreni: { env: 'SAM_KRENI', opis: 'Sam kreni kad upališ live', pomoc: 'kviz kreće ~20 s posle početka live-a, a staje kad se live završi' },
   timovi: { env: 'TIMOVI', opis: 'Timovi po zemljama', pomoc: 'gledalac napiše Srbija, BiH, Hrvatska… i igra za tu zemlju' },
+  bezobraznaSova: { env: 'BEZOBRAZNA_SOVA', opis: 'Šaljiva (bezobrazna) Sova', pomoc: 'blage šale tipa „ajde bre“, „majke mi“, „do đavola“ – bez pravih psovki' },
   glasanjeZaOblast: { env: 'GLASANJE_ZA_OBLAST', opis: 'Glasanje za oblast', pomoc: 'posle runde ljudi pišu 1, 2 ili 3' },
 };
 

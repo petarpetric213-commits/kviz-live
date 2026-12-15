@@ -33,6 +33,13 @@ export const VICEVI = [
   'Kako se zove dinosaurus koji spava? Dino-hrče!',
 ];
 
+// samo kad je uključena "šaljiva Sova"
+export const VICEVI_SALJIVI = [
+  'Kaže Perica učiteljici: ja nisam kriv što ne znam, vi ste me to pitali! E, tako i vi meni u komentarima!',
+  'Zašto sova ne igra karte? Zato što svi znaju da vara, majke mi! Ne ja, druga sova!',
+  'Ovaj kviz je kao komšija: bučan, radoznao i uvek zna sve. Samo što komšija ne daje poene!',
+]
+
 export const ZANIMLJIVOSTI = [
   'Hobotnica ima tri srca i plavu krv!',
   'Med se nikad ne kvari. Arheolozi su našli med star hiljadama godina, i još je bio jestiv!',

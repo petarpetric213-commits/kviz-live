@@ -4,3 +4,6 @@ podaci/*.json
 !podaci/.gitkeep
 *.log
 podaci/izvestaji/
+glas/venv/
+glas/model/
+moj-glas/

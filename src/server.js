@@ -12,7 +12,7 @@ import { TIM } from './timovi.js';
 import { TabelaNedelje } from './nedelja.js';
 import { Izvestaj } from './izvestaj.js';
 import { Igra } from './igra.js';
-import { Glas, trajanjeMp3 } from './glas.js';
+import { Glas, trajanjeMp3, vrstaZvuka } from './glas.js';
 import { TikTok } from './tiktok.js';
 import { TestBot } from './testbot.js';
 import * as R from './recenice.js';
@@ -154,6 +154,7 @@ let cekaKreni = null; // pokreće sat faze kad glas krene
 let zadrzavanjeTajmer = null;
 // ekran čeka glas najviše ovoliko; ako Edge kasni duže, faza ipak kreće
 const MAKS_CEKANJE_GLASA = 8000;
+let trajanjeZaKreni = 0; // koliko traje glas koji pokreće fazu (da faza ne prekine Sovu usred rečenice)
 function zadrziStanje(kreni) {
   zadrzanoDo = Date.now() + MAKS_CEKANJE_GLASA;
   cekaKreni = kreni || null;
@@ -167,7 +168,9 @@ function pustiStanje() {
   zadrzanoDo = 0;
   const kreni = cekaKreni;
   cekaKreni = null;
-  if (kreni) kreni(); // sat faze kreće sada – zajedno sa tekstom i glasom
+  const trajanje = trajanjeZaKreni;
+  trajanjeZaKreni = 0;
+  if (kreni) kreni(trajanje); // sat faze kreće sada – zajedno sa tekstom i glasom
   clearTimeout(zadrzavanjeTajmer);
   clearTimeout(zakazanoStanje);
   zakazanoStanje = null;
@@ -276,9 +279,10 @@ async function obradiRed() {
         prioritet: g.prioritet,
         prekini: Boolean(g.prekini),
         audio: audio ? audio.toString('base64') : null,
+        vrsta: audio ? vrstaZvuka(audio) : null,
         trajanje,
       });
-      if (g.prekini) pustiStanje();
+      if (g.prekini) { trajanjeZaKreni = trajanje; pustiStanje(); }
     }
   } finally {
     radi = false;

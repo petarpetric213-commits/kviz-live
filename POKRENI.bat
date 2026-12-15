@@ -12,6 +12,17 @@ if not exist node_modules (
 )
 if not exist podesavanja.env copy podesavanja.primer.env podesavanja.env >nul
 
+rem Tvoj glas (GLAS=mojglas): pretvarac glasa radi u posebnom prozoru
+findstr /b /i "GLAS=mojglas" podesavanja.env >nul 2>nul
+if not errorlevel 1 (
+  if exist glas\venv\Scripts\python.exe (
+    echo Pokrecem pretvarac glasa (tvoj glas^)...
+    start "Pretvarac glasa - ne zatvaraj" /min glas\venv\Scripts\python.exe glas\pretvarac.py
+  ) else (
+    echo [GLAS] Pretvarac glasa nije instaliran - pokreni INSTALIRAJ_MOJ_GLAS.bat. Do tada Sova prica obicnim glasom.
+  )
+)
+
 rem program sam otvara kontrolnu tablu u browseru kad se pokrene
 set OTVORI_KONTROLU=da
 

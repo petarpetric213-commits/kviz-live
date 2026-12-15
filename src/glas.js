@@ -2,6 +2,7 @@
 //   edge  – besplatan Microsoft Edge glas (bez naloga)
 //   azure – zvanični Azure Speech (ključ u podešavanjima)
 //   elevenlabs – tvoj sopstveni (klonirani) glas sa ElevenLabs-a (ključ i ID glasa u podešavanjima)
+//   mojglas – BESPLATNO: Edge glas se na tvom računaru pretvara u tvoj glas (glas/pretvarac.py, OpenVoice)
 //   bez   – bez zvuka
 import { MsEdgeTTS, OUTPUT_FORMAT } from 'msedge-tts';
 
@@ -101,10 +102,21 @@ async function elevenGovor(tekst, config) {
   return Buffer.from(await odgovor.arrayBuffer());
 }
 
+/** Edge glas pa pretvarač (glas/pretvarac.py) koji ga pretvori u tvoj glas. Vraća WAV. */
+async function mojGlas(tekst, config) {
+  const edge = await edgeGovor(tekst, config);
+  if (!edge || edge.length < 500) throw new Error('prazan Edge zvuk');
+  const odgovor = await fetch(`http://127.0.0.1:${config.pretvaracPort || 3005}/pretvori`, {
+    method: 'POST', body: edge, headers: { 'Content-Type': 'audio/mpeg' }, signal: AbortSignal.timeout(15000),
+  });
+  if (!odgovor.ok) throw new Error(`pretvarač glasa: greška ${odgovor.status}`);
+  return Buffer.from(await odgovor.arrayBuffer());
+}
+
 export class Glas {
   constructor(config) {
     this.config = config;
-    this.nacin = ['edge', 'azure', 'elevenlabs', 'bez'].includes(config.glas) ? config.glas : 'edge';
+    this.nacin = ['edge', 'azure', 'elevenlabs', 'mojglas', 'bez'].includes(config.glas) ? config.glas : 'edge';
     this.kes = new Map();
     this.uToku = new Map();
     this.uzastopneGreske = 0;
@@ -129,6 +141,17 @@ export class Glas {
       let audio;
       if (this.nacin === 'azure') {
         audio = await azureGovor(tekst, this.config);
+      } else if (this.nacin === 'mojglas') {
+        try {
+          audio = await mojGlas(tekst, this.config);
+        } catch (e) {
+          // pretvarač ne radi (nije pokrenut ili je pao) – live ide dalje sa običnim Edge glasom
+          if (!this._javioMojGlas) console.error(`[GLAS] Tvoj glas ne radi (${e?.message || e}) – koristim običan Edge glas. Da li je otvoren prozor "Pretvarač glasa"?`);
+          this._javioMojGlas = true;
+          this.poslednjaGreska = e?.message || String(e);
+          audio = await edgeGovor(tekst, this.config);
+          if (audio && audio.length >= 500) return audio;
+        }
       } else if (this.nacin === 'elevenlabs') {
         try {
           audio = await elevenGovor(tekst, this.config);
@@ -174,9 +197,18 @@ const BITRATE_V1 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256,
 const BITRATE_V2 = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160];
 const FREKVENCIJE = { 3: [44100, 48000, 32000], 2: [22050, 24000, 16000], 0: [11025, 12000, 8000] };
 
-/** Trajanje mp3 u sekundama: broji mp3 okvire (radi za Edge, Azure i ElevenLabs). */
+/** Vrsta zvuka za pregledač (WAV od pretvarača, inače mp3). */
+export function vrstaZvuka(buffer) {
+  return buffer && buffer.length > 12 && buffer.toString('latin1', 0, 4) === 'RIFF' ? 'audio/wav' : 'audio/mpeg';
+}
+
+/** Trajanje zvuka u sekundama: WAV iz zaglavlja, mp3 brojanjem okvira (Edge, Azure, ElevenLabs). */
 export function trajanjeMp3(buffer) {
   if (!buffer || !buffer.length) return 0;
+  if (vrstaZvuka(buffer) === 'audio/wav') {
+    const bajtaUSekundi = buffer.readUInt32LE(28) || 44100;
+    return Math.max(0, buffer.length - 44) / bajtaUSekundi;
+  }
   let i = 0;
   // ID3 oznaka na početku
   if (buffer.length > 10 && buffer.toString('latin1', 0, 3) === 'ID3') {

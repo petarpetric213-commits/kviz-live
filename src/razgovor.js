@@ -4,7 +4,7 @@
 // Ne prekida igru: server pita "imaš li nešto da kažeš?" samo kad je Sova slobodna
 // i javi koliko vremena ima (slobodnoMs) – bira se samo ono što stane.
 import { normalizuj, imeZaGovor } from './tekst.js';
-import { VICEVI, ZANIMLJIVOSTI, ANKETE } from './caskanje.js';
+import { VICEVI, VICEVI_SALJIVI, ZANIMLJIVOSTI, ANKETE } from './caskanje.js';
 
 const PRAVI_SAT = { now: () => Date.now() };
 
@@ -235,7 +235,8 @@ export class Razgovor {
 
   _vic() {
     const uvod = this._izaberi('uvodVica', ['Evo jednog vica!', 'Čujte ovaj!', 'Moram da vam ispričam jedan.', 'Jedan na brzinu!', 'Sova zna i viceve!']);
-    return `${uvod} ${this._izaberi('vic', VICEVI)}`;
+    const lista = this.config.bezobraznaSova ? [...VICEVI, ...VICEVI_SALJIVI] : VICEVI;
+    return `${uvod} ${this._izaberi(this.config.bezobraznaSova ? 'vicS' : 'vic', lista)}`;
   }
 
   _zanimljivost() {
@@ -363,6 +364,18 @@ export class Razgovor {
 
   _reakcija(r) {
     const i = r.ime;
+    // šaljiva Sova: blage zadirkivke (bez pravih psovki)
+    if (this.config.bezobraznaSova && Math.random() < 0.5) {
+      const zacin = {
+        dosadno: [`Dosadno ti je, ${i}? E, pa ni meni nije lako sa vama, majke mi!`, `${i}, ajde bre, dosadno je samo onima koji ne znaju odgovore!`],
+        laku: [`Ideš, ${i}? Ajde, ajde, beži kad je najzanimljivije!`, `Laku noć, ${i}! Sanjaj tačne odgovore, do đavola!`],
+        kakoSi: [`Kako sam? Umorno, ${i}, vi me mučite ovim komentarima!`, `${i}, odlično sam, ali bih bio bolje da znate više odgovora!`],
+        pohvala: [`Joj, ${i}, prestani, pocrveneće mi perje!`, `${i}, hvala, znam da sam zakon, al lepo je čuti!`],
+        pozdrav: [`E, ${i}! Gde si bre do sad? Kasniš!`, `${i}, stigao si! Taman da izgubiš od ostalih!`],
+        godine: [`${i}, damu i sovu se ne pita za godine! Sram te bilo!`],
+      }[r.vrsta];
+      if (zacin) return this._izaberi(`zacin-${r.vrsta}`, zacin);
+    }
     switch (r.vrsta) {
       case 'pozdrav': return this._izaberi('odzdrav', [
         `Ćao, ${i}! Drago mi je da si tu!`,

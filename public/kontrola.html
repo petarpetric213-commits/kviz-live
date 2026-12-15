@@ -241,8 +241,8 @@
 
   $('dPogodi').addEventListener('click', () => {
     const o = stanje?.kontrola?.odgovor;
-    if (o) komanda('testKomentar', { ime: $('tIme').value, tekst: o.toLowerCase() });
-    else alert('Trenutno nije pitanje „Pogodi reč“ ni „Pogodi državu“.');
+    if (o != null) komanda('testKomentar', { ime: $('tIme').value, tekst: String(o).toLowerCase() });
+    else alert('Trenutno nije igra pogađanja (reč, država, emodži, brzi prsti, broj).');
   });
   const TIMOVI_PROBA = ['Srbija', 'BiH', 'Hrvatska', 'Crna Gora', 'Makedonija', 'Slovenija', 'Dijaspora'];
   $('dTim').addEventListener('click', () => komanda('testKomentar', { ime: $('tIme').value, tekst: TIMOVI_PROBA[Math.floor(Math.random() * TIMOVI_PROBA.length)] }));
@@ -287,7 +287,7 @@
     $('sTikTok').textContent = tik;
     $('sTikTok').className = tik.startsWith('povezano') ? 'ok' : tik.includes('isključeno') ? 'zuto' : 'lose';
     $('sGledaoci').textContent = sv.gledaoci || '–';
-    $('sGlas').textContent = sv.glas === 'edge' ? 'Edge (besplatan)' : sv.glas === 'azure' ? 'Azure' : sv.glas === 'elevenlabs' ? 'Tvoj glas (ElevenLabs)' : 'isključen';
+    $('sGlas').textContent = sv.glas === 'edge' ? 'Edge (besplatan)' : sv.glas === 'azure' ? 'Azure' : sv.glas === 'elevenlabs' ? 'Tvoj glas (ElevenLabs)' : sv.glas === 'mojglas' ? 'Tvoj glas (besplatni pretvarač)' : 'isključen';
     $('sGlas').className = sv.glasGreska ? 'lose' : 'ok';
     if (sv.glasGreska) $('sGlas').textContent += ` – greška: ${sv.glasGreska}`;
     $('sFaza').textContent = (s.pauzirano ? '⏸ PAUZA · ' : '') + (FAZE[s.faza] || s.faza) + (s.faza !== 'cekanje' ? ` · runda ${s.runda}, pitanje ${s.pitanjeURundi}/${s.pitanjaPoRundi}` : '');
@@ -301,16 +301,22 @@
     $('dJaPricam').className = `velik ${s.jaPricam ? 'crveno' : ''}`;
 
     const q = s.pitanje;
-    if (q && q.vrsta && q.vrsta !== 'abc') {
-      $('trenutno').innerHTML = `<b>${q.vrsta === 'drzava' ? '🌍 Pogodi državu' : '🔤 Pogodi reč'}</b> · ${esc(q.kategorija)}<br>`
+    const NAZIVI = { drzava: '🌍 Pogodi državu', rec: '🔤 Pogodi reč', emoji: '😀 Pogodi iz emodžija', brzi: '⚡ Brzi prsti' };
+    if (q && q.vrsta === 'broj') {
+      $('trenutno').innerHTML = `<b>🔢 Pogodi broj</b><br>${esc(q.tekst)}<br>`
+        + `Odgovor: <span class="tacan">${esc(String(m.kontrola?.odgovor ?? ''))} ${esc(q.jedinica || '')}</span>`
+        + `<br><small>Procena: ${q.ukupnoOdgovora}</small>`;
+    } else if (q && NAZIVI[q.vrsta]) {
+      $('trenutno').innerHTML = `<b>${NAZIVI[q.vrsta]}</b> · ${esc(q.kategorija)}<br>`
         + `Odgovor: <span class="tacan">${esc(m.kontrola?.odgovor || '')}</span><br>`
         + `Na ekranu: <code>${esc(q.maska)}</code><br>`
         + q.tragovi.map((t, i) => `Trag ${i + 1}: ${esc(t)}`).join('<br>')
         + `<br><small>Pokušaja: ${q.ukupnoOdgovora} · pogodilo: ${q.brojTacnih}</small>`;
     } else if (q) {
       const tacan = m.kontrola?.tacan;
-      $('trenutno').innerHTML = `<b>${esc(q.tekst)}</b><br>` + q.opcije.map((o, i) =>
-        `<span class="${i === tacan ? 'tacan' : ''}">${SLOVA[i]}) ${esc(o)} ${i === tacan ? '✔' : ''} · ${q.brojOdgovora[i]} odg.</span>`).join('<br>')
+      const SL = q.vrsta === 'tn' ? ['T', 'N'] : SLOVA;
+      $('trenutno').innerHTML = `<b>${esc(q.tekst)}</b>${q.vrsta === 'tn' ? `<br>Sova kaže: <b>${esc(q.predlog)}</b>` : ''}<br>` + q.opcije.map((o, i) =>
+        `<span class="${i === tacan ? 'tacan' : ''}">${SL[i]}) ${esc(o)} ${i === tacan ? '✔' : ''} · ${q.brojOdgovora[i]} odg.</span>`).join('<br>')
         + `<br><small>Tačnih do sada: ${q.brojTacnih}</small>`;
     } else {
       $('trenutno').textContent = s.faza === 'cekanje' ? 'Kviz još nije pokrenut.' : '–';

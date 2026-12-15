@@ -95,7 +95,7 @@
 
     // brojač pitanja
     if (s.faza === 'pitanje' || s.faza === 'rezultat') {
-      $('rundaTekst').textContent = `Runda ${s.runda} · pitanje`;
+      $('rundaTekst').textContent = `Runda ${s.runda}${{ reci: ' · reči', zabava: ' · zabava', abc: ' · ABC' }[s.tipRunde] || ' · pitanje'}`;
       $('pitanjeTekst').textContent = `${s.pitanjeURundi} / ${s.pitanjaPoRundi}`;
     } else if (s.faza === 'krajRunde') {
       $('rundaTekst').textContent = `Runda ${s.runda}`;
@@ -162,15 +162,21 @@
       }
     }
     const tr = q.tragovi || [];
-    const thtml = tr.map((t, i) => `<div class="trag${i < tr.length - 1 && tr.length > 1 ? ' star' : ''}"><i>${q.vrsta === 'drzava' ? `Trag ${i + 1}:` : '💡'}</i>${esc(t)}</div>`).join('');
+    const thtml = tr.map((t, i) => (q.vrsta === 'emoji' && i === 0
+      ? `<div class="emodzi">${esc(t)}</div>`
+      : `<div class="trag${i < tr.length - 1 && tr.length > 1 && q.vrsta !== 'emoji' ? ' star' : ''}"><i>${q.vrsta === 'drzava' ? `Trag ${i + 1}:` : '💡'}</i>${esc(t)}</div>`)).join('')
+      || (q.vrsta === 'brzi' ? '<div class="trag"><i>⚡</i>Prvi ko napiše ovu reč pobeđuje!</div>' : '');
     if ($('tragovi').dataset.k !== thtml) { $('tragovi').dataset.k = thtml; $('tragovi').innerHTML = thtml; }
-    $('kategorija').innerHTML = `${q.vrsta === 'drzava' ? '🌍 Pogodi državu' : `🔤 Pogodi reč · ${esc(q.kategorija)}`} · ${zn} slova`;
+    const naziv = { drzava: '🌍 Pogodi državu', emoji: '😀 Pogodi iz emodžija', brzi: '⚡ Brzi prsti' }[q.vrsta] || `🔤 Pogodi reč · ${esc(q.kategorija)}`;
+    $('kategorija').innerHTML = `${naziv} · ${zn} slova`;
   }
 
   function crtajPitanje(s, p) {
     const q = s.pitanje;
     const tabla = $('tabla');
-    const igra = q.vrsta === 'rec' || q.vrsta === 'drzava';
+    const igra = ['rec', 'drzava', 'emoji', 'brzi'].includes(q.vrsta);
+    tabla.classList.toggle('tn', q.vrsta === 'tn');
+    tabla.classList.toggle('brojIgra', q.vrsta === 'broj');
     tabla.classList.toggle('igra', igra);
     const kljucPitanja = igra ? `${q.vrsta}:${q.kategorija}:${q.tragovi?.[0]}:${q.maska.length}` : q.tekst;
     if (igra) crtajIgru(q);
@@ -184,17 +190,27 @@
     if (!igra && $('opcije').dataset.k !== q.tekst) {
       $('opcije').dataset.k = q.tekst;
       const tez = q.tezina === 3 ? '<span class="tez t3">🔴 TEŠKO ×2</span>' : q.tezina === 2 ? '<span class="tez t2">🟡 SREDNJE ×1,5</span>' : '<span class="tez t1">🟢 LAKO</span>';
-      $('kategorija').innerHTML = `${q.kategorija ? `${s.oblastRunde === q.kategorija ? '🗳️' : '✎'} ${esc(q.kategorija)}` : ''} ${tez}`;
-      $('pitanje').textContent = q.tekst;
-      $('pitanje').style.fontSize = q.tekst.length > 80 ? '40px' : q.tekst.length > 55 ? '44px' : q.tekst.length > 36 ? '47px' : '50px';
-      $('opcije').innerHTML = q.opcije.map((o, i) => `
+      const oznaka = q.vrsta === 'tn' ? '✅ Tačno ili netačno?' : q.vrsta === 'broj' ? '🔢 Pogodi broj' : `${q.kategorija ? `${s.oblastRunde === q.kategorija ? '🗳️' : '✎'} ${esc(q.kategorija)}` : ''} ${tez}`;
+      $('kategorija').innerHTML = oznaka;
+      $('pitanje').innerHTML = esc(q.tekst) + (q.vrsta === 'tn' ? `<div class="predlog">Sova kaže: <b>${esc(q.predlog)}</b></div>` : '');
+      const duz = q.tekst.length + (q.vrsta === 'tn' ? 25 : 0);
+      $('pitanje').style.fontSize = duz > 80 ? '40px' : duz > 55 ? '44px' : duz > 36 ? '47px' : '50px';
+      if (q.vrsta === 'broj') {
+        $('opcije').innerHTML = `<div class="brojKutija" id="brojKutija">?</div>`;
+      } else {
+        const SL = q.vrsta === 'tn' ? ['T', 'N'] : SLOVA;
+        $('opcije').innerHTML = q.opcije.map((o, i) => `
         <div class="opcija o${i}" data-i="${i}" style="font-size:${o.length > 16 ? 30 : o.length > 11 ? 34 : 38}px">
-          <span class="slovo">${SLOVA[i]})</span><span>${esc(o)}</span><span class="broj">0</span>
+          <span class="slovo">${SL[i]})</span><span>${esc(o)}</span><span class="broj">0</span>
         </div>`).join('');
+      }
       const sloj = $('tablaPitanje');
       sloj.classList.remove('vidljiv'); void sloj.offsetWidth; sloj.classList.add('vidljiv');
     }
-    const otkriveno = igra ? Boolean(q.odgovor) : q.tacan !== null && q.tacan !== undefined;
+    const otkriveno = igra || q.vrsta === 'broj' ? q.odgovor !== null && q.odgovor !== undefined : q.tacan !== null && q.tacan !== undefined;
+    if (q.vrsta === 'broj' && $('brojKutija')) {
+      $('brojKutija').textContent = otkriveno ? `${Number(q.odgovor) >= 10000 ? Number(q.odgovor).toLocaleString('sr-RS') : q.odgovor} ${q.jedinica || ''}` : `? ${q.jedinica || ''}`;
+    }
     tabla.classList.toggle('otkriveno', otkriveno);
     const m = q.posebno || 1;
     tabla.classList.toggle('super', m > 1);
@@ -207,7 +223,22 @@
       el.querySelector('.broj').textContent = `${q.brojOdgovora[i] || 0}`;
     }
     const u = $('uputstvo');
-    if (igra) {
+    if (q.vrsta === 'tn' && !otkriveno && !q.zatvara) {
+      u.className = '';
+      u.innerHTML = `Napiši <b>T</b> (tačno) ili <b>N</b> (netačno) · odgovora: <b>${q.ukupnoOdgovora}</b>`;
+    } else if (q.vrsta === 'tn' && otkriveno) {
+      u.className = '';
+      u.innerHTML = q.tacan === 0 ? `✅ Tačno! Pogodilo: <b>${q.brojTacnih}</b>` : `❌ Netačno! Pravi odgovor: <b>${esc(q.pravi || '')}</b>`;
+    } else if (q.vrsta === 'broj' && !otkriveno && !q.zatvara) {
+      u.className = '';
+      u.innerHTML = `Napiši <b>broj</b> u komentarima · najbliži dobija najviše poena · procena: <b>${q.ukupnoOdgovora}</b>`;
+    } else if (q.vrsta === 'broj' && otkriveno) {
+      u.className = '';
+      u.innerHTML = q.tacni?.[0] ? `🎯 Najbliži: <b>${esc(q.tacni[0].ime)}</b> (${q.tacni[0].procena})` : 'Niko nije pogađao 😮';
+    } else if (!otkriveno && q.zatvara) {
+      u.className = 'bonusPoruka';
+      u.textContent = '⏳ Vreme je isteklo – brojim poslednje odgovore!';
+    } else if (igra) {
       u.className = '';
       if (otkriveno) u.innerHTML = q.brojTacnih ? `Pogodilo vas je <b>${q.brojTacnih}</b>! Sledeće stiže uskoro ✏️` : 'Ovog puta niko nije pogodio 😮';
       else if (q.brojTacnih) u.innerHTML = `⚡ Prvi je pogodio! Brzo, još malo vremena · pogodilo: <b>${q.brojTacnih}</b>`;
@@ -278,7 +309,7 @@
       <div class="ced"><div class="pin"></div>
         <div class="r">${t.mesto}.</div>
         ${avatarHtml(t.ime, t.avatar)}
-        <div class="ime"><div>${esc(t.ime)}</div><small>za ${sekunde(t.sekundi)} s</small></div>
+        <div class="ime"><div>${esc(t.ime)}</div><small>${t.procena !== undefined ? `rekao ${esc(String(t.procena))}` : `za ${sekunde(t.sekundi)} s`}</small></div>
         <div class="p">+${t.poeni}</div>
       </div>`).join('');
   }
@@ -317,14 +348,16 @@
     const sek = Math.ceil(ostalo / 1000);
     const deo = s.trajanjeMs > 0 ? Math.min(1, ostalo / s.trajanjeMs) : 0;
     const aktivan = ['pitanje', 'rezultat', 'krajRunde', 'uvod'].includes(s.faza);
-    $('satBroj').textContent = aktivan ? (s.pauzirano ? '⏸' : String(sek)) : '–';
+    const zatvara = s.faza === 'pitanje' && s.pitanje?.zatvara;
+    $('satBroj').textContent = aktivan ? (s.pauzirano ? '⏸' : zatvara ? '⏳' : String(sek)) : '–';
     $('satOpis').textContent = s.pauzirano ? 'pauza'
+      : zatvara ? 'brojim…'
       : s.faza === 'pitanje' ? 'sekundi'
         : s.faza === 'rezultat' ? 'pauza'
           : s.faza === 'krajRunde' ? 'odmor'
             : s.faza === 'uvod' ? 'počinje' : 'čekamo';
-    $('satNapredak').style.strokeDashoffset = String(OBIM * (1 - (aktivan ? deo : 0)));
-    const hitno = s.faza === 'pitanje' && !s.pauzirano && sek <= 5 && ostalo > 0;
+    $('satNapredak').style.strokeDashoffset = String(OBIM * (1 - (aktivan && !zatvara ? deo : 0)));
+    const hitno = s.faza === 'pitanje' && !s.pauzirano && !zatvara && sek <= 5 && ostalo > 0;
     $('sat').classList.toggle('hitno', hitno);
     if (hitno && sek !== poslednjiTik) zvuk('tik');
     poslednjiTik = hitno ? sek : null;
@@ -564,7 +597,7 @@
       return;
     }
     pripremiAudio();
-    const audio = new Audio(`data:audio/mpeg;base64,${g.audio}`);
+    const audio = new Audio(`data:${g.vrsta || 'audio/mpeg'};base64,${g.audio}`);
     let gotovo = false;
     let osigurac = null;
     const kraj = () => {

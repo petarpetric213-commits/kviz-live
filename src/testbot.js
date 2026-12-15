@@ -77,6 +77,20 @@ export class TestBot {
     }
   }
 
+  /** Pogodi broj: probni igrači pišu procene oko tačnog broja. */
+  _procenjuj(igraci, ms) {
+    const t0 = this.igra.trenutno;
+    for (const ime of igraci) {
+      const t = setTimeout(() => {
+        this.tajmeri.delete(t);
+        if (this.igra.trenutno !== t0) return;
+        const procena = Math.max(1, Math.round(t0.odgovor * (0.5 + Math.random())));
+        this.komentar(this.nasumicanIgrac(ime), String(procena));
+      }, 1500 + Math.random() * Math.max(1000, ms * 0.8));
+      this.tajmeri.add(t);
+    }
+  }
+
   _ponavljaj(fn, ms) {
     const t = setInterval(fn, ms);
     this.tajmeri.add(t);
@@ -92,12 +106,20 @@ export class TestBot {
     const tacan = this.igra.trenutno.tacan;
     const slova = ['A', 'B', 'C'];
     const igraci = [...IMENA].sort(() => Math.random() - 0.5).slice(0, 5 + Math.floor(Math.random() * 8));
-    if (this.igra.trenutno.vrsta) return this._pogadjaj(igraci, s.preostaloMs);
+    const vrsta = this.igra.trenutno.vrsta;
+    if (vrsta === 'broj') return this._procenjuj(igraci, s.preostaloMs);
+    if (vrsta && vrsta !== 'tn' && vrsta !== 'abc') return this._pogadjaj(igraci, s.preostaloMs);
+    const tn = vrsta === 'tn';
     for (const ime of igraci) {
       const kasnjenje = 1500 + Math.random() * (s.preostaloMs - 2000);
       const t = setTimeout(() => {
         this.tajmeri.delete(t);
         const pogodi = Math.random() < 0.65;
+        if (tn) {
+          const izbor = pogodi ? tacan : 1 - tacan;
+          this.komentar(this.nasumicanIgrac(ime), Math.random() < 0.7 ? ['T', 'N'][izbor] : ['tačno', 'netačno'][izbor]);
+          return;
+        }
         const izbor = pogodi ? tacan : (tacan + 1 + Math.floor(Math.random() * 2)) % 3;
         const tekst = Math.random() < 0.8 ? slova[izbor] : this.igra.trenutno?.opcije[izbor] ?? slova[izbor];
         this.komentar(this.nasumicanIgrac(ime), tekst);

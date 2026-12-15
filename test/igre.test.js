@@ -199,3 +199,74 @@ test('trajanje mp3: broji okvire (Edge 48 kbit/s i ElevenLabs 64 kbit/s)', async
   const ocekivano = (200 * 1152) / 44100;
   assert.ok(Math.abs(trajanjeMp3(el) - ocekivano) < 0.01, `eleven ${trajanjeMp3(el)} != ${ocekivano}`);
 });
+
+test('runde se smenjuju: A/B/C, pa reči, pa zabava (tačno/netačno, broj, brzi prsti, emodži)', () => {
+  const { igra } = novaIgra({ ...CFG, runde: 'abc,reci,zabava' });
+  assert.deepEqual([1, 2, 3, 4].map((r) => igra._tipRunde(r)), ['abc', 'reci', 'zabava', 'abc']);
+  assert.equal(igra._glasaSeZa(1), true);
+  assert.equal(igra._glasaSeZa(2), false);
+  assert.deepEqual([1, 2, 3].map((b) => igra._izaberiPitanje(b, null, 1).vrsta || 'abc'), ['abc', 'abc', 'abc']);
+  assert.deepEqual([1, 2, 3, 4].map((b) => igra._izaberiPitanje(b, null, 2).vrsta), ['rec', 'drzava', 'rec', 'drzava']);
+  assert.deepEqual([1, 2, 3, 4].map((b) => igra._izaberiPitanje(b, null, 3).vrsta), ['tn', 'broj', 'brzi', 'emoji']);
+  const tn = igra._izaberiPitanje(1, null, 3);
+  assert.deepEqual(tn.opcije, ['TAČNO', 'NETAČNO']);
+  assert.equal(tn.predlog === tn.pravi, tn.tacan === 0);
+  // nepoznata vrsta runde u podešavanjima → klasično mešano
+  const { igra: i2 } = novaIgra({ ...CFG, runde: 'nesto' });
+  assert.equal(i2._tipRunde(1), 'mesano');
+});
+
+test('tačno/netačno, pogodi broj i brzi prsti u igri', () => {
+  const { igra, sat, govor } = novaIgra({ ...CFG, runde: 'zabava', kasnjenjeStreama: 0 });
+  igra.start();
+  sat.pomeri(12_000);
+  let s = igra.stanje();
+  assert.equal(s.pitanje.vrsta, 'tn');
+  assert.ok(s.pitanje.predlog);
+  const t = igra.trenutno;
+  igra.komentar(k('ana'), t.tacan === 0 ? 'T' : 'netačno');
+  igra.komentar(k('bojan'), t.tacan === 0 ? 'N' : 'tacno');
+  assert.equal(t.tacni.length, 1);
+  assert.equal(t.tacni[0].ime, 'ana');
+  sat.pomeri(20_000);
+  assert.equal(igra.stanje().faza, 'rezultat');
+  sat.pomeri(10_000);
+  // pogodi broj: najbliži dobija najviše
+  s = igra.stanje();
+  assert.equal(s.pitanje.vrsta, 'broj');
+  const b = igra.trenutno;
+  igra.komentar(k('ana'), String(Math.round(b.odgovor * 2)));
+  igra.komentar(k('bojan'), `oko ${b.odgovor}`);
+  igra.komentar(k('ceca'), String(Math.round(b.odgovor * 1.2) + 1));
+  sat.pomeri(25_000);
+  const r = igra.stanje();
+  assert.equal(r.faza, 'rezultat');
+  assert.equal(r.pitanje.odgovor, b.odgovor);
+  assert.equal(b.tacni[0].ime, 'bojan');
+  assert.equal(b.tacni[0].procena, b.odgovor);
+  assert.equal(b.tacni[1].ime, 'ceca');
+  assert.ok(b.tacni[0].poeni > b.tacni[2].poeni);
+  assert.ok(govor.some((g) => g.tekst.includes(String(b.odgovor))));
+  sat.pomeri(10_000);
+  // brzi prsti: reč je odmah cela na tabli
+  s = igra.stanje();
+  assert.equal(s.pitanje.vrsta, 'brzi');
+  assert.ok(!s.pitanje.maska.includes('_'));
+  igra.komentar(k('ceca'), igra.trenutno.odgovor);
+  assert.equal(igra.trenutno.tacni[0].ime, 'ceca');
+});
+
+test('kašnjenje streama: posle sata odgovori se primaju još nekoliko sekundi', () => {
+  const { igra, sat } = novaIgra({ ...CFG, runde: 'abc', kasnjenjeStreama: 5 });
+  igra.start();
+  sat.pomeri(12_000);
+  const t = igra.trenutno;
+  sat.pomeri(20_000);
+  const s = igra.stanje();
+  assert.equal(s.faza, 'pitanje');
+  assert.equal(s.pitanje.zatvara, true);
+  assert.equal(igra.komentar(k('ana'), 'ABC'[t.tacan]), true);
+  assert.equal(t.tacni.length, 1, 'zakasneli odgovor se računa');
+  sat.pomeri(5_000);
+  assert.equal(igra.stanje().faza, 'rezultat');
+});
