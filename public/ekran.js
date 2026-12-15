@@ -124,7 +124,15 @@
     $('pravDrugi').textContent = Math.max(0, p.poeniZaPrvog - p.poeniKorak);
 
     // poklon traka pri vrhu: pokloni NE donose poene – samo hvala
-    $('ptPravilo').textContent = 'Poeni se dobijaju samo za tačne odgovore 🧠';
+    const tp = s.tapkanje || {};
+    const zs = tp.zaSve;
+    const pravilo = zs?.spremno ? '🔥 <b class="tap">Sledeće pitanje DUPLO za sve!</b>'
+      : zs ? `👆 Tapkajte za sve: <b class="tap">${zs.skupljeno} / ${zs.cilj}</b> = duplo pitanje${tp.zaPoen ? ` · ${tp.zaPoen} tap = 1 poen` : ''}`
+        : tp.zaPoen ? `🧠 Tačan odgovor = poeni · 👆 <b class="tap">${tp.zaPoen} tapkanja = 1 poen</b>` : 'Poeni se dobijaju samo za tačne odgovore 🧠';
+    if ($('ptPravilo').dataset.k !== pravilo) { $('ptPravilo').dataset.k = pravilo; $('ptPravilo').innerHTML = pravilo; }
+    $('ptTapTraka').classList.toggle('vidljiv', Boolean(zs));
+    $('ptTapTraka').classList.toggle('spremno', Boolean(zs?.spremno));
+    if (zs) $('ptTapPopuna').style.width = `${Math.min(100, (100 * zs.skupljeno) / zs.cilj)}%`;
     // desno u traci: naizmenično zajednički cilj i šampion nedelje
     const cilj = s.cilj;
     const sn = s.nedelja?.top?.[0];
@@ -207,7 +215,10 @@
   const BOJE_TIMOVA = {};
   function crtajTimove(s) {
     const traka = $('poklonTraka');
-    traka.classList.toggle('timovi', Boolean(s.timovi));
+    // timovi i traka „tapkajte za sve“ se smenjuju (po 9 s); kad je duplo spremno, vidi se tapkanje
+    const tp = s.tapkanje || {};
+    const tap = tp.zaSve?.spremno || ((tp.zaSve || tp.zaPoen) && Math.floor(Date.now() / 9000) % 2 === 1);
+    traka.classList.toggle('timovi', Boolean(s.timovi) && !tap);
     if (!s.timovi) return;
     const t = s.timovi.slice(0, 4);
     const html = t.length
@@ -289,9 +300,10 @@
     tabla.classList.toggle('otkriveno', otkriveno);
     const m = q.posebno || 1;
     tabla.classList.toggle('super', m > 1);
-    $('mnozilac').classList.toggle('vidljiv', m > 1);
-    $('mnozilac').classList.toggle('zlatno', m === 2);
-    $('mnozilac').textContent = m === 3 ? '⭐ SUPER PITANJE ×3' : m === 2 ? '🏅 ZLATNO PITANJE ×2' : '';
+    const dz = Boolean(q.duploZaSve);
+    $('mnozilac').classList.toggle('vidljiv', m > 1 || dz);
+    $('mnozilac').classList.toggle('zlatno', m === 2 || dz);
+    $('mnozilac').textContent = [m === 3 ? '⭐ SUPER PITANJE ×3' : m === 2 ? '🏅 ZLATNO PITANJE ×2' : '', dz ? '👆 DUPLO ZA SVE ×2' : ''].filter(Boolean).join(' · ');
     for (const el of document.querySelectorAll('.opcija')) {
       const i = Number(el.dataset.i);
       el.classList.toggle('tacna', otkriveno && i === q.tacan);
@@ -625,8 +637,9 @@
     if (o.tip === 'poklon') { sovaTrik(o.coins >= 99 ? 'disko' : 'ludilo'); return prikaziPoklon(o); }
     if (o.tip === 'pracenje') sovaTrik('ples');
     if (o.tip === 'cilj') return konfete(4500);
+    if (o.tip === 'tapSvi') { konfete(3500); zvuk('tadaa'); sovaTrik('ludilo'); }
     if (o.tip === 'duel') { konfete(3500); sovaTrik('ludilo'); }
-    if (!['niz', 'tim', 'pogodio', 'podrzavalac', 'pracenje', 'duel'].includes(o.tip)) return;
+    if (!['niz', 'tim', 'pogodio', 'podrzavalac', 'pracenje', 'duel', 'tapSvi'].includes(o.tip)) return;
     const kljuc = `${o.tip}:${o.ime}`;
     const box = $('obavestenja');
     let st = aktivnaObav.get(kljuc);
@@ -646,7 +659,10 @@
         prvi.remove();
       }
     }
-    if (o.tip === 'duel') {
+    if (o.tip === 'tapSvi') {
+      st.el.classList.add('zlatna');
+      st.el.innerHTML = `<span>👆 ${o.cilj} tapkanja! Sledeće pitanje DUPLO za sve!</span>`;
+    } else if (o.tip === 'duel') {
       st.el.classList.add('zlatna');
       st.el.innerHTML = `${avatarHtml(o.ime, o.avatar)}<span>⚔️ ${esc(o.ime)} dobija duel!</span><b>+${o.poeni}</b>`;
     } else if (o.tip === 'pracenje') {

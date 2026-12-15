@@ -4,7 +4,7 @@ Program vodi kviz na TikTok LIVE-u:
 - Profesor Sova čita pitanja naglas.
 - Gledaoci odgovaraju u komentarima.
 - Tabela se sama računa.
-- Poeni se dobijaju **samo za tačne odgovore** (pokloni, tapkanje i deljenje ne donose poene – tako traže pravila TikTok-a).
+- Poeni se dobijaju **samo za tačne odgovore** i za tapkanje (20 tapkanja = 1 poen, najviše 25 poena po rundi). Pokloni i deljenje ne donose poene – tako traže pravila TikTok-a.
 
 Sve radi na tvom računaru i **besplatno je**: glas je besplatni Microsoft Edge glas, a Azure ti ne treba osim kao rezerva.
 
@@ -60,7 +60,12 @@ Samo TikTok ime, glas i Azure ključ menjaš u ovom fajlu. (Stari redovi `TAPKAN
 
 ## 3a. Novo u ovoj verziji (ukratko)
 
-**🆕 Profesionalni live (najnovije):**
+**🆕 Tapkanje (najnovije):**
+- **👆 20 tapkanja = 1 poen** (`TAPKANJA_ZA_POEN`), najviše **25 poena po rundi** po igraču (`TAPKANJE_POENA_PO_RUNDI`), da ne pobedi onaj ko samo tapka nego ko zna. Važi samo dok kviz traje.
+- **👆 Tapkajte za sve** (`TAPKANJE_ZA_SVE=5000`): roze traka na vrhu ekrana se puni. Kad publika zajedno istapka 5.000 puta, **sledeće pitanje je DUPLO za sve** – konfete, Sova poludi i najavi. Sve se menja uživo u podešavanjima, grupa **„Tapkanje“** (0 = isključeno).
+- ⚠ Nagrada za tapkanje je malo rizičnija po pravilima TikTok-a nego „samo tačni odgovori“. Ako dobiješ upozorenje zbog toga, stavi `TAPKANJA_ZA_POEN=0`.
+
+**🆕 Profesionalni live:**
 - **📱 Upravljanje sa telefona**: na kontrolnoj tabli (na računaru) gore je QR kod. Telefon mora biti na **istom WiFi-ju**. Skeniraj kod kamerom telefona → otvori se ista kontrolna tabla. Link ima tajni PIN (`KONTROLA_PIN`, program ga sam napravi) – bez PIN-a niko drugi iz mreže ne može da upravlja. Kad prvi put pokreneš, Windows može da pita za **Firewall → klikni „Allow / Dozvoli“** (privatna mreža), inače telefon ne može da se poveže.
 - **⏳ Počinjemo uskoro** i **🏁 Kraj live-a** (sekcija **🎬 Scena**): odbrojavanje na ekranu dok se ljudi skupljaju (Sova najavljuje, kviz kreće sam kad istekne). Na kraju Sova se zahvali, a ekran pokaže pobednike, podržavaoca večeri i **kad je sledeći live** (upiši npr. „sutra u 20h“). Kad se TikTok live poveže, odbrojavanje kreće samo (`ODBROJAVANJE_MINUTA`, 0 = isključeno).
 - **💬 Komande za gledaoce**: `!poeni` (moji poeni i mesto), `!rang` (top 3), `!pravila`, `!tim`, `!komande`. Sova odgovara glasom (svako najviše jednom u 30 s, da ne bude spama).
@@ -100,7 +105,7 @@ Samo TikTok ime, glas i Azure ključ menjaš u ovom fajlu. (Stari redovi `TAPKAN
 - **🤖 Oznaka „AI voditelj · live vodi @tvoje_ime“** stalno se vidi na ekranu. TikTok traži da se jasno vidi da je glas/voditelj AI – ovo smanjuje šansu za ograničenja.
 - **Tvoj glas** (ElevenLabs) – vidi poglavlje 8a.
 
-- **Usklađeno sa pravilima TikTok-a**: poeni samo za tačne odgovore. Pokloni, tapkanje i deljenje **ne donose poene** (Sova i dalje zahvali na poklonu i poklon se vidi na ekranu). Nema više „super pitanja ×3“ za coine.
+- **Usklađeno sa pravilima TikTok-a**: poeni samo za tačne odgovore. Pokloni i deljenje **ne donose poene** (Sova i dalje zahvali na poklonu i poklon se vidi na ekranu). Nema više „super pitanja ×3“ za coine.
 - **🎙️ Ja pričam** (kontrolna tabla): Sova odmah ućuti i kviz stane dok ti pričaš. Kad završiš, klikni **✅ Gotovo, Sova nastavlja**. Pričaj što više – TikTok voli živog voditelja.
 - **Zlatno pitanje** (×2) jednom u rundi.
 - **Težina pitanja**: 🟢 lako, 🟡 srednje (×1,5), 🔴 teško (×2) – vidi se na ekranu.
@@ -177,7 +182,7 @@ Ovo ćemo zajedno proveriti i namestiti ujutru, zavisno od toga šta tvoj nalog 
 - Ime zemlje (Srbija, BiH…) u komentaru = ulazak u tim te zemlje.
 - Važi samo **prvi** odgovor svake osobe na jedno pitanje.
 - Prvi tačan dobija 50, drugi 45, treći 40… najmanje 5. Netačan donosi 0.
-- Poeni se dobijaju **samo za tačne odgovore** (plus zlatno pitanje i niz tačnih). Pokloni, tapkanje i deljenje ne donose poene. Za poklon Sova pročita ko je poslao i zahvali se, a poklon se vidi pri vrhu ekrana.
+- Poeni se dobijaju **samo za tačne odgovore** (plus zlatno pitanje i niz tačnih) i malo za tapkanje. Pokloni i deljenje ne donose poene. Za poklon Sova pročita ko je poslao i zahvali se, a poklon se vidi pri vrhu ekrana.
 - Na tabeli i obaveštenjima se vidi **TikTok ime (nadimak)** svakog gledaoca. Prva tri imaju medalje 🥇🥈🥉.
 
 ## 8. Glas – Edge (besplatno) i Azure (rezerva)

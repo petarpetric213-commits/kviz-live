@@ -11,7 +11,7 @@
 ## Pravila (uvek)
 - **Tajne:** nikad ne traži ključeve u chatu (Azure, ElevenLabs, TikTok). Korisnik ih upisuje sam u podesavanja.env.
 - **TikTok provere:** ne savetuj zaobilaženje (novi nalozi, VPN i slično). Žalbe moraju biti iskrene.
-- **Poeni samo za tačne odgovore:** pokloni, praćenje i tapkanje ne donose poene (pravila TikTok-a), samo zahvalnicu i šou.
+- **Poeni:** za tačne odgovore i (na zahtev korisnika) malo za tapkanje: 20 tapkanja = 1 poen, granica 25 po rundi, plus „tapkajte za sve“ (duplo pitanje za sve). Pokloni i praćenje NIKAD ne donose poene (pravila TikTok-a), samo zahvalnicu i šou.
 - **Oznaka „AI voditelj“** mora uvek da ostane na ekranu.
 - **Muzika:** upozori na tuđu muziku (utišavanje ili ograničenje live-a). Muzika je podrazumevano isključena i tako treba da ostane.
 - **Igre:** ne kopiraj tuđe igre (npr. „kvizograd“). Opšti žanrovi po našem dizajnu su u redu.
