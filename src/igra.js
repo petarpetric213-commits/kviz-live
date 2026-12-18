@@ -320,43 +320,15 @@ export class Igra extends EventEmitter {
       .sort((a, b) => b[polje] - a[polje] || b.clanova - a.clanova);
   }
 
-  // Pokloni i deljenje NE donose poene (pravila TikTok-a): pokloni dobijaju samo zahvalnicu i slavlje.
-  // Tapkanje donosi malo poena (TAPKANJA_ZA_POEN, sa granicom po rundi) i puni zajednički cilj
-  // „tapkajte za sve“: kad se napuni, sledeće pitanje je duplo za SVE.
+  // Pokloni, deljenje, praćenje i tapkanje NE donose poene (pravila TikTok-a o nagrađivanju angažmana).
+  // Live je 18.12.2026. dobio „visibility restricted“ (Integrity and Authenticity) dok je tapkanje
+  // davalo poene, pa je ta nagrada uklonjena zauvek. Tapkanje sada pokreće samo Sovine ludorije.
 
-  /** Tapkanje (lajkovi). */
+  /** Tapkanje (lajkovi): broji se za izveštaj i ludorije, bez poena. */
   tapkanje(korisnik, broj) {
     if (!korisnik?.kljuc || !(broj > 0)) return;
     const ig = this._igrac(korisnik);
     ig.tapkanja += broj;
-    let promena = false;
-    if (this.faza !== 'cekanje' && !this.pauzirano) {
-      const n = Number(this.config.tapkanjaZaPoen) || 0;
-      if (n > 0) {
-        ig.tapOstatak = (ig.tapOstatak || 0) + broj;
-        let p = Math.floor(ig.tapOstatak / n);
-        ig.tapOstatak -= p * n;
-        const max = Number(this.config.tapkanjePoenaPoRundi) || 0;
-        if (max > 0) p = Math.min(p, Math.max(0, max - (ig.tapRunda || 0)));
-        if (p > 0) {
-          ig.ukupno += p; ig.runda += p; ig.tapRunda = (ig.tapRunda || 0) + p;
-          if (ig.tim) { const tim = this._tim(ig.tim); tim.ukupno += p; tim.runda += p; }
-          promena = true;
-        }
-      }
-      const cilj = Number(this.config.tapkanjeZaSve) || 0;
-      if (cilj > 0 && !this.duploZaSve) {
-        this.tapZaSve = (this.tapZaSve || 0) + broj;
-        promena = true;
-        if (this.tapZaSve >= cilj) {
-          this.tapZaSve = 0;
-          this.duploZaSve = true;
-          this.emit('obavestenje', { tip: 'tapSvi', cilj });
-          this.emit('govor', { tekst: R.tapZaSve(cilj), prioritet: 'zahvalnica' });
-        }
-      }
-    }
-    if (promena) this._javi();
     // ekran: Sova uradi nešto smešno na tapkanje (najviše jednom u 4 s)
     this.tapkanjaZaEkran = (this.tapkanjaZaEkran || 0) + broj;
     const sad = this.sat.now();
@@ -451,7 +423,6 @@ export class Igra extends EventEmitter {
           brojTacnih: t.tacni.length,
           mnozilac: t.mnozilac || 1,
           posebno: t.posebno || 1,
-          duploZaSve: Boolean(t.duploZaSve),
           autor: t.autor || null,
           tezina: t.tezina || 1,
           zanimljivost: prikaziTacan ? t.zanimljivost || null : null,
@@ -466,12 +437,6 @@ export class Igra extends EventEmitter {
       duel: this._stanjeDuela(),
       finale: this._finale(),
       podrzavalac: (({ kljuc, ...pv } = {}) => (pv.ime ? pv : null))(this.podrzavalac() || undefined),
-      tapkanje: {
-        zaPoen: Number(this.config.tapkanjaZaPoen) || 0,
-        zaSve: Number(this.config.tapkanjeZaSve) > 0
-          ? { skupljeno: this.tapZaSve || 0, cilj: Number(this.config.tapkanjeZaSve), spremno: Boolean(this.duploZaSve) }
-          : null,
-      },
       cilj: this.config.ciljCoina > 0
         ? { skupljeno: this.coinaZaCilj, cilj: this.config.ciljCoina, dostignuto: this.dostignutoCiljeva }
         : null,
@@ -877,13 +842,10 @@ export class Igra extends EventEmitter {
     this.ukupnoPitanja += 1;
     const zlatno = this.pitanjeURundi === this._zlatnoBr(this.runda);
     const posebno = zlatno ? 2 : 1;
-    const duploZaSve = Boolean(this.duploZaSve);
-    this.duploZaSve = false;
-    const mnozilac = posebno * (TEZINA_MNOZILAC[p.tezina] || 1) * (this._finale() ? 2 : 1) * (duploZaSve ? 2 : 1);
+    const mnozilac = posebno * (TEZINA_MNOZILAC[p.tezina] || 1) * (this._finale() ? 2 : 1);
     this.trenutno = {
       ...p,
       mnozilac,
-      duploZaSve,
       posebno,
       pocetak: this.sat.now(),
       odgovorili: new Set(),
@@ -973,7 +935,7 @@ export class Igra extends EventEmitter {
     this.pitanjeURundi = 0;
     this.duel = null;
     this.najavaPosleDuela = null;
-    for (const ig of this.igraci.values()) { ig.runda = 0; ig.tapRunda = 0; }
+    for (const ig of this.igraci.values()) ig.runda = 0;
     return this._novoPitanje(najava);
   }
 

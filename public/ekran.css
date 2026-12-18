@@ -367,14 +367,6 @@ body.jaPricam #domacin.ima { display: block; }
 .scSledeci { margin-top: 40px; font-size: 48px; } .scSledeci b { color: #ffe27a; }
 .scPrati { margin-top: 24px; font-size: 40px; font-weight: 800; color: #ff9ec4; }
 
-/* tapkanje za sve: tanka roze traka na vrhu trake poklona */
-#ptTapTraka { position: absolute; left: 0; right: 0; top: 0; height: 8px; background: rgba(62,36,16,.45); display: none; }
-#ptTapTraka.vidljiv { display: block; }
-#ptTapPopuna { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ff5fa2, #ffd36e); transition: width .4s; }
-#ptTapTraka.spremno #ptTapPopuna { width: 100% !important; animation: tapSija .8s infinite alternate; }
-@keyframes tapSija { from { filter: brightness(1); } to { filter: brightness(1.6); } }
-#ptPravilo b.tap { color: #ffe27a; display: inline; font-size: inherit; }
-
 /* značke pored imena u rang listi */
 .red .zn { font-style: normal; font-size: .78em; margin-left: 2px; }
 .red .zn.vatra { color: #d9531e; font-weight: 900; }

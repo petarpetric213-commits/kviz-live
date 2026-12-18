@@ -123,13 +123,6 @@ export function noviPodrzavalac(ime, bioJe) {
     ]);
 }
 
-export function tapZaSve(cilj) {
-  return nasumicno([
-    `Uuu, istapkali ste ${cilj} puta! Sledeće pitanje je DUPLO za sve! Bravo, publiko!`,
-    `Tapkanje je uspelo! ${cilj} tapkanja! Sledeće pitanje nosi duple poene za svakoga!`,
-    `Ekran se pregrejao od tapkanja! Sledeće pitanje je duplo za sve vas!`,
-  ]);
-}
 
 export function ciljDostignut(cilj) {
   return nasumicno([

@@ -487,7 +487,6 @@
       L.push('Pročitaj pitanje naglas, polako i sa uzbuđenjem.');
       if (q.opcije?.length) L.push(`„Ko misli A? Ko B? Ko C? Pišite!“ – do sada odgovora: <b>${q.ukupnoOdgovora}</b>`);
       else L.push(`„Pišite celu reč!“ – pokušaja: <b>${q.ukupnoOdgovora}</b>`);
-      if (q.duploZaSve) L.push('Naglasi: <b>ovo pitanje je DUPLO za sve</b> – zahvaljujući tapkanju!');
     } else if (s.faza === 'rezultat' && q) {
       if (q.tacni?.[0]) L.push(`Čestitaj <b>${esc(q.tacni[0].ime)}</b> na prvom tačnom odgovoru!`);
       else L.push('Niko nije pogodio – zezni ih malo: „Ajde bre, pa to se zna!“ 😄');
@@ -498,8 +497,6 @@
     } else if (s.duel) {
       L.push(`Navijaj! „Ko je za <b>${esc(s.duel.a.ime)}</b> piše 1, za <b>${esc(s.duel.b.ime)}</b> piše 2!“`);
     }
-    const zs = s.tapkanje?.zaSve;
-    if (zs && !zs.spremno) L.push(`Traži tapkanje: „Još <b>${Math.max(0, zs.cilj - zs.skupljeno)}</b> tapkanja do DUPLOG pitanja za sve!“`);
     if (s.podrzavalac) L.push(`Zahvali <b>${esc(s.podrzavalac.ime)}</b> – podržavalac večeri ⭐`);
     if (s.novihPratilaca > 0) L.push(`Hvala novim pratiocima (<b>${s.novihPratilaca}</b>) – zamoli i ostale da zaprate 💖`);
     if (s.finale) L.push('Podseti: <b>danas je VELIKO FINALE</b> – svi poeni duplo!');

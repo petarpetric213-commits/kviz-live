@@ -59,9 +59,6 @@ export const PODESIVO = {
   igraNaSvakih:        { env: 'IGRA_NA_SVAKIH', podr: 3, min: 0, max: 20, grupa: 'Igre', opis: 'Svako koje pitanje je Pogodi reč / državu (0 = bez igara)' },
   vremeZaRec:          { env: 'VREME_ZA_REC', podr: 35, min: 10, max: 180, grupa: 'Igre', opis: 'Vreme za pogađanje reči i države (sekundi)' },
   vremePosleTacnog:    { env: 'VREME_POSLE_TACNOG', podr: 8, min: 3, max: 60, grupa: 'Igre', opis: 'Posle prvog pogotka ostali imaju još (sekundi)' },
-  tapkanjaZaPoen:      { env: 'TAPKANJA_ZA_POEN', podr: 20, min: 0, max: 10000, grupa: 'Tapkanje', opis: 'Koliko tapkanja = 1 poen (0 = tapkanje ne daje poene)' },
-  tapkanjePoenaPoRundi: { env: 'TAPKANJE_POENA_PO_RUNDI', podr: 25, min: 0, max: 100000, grupa: 'Tapkanje', opis: 'Najviše poena od tapkanja po igraču u jednoj rundi (0 = bez granice)' },
-  tapkanjeZaSve:       { env: 'TAPKANJE_ZA_SVE', podr: 5000, min: 0, max: 10000000, grupa: 'Tapkanje', opis: 'Kad publika zajedno istapka ovoliko, sledeće pitanje je DUPLO za sve (0 = isključeno)' },
   ciljCoina:           { env: 'CILJ_COINA', podr: 500, min: 0, max: 1000000, grupa: 'Pokloni', opis: 'Zajednički cilj u coinima – samo slavlje na ekranu, bez poena (0 = isključeno)' },
 };
 

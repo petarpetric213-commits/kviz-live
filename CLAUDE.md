@@ -11,7 +11,7 @@
 ## Pravila (uvek)
 - **Tajne:** nikad ne traži ključeve u chatu (Azure, ElevenLabs, TikTok). Korisnik ih upisuje sam u podesavanja.env.
 - **TikTok provere:** ne savetuj zaobilaženje (novi nalozi, VPN i slično). Žalbe moraju biti iskrene.
-- **Poeni:** za tačne odgovore i (na zahtev korisnika) malo za tapkanje: 20 tapkanja = 1 poen, granica 25 po rundi, plus „tapkajte za sve“ (duplo pitanje za sve). Pokloni i praćenje NIKAD ne donose poene (pravila TikTok-a), samo zahvalnicu i šou.
+- **Poeni:** SAMO za tačne odgovore. Tapkanje, pokloni i praćenje NIKAD ne donose poene, samo zahvalnicu i šou. Nagrada za tapkanje je uklonjena posle ograničenja vidljivosti live-a 18.12.2026. (Integrity and Authenticity); ne vraćati je.
 - **Oznaka „AI voditelj“** mora uvek da ostane na ekranu.
 - **Muzika:** upozori na tuđu muziku (utišavanje ili ograničenje live-a). Muzika je podrazumevano isključena i tako treba da ostane.
 - **Igre:** ne kopiraj tuđe igre (npr. „kvizograd“). Opšti žanrovi po našem dizajnu su u redu.
@@ -63,7 +63,7 @@
   - duel 1 na 1 posle runde (publika navija pišući 1/2);
   - oznake za klipove (podaci/klipovi), moderacija i komande moderatora;
   - tabla zvukova, veliko finale (FINALE_DAN), ime domaćina na ekranu.
-- **Tapkanje (commit a7efbac):** 20 tapkanja = 1 poen (granica 25 po rundi) i „tapkajte za sve“ (5000 → duplo pitanje za sve).
+- **Tapkanje (commit a7efbac):** bilo je 20 tapkanja = 1 poen i „tapkajte za sve“; UKLONJENO posle ograničenja vidljivosti. Tapkanje sada daje samo Sovine ludorije i broji se u izveštaju.
 - **Režim domaćina:**
   - kontrola sluša mikrofon (domacinGlas): Sova se utiša na ekranu, ne ćaska, zahvalnice čekaju;
   - podsetnici „Šta da kažeš sad“;

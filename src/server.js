@@ -159,7 +159,7 @@ function komandaIzKomentara(k, tekst) {
       const t = igra.tabela('ukupno', 3);
       return t.length ? `Prva trojka: ${t.map((r, i) => `${i + 1}. ${imeZaGovor(r.ime)}, ${r.poeni}`).join('; ')}!` : 'Tabela je još prazna, svi su na nuli!';
     },
-    pravila: () => `Pravila su prosta: odgovor pišeš u komentarima. Za A, B, C pitanja napiši slovo, za igre pogađanja celu reč. Ko je prvi tačan, dobija najviše poena!${config.tapkanjaZaPoen > 0 ? ` I tapkanje po ekranu donosi poen na svakih ${config.tapkanjaZaPoen} tapkanja!` : ''}`,
+    pravila: () => `Pravila su prosta: odgovor pišeš u komentarima. Za A, B, C pitanja napiši slovo, za igre pogađanja celu reč. Ko je prvi tačan, dobija najviše poena!`,
     tim: () => {
       const ig = igra.igraci.get(k.kljuc);
       return ig?.tim ? `${imeZaGovor(k.ime)}, ti igraš za tim ${TIM[ig.tim]?.ime || ig.tim}!` : `${imeZaGovor(k.ime)}, napiši ime svoje zemlje, na primer Srbija ili BiH, i igraš za taj tim!`;
@@ -639,7 +639,6 @@ igra.on('obavestenje', (o) => {
   else if (o.tip === 'niz' && o.niz >= 6) oznaciKlip(`${o.ime} – niz od ${o.niz} tačnih`);
   else if (o.tip === 'podrzavalac') oznaciKlip(`${o.ime} – novi podržavalac večeri`);
   else if (o.tip === 'cilj') oznaciKlip('Ispunjen zajednički cilj – konfete');
-  else if (o.tip === 'tapSvi') oznaciKlip(`Publika istapkala ${o.cilj} – duplo pitanje za sve`);
   else if (o.tip === 'duel') oznaciKlip(`Duel: ${o.tekst || ''}`);
 });
 igra.on('tim', ({ ime, tim }) => razgovor.uTim(ime, TIM[tim]?.ime || tim));

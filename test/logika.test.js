@@ -450,27 +450,14 @@ test('veliko finale: na izabrani dan poeni su duplo', () => {
   assert.ok(!drugi.igra.stanje().finale);
 });
 
-test('tapkanje: 20 tapkanja = 1 poen (sa granicom po rundi), cilj za sve daje duplo sledeće pitanje', () => {
-  const { igra, sat, govor } = novaIgra({ ...CFG, tapkanjaZaPoen: 20, tapkanjePoenaPoRundi: 5, tapkanjeZaSve: 300 });
-  igra.tapkanje(k('pera'), 100);
-  assert.equal(igra.tabela().length, 0, 'pre starta tapkanje ne daje poene');
+test('tapkanje nikad ne donosi poene ni duplo pitanje (ni sa starim podešavanjima)', () => {
+  const { igra, sat } = novaIgra({ ...CFG, tapkanjaZaPoen: 20, tapkanjePoenaPoRundi: 5, tapkanjeZaSve: 300 });
   igra.start(); sat.pomeri(12_000);
-  igra.tapkanje(k('pera'), 15);
-  igra.tapkanje(k('pera'), 10);              // 25 -> 1 poen, ostatak 5
-  assert.equal(igra.tabela()[0].poeni, 1);
-  igra.tapkanje(k('pera'), 200);             // granica 5 po rundi
-  assert.equal(igra.tabela()[0].poeni, 5);
-  assert.equal(igra.stanje().tapkanje.zaSve.skupljeno, 225);
-  igra.tapkanje(k('mika'), 80);              // 305 >= 300 -> duplo za sve
-  assert.ok(igra.stanje().tapkanje.zaSve.spremno);
-  assert.ok(govor.some((g) => /DUPLO|duple|duplo/.test(g.tekst ?? g)));
-  sat.pomeri(45_000);                        // sledeće pitanje
-  assert.equal(igra.faza, 'pitanje');
-  assert.ok(igra.stanje().pitanje.duploZaSve);
-  const t = igra.trenutno.tacan;
-  igra.komentar(k('ana'), SL[t]);
-  assert.equal(igra.tabela().find((r) => r.ime === 'ana').poeni, 200 * (igra.trenutno.posebno || 1));
-  assert.ok(!igra.stanje().tapkanje.zaSve.spremno, 'duplo važi samo za jedno pitanje');
+  igra.tapkanje(k('pera'), 5000);
+  assert.equal(igra.tabela().length, 0);
+  assert.equal(igra.stanje().tapkanje, undefined);
+  sat.pomeri(45_000);
+  assert.ok(!igra.trenutno.duploZaSve);
 });
 
 test('džoker: zarađuje se nizom od 3 tačna, duplira poene na jednom pitanju', () => {
